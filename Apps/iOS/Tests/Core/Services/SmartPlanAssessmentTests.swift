@@ -8,6 +8,20 @@ import Testing
 
 @MainActor
 struct SmartPlanAssessmentTests {
+    @Test func timeAllowanceKeepsSelectedTimeAsTheCompletionTarget() {
+        let exercise = ExerciseSnapshot(name: "Squats", primaryMuscle: "Quads")
+        let config = SmartWorkoutConfiguration(targetMuscleGroups: ["Quads"], durationMinutes: 30, equipmentMode: .standardGym)
+        // Four sets, three rests and 30 seconds of setup/transitions: 12 * reps + 300 seconds.
+        for (reps, seconds, status) in [(109, 1608, SmartPlanStatus.shorter), (110, 1620, .complete),
+                                       (150, 2100, .complete), (151, 2112, .unavailable)] {
+            let item = WorkoutItemSnapshot(sets: 4, targetReps: reps, restSeconds: 90, exercise: exercise)
+            let assessment = SmartPlanAssessment(configuration: config, items: [item])
+            #expect(assessment.estimatedSeconds == seconds)
+            #expect(assessment.status == status)
+            #expect(assessment.gaps.contains("time") == (seconds > 2100))
+        }
+    }
+
     private func catalog() throws -> [ExerciseSnapshot] {
         try BundledExerciseCatalog.load(from: #require(Bundle.main.url(forResource: "default", withExtension: "store")))
     }

@@ -27,12 +27,12 @@ struct SmartSelectionGeneratorTests {
     @Test func selectionRespectsTimeEquipmentLoadsAndPrimaryTargets() throws {
         let exercises = try catalog()
         let generator = SmartSelectionGenerator()
-        for minutes in [15, 30, 45, 60] {
+        for minutes in [15, 30, 45, 60, 90] {
             for target in ExerciseCatalog.sessionTargets {
                 let configuration = SmartWorkoutConfiguration(targetMuscleGroups: [target], durationMinutes: minutes,
                     equipmentMode: .confirmed, excludedLoads: [.jumping, .overhead])
                 let plan = generator.plan(configuration: configuration, from: exercises)
-                #expect(plan.estimatedSeconds <= minutes * 60)
+                #expect(plan.estimatedSeconds <= SmartDurationPolicy().maximumSeconds(minutes: minutes))
                 #expect(Set(plan.movements.compactMap { $0.exercise.smartMetadata?.family }).count == plan.movements.count)
                 #expect(plan.movements.allSatisfy { generator.isEligible($0.exercise, configuration: configuration) })
                 if ExerciseCatalog.allMuscles.contains(target) {
@@ -74,9 +74,10 @@ struct SmartSelectionGeneratorTests {
         let prescription = SmartPrescription()
         let first = prescription.movement(main)
         let second = prescription.movement(accessory)
-        #expect(first.sets == 3 && first.reps == 10 && first.restSeconds == 90)
+        #expect(first.sets == 4 && first.reps == 10 && first.restSeconds == 90)
         #expect(second.sets == 2 && second.reps == 12 && second.restSeconds == 60)
-        #expect(prescription.setRange == 2...3)
+        #expect(prescription.setRange(for: main) == 4...4)
+        #expect(prescription.setRange(for: accessory) == 2...3)
     }
 
     @Test func unilateralTimeIncludesBothSidesAndClockUsesLocalCivilDate() throws {

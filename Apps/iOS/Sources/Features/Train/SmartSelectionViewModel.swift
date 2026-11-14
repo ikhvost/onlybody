@@ -24,6 +24,8 @@ final class SmartSelectionViewModel {
     var hasUnsavedChanges: Bool { initialConfiguration.map { $0 != configuration } ?? false }
     var hasValidTargets: Bool { SmartTargetPolicy().isValid(configuration.targetMuscleGroups) }
     var targets: [String] { ExerciseCatalog.sessionTargets }
+    var durationOptions: [Int] { SmartDurationPolicy().availableMinutes }
+    var hasLegacyDuration: Bool { !durationOptions.contains(configuration.durationMinutes) }
     var equipment: [String] { Array(Set(catalog.flatMap(\.equipment))).filter { $0 != "None" }.sorted() }
 
     init(workouts: any WorkoutRepository, exercises: any ExerciseRepository, variants: any SmartDailyVariantRepository,

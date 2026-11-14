@@ -545,7 +545,11 @@ final class WorkoutJourneyTests: XCTestCase {
         tap("creation.smart")
         tap("smart.target.Chest")
         tap("smart.continue")
-        tap("smart.duration.15")
+        XCTAssertFalse(app.buttons["smart.duration.15"].exists)
+        for minutes in [30, 45, 60, 90] {
+            XCTAssertTrue(app.buttons["smart.duration.\(minutes)"].exists)
+        }
+        tap("smart.duration.30")
         tap("smart.preview")
         let name = app.textFields["builder.name"]
         XCTAssertTrue(name.waitForExistence(timeout: 10))

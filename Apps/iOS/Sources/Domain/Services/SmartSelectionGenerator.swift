@@ -19,8 +19,9 @@ nonisolated struct SmartSelectionGenerator: Sendable {
         }.sorted { precedes($0, $1, context: context) }
         let required = coverage(configuration: configuration, candidates: candidates, anchors: context.mainExerciseNames)
         let requiredNames = Set(required.map(\.exercise.name))
+        let retainedAnchors = !context.mainExerciseNames.isEmpty && Set(context.mainExerciseNames).isSubset(of: requiredNames)
         let fillingCandidates = candidates.filter {
-            context.mainExerciseNames.isEmpty || $0.smartMetadata?.role != .main || requiredNames.contains($0.name)
+            !retainedAnchors || $0.smartMetadata?.role != .main || requiredNames.contains($0.name)
         }
         let movements = SmartDurationFiller().fill(required: required, candidates: fillingCandidates,
                                                   configuration: configuration, fixedNames: Set(context.mainExerciseNames))
@@ -46,16 +47,30 @@ nonisolated struct SmartSelectionGenerator: Sendable {
     /// At most three exercises are needed to establish the requested coverage. Keep several
     /// alternatives so an expensive first match cannot crowd another requested muscle out.
     private func coverage(configuration: SmartWorkoutConfiguration, candidates: [ExerciseSnapshot], anchors: [String]) -> [GeneratedMovement] {
-        let policy = SmartTargetPolicy()
         let prescription = SmartPrescription()
-        let budget = max(0, min(configuration.durationMinutes, 120)) * 60
+        let duration = SmartDurationPolicy()
         var initial = candidates.indices.filter { anchors.contains(candidates[$0].name) }
-        let movements = candidates.map { exercise in
-            var movement = prescription.movement(exercise)
-            movement.sets = prescription.setRange.lowerBound
-            return movement
+        let movements = candidates.map { prescription.movement($0) }
+        let families = Set(initial.compactMap { candidates[$0].smartMetadata?.family })
+        if initial.count > duration.maximumExercises(minutes: configuration.durationMinutes)
+            || families.count != initial.count
+            || prescription.totalSeconds(initial.map { movements[$0] }) > duration.maximumSeconds(minutes: configuration.durationMinutes) {
+            initial = []
         }
-        if prescription.totalSeconds(initial.map { movements[$0] }) > budget { initial = [] }
+        let anchored = searchCoverage(configuration: configuration, candidates: candidates, movements: movements, initial: initial)
+        let policy = SmartTargetPolicy()
+        let anchoredGaps = policy.gaps(targets: configuration.targetMuscleGroups, exercises: anchored.map(\.exercise)).count
+        guard !initial.isEmpty, anchoredGaps > 0 else { return anchored }
+        // Old anchors may leave no room for another requested region. Prefer complete coverage.
+        let rebuilt = searchCoverage(configuration: configuration, candidates: candidates, movements: movements, initial: [])
+        let rebuiltGaps = policy.gaps(targets: configuration.targetMuscleGroups, exercises: rebuilt.map(\.exercise)).count
+        return rebuiltGaps < anchoredGaps ? rebuilt : anchored
+    }
+
+    private func searchCoverage(configuration: SmartWorkoutConfiguration, candidates: [ExerciseSnapshot],
+                                movements: [GeneratedMovement], initial: [Int]) -> [GeneratedMovement] {
+        let policy = SmartTargetPolicy()
+        let duration = SmartDurationPolicy()
         var frontier = [initial]
         var best = initial
         func gaps(_ indices: [Int]) -> Int {
@@ -63,7 +78,9 @@ nonisolated struct SmartSelectionGenerator: Sendable {
         }
         if gaps(initial) == 0 { return initial.map { movements[$0] } }
         for _ in 0..<3 {
-            var next = expandedCoverage(frontier, candidates: candidates, movements: movements, budget: budget)
+            var next = expandedCoverage(frontier, candidates: candidates, movements: movements,
+                                        budget: duration.maximumSeconds(minutes: configuration.durationMinutes),
+                                        limit: duration.maximumExercises(minutes: configuration.durationMinutes))
             next.sort {
                 let firstGaps = gaps($0), secondGaps = gaps($1)
                 if firstGaps != secondGaps { return firstGaps < secondGaps }
@@ -78,10 +95,10 @@ nonisolated struct SmartSelectionGenerator: Sendable {
     }
 
     private func expandedCoverage(_ frontier: [[Int]], candidates: [ExerciseSnapshot],
-                                  movements: [GeneratedMovement], budget: Int) -> [[Int]] {
+                                  movements: [GeneratedMovement], budget: Int, limit: Int) -> [[Int]] {
         let prescription = SmartPrescription()
         var next: [[Int]] = []
-        for indices in frontier {
+        for indices in frontier where indices.count < limit {
             let families = Set(indices.compactMap { candidates[$0].smartMetadata?.family })
             for index in candidates.indices where index > (indices.last ?? -1) {
                 guard !families.contains(candidates[index].smartMetadata?.family ?? "") else { continue }

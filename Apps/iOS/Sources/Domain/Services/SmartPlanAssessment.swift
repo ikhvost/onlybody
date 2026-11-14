@@ -18,11 +18,13 @@ nonisolated struct SmartPlanAssessment: Sendable {
                 || Set(exercise.primaryMuscles).isDisjoint(with: targets)
         }) { missing.append("constraints") }
         if Set(items.compactMap { $0.exercise?.smartMetadata?.family }).count != items.count { missing.append("variety") }
-        let budget = max(0, min(configuration.durationMinutes, 120)) * 60
+        let duration = SmartDurationPolicy()
+        let budget = duration.maximumSeconds(minutes: configuration.durationMinutes)
+        if items.count > duration.maximumExercises(minutes: configuration.durationMinutes) { missing.append("count") }
         if estimatedSeconds > budget || budget == 0 { missing.append("time") }
         gaps = missing
         if !missing.isEmpty || items.isEmpty { status = .unavailable } else {
-            status = estimatedSeconds * 10 >= budget * 9 ? .complete : .shorter
+            status = estimatedSeconds >= duration.minimumCompleteSeconds(minutes: configuration.durationMinutes) ? .complete : .shorter
         }
     }
 }

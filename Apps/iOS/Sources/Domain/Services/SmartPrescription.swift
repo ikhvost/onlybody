@@ -2,11 +2,13 @@ import Foundation
 
 /// Explicit general-fitness defaults; never assigns weight or shortens rest to fill time.
 nonisolated struct SmartPrescription: Sendable {
-    let setRange = 2...3
+    func setRange(for exercise: ExerciseSnapshot) -> ClosedRange<Int> {
+        exercise.smartMetadata?.role == .main ? 4...4 : 2...3
+    }
 
     func movement(_ exercise: ExerciseSnapshot) -> GeneratedMovement {
         let main = exercise.smartMetadata?.role == .main
-        return GeneratedMovement(exercise: exercise, sets: main ? 3 : 2,
+        return GeneratedMovement(exercise: exercise, sets: setRange(for: exercise).lowerBound,
                                  reps: main ? 10 : 12, restSeconds: main ? 90 : 60)
     }
 

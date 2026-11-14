@@ -4,5 +4,7 @@ nonisolated struct SmartBudgetState: Sendable {
     var seconds = 0
     var preferenceCost = 0
 
-    var key: Int { seconds * 128 + (movements.last?.restSeconds ?? 0) }
+    var key: SmartBudgetKey {
+        SmartBudgetKey(seconds: seconds, exerciseCount: movements.count, finalRestSeconds: movements.last?.restSeconds ?? 0)
+    }
 }

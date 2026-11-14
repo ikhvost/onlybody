@@ -17577,31 +17577,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart uses this time to suggest a workout, including rests and transitions. You can freely edit the result."
+            "value": "Smart suggests a compact workout including rests and transitions. It may be shorter or up to 5 minutes longer. You can freely edit the result."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart підбирає тренування на цей час з урахуванням відпочинку й переходів. Результат можна вільно редагувати."
+            "value": "Smart підбирає компактне тренування з урахуванням відпочинку й переходів. Воно може бути коротшим або до 5 хвилин довшим. Результат можна вільно редагувати."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart dobiera trening na ten czas, wliczając odpoczynek i przejścia. Wynik możesz dowolnie edytować."
+            "value": "Smart dobiera zwięzły trening, wliczając odpoczynek i przejścia. Może być krótszy lub do 5 minut dłuższy. Wynik możesz dowolnie edytować."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart schlägt ein Training für diese Dauer vor, inklusive Pausen und Wechseln. Du kannst es frei bearbeiten."
+            "value": "Smart schlägt ein kompaktes Training inklusive Pausen und Wechseln vor. Es kann kürzer oder bis zu 5 Minuten länger sein. Du kannst es frei bearbeiten."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smart propose une séance pour cette durée, repos et transitions compris. Vous pouvez la modifier librement."
+            "value": "Smart propose une séance compacte, repos et transitions compris. Elle peut être plus courte ou durer jusqu’à 5 minutes de plus. Vous pouvez la modifier librement."
           }
         }
       }

@@ -8,6 +8,27 @@ import Testing
 
 @MainActor
 struct SmartSelectionViewModelTests {
+    @Test func durationChoicesPreserveLegacySettingsUntilExplicitlyChanged() async throws {
+        let settings = SmartWorkoutSettings(configuration: SmartWorkoutConfiguration(targetMuscleGroups: ["Chest"], durationMinutes: 15))
+        let workout = WorkoutSnapshot(smartSettings: settings)
+        let workouts = MockWorkoutRepository()
+        workouts.stubbedWorkouts = [workout]
+        let model = SmartSelectionViewModel(workouts: workouts, exercises: try exercises(),
+            variants: MockSmartDailyVariantRepository(), workoutID: workout.id)
+        #expect(model.configuration.durationMinutes == 30)
+        #expect(model.durationOptions == [30, 45, 60, 90])
+        await model.load()
+        #expect(model.configuration.durationMinutes == 15)
+        #expect(model.hasLegacyDuration)
+        #expect(!model.hasUnsavedChanges)
+        model.configuration.durationMinutes = 90
+        #expect(!model.hasLegacyDuration)
+        #expect(model.hasUnsavedChanges)
+        await model.preview()
+        #expect(model.editorContext?.workout.smartSettings?.configuration.durationMinutes == 90)
+        #expect(workouts.savedWorkouts.isEmpty)
+    }
+
     private func exercises() throws -> MockExerciseRepository {
         let repository = MockExerciseRepository()
         repository.stubbedAllExercises = try BundledExerciseCatalog.load(

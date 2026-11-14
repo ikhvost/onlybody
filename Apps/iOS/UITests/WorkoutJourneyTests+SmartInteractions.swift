@@ -2,6 +2,36 @@ import XCTest
 
 /// The same editor, guides and unrestricted catalog are used by manual and daily Smart workouts.
 extension WorkoutJourneyTests {
+    func testSmartDurationChoicesSaveAndStart() {
+        launchApp()
+        tap("workout.create")
+        tap("creation.smart")
+        tap("smart.target.Full Body")
+        tap("smart.continue")
+        XCTAssertFalse(app.buttons["smart.duration.15"].exists)
+        XCTAssertTrue(app.buttons["smart.duration.30"].isSelected)
+        for minutes in [30, 45, 60, 90] {
+            tap("smart.duration.\(minutes)")
+            XCTAssertTrue(app.buttons["smart.duration.\(minutes)"].isSelected)
+        }
+        tap("smart.preview")
+        nameSmartDraft("Smart Duration")
+        let movements = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "builder.movement."))
+        XCTAssertTrue(movements.firstMatch.waitForExistence(timeout: 10))
+        let count = movements.count
+        XCTAssertGreaterThanOrEqual(count, 3)
+        XCTAssertLessThanOrEqual(count, 9)
+        tap("builder.save")
+        app.terminate()
+        app.launch()
+        tap("workout.start.Smart Duration")
+        XCTAssertTrue(app.buttons["smart.start"].waitForExistence(timeout: 10))
+        XCTAssertEqual(movements.count, count)
+        tap("smart.start")
+        XCTAssertTrue(app.buttons["active.set.0.done"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["active.set.3.done"].exists)
+    }
+
     func testSmartBackGesturesAndKeyboardDismissal() {
         launchApp()
         tap("workout.create")

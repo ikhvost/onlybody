@@ -5,7 +5,9 @@ nonisolated struct SmartDurationFiller: Sendable {
     func fill(required: [GeneratedMovement], candidates: [ExerciseSnapshot],
               configuration: SmartWorkoutConfiguration, fixedNames: Set<String> = []) -> [GeneratedMovement] {
         let prescription = SmartPrescription()
-        let budget = max(0, min(configuration.durationMinutes, 120)) * 60
+        let duration = SmartDurationPolicy()
+        let budget = duration.maximumSeconds(minutes: configuration.durationMinutes)
+        let limit = duration.maximumExercises(minutes: configuration.durationMinutes)
         let grouped = Dictionary(grouping: candidates) { $0.smartMetadata?.family ?? "" }
         let ranks = Dictionary(uniqueKeysWithValues: candidates.enumerated().map { ($0.element.name, $0.offset) })
         let anchors = Dictionary(uniqueKeysWithValues: required.map { ($0.exercise.smartMetadata?.family ?? "", $0.exercise) })
@@ -15,7 +17,8 @@ nonisolated struct SmartDurationFiller: Sendable {
             if first?.smartMetadata?.role != second?.smartMetadata?.role { return first?.smartMetadata?.role == .main }
             return (ranks[first?.name ?? ""] ?? 0) < (ranks[second?.name ?? ""] ?? 0)
         }
-        var states = [0: SmartBudgetState()]
+        let empty = SmartBudgetState()
+        var states = [empty.key: empty]
         for family in families {
             let anchor = required.first { $0.exercise.smartMetadata?.family == family }
             let preferred = anchor?.exercise ?? grouped[family]?.first
@@ -27,16 +30,16 @@ nonisolated struct SmartDurationFiller: Sendable {
                     && (anchor == nil || !fixedNames.contains(anchor?.exercise.name ?? "") || exercise.name == anchor?.exercise.name)
             }
             let options = exercises.flatMap { exercise in
-                prescription.setRange.map { sets in
+                prescription.setRange(for: exercise).map { sets in
                     var movement = prescription.movement(exercise)
                     movement.sets = sets
                     return movement
                 }
             }
-            var next: [Int: SmartBudgetState] = anchor == nil ? states : [:]
+            var next: [SmartBudgetKey: SmartBudgetState] = anchor == nil ? states : [:]
             // Sorted traversal and an explicit tie-break keep equal-cost solutions reproducible.
             for key in states.keys.sorted() {
-                guard let state = states[key] else { continue }
+                guard let state = states[key], state.movements.count < limit else { continue }
                 for movement in options {
                     let seconds = state.seconds + (state.movements.last?.restSeconds ?? 0)
                         + prescription.seconds(movement) - movement.restSeconds
@@ -49,9 +52,28 @@ nonisolated struct SmartDurationFiller: Sendable {
             }
             states = next
         }
-        return states.keys.sorted().compactMap { states[$0] }.sorted {
+        return best(in: states, configuration: configuration)?.movements ?? required
+    }
+
+    private func best(in states: [SmartBudgetKey: SmartBudgetState], configuration: SmartWorkoutConfiguration) -> SmartBudgetState? {
+        let duration = SmartDurationPolicy()
+        let choices = states.keys.sorted().compactMap { states[$0] }
+        let complete = choices.filter {
+            $0.seconds >= duration.minimumCompleteSeconds(minutes: configuration.durationMinutes)
+                && SmartTargetPolicy().gaps(targets: configuration.targetMuscleGroups,
+                                           exercises: $0.movements.map(\.exercise)).isEmpty
+        }
+        let target = duration.targetSeconds(minutes: configuration.durationMinutes)
+        let ranked = complete.isEmpty ? choices.sorted {
             if $0.seconds != $1.seconds { return $0.seconds > $1.seconds }
+            if $0.movements.count != $1.movements.count { return $0.movements.count < $1.movements.count }
             return $0.preferenceCost < $1.preferenceCost
-        }.first?.movements ?? required
+        } : complete.sorted {
+            if $0.movements.count != $1.movements.count { return $0.movements.count < $1.movements.count }
+            let firstDistance = abs($0.seconds - target), secondDistance = abs($1.seconds - target)
+            if firstDistance != secondDistance { return firstDistance < secondDistance }
+            return $0.preferenceCost < $1.preferenceCost
+        }
+        return ranked.first
     }
 }
