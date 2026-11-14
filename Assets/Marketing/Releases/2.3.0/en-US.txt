@@ -1,0 +1,4 @@
+• Resume unfinished workouts automatically after reopening the app, with your sets, reps, weight and elapsed time preserved.
+• Add and remove sets during a workout without changing your saved plan. Replace reps and weight more easily.
+• Smart selection creates more compact workouts, with four sets for main exercises and fewer exercises overall.
+• Improved set animations, clearer Log selection and elapsed workout time in Live Activities.

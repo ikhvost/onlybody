@@ -1,0 +1,5 @@
+• Setze unvollendete Workouts nach dem erneuten Öffnen der App fort. Sätze, Wiederholungen, Gewicht und Trainingszeit bleiben erhalten.
+• Füge während des Trainings Sätze hinzu oder entferne sie, ohne den gespeicherten Plan zu ändern. Bearbeite Wiederholungen und Gewicht einfacher.
+• Smart Selection erstellt kompaktere Workouts: vier Sätze für Hauptübungen und insgesamt weniger Übungen.
+• Verbesserte Satzanimationen, deutlichere Auswahl im Trainingsverlauf und Trainingszeit in Live Activities.
+• OnlyBody: Ab-Wheel-Rollout auf den Knien hinzugefügt. Die Bibliothek enthält jetzt 100 Übungen.

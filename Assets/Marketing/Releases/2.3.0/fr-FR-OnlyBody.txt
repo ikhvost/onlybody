@@ -1,0 +1,5 @@
+• Reprenez une séance inachevée après avoir rouvert l’app : séries, répétitions, charges et temps écoulé sont conservés.
+• Ajoutez ou supprimez des séries pendant la séance sans modifier votre programme enregistré. Remplacez plus facilement les répétitions et les charges.
+• Smart Selection crée des séances plus compactes : quatre séries pour les exercices principaux et moins d’exercices au total.
+• Animations des séries améliorées, sélection plus visible dans le carnet et temps de séance dans les Live Activities.
+• OnlyBody : ajout du rollout à la roue abdominale à genoux. La bibliothèque comprend désormais 100 exercices.

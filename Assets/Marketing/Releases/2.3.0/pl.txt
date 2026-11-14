@@ -1,0 +1,4 @@
+• Wznawiaj niedokończone treningi po ponownym otwarciu aplikacji. Serie, powtórzenia, ciężar i czas zostają zachowane.
+• Dodawaj i usuwaj serie podczas treningu bez zmiany zapisanego planu. Łatwiej zmieniaj powtórzenia i ciężar.
+• Smart Selection tworzy bardziej zwarte treningi: cztery serie w głównych ćwiczeniach i mniej ćwiczeń łącznie.
+• Ulepszone animacje serii, wyraźniejsze zaznaczenie w dzienniku i czas treningu w Live Activities.

@@ -3,6 +3,35 @@
 Changes for OnlyBody and OnlyWeights, newest version first. Record the app version,
 build number when assigned and user-facing changes for each update.
 
+## 2.3.0 — Build 7
+
+- Resume an unfinished workout automatically after reopening the app, with its
+  exercise order, set progress, reps, weight and elapsed time preserved.
+  Expired rest periods do not restart after returning.
+- Add or remove sets during an active workout without changing the saved plan.
+  New sets copy the last set; only the last unfinished set can be removed.
+- Replace reps and weight more easily: fields clear when focused and restore
+  their previous value when left empty. Set editing uses smoother animations.
+- Generate more compact Smart workouts: main exercises come first with four
+  sets, followed by assistance exercises with two or three sets. Plans use fewer
+  exercises and account for training and rest time.
+- See elapsed workout time in Live Activities and a clearer selected row in Log.
+- OnlyBody: added the kneeling Ab Wheel Rollout, bringing the catalog to
+  100 exercises, with equipment, muscle details and translations.
+- Removed unused exercise difficulty ratings. Existing workouts, history and
+  daily plans remain compatible; the SwiftData schema is unchanged.
+
+[App Store release notes in five languages](Assets/Marketing/Releases/2.3.0/README.md)
+include the OnlyBody-only addition separately.
+
+### Preparation record
+
+- Version `2.3.0`, build `7`, is assigned to both products through archive
+  overrides. Upload and App Review submission are separate steps.
+- Media review remains partial. The [dated release review](Scripts/ExerciseMedia/Reviews/2026-11-14/v2.3.0-RELEASE-REVIEW.md)
+  is a local, gitignored record; see the [media review status](Scripts/ExerciseMedia/README.md)
+  for outstanding content, physical-device and agreement checks.
+
 ## 2.2.0 — Build 6
 
 - Simplified Smart selection: choose muscle groups, then duration, equipment and
