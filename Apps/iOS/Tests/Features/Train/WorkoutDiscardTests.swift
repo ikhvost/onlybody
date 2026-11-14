@@ -19,7 +19,7 @@ struct WorkoutDiscardTests {
         model.markSetDone()
         await time.waitForSleepers(2)
         time.advance(seconds: 10)
-        #expect(model.discardSession())
+        #expect(await model.discardSession())
         #expect(!model.restTimer.isActive)
         #expect(model.elapsedSeconds == 10)
         await time.waitForSleepers(0)
@@ -31,7 +31,7 @@ struct WorkoutDiscardTests {
         #expect(model.completedSets.count == 1)
         #expect(model.saveTask == nil)
         #expect(sessions.savedSessions.isEmpty)
-        #expect(!model.discardSession())
+        #expect(await !model.discardSession())
     }
 
     @Test func discardBeforeAnySetsDoesNotCreateAnEmptySession() async {
@@ -42,7 +42,7 @@ struct WorkoutDiscardTests {
         let model = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: workout.id)
         await model.load()
         model.beginSession()
-        #expect(model.discardSession())
+        #expect(await model.discardSession())
         await model.endSession()
         #expect(sessions.savedSessions.isEmpty)
     }
@@ -60,7 +60,7 @@ struct WorkoutDiscardTests {
         let finish = Task { await model.endSession() }
         for _ in 0..<1_000 where !sessions.isWaitingToSave { await Task.yield() }
         #expect(sessions.isWaitingToSave)
-        #expect(!model.discardSession())
+        #expect(await !model.discardSession())
         sessions.resumeSave()
         await finish.value
         #expect(sessions.savedSessions.count == 1)

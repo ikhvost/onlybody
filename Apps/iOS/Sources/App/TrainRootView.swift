@@ -7,6 +7,8 @@ struct TrainRootView: View {
     let onSessionSaved: () -> Void
     @State private var viewModel: TrainViewModel
     @State private var selectedExercise: ExerciseSnapshot?
+    @State private var didRestore = false
+    @State private var recoveryError = false
     @State private var activeWorkout: ActiveWorkoutViewModel?
 
     init(composition: AppComposition, path: Binding<[TrainRoute]>, onSessionSaved: @escaping () -> Void) {
@@ -67,6 +69,11 @@ struct TrainRootView: View {
                 }
             }
         }
+        .task { await restoreWorkout() }
+        .disabled(!didRestore)
+        .alert(String(localized: .uiCouldNotLoadWorkout), isPresented: $recoveryError) {
+            Button(String(localized: .uiRetry)) { Task { await restoreWorkout() } }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await viewModel.load() } }
         }
@@ -79,6 +86,16 @@ struct TrainRootView: View {
                     .interactiveDismissDisabled()
             }
         }
+    }
+
+    private func restoreWorkout() async {
+        guard !didRestore else { return }
+        do {
+            if let snapshot = try await viewModel.loadActiveWorkout() {
+                activeWorkout = composition.active(workoutID: snapshot.workout.id, recovery: snapshot)
+            }
+            didRestore = true
+        } catch { recoveryError = true }
     }
 
     private func openWorkout(_ id: UUID?, editing: Bool) {

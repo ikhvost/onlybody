@@ -10,6 +10,7 @@ struct BodyweightApp: App {
     let workouts: any WorkoutRepository
     let sessions: any SessionRepository
     let smartVariants: any SmartDailyVariantRepository
+    let activeWorkouts: any ActiveWorkoutRepository
     let preferences: WorkoutPreferences
     let reminders: WorkoutReminderCoordinator
     let systemNotifications: SystemWorkoutNotificationClient?
@@ -19,6 +20,7 @@ struct BodyweightApp: App {
     init() {
         #if DEBUG
         if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" || NativeDesignReviewRootView.isEnabled {
+            activeWorkouts = PreviewActiveWorkoutRepository()
             container = nil
             exercises = PreviewExerciseRepository()
             workouts = PreviewWorkoutRepository()
@@ -45,12 +47,14 @@ struct BodyweightApp: App {
 
         do {
             let storeURL = try AppStoreLocation.url()
+            activeWorkouts = FileActiveWorkoutRepository(url: storeURL.deletingLastPathComponent().appending(path: "active-workout.json"))
             guard let seedURL = Bundle.main.url(forResource: "default", withExtension: "store") else {
                 throw PersistenceError.exerciseUnavailable
             }
             let catalog = try BundledExerciseCatalog.load(from: seedURL)
 
-            if !FileManager.default.fileExists(atPath: storeURL.path()) {
+            let isNewStore = !FileManager.default.fileExists(atPath: storeURL.path())
+            if isNewStore {
                 try FileManager.default.copyItem(at: seedURL, to: storeURL)
             }
 
@@ -61,6 +65,7 @@ struct BodyweightApp: App {
                 configurations: config
             )
             #if DEBUG
+            try UITestWorkoutFixture.populateIfRequested(storeContainer, isNewStore: isNewStore)
             try ScreenshotStoreFixture.populateIfRequested(storeContainer, product: configuration.displayName)
             #endif
             container = storeContainer
@@ -93,6 +98,7 @@ struct BodyweightApp: App {
             if let systemNotifications {
                 Task { await systemNotifications.removeAbandonedRestAlerts() }
             }
+
         } catch {
             fatalError("ModelContainer failed: \(error)")
         }
@@ -103,7 +109,7 @@ struct BodyweightApp: App {
             AppContentView(composition: AppComposition(
                 configuration: configuration, exercises: exercises, workouts: workouts,
                 sessions: sessions, preferences: preferences, reminders: reminders, smartVariants: smartVariants,
-                restAlerts: restAlerts, restNotifications: systemNotifications, liveActivity: liveActivity
+                restAlerts: restAlerts, restNotifications: systemNotifications, liveActivity: liveActivity, activeWorkouts: activeWorkouts
             ))
             .task { await reminders.refresh() }
             .onChange(of: scenePhase) { _, phase in

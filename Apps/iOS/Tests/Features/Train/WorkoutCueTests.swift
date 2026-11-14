@@ -89,7 +89,7 @@ struct WorkoutCueTests {
         switch action {
         case "skip": model.skipRest()
         case "cleanup": model.cleanup()
-        case "discard": model.discardSession()
+        case "discard": await model.discardSession()
         default: await model.endSession()
         }
         time.advance(seconds: 10)

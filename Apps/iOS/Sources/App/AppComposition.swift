@@ -14,12 +14,13 @@ struct AppComposition {
     var restAlerts: WorkoutRestAlerts?
     var restNotifications: (any WorkoutRestNotificationClient)?
     var liveActivity: (any WorkoutLiveActivity)?
+    var activeWorkouts: (any ActiveWorkoutRepository)?
 
     func overview(workoutID: UUID) -> WorkoutOverviewViewModel {
         WorkoutOverviewViewModel(workoutID: workoutID, workouts: workouts)
     }
 
-    func train() -> TrainViewModel { TrainViewModel(workouts: workouts, appName: configuration.displayName) }
+    func train() -> TrainViewModel { TrainViewModel(workouts: workouts, appName: configuration.displayName, activeWorkouts: activeWorkouts) }
     func log() -> LogViewModel { LogViewModel(sessions: sessions) }
     func sessionDetail(_ session: SessionSnapshot) -> SessionDetailViewModel {
         SessionDetailViewModel(session: session, preferences: preferences)
@@ -59,11 +60,11 @@ struct AppComposition {
         SmartSelectionViewModel(workouts: workouts, exercises: exercises, variants: smartVariants,
             workoutID: workoutID, targets: targets, equipmentMode: configuration.smartEquipmentMode, opensPreview: opensPreview)
     }
-    func active(workoutID: UUID, reviewedWorkout: WorkoutSnapshot? = nil) -> ActiveWorkoutViewModel {
+    func active(workoutID: UUID, reviewedWorkout: WorkoutSnapshot? = nil, recovery: ActiveWorkoutSnapshot? = nil) -> ActiveWorkoutViewModel {
         ActiveWorkoutViewModel(
             workouts: workouts, sessions: sessions, workoutId: workoutID, exercises: exercises,
             preferences: preferences, alwaysShowsWeight: configuration.alwaysShowsWeight, reviewedWorkout: reviewedWorkout,
-            restAlerts: restAlerts, liveActivity: liveActivity
+            restAlerts: restAlerts, liveActivity: liveActivity, activeWorkouts: activeWorkouts, recovery: recovery
         )
     }
     func exerciseHistory(exerciseName: String) -> ExerciseHistoryViewModel {

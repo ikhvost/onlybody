@@ -9,18 +9,16 @@ final class SystemWorkoutLiveActivity: WorkoutLiveActivity {
     private var lastState: WorkoutActivityState?
     private var operation: Task<Void, Never>?
 
-    init() {
-        // Sessions are in memory. Snapshot the orphaned activities before any new session starts.
-        let abandoned = Activity<WorkoutActivityAttributes>.activities.map(\.id)
-        Task {
-            for id in abandoned {
-                await Self.endActivity(id: id)
-            }
-        }
-    }
-
     func start(sessionID: UUID, workoutName: String, state: WorkoutActivityState) {
         guard activityID == nil, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        let existing = Activity<WorkoutActivityAttributes>.activities
+        if let restored = existing.first(where: { $0.attributes.sessionID == sessionID && ($0.activityState == .active || $0.activityState == .stale) }) {
+            activityID = restored.id
+            update(state)
+            return
+        }
+        let abandoned = existing.map(\.id)
+        Task { for id in abandoned { await Self.endActivity(id: id) } }
         let attributes = WorkoutActivityAttributes(sessionID: sessionID, workoutName: String(workoutName.prefix(100)))
         do {
             let activity = try Activity.request(attributes: attributes, content: .init(state: state, staleDate: nil), pushType: nil)

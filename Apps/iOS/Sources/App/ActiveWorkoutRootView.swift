@@ -31,7 +31,7 @@ struct ActiveWorkoutRootView: View {
         }
         .font(Theme.fontSans(Theme.typeBody))
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { viewModel.synchronizeRest() }
+            if phase == .active { viewModel.synchronizeRest() } else { viewModel.suspend() }
         }
         .onContinueUserActivity(NSUserActivityTypeLiveActivity) { _ in
             path.removeAll()

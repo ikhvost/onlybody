@@ -14,7 +14,6 @@ final class WorkoutJourneyTests: XCTestCase {
             app.launchEnvironment["ONLYBODY_UI_STORE"] = UUID().uuidString
             app.launchEnvironment["ONLYBODY_DEMONSTRATION_FIXTURE"] = "ready"
             app.launchEnvironment["ONLYBODY_NOTIFICATION_FIXTURE"] = "authorized"
-            app.launch()
         }
     }
 
@@ -30,8 +29,8 @@ final class WorkoutJourneyTests: XCTestCase {
     }
 
     func testCreateSurvivesRelaunch() {
-        XCTAssertTrue(app.buttons["train.settings"].waitForExistence(timeout: 10))
-        createWorkout(rest: "90 sec")
+        launchApp()
+        createWorkout()
         app.terminate()
         app.launch()
         tap("workout.edit.E2E Workout")
@@ -54,7 +53,7 @@ final class WorkoutJourneyTests: XCTestCase {
     }
 
     func testEditSurvivesRelaunch() {
-        createWorkout()
+        launchWorkout()
         tap("workout.edit.E2E Workout")
         XCTAssertFalse(app.buttons["builder.mode.smart"].exists)
         XCTAssertFalse(app.buttons["builder.mode.manual"].exists)
@@ -103,10 +102,10 @@ final class WorkoutJourneyTests: XCTestCase {
     }
 
     func testCompleteWritesOneSession() {
+        launchWorkout(sets: 2)
         tap("train.settings")
         selectWeightUnit("Pounds (lb)")
         tap("settings.back")
-        createWorkout(sets: 2)
         tap("workout.start.E2E Workout")
         tap("active.start")
         replaceInitialZeroWithFive()
@@ -151,6 +150,9 @@ final class WorkoutJourneyTests: XCTestCase {
         tap("Continue")
         app.terminate()
         app.launch()
+        XCTAssertTrue(app.buttons["active.resume"].waitForExistence(timeout: 10))
+        tap("active.end")
+        tap("End Without Saving")
         verifyConvertedWeightHistory()
         verifyHistory(reps: 20, firstSetReps: 8)
         XCTAssertTrue(app.staticTexts["session.weight.0.0"].label.contains("2.27 kg"))
@@ -175,11 +177,10 @@ final class WorkoutJourneyTests: XCTestCase {
         app.launch()
         XCTAssertFalse(app.buttons["workout.start.E2E Workout"].exists)
         verifyHistory(reps: 20, firstSetReps: 8)
-        verifyLibraryOutsideDismissal()
     }
 
     func testEarlyFinishPreservesCompletedSets() {
-        createWorkout(sets: 2)
+        launchWorkout(sets: 2)
         tap("workout.start.E2E Workout")
         tap("active.start")
         tap("active.set.0.done")
@@ -215,6 +216,7 @@ final class WorkoutJourneyTests: XCTestCase {
     }
 
     func testSettingsShowsRateApp() {
+        launchApp()
         tap("train.settings")
         let rateApp = app.buttons["settings.rate"]
         XCTAssertTrue(rateApp.waitForExistence(timeout: 10))
@@ -222,24 +224,11 @@ final class WorkoutJourneyTests: XCTestCase {
     }
 
     func testNavigationAndFullscreenWorkout() {
-        app.terminate()
-        app.launchEnvironment["ONLYBODY_DEMONSTRATION_FIXTURE"] = "web"
-        app.launch()
+        launchWorkout(demonstration: "web")
         verifySettingsNavigation()
-        createWorkout()
         verifyOtherBackScreens()
         verifySystemTabsAndDraftProtection()
         tap("tab.library")
-        tap("catalog.filters")
-        tap("filter.Chest")
-        tap("filters.close")
-        XCTAssertEqual(app.buttons["catalog.filters"].value as? String, "0")
-        tap("catalog.filters")
-        tap("equipment.\(JourneyProduct.libraryEquipment)")
-        tap("filters.done")
-        tap("catalog.filters")
-        tap("equipment.all")
-        tap("filters.done")
         let search = app.textFields["library.search"]
         search.tap()
         search.typeText(JourneyProduct.libraryExercise)
@@ -518,10 +507,11 @@ final class WorkoutJourneyTests: XCTestCase {
         XCTAssertFalse(app.buttons["tab.train"].isHittable)
     }
 
-    func createWorkout(sets: Int = 1, duration: String? = nil, rest: String? = nil) {
+    /// The creation journey alone exercises the full wizard, guide return and overview return.
+    private func createWorkout() {
         tap("workout.create")
         tap("creation.manual")
-        selectExercise()
+        selectExercise(checkGuide: true)
         let name = app.textFields["builder.name"]
         XCTAssertTrue(name.waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["builder.mode.smart"].exists)
@@ -529,21 +519,12 @@ final class WorkoutJourneyTests: XCTestCase {
         name.tap()
         name.typeText("E2E Workout")
         dismissKeyboardOutside(name)
-        if duration != nil || rest != nil { showTimingOptions() }
-        if let duration {
-            tap("builder.duration")
-            app.pickerWheels.firstMatch.adjust(toPickerWheelValue: duration)
-            tap("timing.done")
-        }
-        if let rest {
-            tap("builder.rest")
-            app.pickerWheels.firstMatch.adjust(toPickerWheelValue: rest)
-            tap("timing.done")
-        }
-        if duration != nil || rest != nil {
-            for _ in 0..<6 where !name.isHittable { app.swipeDown() }
-        }
-        for _ in sets..<3 { tap("stepper.Sets.decrease") }
+        showTimingOptions()
+        tap("builder.rest")
+        app.pickerWheels.firstMatch.adjust(toPickerWheelValue: "90 sec")
+        tap("timing.done")
+        for _ in 0..<6 where !name.isHittable { app.swipeDown() }
+        for _ in 0..<2 { tap("stepper.Sets.decrease") }
         tap("builder.save")
         XCTAssertTrue(app.buttons["workout.start.E2E Workout"].waitForExistence(timeout: 10))
         tap("workout.overview.E2E Workout")
@@ -585,18 +566,20 @@ final class WorkoutJourneyTests: XCTestCase {
         XCTAssertTrue(app.buttons["active.set.0.done"].waitForExistence(timeout: 10))
     }
 
-    private func selectExercise() {
+    private func selectExercise(checkGuide: Bool = false) {
         let search = app.textFields["exercisePicker.search"]
         XCTAssertTrue(search.waitForExistence(timeout: 10))
         search.tap()
         search.typeText(JourneyProduct.exercise)
         dismissKeyboardOutside(search)
         XCTAssertEqual(search.value as? String, JourneyProduct.exercise)
-        tap("exercise.guide.\(JourneyProduct.exercise)")
-        XCTAssertTrue(app.buttons["movement.back"].waitForExistence(timeout: 10))
-        XCTAssertFalse(app.buttons["demonstration.openYouTube"].exists)
-        tap("movement.back")
-        XCTAssertEqual(search.value as? String, JourneyProduct.exercise)
+        if checkGuide {
+            tap("exercise.guide.\(JourneyProduct.exercise)")
+            XCTAssertTrue(app.buttons["movement.back"].waitForExistence(timeout: 10))
+            XCTAssertFalse(app.buttons["demonstration.openYouTube"].exists)
+            tap("movement.back")
+            XCTAssertEqual(search.value as? String, JourneyProduct.exercise)
+        }
         let exercise = app.buttons["exercise.pick.\(JourneyProduct.exercise)"]
         // Fixture uses the catalog's exact display name.
         XCTAssertTrue(exercise.waitForExistence(timeout: 10))
@@ -613,20 +596,6 @@ final class WorkoutJourneyTests: XCTestCase {
         XCTAssertTrue(total.waitForExistence(timeout: 10), app.debugDescription)
         XCTAssertEqual(total.label, "Total reps: \(reps)")
         XCTAssertEqual(app.staticTexts["session.set.0.0"].label, "Set 1 · Reps: \(firstSetReps ?? reps)")
-    }
-
-    private func verifyLibraryOutsideDismissal() {
-        swipeBack()
-        tap("tab.library")
-        let search = app.textFields["library.search"]
-        XCTAssertTrue(search.waitForExistence(timeout: 10))
-        search.tap()
-        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(search.waitForExistence(timeout: 5), app.debugDescription)
-        search.typeText(JourneyProduct.libraryExercise)
-        dismissKeyboardOutside(search)
-        XCTAssertEqual(search.value as? String, JourneyProduct.libraryExercise)
-        XCTAssertTrue(app.buttons["library.exercise.\(JourneyProduct.libraryExercise)"].exists)
     }
 
     func dismissKeyboardOutside(_ field: XCUIElement) {

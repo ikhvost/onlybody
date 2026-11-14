@@ -18,7 +18,11 @@ final class ActiveWorkoutViewModel {
     private var finishedAt: Date?
     private var hasLoaded = false
     private var isDiscarded = false
-    private let sessionID = UUID()
+    private var sessionID = UUID()
+    private let activeWorkouts: (any ActiveWorkoutRepository)?
+    private let recovery: ActiveWorkoutSnapshot?
+    private(set) var checkpointTask: Task<Void, Never>?
+    private(set) var recoveryErrorMessage: String?
     private var elapsedTask: Task<Void, Never>?
     private var rows: [WorkoutSetID: WorkoutSetDraft] = [:]
     private var numberEditingOriginals: [WorkoutSetField: WorkoutSetDraft] = [:]
@@ -77,6 +81,7 @@ final class ActiveWorkoutViewModel {
     var isRestActive: Bool { restTimer.isActive }
     var remainingRestSeconds: Int { restTimer.remainingSeconds }
     func extendRest() {
+        defer { checkpoint() }
         restTimer.add(seconds: 15)
         guard let deadline = restTimer.deadline else { return }
         restAlerts.setDeadline(deadline)
@@ -84,11 +89,17 @@ final class ActiveWorkoutViewModel {
     }
 
     func skipRest() {
+        defer { checkpoint() }
         cancelRest()
         publishActivity()
     }
 
-    func synchronizeRest() { restTimer.synchronize() }
+    func synchronizeRest() {
+        restTimer.synchronize()
+        if let startedAt, !isComplete { elapsedSeconds = max(0, Int(time.now.timeIntervalSince(startedAt))) }
+    }
+
+    func suspend() { checkpoint() }
     var weightUnitSymbol: String { preferences.weightUnit.rawValue }
     var currentWeight: Double { row(currentKey).weightKg }
     var displayedWeight: Double { preferences.weightUnit.value(fromKilograms: currentWeight) }
@@ -99,9 +110,12 @@ final class ActiveWorkoutViewModel {
         exercises: (any ExerciseRepository)? = nil,
         time: any WorkoutTimeSource = SystemWorkoutTimeSource(), preferences: WorkoutPreferences = WorkoutPreferences(),
         alwaysShowsWeight: Bool = false, reviewedWorkout: WorkoutSnapshot? = nil,
-        restAlerts: WorkoutRestAlerts? = nil, liveActivity: (any WorkoutLiveActivity)? = nil
+        restAlerts: WorkoutRestAlerts? = nil, liveActivity: (any WorkoutLiveActivity)? = nil,
+        activeWorkouts: (any ActiveWorkoutRepository)? = nil, recovery: ActiveWorkoutSnapshot? = nil
     ) {
-        self.reviewedWorkout = reviewedWorkout
+        self.activeWorkouts = activeWorkouts
+        self.recovery = recovery
+        self.reviewedWorkout = reviewedWorkout ?? recovery?.workout
         self.workoutsRepository = workouts
         self.sessionsRepository = sessions
         self.exercisesRepository = exercises
@@ -123,6 +137,11 @@ final class ActiveWorkoutViewModel {
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
+        if let recovery {
+            restore(recovery)
+            if isComplete { await retrySave() }
+            return
+        }
         do {
             let storedWorkout = reviewedWorkout == nil ? try await workoutsRepository.workout(by: workoutId) : nil
             guard let workout = reviewedWorkout ?? storedWorkout else {
@@ -146,6 +165,7 @@ final class ActiveWorkoutViewModel {
     }
 
     func beginSession() {
+        defer { checkpoint() }
         guard hasLoaded, !hasStarted, canEdit else { return }
         hasStarted = true
         currentItemID = items.first?.id
@@ -158,6 +178,7 @@ final class ActiveWorkoutViewModel {
     }
 
     func showExercise(_ id: UUID) {
+        defer { checkpoint() }
         endNumberEditing()
         guard canEdit, !hasInvalidNumbers, items.contains(where: { $0.id == id }) else { return }
         viewedItemID = id
@@ -165,6 +186,7 @@ final class ActiveWorkoutViewModel {
     }
 
     func showList() {
+        defer { checkpoint() }
         endNumberEditing()
         guard !hasInvalidNumbers else { return }
         showsExerciseList = true
@@ -222,6 +244,7 @@ final class ActiveWorkoutViewModel {
 
     /// Restores empty input on blur; valid replacements and nonempty errors are retained.
     func endNumberEditing(_ field: WorkoutSetField) {
+        defer { checkpoint() }
         guard let original = numberEditingOriginals.removeValue(forKey: field),
               var draft = rows[field.setID] else { return }
         switch field {
@@ -246,6 +269,7 @@ final class ActiveWorkoutViewModel {
     }
 
     func enterReps(_ text: String, for id: WorkoutSetID? = nil) {
+        defer { checkpoint() }
         let key = id ?? currentKey
         guard canEdit, contains(key) else { return }
         var draft = row(key)
@@ -261,6 +285,7 @@ final class ActiveWorkoutViewModel {
     }
 
     func enterWeight(_ text: String, for id: WorkoutSetID? = nil, locale: Locale = .current) {
+        defer { checkpoint() }
         let key = id ?? currentKey
         guard canEdit, contains(key) else { return }
         var draft = row(key)
@@ -276,11 +301,15 @@ final class ActiveWorkoutViewModel {
         revealedWeightExercises.insert(key.itemID)
     }
 
-    func revealWeight() { if let viewedItemID { revealedWeightExercises.insert(viewedItemID) } }
+    func revealWeight() {
+        if let viewedItemID { revealedWeightExercises.insert(viewedItemID) }
+        checkpoint()
+    }
 
     /// Extends only this session, copying committed numbers without completion or input state.
     @discardableResult
     func addSet() -> WorkoutSetID? {
+        defer { checkpoint() }
         endNumberEditing()
         guard canAddSet, let index = items.firstIndex(where: { $0.id == viewedItemID }) else { return nil }
         let item = items[index]
@@ -296,6 +325,7 @@ final class ActiveWorkoutViewModel {
 
     /// Never removes a completed row or searches earlier rows for a removable set.
     func removeLastSet() {
+        defer { checkpoint() }
         endNumberEditing()
         guard canRemoveLastSet, let index = items.firstIndex(where: { $0.id == viewedItemID }) else { return }
         let item = items[index]
@@ -315,6 +345,7 @@ final class ActiveWorkoutViewModel {
     func canReplace(_ id: UUID) -> Bool { canEdit && completedCount(for: id) == 0 }
 
     func moveExercise(_ id: UUID, to targetID: UUID) {
+        defer { checkpoint() }
         guard canEdit, !hasInvalidNumbers, let from = items.firstIndex(where: { $0.id == id }),
               let to = items.firstIndex(where: { $0.id == targetID }), from != to else { return }
         items.insert(items.remove(at: from), at: to)
@@ -322,6 +353,7 @@ final class ActiveWorkoutViewModel {
     }
 
     func replaceExercise(_ id: UUID, with exercise: ExerciseSnapshot) {
+        defer { checkpoint() }
         endNumberEditing()
         guard canReplace(id), !hasInvalidNumbers, let index = items.firstIndex(where: { $0.id == id }) else { return }
         items[index].exercise = exercise
@@ -340,6 +372,7 @@ final class ActiveWorkoutViewModel {
     }
 
     func toggleSet(_ id: WorkoutSetID) {
+        defer { checkpoint() }
         endNumberEditing()
         guard hasStarted, canEdit, !hasInvalidNumbers, contains(id),
               let item = items.first(where: { $0.id == id.itemID }) else { return }
@@ -376,6 +409,7 @@ final class ActiveWorkoutViewModel {
     }
 
     private func restDidFinish() {
+        defer { checkpoint() }
         restStartedAt = nil
         restAlerts.restDidFinish()
         publishActivity()
@@ -392,7 +426,7 @@ final class ActiveWorkoutViewModel {
         let name = item?.exercise.map { String($0.displayName.prefix(100)) }
         return WorkoutActivityState(
             exerciseName: name, setNumber: setNumber, totalSets: item?.sets, allSetsCompleted: allSetsCompleted,
-            restStartedAt: restStartedAt, restDeadline: restTimer.deadline
+            restStartedAt: restStartedAt, restDeadline: restTimer.deadline, startedAt: startedAt
         )
     }
 
@@ -434,9 +468,15 @@ final class ActiveWorkoutViewModel {
 
     /// Ends an active session without writing to history. Already-started saves cannot be discarded.
     @discardableResult
-    func discardSession() -> Bool {
+    func discardSession() async -> Bool {
         guard !isComplete, saveState == .idle, !isDiscarded else { return false }
         isDiscarded = true
+        await checkpointTask?.value
+        do { try await activeWorkouts?.clear() } catch {
+            isDiscarded = false
+            recoveryErrorMessage = String(localized: .uiCouldNotSaveSession)
+            return false
+        }
         finishTiming()
         cleanup()
         return true
@@ -449,6 +489,7 @@ final class ActiveWorkoutViewModel {
         finishTiming()
         cancelRest()
         liveActivity?.end()
+        checkpoint()
         beginSave()
         await saveTask?.value
     }
@@ -459,8 +500,20 @@ final class ActiveWorkoutViewModel {
 
     private func beginSave() {
         guard !isDiscarded, saveState != .saving, saveState != .saved, saveState != .noCompletedSets else { return }
-        guard !completedSets.isEmpty else { saveState = .noCompletedSets; return }
         saveState = .saving
+        guard !completedSets.isEmpty else {
+            saveTask = Task { [self] in
+                await checkpointTask?.value
+                do {
+                    try await activeWorkouts?.clear()
+                    saveState = .noCompletedSets
+                } catch {
+                    saveState = .failed
+                    errorMessage = String(localized: .uiCouldNotSaveSession)
+                }
+            }
+            return
+        }
         errorMessage = nil
         saveTask = Task { [self] in await saveSession() }
     }
@@ -475,7 +528,9 @@ final class ActiveWorkoutViewModel {
         session.items = buildSessionItems()
 
         do {
+            await checkpointTask?.value
             try await sessionsRepository.save(session)
+            try await activeWorkouts?.clear()
             saveState = .saved
         } catch {
             saveState = .failed
@@ -500,6 +555,63 @@ final class ActiveWorkoutViewModel {
                 elapsedSeconds = max(0, Int(time.now.timeIntervalSince(startedAt)))
             }
         }
+    }
+
+    /// Queues immutable checkpoints in order, so an older write cannot replace newer progress.
+    func checkpoint() {
+        guard let activeWorkouts, let startedAt, !isDiscarded, saveState == .idle || saveState == .failed else { return }
+        var workout = reviewedWorkout ?? WorkoutSnapshot(id: workoutId)
+        workout.name = workoutName
+        workout.items = items
+        var savedRows = rows
+        for (id, var row) in savedRows {
+            if row.repsInput == "" { row.repsInput = nil }
+            if row.weightInput == "" { row.weightInput = nil }
+            savedRows[id] = row
+        }
+        let snapshot = ActiveWorkoutSnapshot(
+            sessionID: sessionID, workout: workout, startedAt: startedAt, finishedAt: finishedAt,
+            currentItemID: currentItemID, viewedItemID: viewedItemID, showsExerciseList: showsExerciseList,
+            rows: savedRows, previousPerformances: previousPerformances, previousOccurrence: previousOccurrence,
+            revealedWeightExercises: revealedWeightExercises, restOrigin: restOrigin,
+            restStartedAt: restStartedAt, restDeadline: restTimer.deadline
+        )
+        let previous = checkpointTask
+        checkpointTask = Task { [self] in
+            await previous?.value
+            do {
+                try await activeWorkouts.save(snapshot)
+                recoveryErrorMessage = nil
+            } catch { recoveryErrorMessage = String(localized: .uiCouldNotSaveSession) }
+        }
+    }
+
+    private func restore(_ snapshot: ActiveWorkoutSnapshot) {
+        sessionID = snapshot.sessionID
+        workoutName = snapshot.workout.name
+        items = snapshot.workout.items
+        startedAt = snapshot.startedAt
+        finishedAt = snapshot.finishedAt
+        currentItemID = snapshot.currentItemID
+        viewedItemID = snapshot.viewedItemID
+        showsExerciseList = snapshot.showsExerciseList
+        rows = snapshot.rows
+        previousPerformances = snapshot.previousPerformances
+        previousOccurrence = snapshot.previousOccurrence
+        revealedWeightExercises = snapshot.revealedWeightExercises
+        hasLoaded = true
+        hasStarted = true
+        isComplete = finishedAt != nil
+        elapsedSeconds = max(0, Int((finishedAt ?? time.now).timeIntervalSince(snapshot.startedAt)))
+        guard !isComplete else { return }
+        if let deadline = snapshot.restDeadline, deadline > time.now {
+            restOrigin = snapshot.restOrigin
+            restStartedAt = snapshot.restStartedAt
+            restTimer.restore(deadline: deadline)
+            restAlerts.setDeadline(deadline)
+        }
+        startElapsedTimer()
+        liveActivity?.start(sessionID: sessionID, workoutName: workoutName, state: activityState())
     }
 
 }

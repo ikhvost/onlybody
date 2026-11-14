@@ -1,5 +1,5 @@
 /// Only edited or completed rows are materialized, even for very large plans.
-struct WorkoutSetDraft {
+nonisolated struct WorkoutSetDraft: Codable, Sendable {
     var reps: Int
     var weightKg: Double = 0
     var isDone = false

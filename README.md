@@ -31,6 +31,12 @@ Manual edits apply only to the reviewed day. Any nonempty list with valid number
 
 The SwiftData schema and existing stores remain unchanged. Exercise catalogs have no difficulty ratings. Smart configuration retains its legacy `level` JSON string privately for compatibility with stored settings and older app versions; it is not exposed as a selection parameter. Legacy excluded-exercise and acceptance fields also remain for payload compatibility. Cached lists, schedule, history and restriction settings remain available.
 
+## Active workout recovery
+
+Both apps keep an atomic, versioned `active-workout.json` beside their independent stores. It records the detached workout, edited and completed sets, history defaults, current exercise, start time and absolute rest deadline after session changes. Launch automatically restores the unfinished session, including when its original template has changed. Background time counts toward elapsed time; expired rest does not restart. Finishing retains a recovery checkpoint until history is saved, with a stable session ID for safe retries; explicit discard removes the checkpoint before closing. The SwiftData schema is unchanged, and previews never open recovery files.
+
+Live Activities show elapsed workout time in the Dynamic Island and on the Lock Screen, with rest countdowns in the expanded card. Relaunch reconnects to the existing activity. Availability and lifetime remain controlled by iOS and the user's Live Activities setting; the session remains recoverable after the system removes its activity.
+
 ## Validation
 
 Run from the repository root:
@@ -71,6 +77,38 @@ xcodebuild build -project Apps/iOS/Apps.xcodeproj -scheme onlybody \
 There is no separate UI validation mode. Do not run all UI journeys or the entire visual matrix for every small visual adjustment.
 
 Functional UI coverage includes the five workout journeys, language selection/search and control hit areas. Explicit screenshots are retained only for failed functional tests; Xcode's own diagnostics remain enabled. Use SwiftUI previews and the native screen matrix for view iteration.
+
+### Focused functional checks
+
+When a UI scenario fails, reproduce it in a small test before rerunning a long workout journey. For example, filter cancellation, equipment selection, application and clearing live in `LibraryFilterTests`; they do not require creating a workout first. Scroll options fully above fixed footers before tapping: element existence or `isHittable` alone does not prove that the intended control is unobscured.
+
+```sh
+xcodebuild test -project Apps/iOS/Apps.xcodeproj -scheme onlybody \
+  -testPlan Functional -only-testing:onlybodyUITests/LibraryFilterTests \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  -parallel-testing-enabled NO -derivedDataPath "$PWD/DerivedData/Validation" \
+  -resultBundlePath /tmp/OnlyBody-LibraryFilters.xcresult
+```
+
+Use a new result path for each run; change both the scheme and test target for OnlyWeights. Test-only fixes require the affected scenarios, not a new full app validation. Preserve the five end-to-end journeys for both products. When adding focused UI coverage, avoid repeating unrelated creation, exercise-guide and navigation checks in setup; use isolated persisted fixtures where creation itself is not under test. Keep fast unit/integration coverage and use UI tests for behavior that requires the real interface, such as keyboard focus, hit areas, gestures and relaunch.
+
+### Workout UI test fixtures
+
+`WorkoutJourneyTests` configures a fresh UUID store in `setUp`, then launches once from each scenario. `launchApp()` starts with the catalog only. `launchWorkout(sets:restSeconds:includesSecondExercise:demonstration:)` requests a manual workout before launch; the Debug-only `UITestWorkoutFixture` inserts it atomically only when that isolated store is first created. Exercise names come from `JourneyProduct`, so both products use their real catalog entries. No sessions, preferences or active-workout checkpoints are seeded.
+
+Relaunch opens the existing store without seeding again, even after the workout was deleted. Editing, finishing, history, keyboard/focus, gestures and recovery continue through the real UI and repositories. `testCreateSurvivesRelaunch` retains the full manual creation flow, picker-to-guide return, overview return and Smart creation. The other nine manual-workout scenarios use persisted setup; adding a second exercise in the scroll-position test is also setup. Picker additions remain covered by the edit journey, and library keyboard dismissal remains covered by navigation.
+
+To verify changes to the shared launch helpers, run `WorkoutJourneyTests` for both schemes using the focused command above with `-only-testing:onlybodyUITests/WorkoutJourneyTests` (and the corresponding OnlyWeights target). Fixture safety tests are part of `quick`. Keep each run sequential on the shared build cache; compare XCTest scenario durations separately from build/install time.
+
+Measured on 2026-11-14 with Xcode 27.1 and the iPhone 17 Pro / iOS 26.4 simulator:
+
+| Same 16 `WorkoutJourneyTests` scenarios per product | Previous successful runs | After persisted setup |
+| --- | ---: | ---: |
+| OnlyBody | 19m 05s | 14m 01s |
+| OnlyWeights | 18m 56s | 14m 12s |
+| Both products | 38m 01s | 28m 13s |
+
+All 32 scenarios passed, alongside `quick` for both products. These are sums of XCTest case durations, including scenario setup and teardown but excluding build/install overhead and other UI suites. The baseline uses the latest retained successful result for each case, rather than a simultaneous benchmark; normal simulator variation applies. This run saved about 9m 48s (26%) and reported no animation-completion timeouts. It does not establish that the simulator can never stall.
 
 ### Optional screenshots
 

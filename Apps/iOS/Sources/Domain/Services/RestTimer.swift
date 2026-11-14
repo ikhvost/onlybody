@@ -34,6 +34,13 @@ final class RestTimer {
         }
     }
 
+    /// Restores the original absolute deadline without restarting or replaying an expired cue.
+    func restore(deadline: Date) {
+        let seconds = max(0, Int(ceil(deadline.timeIntervalSince(time.now))))
+        start(seconds: seconds)
+        if seconds > 0 { self.deadline = deadline }
+    }
+
     /// Extends the actual deadline, including elapsed time since the last tick.
     func add(seconds: Int) {
         synchronize()

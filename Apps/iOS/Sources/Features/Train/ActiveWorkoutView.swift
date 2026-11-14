@@ -42,10 +42,10 @@ struct ActiveWorkoutView: View {
             }
         }
         .safeAreaInset(edge: .top, spacing: Theme.space0) {
-            if let error = viewModel.historyErrorMessage, !viewModel.items.isEmpty, !viewModel.isComplete {
+            if let error = viewModel.recoveryErrorMessage ?? viewModel.historyErrorMessage, !viewModel.items.isEmpty, !viewModel.isComplete {
                 HStack(spacing: Theme.space12) {
                     Text(error).font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
-                    Button(String(localized: .uiRetry)) { Task { await viewModel.loadPreviousPerformances() } }
+                    Button(String(localized: .uiRetry)) { Task { viewModel.checkpoint(); await viewModel.loadPreviousPerformances() } }
                         .font(Theme.fontSans(Theme.typeMeta, .bold)).frame(minHeight: Theme.touchSize)
                 }.padding(.horizontal, Theme.horizontalPadding).background(Theme.surface)
             }
@@ -58,7 +58,7 @@ struct ActiveWorkoutView: View {
                 }
             }
             Button(String(localized: .uiEndWithoutSaving), role: .destructive) {
-                if viewModel.discardSession() { onEnd() }
+                Task { if await viewModel.discardSession() { onEnd() } }
             }
             Button(String(localized: .uiContinue), role: .cancel) {}
         } message: {

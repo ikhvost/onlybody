@@ -3,7 +3,7 @@ import XCTest
 @MainActor
 extension WorkoutJourneyTests {
     func testActiveSetEditingPreservesHistoryAndTemplate() {
-        createWorkout(sets: 2)
+        launchWorkout(sets: 2)
         tap("workout.start.E2E Workout")
         tap("active.start")
         showSetActions()
@@ -26,12 +26,12 @@ extension WorkoutJourneyTests {
         XCTAssertEqual(app.textFields["active.set.2.weight"].value as? String, "10")
         XCTAssertTrue(remove.isEnabled)
         tap("active.set.removeLast")
-        XCTAssertFalse(app.textFields["active.set.2.reps"].exists)
+        waitForRemovedSet(2)
         XCTAssertFalse(remove.isEnabled)
         tap("active.set.1.done")
         showSetActions()
         tap("active.set.removeLast")
-        XCTAssertFalse(app.textFields["active.set.1.reps"].exists)
+        waitForRemovedSet(1)
         XCTAssertFalse(remove.isEnabled)
         setValue("7", field: "reps", index: 0)
         dismissKeyboardOutside(app.textFields["active.set.0.reps"])
@@ -56,6 +56,12 @@ extension WorkoutJourneyTests {
         app.launch()
         tap("workout.edit.E2E Workout")
         XCTAssertTrue(app.staticTexts["Sets: 2 · Reps: 12 · Rest: 45 sec"].waitForExistence(timeout: 10))
+    }
+
+    private func waitForRemovedSet(_ index: Int) {
+        let field = app.textFields["active.set.\(index).reps"]
+        let removed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [removed], timeout: 3), .completed)
     }
 
     private func showSetActions() {

@@ -45,7 +45,7 @@ struct ActiveWorkoutSetEditingTests {
 
         let (discarded, _, _) = await makeModel()
         discarded.beginSession()
-        #expect(discarded.discardSession())
+        #expect(await discarded.discardSession())
         #expect(discarded.addSet() == nil)
         discarded.removeLastSet()
         #expect(discarded.currentSetsTotal == 2)

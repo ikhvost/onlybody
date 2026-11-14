@@ -8,4 +8,5 @@ nonisolated struct WorkoutActivityState: Codable, Hashable, Sendable {
     var allSetsCompleted = false
     var restStartedAt: Date?
     var restDeadline: Date?
+    var startedAt: Date?
 }

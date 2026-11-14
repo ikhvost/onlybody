@@ -18,7 +18,7 @@ struct WorkoutActivityWidget: Widget {
             } compactLeading: {
                 WorkoutActivityMark()
             } compactTrailing: {
-                WorkoutActivityCountdown(state: context.state, size: Theme.type14, width: Theme.space48)
+                WorkoutActivityElapsed(state: context.state, size: Theme.type14, width: Theme.space48)
             } minimal: {
                 if context.state.restDeadline != nil {
                     WorkoutActivityCountdown(state: context.state, size: Theme.type11, width: Theme.space36)

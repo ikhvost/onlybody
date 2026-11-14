@@ -3,7 +3,7 @@ import XCTest
 /// Numeric replacement exercises the actual focus lifecycle shared by both products.
 extension WorkoutJourneyTests {
     func testEditorRepetitionsReplaceRestoreAndPersist() {
-        createWorkout()
+        launchWorkout()
         tap("workout.edit.E2E Workout")
         let movement = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "builder.movement.")).firstMatch
         tap(movement.identifier)
@@ -42,7 +42,7 @@ extension WorkoutJourneyTests {
     }
 
     func testSessionNumbersReplaceBeforeStartAndPersistAfterCompletion() {
-        createWorkout(sets: 2)
+        launchWorkout(sets: 2)
         tap("workout.overview.E2E Workout")
         tap("active.exercise.0")
         let reps = app.textFields["active.set.0.reps"]

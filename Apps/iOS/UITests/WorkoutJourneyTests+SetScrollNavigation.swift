@@ -3,16 +3,7 @@ import XCTest
 @MainActor
 extension WorkoutJourneyTests {
     func testChangingExerciseResetsSetScrollPosition() {
-        createWorkout()
-        tap("workout.edit.E2E Workout")
-        tap("builder.add")
-        let search = app.textFields["exercisePicker.search"]
-        XCTAssertTrue(search.waitForExistence(timeout: 10))
-        search.tap()
-        search.typeText(JourneyProduct.libraryExercise)
-        dismissKeyboardOutside(search)
-        tap("exercise.pick.\(JourneyProduct.libraryExercise)")
-        tap("builder.save")
+        launchWorkout(includesSecondExercise: true)
         tap("workout.start.E2E Workout")
         tap("active.start")
         setValue("15", field: "reps", index: 0)

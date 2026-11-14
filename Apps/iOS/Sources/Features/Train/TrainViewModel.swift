@@ -4,6 +4,7 @@ import Observation
 @MainActor
 @Observable
 final class TrainViewModel {
+    private let activeWorkouts: (any ActiveWorkoutRepository)?
     private let workoutsRepository: any WorkoutRepository
 
     var workouts: [WorkoutSnapshot] = []
@@ -42,12 +43,18 @@ final class TrainViewModel {
         )
     }
 
-    init(workouts: any WorkoutRepository, appName: String, now: @escaping () -> Date = Date.init, calendar: Calendar = .autoupdatingCurrent) {
+    init(
+        workouts: any WorkoutRepository, appName: String, activeWorkouts: (any ActiveWorkoutRepository)? = nil,
+        now: @escaping () -> Date = Date.init, calendar: Calendar = .autoupdatingCurrent
+    ) {
+        self.activeWorkouts = activeWorkouts
         self.now = now
         self.calendar = calendar
         self.workoutsRepository = workouts
         self.appName = appName
     }
+
+    func loadActiveWorkout() async throws -> ActiveWorkoutSnapshot? { try await activeWorkouts?.load() }
 
     func load() async {
         guard !isLoading else { return }

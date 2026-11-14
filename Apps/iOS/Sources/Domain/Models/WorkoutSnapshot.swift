@@ -1,7 +1,7 @@
 import Foundation
 
 /// A detached value that never exposes a persistence context.
-nonisolated struct WorkoutSnapshot: Identifiable, Sendable, Equatable {
+nonisolated struct WorkoutSnapshot: Identifiable, Sendable, Equatable, Codable {
     var id: UUID = UUID()
     var name: String = ""
     var mode: String = WorkoutMode.smart.rawValue

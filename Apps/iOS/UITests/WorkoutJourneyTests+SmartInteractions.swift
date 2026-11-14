@@ -3,6 +3,7 @@ import XCTest
 /// The same editor, guides and unrestricted catalog are used by manual and daily Smart workouts.
 extension WorkoutJourneyTests {
     func testSmartBackGesturesAndKeyboardDismissal() {
+        launchApp()
         tap("workout.create")
         tap("creation.smart")
         tap("smart.target.Chest")
@@ -37,6 +38,7 @@ extension WorkoutJourneyTests {
     }
 
     func testSmartMovementEditingUsesDraftAndPreservesDailyValues() {
+        launchApp()
         openSmartDraft(target: "Chest", name: "Smart Edit")
         let movement = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "builder.movement.")).firstMatch
         XCTAssertTrue(movement.waitForExistence(timeout: 5))
@@ -68,6 +70,7 @@ extension WorkoutJourneyTests {
     }
 
     func testSmartCanReplaceAcrossMusclesAddAndRemoveForToday() {
+        launchApp()
         openSmartDraft(target: "Chest", name: "Smart Free")
         let replace = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "builder.replace.")).firstMatch
         XCTAssertTrue(replace.waitForExistence(timeout: 5))
@@ -102,6 +105,7 @@ extension WorkoutJourneyTests {
         XCTAssertEqual(movements.count, count - 1)
     }
     func testSmartTargetsAreExclusiveAndLimitedToThree() {
+        launchApp()
         tap("workout.create")
         tap("creation.smart")
         for name in ["Chest", "Back", "Shoulders"] {
@@ -125,6 +129,7 @@ extension WorkoutJourneyTests {
     }
 
     func testSmartDailyReorderingSurvivesReopening() {
+        launchApp()
         openSmartDraft(target: "Full Body", name: "Smart Order")
         let handles = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", "builder.drag."))
         let first = handles.element(boundBy: 0)

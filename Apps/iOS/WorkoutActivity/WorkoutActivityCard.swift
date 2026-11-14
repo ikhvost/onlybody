@@ -32,14 +32,17 @@ struct WorkoutActivityCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
 
-            if state.restDeadline != nil {
-                VStack(alignment: .trailing, spacing: Theme.space4) {
-                    Text(.uiRest)
-                        .font(Theme.fontSans(Theme.typeMeta))
-                        .foregroundStyle(Theme.text2)
-                    WorkoutActivityCountdown(state: state, size: Theme.type28, width: Theme.activityCountdownWidth)
+            VStack(alignment: .trailing, spacing: Theme.space4) {
+                WorkoutActivityElapsed(state: state, size: Theme.type28, width: Theme.activityCountdownWidth)
+                if state.restDeadline != nil {
+                    VStack(alignment: .trailing, spacing: Theme.space4) {
+                        Text(.uiRest)
+                            .font(Theme.fontSans(Theme.typeMeta))
+                            .foregroundStyle(Theme.text2)
+                        WorkoutActivityCountdown(state: state, size: Theme.type28, width: Theme.activityCountdownWidth)
+                    }
+                    .accessibilityElement(children: .combine)
                 }
-                .accessibilityElement(children: .combine)
             }
         }
     }
