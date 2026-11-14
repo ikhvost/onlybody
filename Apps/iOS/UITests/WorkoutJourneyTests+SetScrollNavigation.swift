@@ -11,17 +11,15 @@ extension WorkoutJourneyTests {
         let add = app.buttons["active.set.add"]
         for _ in 0..<6 where !add.isHittable { app.swipeUp() }
         add.tap()
-        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 3))
         XCTAssertEqual(app.textFields["active.set.1.reps"].value as? String, "15")
         for _ in 0..<6 { add.tap() }
         XCTAssertTrue(app.textFields["active.set.7.reps"].isHittable)
         setValue("9", field: "reps", index: 7)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
-        let remove = app.buttons["active.set.removeLast"]
-        for _ in 0..<6 where !remove.isHittable { app.swipeUp() }
-        remove.tap()
-        XCTAssertFalse(app.keyboards.firstMatch.exists)
-        XCTAssertFalse(app.textFields["active.set.7.reps"].exists)
+        SetSwipeActions(app: app).remove(7, fully: true)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 3))
+        waitForRemovedSet(7)
         tap("active.list")
         tap("active.exercise.1")
         // The exercise actions at the top must be visible without scrolling back up.

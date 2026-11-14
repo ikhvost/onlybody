@@ -2,6 +2,7 @@ import UIKit
 
 final class BackActionSwipeController: UIViewController, UIGestureRecognizerDelegate {
     var isEnabled = true
+    var startWidth: CGFloat = Theme.backSwipeStartWidth
     var onBack: () -> Void = {}
     private weak var host: UIView?
     private lazy var pan: UIPanGestureRecognizer = {
@@ -29,7 +30,7 @@ final class BackActionSwipeController: UIViewController, UIGestureRecognizerDele
         guard isEnabled, let host else { return false }
         let x = touch.location(in: host).x
         let distance = direction > 0 ? x - host.bounds.minX : host.bounds.maxX - x
-        return distance >= 0 && distance <= Theme.backSwipeStartWidth
+        return distance >= 0 && distance <= startWidth
     }
 
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {

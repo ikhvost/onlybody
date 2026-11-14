@@ -28,36 +28,25 @@ extension NativeDesignReviewTests {
         XCTAssertTrue(app.buttons["designReview.next"].waitForExistence(timeout: 10))
         for index in 0..<7 { advance(app, from: index) }
         let add = app.buttons["active.set.add"]
-        let remove = app.buttons["active.set.removeLast"]
-        for _ in 0..<6 where !add.isHittable { app.swipeUp() }
-        for _ in 0..<2 { remove.tap() }
-        XCTAssertFalse(remove.isEnabled)
-        // Repeated changes while the entire list fits, then past the scroll boundary.
-        for _ in 0..<2 { add.tap(); assertSetActionsAligned(add, remove); remove.tap() }
-        for index in 1...7 {
+        let actions = SetSwipeActions(app: app)
+        for index in [2, 1] { actions.remove(index) }
+        actions.swipe(0, fully: true)
+        XCTAssertTrue(app.textFields["active.set.0.reps"].exists)
+        XCTAssertFalse(app.buttons["active.set.0.delete"].exists)
+        for _ in 0..<2 { add.tap(); actions.remove(1, fully: true) }
+        for index in 1...8 {
             add.tap()
-            assertSetActionsAligned(add, remove)
+            XCTAssertTrue(add.isHittable)
             XCTAssertTrue(app.textFields["active.set.\(index).reps"].isHittable)
         }
-        add.tap()
-        XCTAssertTrue(app.textFields["active.set.8.reps"].isHittable)
-        assertSetActionsAligned(add, remove)
         app.buttons["active.set.8.done"].tap()
-        // The rest timer reduces the viewport after checking a set.
-        for _ in 0..<6 where !add.isHittable { app.swipeUp() }
-        XCTAssertFalse(remove.isEnabled)
+        for _ in 0..<6 where !app.buttons["active.set.8.done"].isHittable { app.swipeUp() }
+        actions.swipe(8, fully: true)
+        XCTAssertTrue(app.textFields["active.set.8.reps"].exists)
         app.buttons["active.set.8.done"].tap()
-        for _ in 0..<8 { remove.tap(); assertSetActionsAligned(add, remove) }
-        XCTAssertFalse(remove.isEnabled)
-    }
-
-    private func assertSetActionsAligned(_ add: XCUIElement, _ remove: XCUIElement) {
-        let aligned = NSPredicate { _, _ in
-            add.isHittable && remove.isHittable && abs(add.frame.midY - remove.frame.midY) < 1
-        }
-        if !aligned.evaluate(with: nil) {
-            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: aligned, object: nil)], timeout: 3), .completed)
-        }
+        for index in (1...8).reversed() { actions.remove(index, fully: index.isMultiple(of: 2)) }
+        XCTAssertTrue(app.textFields["active.set.0.reps"].exists)
+        XCTAssertTrue(add.isHittable)
     }
 
     func setReduceMotion(_ enabled: Bool) {

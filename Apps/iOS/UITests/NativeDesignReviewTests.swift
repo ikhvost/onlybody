@@ -27,13 +27,11 @@ final class NativeDesignReviewTests: XCTestCase {
         let add = app.buttons["active.set.add"]
         for _ in 0..<6 where !add.isHittable { app.swipeUp() }
         XCTAssertTrue(add.isHittable)
-        let remove = app.buttons["active.set.removeLast"]
-        XCTAssertTrue(remove.isHittable && remove.isEnabled)
-        XCTAssertLessThan(remove.frame.midX, add.frame.midX)
-        for button in [add, remove] {
-            XCTAssertGreaterThanOrEqual(button.frame.width, 44)
-            XCTAssertGreaterThanOrEqual(button.frame.height, 44)
-        }
+        XCTAssertFalse(app.buttons["active.set.removeLast"].exists)
+        XCTAssertGreaterThanOrEqual(add.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(add.frame.height, 44)
+        XCTAssertEqual(add.frame.maxX, app.buttons["active.set.0.done"].frame.maxX, accuracy: 1)
+        XCTAssertLessThan(add.frame.width, app.frame.width / 2)
         let screenshot = XCTAttachment(screenshot: app.screenshot())
         screenshot.name = "active-set-controls-\(JourneyProduct.name)-\(Int(app.frame.width))"
         screenshot.lifetime = .keepAlways
@@ -41,7 +39,8 @@ final class NativeDesignReviewTests: XCTestCase {
         app.buttons["active.set.2.done"].tap()
         for _ in 0..<6 where !add.isHittable { app.swipeUp() }
         XCTAssertTrue(add.isHittable && add.isEnabled)
-        XCTAssertFalse(remove.isEnabled)
+        SetSwipeActions(app: app).swipe(1)
+        XCTAssertTrue(app.buttons["active.set.1.delete"].waitForExistence(timeout: 3))
         let completed = XCTAttachment(screenshot: app.screenshot())
         completed.name = "active-set-controls-completed-last-\(JourneyProduct.name)-\(Int(app.frame.width))"
         completed.lifetime = .keepAlways

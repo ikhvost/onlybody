@@ -25,6 +25,8 @@ final class ActiveWorkoutViewModel {
     private(set) var recoveryErrorMessage: String?
     private var elapsedTask: Task<Void, Never>?
     private var rows: [WorkoutSetID: WorkoutSetDraft] = [:]
+    // Sparse presentation tombstones preserve row identity without allocating every planned set.
+    private var removedSetOrdinals: [UUID: [UInt64]] = [:]
     private var numberEditingOriginals: [WorkoutSetField: WorkoutSetDraft] = [:]
     private var previousPerformances: [String: [SessionItemSnapshot]] = [:]
     private var previousOccurrence: [UUID: Int] = [:]
@@ -69,9 +71,24 @@ final class ActiveWorkoutViewModel {
     var canAddSet: Bool {
         hasStarted && canEdit && !hasInvalidNumbers && currentSetsTotal > 0 && currentSetsTotal < Int.max
     }
-    var canRemoveLastSet: Bool {
-        guard hasStarted, canEdit, let item = currentItem, item.sets > 1 else { return false }
-        return !row(WorkoutSetID(itemID: item.id, index: item.sets - 1)).isDone
+    /// Protects completed results and keeps at least one set in each exercise.
+    func canRemoveSet(_ id: WorkoutSetID) -> Bool {
+        guard hasStarted, canEdit, contains(id), let item = items.first(where: { $0.id == id.itemID }),
+              item.sets > 1 else { return false }
+        return !row(id).isDone
+    }
+
+    /// Captures identity state by value so SwiftUI can diff old and new collections safely.
+    var setPresentations: LazyMapCollection<Range<Int>, ActiveWorkoutSetPresentation> {
+        let itemID = viewedItemID ?? workoutId
+        let removed = removedSetOrdinals[itemID] ?? []
+        return (0..<max(0, currentSetsTotal)).lazy.map {
+            ActiveWorkoutSetPresentation(setID: WorkoutSetID(itemID: itemID, index: $0), removedOrdinals: removed)
+        }
+    }
+
+    func setPresentation(_ id: WorkoutSetID) -> ActiveWorkoutSetPresentation {
+        ActiveWorkoutSetPresentation(setID: id, removedOrdinals: removedSetOrdinals[id.itemID] ?? [])
     }
     var showsWeight: Bool {
         if alwaysShowsWeight || viewedItemID.map({ revealedWeightExercises.contains($0) }) == true { return true }
@@ -323,21 +340,39 @@ final class ActiveWorkoutViewModel {
         return added
     }
 
-    /// Never removes a completed row or searches earlier rows for a removable set.
-    func removeLastSet() {
+    /// Removes one unfinished set while retaining the values and identity of every surviving row.
+    func removeSet(_ id: WorkoutSetID) {
         defer { checkpoint() }
         endNumberEditing()
-        guard canRemoveLastSet, let index = items.firstIndex(where: { $0.id == viewedItemID }) else { return }
+        guard canRemoveSet(id), let index = items.firstIndex(where: { $0.id == id.itemID }) else { return }
         let item = items[index]
-        rows.removeValue(forKey: WorkoutSetID(itemID: item.id, index: item.sets - 1))
+        // Untouched history defaults depend on position. Freeze only the finite changing prefix;
+        // beyond it, the repeated last performance (or target reps) is identical after shifting.
+        if smartConfiguration == nil, let previous = previousPerformance(for: item) {
+            let end = min(item.sets, previous.setReps.count)
+            if id.index + 1 < end {
+                for sourceIndex in (id.index + 1)..<end {
+                    let source = WorkoutSetID(itemID: item.id, index: sourceIndex)
+                    if rows[source] == nil { rows[source] = row(source) }
+                }
+            }
+        }
+        let removedOrdinal = setPresentation(id).ordinal
+        removedSetOrdinals[id.itemID, default: []].append(removedOrdinal)
+        removedSetOrdinals[id.itemID]?.sort()
+        var shifted = rows.filter { $0.key.itemID != item.id || $0.key.index < id.index }
+        for (key, value) in rows where key.itemID == item.id && key.index > id.index {
+            shifted[WorkoutSetID(itemID: key.itemID, index: key.index - 1)] = value
+        }
+        rows = shifted
+        if let origin = restOrigin, origin.itemID == id.itemID, origin.index > id.index {
+            restOrigin = WorkoutSetID(itemID: origin.itemID, index: origin.index - 1)
+        }
         items[index].sets -= 1
         if currentItemID == item.id, completedCount(for: item.id) == items[index].sets {
-            advance(after: item.id, keepingViewedExercise: hasInvalidNumbers)
+            advance(after: item.id, keepingViewedExercise: true)
         }
-        if allSetsCompleted {
-            cancelRest()
-            if !hasInvalidNumbers { showsExerciseList = true }
-        }
+        if allSetsCompleted { cancelRest() }
         publishActivity()
     }
 

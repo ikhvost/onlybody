@@ -25,6 +25,10 @@ enum Theme {
     static let stepSize: CGFloat = 48
     static let buttonHeight: CGFloat = 52
     static let disabledControlOpacity: Double = 0.4
+    static let setSwipeActionWidth: CGFloat = 72
+    static let setFullSwipeFraction: CGFloat = 0.65
+    static let setBackSwipeStartWidth: CGFloat = 24
+    static let setAddHighlightAnimation: Animation = .easeOut(duration: 0.12)
     static let setEditingAnimation: Animation = .easeInOut(duration: 0.25)
     static let completeHeight: CGFloat = 64
     static let buttonRadius: CGFloat = 14

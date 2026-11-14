@@ -31,23 +31,23 @@ struct ActiveWorkoutSetEditingTests {
     @Test func editingIsUnavailableBeforeStartAfterFinishAndAfterDiscard() async {
         let (model, _, _) = await makeModel()
         defer { model.cleanup() }
-        #expect(!model.canAddSet && !model.canRemoveLastSet)
+        #expect(!model.canAddSet && !model.canRemoveSet(model.lastSetID))
         #expect(model.addSet() == nil)
-        model.removeLastSet()
+        model.removeSet(model.lastSetID)
         #expect(model.currentSetsTotal == 2)
         model.beginSession()
-        #expect(model.canAddSet && model.canRemoveLastSet)
+        #expect(model.canAddSet && model.canRemoveSet(model.lastSetID))
         await model.endSession()
-        #expect(!model.canAddSet && !model.canRemoveLastSet)
+        #expect(!model.canAddSet && !model.canRemoveSet(model.lastSetID))
         #expect(model.addSet() == nil)
-        model.removeLastSet()
+        model.removeSet(model.lastSetID)
         #expect(model.currentSetsTotal == 2)
 
         let (discarded, _, _) = await makeModel()
         discarded.beginSession()
         #expect(await discarded.discardSession())
         #expect(discarded.addSet() == nil)
-        discarded.removeLastSet()
+        discarded.removeSet(discarded.lastSetID)
         #expect(discarded.currentSetsTotal == 2)
     }
 
@@ -70,23 +70,26 @@ struct ActiveWorkoutSetEditingTests {
         #expect(row.repsInput == nil && row.weightInput == nil)
         #expect(model.row(last).isDone)
         #expect(model.completedSetCount == 1)
-        #expect(model.canRemoveLastSet)
+        #expect(model.canRemoveSet(model.lastSetID))
         #expect(workouts.savedWorkouts.isEmpty && workouts.savedVariants.isEmpty)
     }
 
-    @Test func completedLastRowBlocksRemovalEvenWithEarlierUncompletedRows() async {
+    @Test func completedLastRowIsProtectedWhileEarlierUncompletedRowsCanBeRemoved() async {
         let (model, _, _) = await makeModel(sets: 3)
         defer { model.cleanup() }
         model.beginSession()
         let item = model.items[0]
         let last = WorkoutSetID(itemID: item.id, index: 2)
         model.toggleSet(last)
-        #expect(!model.canRemoveLastSet)
-        model.removeLastSet()
+        #expect(!model.canRemoveSet(model.lastSetID))
+        model.removeSet(model.lastSetID)
         #expect(model.currentSetsTotal == 3)
         #expect(model.row(last).isDone)
         #expect(!model.row(WorkoutSetID(itemID: item.id, index: 0)).isDone)
         #expect(model.completedSetCount == 1)
+        model.removeSet(WorkoutSetID(itemID: item.id, index: 0))
+        #expect(model.currentSetsTotal == 2)
+        #expect(model.row(WorkoutSetID(itemID: item.id, index: 1)).isDone)
     }
 
     @Test func removingLastDraftPreservesOtherRowsAndDoesNotResurrectDiscardedNumbers() async throws {
@@ -107,7 +110,7 @@ struct ActiveWorkoutSetEditingTests {
         model.beginNumberEditing(.reps(last))
         model.beginNumberEditing(.weight(last))
         model.enterReps("4", for: other)
-        model.removeLastSet()
+        model.removeSet(model.lastSetID)
         #expect(model.currentSetsTotal == 2)
         #expect(model.row(first).isDone && model.row(first).reps == 8)
         #expect(model.row(middle).reps == 9 && model.row(middle).weightKg == 25)
@@ -125,12 +128,12 @@ struct ActiveWorkoutSetEditingTests {
         defer { model.cleanup() }
         model.beginSession()
         model.enterReps("", for: WorkoutSetID(itemID: model.items[0].id, index: 1))
-        #expect(model.hasInvalidNumbers && !model.canAddSet && model.canRemoveLastSet)
+        #expect(model.hasInvalidNumbers && !model.canAddSet && model.canRemoveSet(model.lastSetID))
         #expect(model.addSet() == nil)
-        model.removeLastSet()
+        model.removeSet(model.lastSetID)
         #expect(!model.hasInvalidNumbers && model.currentSetsTotal == 1)
-        #expect(!model.canRemoveLastSet)
-        model.removeLastSet()
+        #expect(!model.canRemoveSet(model.lastSetID))
+        model.removeSet(model.lastSetID)
         #expect(model.currentSetsTotal == 1)
     }
 
@@ -139,9 +142,9 @@ struct ActiveWorkoutSetEditingTests {
         defer { model.cleanup() }
         model.beginSession()
         model.enterWeight("-", for: WorkoutSetID(itemID: model.items[0].id, index: 0))
-        model.removeLastSet()
+        model.removeSet(model.lastSetID)
         #expect(model.currentSetsTotal == 1 && model.hasInvalidNumbers)
-        #expect(!model.canAddSet && !model.canRemoveLastSet)
+        #expect(!model.canAddSet && !model.canRemoveSet(model.lastSetID))
         model.enterWeight("10")
         #expect(model.canAddSet)
     }
@@ -155,7 +158,7 @@ struct ActiveWorkoutSetEditingTests {
         let first = WorkoutSetID(itemID: itemID, index: 0)
         model.toggleSet(first)
         model.enterReps("", for: first)
-        model.removeLastSet()
+        model.removeSet(model.lastSetID)
         #expect(model.currentSetsTotal == 1 && model.hasInvalidNumbers)
         #expect(model.viewedItemID == itemID && !model.showsExerciseList)
         model.enterReps("8", for: first)
@@ -185,11 +188,11 @@ struct ActiveWorkoutSetEditingTests {
         #expect(alerts.notificationID == notification && notifications.pending[notification] == deadline)
         #expect(activity.states.last?.totalSets == 3 && activity.states.last?.setNumber == 2)
         #expect(activity.states.last?.restDeadline == deadline)
-        model.removeLastSet()
+        model.removeSet(model.lastSetID)
         #expect(model.restTimer.deadline == deadline && alerts.notificationID == notification)
         #expect(activity.states.last?.totalSets == 2)
-        model.removeLastSet()
-        #expect(model.allSetsCompleted && model.showsExerciseList)
+        model.removeSet(model.lastSetID)
+        #expect(model.allSetsCompleted && !model.showsExerciseList)
         #expect(model.currentItemID == nil && !model.isRestActive)
         #expect(alerts.notificationID == nil && notifications.pending.isEmpty)
         #expect(activity.states.last?.allSetsCompleted == true)
@@ -210,8 +213,8 @@ struct ActiveWorkoutSetEditingTests {
         model.beginSession()
         model.markSetDone()
         let deadline = model.restTimer.deadline
-        model.removeLastSet()
-        #expect(model.currentItemID == model.items[1].id && model.viewedItemID == model.items[1].id)
+        model.removeSet(model.lastSetID)
+        #expect(model.currentItemID == model.items[1].id && model.viewedItemID == model.items[0].id)
         #expect(model.restTimer.deadline == deadline)
         #expect(activity.states.last?.exerciseName == "B" && activity.states.last?.setNumber == 1)
         model.showExercise(model.items[0].id)
@@ -237,7 +240,7 @@ struct ActiveWorkoutSetEditingTests {
         let added = try #require(model.addSet())
         model.toggleSet(added)
         model.addSet()
-        model.removeLastSet()
+        model.removeSet(model.lastSetID)
         await model.endSession()
         await model.retrySave()
         #expect(sessions.savedSessions.count == 1)
@@ -257,7 +260,7 @@ struct ActiveWorkoutSetEditingTests {
         defer { model.cleanup() }
         model.beginSession()
         #expect(!model.canAddSet && model.addSet() == nil)
-        model.removeLastSet()
+        model.removeSet(model.lastSetID)
         #expect(model.currentSetsTotal == Int.max - 1)
         let added = try #require(model.addSet())
         #expect(added.index == Int.max - 1 && model.currentSetsTotal == Int.max)

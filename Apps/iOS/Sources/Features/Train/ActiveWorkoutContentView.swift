@@ -8,11 +8,12 @@ struct ActiveWorkoutContentView: View {
     @FocusState private var focusedField: WorkoutSetField?
     @State private var scrollPosition = ScrollPosition(idType: String.self)
     @State private var editedItemID: UUID?
+    @State private var openedRowID: String?
 
     var body: some View {
         VStack(spacing: Theme.space0) {
             NavBarView {
-                Button { dismissKeyboard(); viewModel.showList() } label: {
+                Button { dismissInteractions(); viewModel.showList() } label: {
                     ChevronIcon(isBack: true).frame(width: Theme.touchSize, height: Theme.touchSize)
                 }
                 .accessibilityLabel(String(localized: .uiBackToWorkout))
@@ -38,8 +39,8 @@ struct ActiveWorkoutContentView: View {
                     }
                     ActiveWorkoutExerciseActions(canShowGuide: viewModel.currentItem?.exercise != nil,
                                                  canShowHistory: !viewModel.currentExerciseName.isEmpty,
-                                                 onGuide: { dismissKeyboard(); onGuide() },
-                                                 onHistory: { dismissKeyboard(); onHistory() }).disabled(viewModel.hasInvalidNumbers)
+                                                 onGuide: { dismissInteractions(); onGuide() },
+                                                 onHistory: { dismissInteractions(); onHistory() }).disabled(viewModel.hasInvalidNumbers)
                     if !viewModel.showsWeight {
                         GhostButton(title: String(localized: .uiDesignAddWeight), action: viewModel.revealWeight)
                             .accessibilityIdentifier("active.addWeight")
@@ -50,17 +51,21 @@ struct ActiveWorkoutContentView: View {
                         if viewModel.showsWeight { Text(viewModel.weightUnitSymbol).frame(maxWidth: .infinity) }
                         CheckIcon().frame(width: Theme.stepSize)
                     }.font(Theme.fontSans(Theme.type13)).foregroundStyle(Theme.text2)
-                    if let item = viewModel.currentItem {
-                        ForEach(0..<max(0, item.sets), id: \.self) { index in
-                            ActiveWorkoutSetRow(viewModel: viewModel, setID: WorkoutSetID(itemID: item.id, index: index),
-                                                focusedField: $focusedField, onDismissKeyboard: dismissKeyboard)
+                    ForEach(viewModel.setPresentations) { presentation in
+                        ActiveWorkoutSwipeRow(viewModel: viewModel, presentation: presentation,
+                                              focusedField: $focusedField, openedRowID: $openedRowID,
+                                              onDismissKeyboard: dismissKeyboard) {
+                            dismissInteractions()
+                            editedItemID = nil
+                            withAnimation(reduceMotion ? nil : Theme.setEditingAnimation) {
+                                viewModel.removeSet(presentation.setID)
+                            }
                         }
+                        .id(presentation.id)
                     }
                     if viewModel.hasStarted {
                         ActiveWorkoutSetActions(viewModel: viewModel) {
                             updateSets { _ = viewModel.addSet() }
-                        } onRemove: {
-                            updateSets { viewModel.removeLastSet() }
                         }
                         .id("active.set.actions")
                     }
@@ -73,6 +78,9 @@ struct ActiveWorkoutContentView: View {
             }
             .scrollPosition($scrollPosition)
             .scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
+            .onScrollPhaseChange { _, phase in
+                if phase == .interacting { openedRowID = nil }
+            }
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 geometry.contentSize.height + geometry.contentInsets.top + geometry.contentInsets.bottom - geometry.containerSize.height
             } action: { _, overflow in
@@ -88,27 +96,34 @@ struct ActiveWorkoutContentView: View {
             }
         }
         .background(KeyboardOutsideTapBridge(isEnabled: focusedField != nil, onDismiss: dismissKeyboard).allowsHitTesting(false))
-        .background(BackActionSwipeBridge(isEnabled: !viewModel.hasInvalidNumbers, onBack: viewModel.showList).allowsHitTesting(false))
+        .background(BackActionSwipeBridge(isEnabled: !viewModel.hasInvalidNumbers && openedRowID == nil,
+                                         startWidth: Theme.setBackSwipeStartWidth, onBack: viewModel.showList).allowsHitTesting(false))
         .onChange(of: focusedField) { old, new in
             if let old { viewModel.endNumberEditing(old) }
             if let new { viewModel.beginNumberEditing(new) }
         }
-        .onDisappear(perform: dismissKeyboard)
+        .onDisappear(perform: dismissInteractions)
         .id(viewModel.viewedItemID)
         .onChange(of: viewModel.viewedItemID) { _, _ in
             editedItemID = nil
+            openedRowID = nil
             scrollPosition = ScrollPosition(idType: String.self)
         }
     }
 
     private func updateSets(_ update: () -> Void) {
-        dismissKeyboard()
+        dismissInteractions()
         let itemID = viewModel.viewedItemID
         let previousCount = viewModel.currentSetsTotal
         withAnimation(reduceMotion ? nil : Theme.setEditingAnimation) {
             update()
         }
         editedItemID = viewModel.currentSetsTotal != previousCount ? itemID : nil
+    }
+
+    private func dismissInteractions() {
+        openedRowID = nil
+        dismissKeyboard()
     }
 
     private func dismissKeyboard() {

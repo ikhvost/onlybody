@@ -8,6 +8,7 @@ import Foundation
 /// Sequential actions keep timing, cue, and persistence regression tests concise.
 @MainActor
 extension ActiveWorkoutViewModel {
+    var lastSetID: WorkoutSetID { WorkoutSetID(itemID: viewedItemID ?? workoutId, index: currentSetsTotal - 1) }
     func markSetDone() { toggleSet(currentKey) }
     func incrementReps() { enterReps(String(currentDisplayReps + 1)) }
     func incrementWeight() {
