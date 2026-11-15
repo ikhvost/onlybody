@@ -1,6 +1,6 @@
 # Website
 
-Static source for `onlybody.app`. Edit HTML/CSS in `dist/`; there is no build step or JavaScript. Publish **only `Website/dist`**.
+Static source for `onlybody.app`: one shared English landing page for both apps, plus Privacy Policy and Terms. Edit HTML/CSS in `dist/`; there is no build step or runtime JavaScript. Publish **only `Website/dist`**.
 
 ## Preview and deploy
 
@@ -56,4 +56,15 @@ Only referenced screenshots and maps are retained in `dist/assets`.
 - Verify public hosting, HTTPS, redirects, headers and support email; publication is not confirmed by this repository.
 - Verify the working Privacy/Terms links in app Settings against the published pages; complete the [YouTube integration review](../Scripts/ExerciseMedia/CHECKLIST.md), including applicable privacy-policy agreement and consent requirements.
 - Match the privacy text and App Store labels to actual hosting, email and YouTube behavior.
-- Replace the two disabled store buttons with verified App Store URLs and update Coming soon, FAQ and pricing when listings are available.
+- Confirm the prepared live App Store links and availability copy after publication.
+
+## Page structure
+
+The owner chose one shared English landing page on 2026-11-15. Separate product
+pages and their translations were removed before publication. The `/onlybody/`
+and `/onlyweights/` aliases redirect to the apps section on the landing page.
+The sitemap lists only `/`, `/privacy/`, and `/terms/`.
+
+The landing page links directly to both App Store listings and states that the
+apps are available. Verify the live page after each deployment; Search Console
+indexing is a separate check and has not been configured in this workflow.
