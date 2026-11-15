@@ -8,8 +8,9 @@ nonisolated struct WorkoutMuscleSummaryCalculator {
         for item in items {
             let sets = max(0, item.sets)
             total += sets
+            guard sets > 0 else { continue }
             guard let exercise = item.exercise else { missing += 1; continue }
-            for muscle in Set(exercise.primaryMuscles) where sets > 0 { counts[muscle, default: 0] += sets }
+            for muscle in Set(exercise.primaryMuscles) { counts[muscle, default: 0] += sets }
             secondary.formUnion(exercise.supportingMuscles)
         }
         let ranked = counts.map { WorkoutMuscleCount(muscle: $0.key, sets: $0.value) }.sorted {

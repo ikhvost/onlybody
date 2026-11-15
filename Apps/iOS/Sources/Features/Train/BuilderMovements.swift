@@ -36,6 +36,8 @@ struct BuilderMovements: View {
                 }
                 .padding(.horizontal, Theme.horizontalPadding)
 
+                if viewModel.isDailySmart { BuilderRerollButton(viewModel: viewModel) }
+
                 if viewModel.movements.isEmpty {
                     MonoLabel(
                         text: String(localized: .uiNoMovementsYet),

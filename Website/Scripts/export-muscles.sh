@@ -10,7 +10,7 @@ swiftc -module-cache-path "$render_dir/cache" -parse-as-library -o "$render_dir/
   "$source_root/Shared/Theme/Theme.swift" \
   "$source_root/Domain/Catalog/MuscleGroup.swift" \
   "$source_root/Domain/Models/MuscleDiagram.swift" \
-  "$source_root/Features/Library/MuscleAnatomyView.swift" \
-  "$source_root/Features/Library/MuscleRegionPaths.swift" \
-  "$source_root/Features/Library/AdditionalMuscleRegionPaths.swift"
+  "$source_root/Shared/Components/MuscleAnatomyView.swift" \
+  "$source_root/Shared/Components/MuscleRegionPaths.swift" \
+  "$source_root/Shared/Components/AdditionalMuscleRegionPaths.swift"
 "$render_dir/export" "$site_root"

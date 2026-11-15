@@ -52,6 +52,7 @@ final class ActiveWorkoutViewModel {
     var replacementError: String?
 
     var currentItem: WorkoutItemSnapshot? { items.first { $0.id == viewedItemID } }
+    var muscleSummary: WorkoutMuscleSummary { WorkoutMuscleSummaryCalculator().calculate(items: items) }
     var currentExerciseIndex: Int { items.firstIndex { $0.id == viewedItemID } ?? 0 }
     var currentExerciseName: String { currentItem?.exercise?.name ?? "" }
     var currentSetsTotal: Int { currentItem?.sets ?? 0 }

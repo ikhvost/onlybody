@@ -28,4 +28,32 @@ struct WorkoutMuscleSummaryTests {
         let item = WorkoutItemSnapshot(sets: 0, exercise: ExerciseSnapshot(name: "Fixture", primaryMuscle: "Chest"))
         #expect(calculator.calculate(items: [item]).focus.isEmpty)
     }
+
+    @Test func volumeThresholdIncludesHalfAndSupportingRolesStayBlue() {
+        let items = [
+            WorkoutItemSnapshot(sets: 8, exercise: ExerciseSnapshot(name: "Fixture chest", primaryMuscle: "Chest", secondaryMuscles: ["Triceps"])),
+            WorkoutItemSnapshot(sets: 4, exercise: ExerciseSnapshot(name: "Fixture back", primaryMuscle: "Back", secondaryMuscles: ["Biceps"])),
+            WorkoutItemSnapshot(sets: 3, exercise: ExerciseSnapshot(name: "Fixture legs", primaryMuscle: "Quads", secondaryMuscles: ["Chest"]))
+        ]
+        let summary = WorkoutMuscleSummaryCalculator().calculate(items: items)
+        #expect(Set(summary.higherVolume) == ["Chest", "Back"])
+        #expect(Set(summary.lowerVolume) == ["Quads", "Triceps", "Biceps"])
+        #expect(Set(summary.diagram.primary) == [.chest, .back])
+        #expect(!summary.diagram.secondary.contains(.chest))
+    }
+
+    @Test func oddMaximumRoundsUpAndNonpositiveSetsDoNotHighlightSupportingMuscles() {
+        let items = [
+            WorkoutItemSnapshot(sets: 5, exercise: ExerciseSnapshot(name: "Fixture chest", primaryMuscle: "Chest")),
+            WorkoutItemSnapshot(sets: 2, exercise: ExerciseSnapshot(name: "Fixture back", primaryMuscle: "Back")),
+            WorkoutItemSnapshot(sets: 0, exercise: ExerciseSnapshot(name: "Fixture zero", primaryMuscle: "Quads", secondaryMuscles: ["Glutes"])),
+            WorkoutItemSnapshot(sets: -1, exercise: ExerciseSnapshot(name: "Fixture negative", primaryMuscle: "Core", secondaryMuscles: ["Shoulders"])),
+            WorkoutItemSnapshot(sets: 0), WorkoutItemSnapshot(sets: 2)
+        ]
+        let summary = WorkoutMuscleSummaryCalculator().calculate(items: items)
+        #expect(summary.higherVolume == ["Chest"])
+        #expect(summary.lowerVolume == ["Back"])
+        #expect(summary.missingExercises == 1)
+        #expect(summary.totalSets == 9)
+    }
 }

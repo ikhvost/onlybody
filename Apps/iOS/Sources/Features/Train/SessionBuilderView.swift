@@ -50,6 +50,8 @@ struct SessionBuilderView: View {
                         BuilderSmartInfo(viewModel: viewModel)
                         BuilderMovements(viewModel: viewModel, makeMovement: makeMovement,
                                          isShowingExercisePicker: $isShowingExercisePicker, dragLocation: $dragLocation)
+                        WorkoutMuscleSummaryView(summary: viewModel.muscleSummary, identifier: "builder.muscles")
+                            .padding(Theme.horizontalPadding)
                         BuilderDays(viewModel: viewModel)
                         BuilderTiming(viewModel: viewModel)
                         BuilderDuration(viewModel: viewModel)
@@ -83,6 +85,8 @@ struct SessionBuilderView: View {
                 }
             }
         }
+        .disabled(viewModel.isRerolling)
+        .interactiveDismissDisabled(viewModel.isRerolling)
         .sheet(isPresented: $isShowingExercisePicker) {
             ExercisePickerView(
                 viewModel: ExercisePickerViewModel(exercises: viewModel.allExercises), makeMovement: makeMovement
@@ -116,10 +120,10 @@ struct SessionBuilderView: View {
         .foregroundStyle(Theme.text)
         .background {
             if onBack != nil {
-                BackActionSwipeBridge(isEnabled: !viewModel.isSaving, onBack: requestBack).allowsHitTesting(false)
+                BackActionSwipeBridge(isEnabled: !viewModel.isSaving && !viewModel.isRerolling, onBack: requestBack).allowsHitTesting(false)
             } else {
                 BackSwipeBridge {
-                    guard !viewModel.isSaving else { return false }
+                    guard !viewModel.isSaving, !viewModel.isRerolling else { return false }
                     if viewModel.hasUnsavedChanges { showDiscardPrompt = true; return false }
                     return true
                 }.allowsHitTesting(false)
@@ -149,7 +153,7 @@ struct SessionBuilderView: View {
     }
 
     private func requestBack() {
-        guard !viewModel.isSaving else { return }
+        guard !viewModel.isSaving, !viewModel.isRerolling else { return }
         if viewModel.hasUnsavedChanges { showDiscardPrompt = true } else { leaveEditor() }
     }
 

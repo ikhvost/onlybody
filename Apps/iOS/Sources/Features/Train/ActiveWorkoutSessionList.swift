@@ -7,6 +7,7 @@ struct ActiveWorkoutSessionList: View {
     let onEnd: () -> Void
     @State private var dragLocation: CGPoint?
     @State private var replacementItem: WorkoutItemSnapshot?
+    @State private var showsMuscles = false
 
     var body: some View {
         VStack(spacing: Theme.space0) {
@@ -36,6 +37,10 @@ struct ActiveWorkoutSessionList: View {
                 VStack(alignment: .leading, spacing: Theme.space12) {
                     Text(.uiWorkoutToday).font(Theme.fontSans(Theme.type13)).foregroundStyle(Theme.text2)
                     Text(viewModel.workoutName).font(Theme.fontSans(Theme.typeHeading, .bold))
+                    Button(String(localized: .uiWorkoutMuscles)) { showsMuscles = true }
+                        .font(Theme.fontSans(Theme.typeMeta, .semibold)).foregroundStyle(Theme.accent)
+                        .frame(minHeight: Theme.touchSize)
+                        .accessibilityIdentifier("active.muscles")
                     Text(.uiWorkoutSessionOnly).font(Theme.fontSans(Theme.type13)).foregroundStyle(Theme.text2)
                     if viewModel.allSetsCompleted {
                         Text(.uiWorkoutReady).foregroundStyle(Theme.accent)
@@ -63,6 +68,9 @@ struct ActiveWorkoutSessionList: View {
         .sheet(item: $replacementItem) { item in
             ActiveWorkoutReplacementView(viewModel: viewModel, makeMovement: makeMovement, itemID: item.id)
                 .presentationDetents([.large]).presentationDragIndicator(.hidden)
+        }
+        .sheet(isPresented: $showsMuscles) {
+            ActiveWorkoutMusclesSheet(viewModel: viewModel)
         }
     }
 }

@@ -17,14 +17,15 @@ nonisolated struct SmartSelectionGenerator: Sendable {
         let candidates = exercises.filter {
             isEligible($0, configuration: configuration) && !Set($0.primaryMuscles).isDisjoint(with: targets)
         }.sorted { precedes($0, $1, context: context) }
-        let required = coverage(configuration: configuration, candidates: candidates, anchors: context.mainExerciseNames)
+        let anchors = context.variesMainExercises ? [] : context.mainExerciseNames
+        let required = coverage(configuration: configuration, candidates: candidates, anchors: anchors)
         let requiredNames = Set(required.map(\.exercise.name))
-        let retainedAnchors = !context.mainExerciseNames.isEmpty && Set(context.mainExerciseNames).isSubset(of: requiredNames)
+        let retainedAnchors = !anchors.isEmpty && Set(anchors).isSubset(of: requiredNames)
         let fillingCandidates = candidates.filter {
             !retainedAnchors || $0.smartMetadata?.role != .main || requiredNames.contains($0.name)
         }
         let movements = SmartDurationFiller().fill(required: required, candidates: fillingCandidates,
-                                                  configuration: configuration, fixedNames: Set(context.mainExerciseNames))
+                                                  configuration: configuration, fixedNames: Set(anchors))
             .sorted { precedes($0.exercise, $1.exercise, context: context) }
         let items = movements.enumerated().map {
             WorkoutItemSnapshot(order: $0.offset, sets: $0.element.sets, targetReps: $0.element.reps,
@@ -114,15 +115,15 @@ nonisolated struct SmartSelectionGenerator: Sendable {
         let firstMain = first.smartMetadata?.role == .main
         let secondMain = second.smartMetadata?.role == .main
         if firstMain != secondMain { return firstMain }
-        let firstAnchor = context.mainExerciseNames.contains(first.name)
-        let secondAnchor = context.mainExerciseNames.contains(second.name)
+        let firstAnchor = !context.variesMainExercises && context.mainExerciseNames.contains(first.name)
+        let secondAnchor = !context.variesMainExercises && context.mainExerciseNames.contains(second.name)
         if firstAnchor != secondAnchor { return firstAnchor }
-        if !firstMain {
+        if !firstMain || context.variesMainExercises {
             let firstPrevious = context.previousExerciseNames.contains(first.name)
             let secondPrevious = context.previousExerciseNames.contains(second.name)
             if firstPrevious != secondPrevious { return !firstPrevious }
         }
-        let seed = firstMain ? 0 : context.variationSeed
+        let seed = firstMain && !context.variesMainExercises ? 0 : context.variationSeed
         let clock = SmartPlanningClock()
         let firstScore = clock.stableScore(first.name, seed: seed)
         let secondScore = clock.stableScore(second.name, seed: seed)

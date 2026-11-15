@@ -12,7 +12,7 @@ final class SessionBuilderViewModel {
     private var smartContext: SmartEditorContext?
     var isDailySmart: Bool { smartContext != nil }
     var canSave: Bool {
-        !isLoading && !isSaving && !hasInvalidNumbers && (!isDailySmart || !movements.isEmpty) && movements.allSatisfy {
+        !isLoading && !isSaving && !isRerolling && !hasInvalidNumbers && (!isDailySmart || !movements.isEmpty) && movements.allSatisfy {
             (1...Int(Int32.max)).contains($0.sets) && (1...Int(Int32.max)).contains($0.reps)
                 && (0...Int(Int32.max)).contains($0.restSeconds)
         }
@@ -48,6 +48,10 @@ final class SessionBuilderViewModel {
     var isSaving = false
     var errorMessage: String?
     var allExercises: [ExerciseSnapshot] = []
+    private(set) var isRerolling = false
+    private(set) var rerollMessage: String?
+    var canReroll: Bool { isDailySmart && !isLoading && !isSaving && !isRerolling && !allExercises.isEmpty }
+    var muscleSummary: WorkoutMuscleSummary { WorkoutMuscleSummaryCalculator().calculate(items: workoutItems) }
 
     let dayNames = Weekdays.shortNames
 
@@ -125,6 +129,30 @@ final class SessionBuilderViewModel {
     func addMovement(_ exercise: ExerciseSnapshot) {
         let config = MovementConfig(exercise: exercise, restSeconds: restSeconds)
         movements.append(config)
+    }
+
+    /// Replaces the current daily draft immediately. Persistence remains an explicit save/start action.
+    func reroll(seed: UInt64 = .random(in: .min ... .max)) async {
+        guard canReroll, let configuration = smartContext?.workout.smartSettings?.configuration else { return }
+        isRerolling = true
+        rerollMessage = nil
+        defer { isRerolling = false }
+        let catalog = allExercises
+        let items = workoutItems
+        let result = await Task.detached(priority: .userInitiated) {
+            SmartWorkoutReroller().reroll(configuration: configuration, exercises: catalog, currentItems: items, seed: seed)
+        }.value
+        guard !Task.isCancelled else { return }
+        guard let result else {
+            rerollMessage = String(localized: .smartNoAlternative)
+            return
+        }
+        movements = result.movements.map {
+            MovementConfig(exercise: $0.exercise, sets: $0.sets, reps: $0.reps, restSeconds: $0.restSeconds)
+        }
+        numberInputs = [:]
+        numberErrors = []
+        originalEditingReps = [:]
     }
 
     func setDurationMinutes(_ value: Int) {
@@ -255,7 +283,7 @@ final class SessionBuilderViewModel {
     }
 
     func deleteWorkout() async -> Bool {
-        guard let editingWorkout, !isSaving else { return false }
+        guard let editingWorkout, !isSaving, !isRerolling else { return false }
         isSaving = true
         errorMessage = nil
         defer { isSaving = false }
