@@ -25,20 +25,23 @@ struct ExercisePickerViewModelTests {
 
     @Test func equipmentFilterCombinesWithSearchAndMuscleAndResets() {
         let model = ExercisePickerViewModel(exercises: [
-            ExerciseSnapshot(name: "Fixture dumbbell press", primaryMuscle: "Chest", equipment: ["Dumbbells", "Bench"]),
-            ExerciseSnapshot(name: "Fixture barbell press", primaryMuscle: "Chest", equipment: ["Barbell", "Bench"]),
+            ExerciseSnapshot(name: "Fixture dumbbell press", primaryMuscle: "Chest", equipment: ["Dumbbells", "Flat Bench"]),
+            ExerciseSnapshot(name: "Fixture barbell press", primaryMuscle: "Chest", equipment: ["Barbell", "Flat Bench"]),
             ExerciseSnapshot(name: "Fixture row", primaryMuscle: "Back", equipment: ["Dumbbells"])
         ])
         model.selectedFilter = "Chest"
         model.selectedEquipment = "Dumbbells"
         model.searchText = "press"
         #expect(model.filteredExercises.map(\.name) == ["Fixture dumbbell press"])
-        model.selectedEquipment = "Bench"
+        model.selectedEquipment = "Barbell"
+        #expect(model.filteredExercises.map(\.name) == ["Fixture barbell press"])
+        model.selectedEquipment = nil
+        model.searchText = "Flat Bench"
         #expect(model.filteredExercises.count == 2)
         model.clearFilters()
         #expect(model.filteredExercises.count == 3)
         #expect(model.selectedEquipment == nil)
-        #expect(Set(model.equipmentOptions) == ["Dumbbells", "Barbell", "Bench"])
+        #expect(Set(model.equipmentOptions) == ["Dumbbells", "Barbell"])
     }
 
     @Test func filtersAreIndependentAndCanBeReset() {

@@ -16,7 +16,17 @@ nonisolated struct ExerciseSnapshot: Identifiable, Sendable, Equatable, Codable 
     }
 
     func matchesSearch(_ query: String, locale: Locale) -> Bool {
-        query.isEmpty || displayName(locale: locale).localizedStandardContains(query) || name.localizedStandardContains(query)
+        if query.isEmpty
+            || displayName(locale: locale).localizedStandardContains(query)
+            || name.localizedStandardContains(query) {
+            return true
+        }
+        return equipment.contains { item in
+            item != "None" && (
+                item.localizedStandardContains(query)
+                || CatalogLocalization.label(item, locale: locale).localizedStandardContains(query)
+            )
+        }
     }
 
     func supportingMuscleLabel(locale: Locale) -> String {
@@ -43,8 +53,7 @@ nonisolated struct ExerciseSnapshot: Identifiable, Sendable, Equatable, Codable 
 
     func matchesEquipmentFilter(_ filter: String?) -> Bool {
         guard let filter else { return true }
-        if filter == "None", equipment.isEmpty { return true }
-        return equipment.contains(filter)
+        return ExerciseCatalog.equipmentCategory(for: equipment) == filter
     }
 
     private static func expandedLegacyGroups(_ groups: [String]) -> [String] {

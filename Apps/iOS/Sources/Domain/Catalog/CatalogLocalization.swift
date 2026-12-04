@@ -100,5 +100,11 @@ nonisolated enum CatalogLocalization {
         "Seated Dip Machine": .catalogSeatedDipMachine,
         "Standing Leg Curl Machine": .catalogStandingLegCurlMachine,
         "Abdominal Crunch Machine": .catalogAbdominalCrunchMachine,
+        "No Equipment": .catalogNoEquipment,
+        "Bars & Rings": .catalogBarsAndRings,
+        "Supports & Props": .catalogSupportsAndProps,
+        "Machines": .catalogMachines,
+        "Cables": .catalogCables,
+        "Bodyweight & Bars": .catalogBodyweightAndBars,
     ]
 }

@@ -16,4 +16,14 @@ nonisolated enum ExerciseEquipmentCatalog {
         "Suspension Trainer",
         "Ab Wheel",
     ]
+
+    static let filterGroups: [EquipmentFilterGroup] = [
+        EquipmentFilterGroup(key: "No Equipment", equipment: ["None"]),
+        EquipmentFilterGroup(key: "Bars & Rings", equipment: [
+            "Pull-up Bar", "Low Bar", "Dip Bar", "Neutral-Grip Pull-up Bar", "Gymnastic Rings", "Suspension Trainer",
+        ]),
+        EquipmentFilterGroup(key: "Supports & Props", equipment: [
+            "Elevated Surface", "Wall", "Stable Support", "Fixed Ankle Support", "Towel", "Exercise Sliders", "Ab Wheel",
+        ]),
+    ]
 }

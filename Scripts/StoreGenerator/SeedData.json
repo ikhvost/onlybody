@@ -1690,5 +1690,683 @@
     ],
     "frequencyPreference": "normal",
     "isFullBody": false
+  },
+  {
+    "name": "Wall Walks",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Serratus",
+      "Core",
+      "Chest"
+    ],
+    "equipment": [
+      "Wall"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dive Bomber Push-Ups",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Serratus",
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Pseudo Planche Push-Ups",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Serratus",
+      "Core",
+      "Forearms"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dolphin Push-Ups",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Serratus",
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Pike Shoulder Taps",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Serratus"
+    ],
+    "secondaryMuscles": [
+      "Triceps",
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Wall Handstand Shoulder Taps",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Serratus"
+    ],
+    "secondaryMuscles": [
+      "Triceps",
+      "Core"
+    ],
+    "equipment": [
+      "Wall"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Wall Handstand Hold",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Serratus"
+    ],
+    "secondaryMuscles": [
+      "Triceps",
+      "Core",
+      "Forearms"
+    ],
+    "equipment": [
+      "Wall"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Ring Face Pulls",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Biceps",
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Gymnastic Rings"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Suspension Y-Raises",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Core",
+      "Forearms"
+    ],
+    "equipment": [
+      "Suspension Trainer"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Wall Slides",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Serratus"
+    ],
+    "secondaryMuscles": [
+      "Back"
+    ],
+    "equipment": [
+      "Wall"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Floor Triceps Dips",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Chest"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Sphinx Push-Ups",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Wall Bodyweight Triceps Extensions",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Wall"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Elevated Bodyweight Triceps Extensions",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Elevated Surface"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Bench Dips",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Chest",
+      "Shoulders"
+    ],
+    "equipment": [
+      "Elevated Surface"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Straight Bar Dips",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps",
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Low Bar"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Ring Dips",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps",
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Gymnastic Rings"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Ring Triceps Extensions",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Gymnastic Rings"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Suspension Triceps Extensions",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Suspension Trainer"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Towel Biceps Curls",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms"
+    ],
+    "equipment": [
+      "Towel"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Suspension Biceps Curls",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms",
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Suspension Trainer"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Underhand Inverted Rows",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps",
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Forearms",
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Low Bar"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Close-Grip Chin-Ups",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps",
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Pull-up Bar"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Negative Chin-Ups",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps",
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Pull-up Bar",
+      "Elevated Surface"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Ring Pelican Curls",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Gymnastic Rings"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Flexed-Arm Hang",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps",
+      "Back",
+      "Forearms"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "Pull-up Bar"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dead Hang",
+    "primaryMuscle": "Forearms",
+    "primaryMuscles": [
+      "Forearms"
+    ],
+    "secondaryMuscles": [
+      "Back",
+      "Shoulders"
+    ],
+    "equipment": [
+      "Pull-up Bar"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Active Hang",
+    "primaryMuscle": "Forearms",
+    "primaryMuscles": [
+      "Forearms",
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Pull-up Bar"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Towel Hang",
+    "primaryMuscle": "Forearms",
+    "primaryMuscles": [
+      "Forearms"
+    ],
+    "secondaryMuscles": [
+      "Back",
+      "Shoulders"
+    ],
+    "equipment": [
+      "Pull-up Bar",
+      "Towel"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Towel Pull-Ups",
+    "primaryMuscle": "Forearms",
+    "primaryMuscles": [
+      "Forearms",
+      "Back",
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Pull-up Bar",
+      "Towel"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Towel Inverted Rows",
+    "primaryMuscle": "Forearms",
+    "primaryMuscles": [
+      "Forearms",
+      "Back",
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Low Bar",
+      "Towel"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Fingertip Push-Ups",
+    "primaryMuscle": "Forearms",
+    "primaryMuscles": [
+      "Forearms",
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Wrist Push-Ups",
+    "primaryMuscle": "Forearms",
+    "primaryMuscles": [
+      "Forearms"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Prone T Raises",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Prone W Raises",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Prone Swimmers",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Glutes",
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Prone Lat Pulls",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Glutes",
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Floor Back Extensions",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Hamstrings"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Back Widows",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "None"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Doorway Rows",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms",
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Stable Support"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
   }
 ]

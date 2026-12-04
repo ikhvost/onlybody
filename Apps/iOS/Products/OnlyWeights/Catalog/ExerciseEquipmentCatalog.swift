@@ -42,7 +42,7 @@ nonisolated enum ExerciseEquipmentCatalog {
         "Shoulder Press Machine",
         "Smith Machine",
         "Trap Bar",
-          "Kettlebell",
+        "Kettlebell",
         "Incline Chest Press Machine",
         "T-Bar Row Machine",
         "Pullover Machine",
@@ -52,5 +52,31 @@ nonisolated enum ExerciseEquipmentCatalog {
         "Seated Dip Machine",
         "Standing Leg Curl Machine",
         "Abdominal Crunch Machine",
+    ]
+
+    static let filterGroups: [EquipmentFilterGroup] = [
+        EquipmentFilterGroup(key: "Dumbbells", equipment: ["Dumbbells"]),
+        EquipmentFilterGroup(key: "Barbell", equipment: [
+            "Barbell", "EZ-Bar", "Trap Bar", "Landmine Attachment", "Squat Rack",
+        ]),
+        EquipmentFilterGroup(key: "Machines", equipment: [
+            "Smith Machine", "Lat Pulldown Machine", "Leg Press Machine", "Leg Extension Machine",
+            "Seated Leg Curl Machine", "Lying Leg Curl Machine", "Standing Leg Curl Machine",
+            "Standing Calf Raise Machine", "Seated Calf Raise Machine", "Chest Press Machine",
+            "Incline Chest Press Machine", "Pec Deck Machine", "Reverse Pec Deck Machine",
+            "Hack Squat Machine", "Hip Abduction Machine", "Hip Adduction Machine",
+            "Seated Row Machine", "Assisted Pull-up and Dip Machine", "Belt Squat Machine",
+            "Hip Thrust Machine", "Pendulum Squat Machine", "Shoulder Press Machine",
+            "T-Bar Row Machine", "Pullover Machine", "Lateral Raise Machine",
+            "Biceps Curl Machine", "Triceps Extension Machine", "Seated Dip Machine",
+            "Abdominal Crunch Machine",
+        ]),
+        EquipmentFilterGroup(key: "Cables", equipment: ["Cable Machine", "Cable Ankle Strap"]),
+        EquipmentFilterGroup(key: "Kettlebell", equipment: ["Kettlebell"]),
+        EquipmentFilterGroup(key: "Bodyweight & Bars", equipment: [
+            "Pull-up Bar", "Dip Bar", "Dip Belt", "Captain's Chair", "Glute-Ham Developer",
+            "45-Degree Back Extension Bench", "Ab Wheel", "Flat Bench", "Incline Bench",
+            "Decline Bench", "Preacher Curl Bench", "Step Platform", "Weight Plates",
+        ]),
     ]
 }

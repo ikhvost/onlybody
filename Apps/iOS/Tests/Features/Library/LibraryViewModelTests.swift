@@ -25,7 +25,7 @@ struct LibraryViewModelTests {
         #expect(model.filteredExercises.isEmpty)
         model.clearFilters()
         #expect(model.displayedExercises.count == 3)
-        #expect(Set(model.equipmentOptions) == ["None", "Dumbbells"])
+        #expect(Set(model.equipmentOptions) == ["No Equipment", "Dumbbells"])
     }
 
     @Test func unknownExercisesWithoutEquipmentStayVisible() async {
@@ -34,8 +34,26 @@ struct LibraryViewModelTests {
         repository.stubbedAllExercises = [exercise]
         let model = LibraryViewModel(exercises: repository)
         await model.load()
-        model.selectedEquipment = "None"
+        model.selectedEquipment = "No Equipment"
         #expect(model.filteredExercises == [exercise])
+    }
+
+    @Test func searchMatchesEquipmentNamesWithoutMatchingNone() async {
+        let repository = MockExerciseRepository()
+        let dumbbellPress = ExerciseSnapshot(name: "Fixture press", primaryMuscle: "Chest", equipment: ["Dumbbells"])
+        let bodyweightPushUp = ExerciseSnapshot(name: "Fixture push-up", primaryMuscle: "Chest", equipment: ["None"])
+        repository.stubbedAllExercises = [dumbbellPress, bodyweightPushUp]
+        let model = LibraryViewModel(exercises: repository, locale: { Locale(identifier: "uk") })
+        await model.load()
+
+        model.searchText = "Dumbbells"
+        #expect(model.filteredExercises == [dumbbellPress])
+
+        model.searchText = "гантелі"
+        #expect(model.filteredExercises == [dumbbellPress])
+
+        model.searchText = "no"
+        #expect(model.filteredExercises.isEmpty)
     }
 
     @Test

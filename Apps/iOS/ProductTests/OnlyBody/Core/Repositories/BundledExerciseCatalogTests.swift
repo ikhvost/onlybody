@@ -9,7 +9,7 @@ struct BundledExerciseCatalogTests {
         let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
         let original = try Data(contentsOf: seed)
         let catalog = try BundledExerciseCatalog.load(from: seed)
-        #expect(catalog.count == 100)
+        #expect(catalog.count == 140)
         #expect(try Data(contentsOf: seed) == original)
         #expect(Set(catalog.map(\.name)) == Set(ExerciseMuscleCatalog.profiles.keys))
     }
@@ -34,7 +34,7 @@ struct BundledExerciseCatalogTests {
 
         #expect(viewModel.errorMessage == nil)
         let exercises = viewModel.allExercises
-        #expect(exercises.count == 100)
+        #expect(exercises.count == 140)
         #expect(Set(exercises.map(\.id)).count == exercises.count)
         #expect(Set(exercises.map(\.name)).count == exercises.count)
         #expect(Set(exercises.map(\.name)) == Set(ExerciseDemonstrationCatalog.all.map(\.exerciseName)))
@@ -67,18 +67,38 @@ struct BundledExerciseCatalogTests {
         }
 
         viewModel.selectedFilter = "Back"
-        #expect(viewModel.filteredExercises.count == 15)
-        #expect(viewModel.filteredExercises.filter { $0.equipment == ["None"] }.count == 4)
+        #expect(viewModel.filteredExercises.count == 31)
+        #expect(viewModel.filteredExercises.filter { $0.equipment == ["None"] }.count == 10)
         viewModel.searchText = "snow"
         #expect(viewModel.filteredExercises.map(\.name) == ["Reverse Snow Angels"])
         viewModel.searchText = ""
+        viewModel.selectedFilter = "Shoulders"
+        #expect(viewModel.filteredExercises.count == 22)
+        viewModel.selectedFilter = "Triceps"
+        #expect(viewModel.filteredExercises.count == 33)
+        viewModel.selectedFilter = "Biceps"
+        #expect(viewModel.filteredExercises.count == 21)
+        viewModel.selectedFilter = "Forearms"
+        #expect(viewModel.filteredExercises.count == 8)
+        #expect(viewModel.filteredExercises.filter { $0.equipment == ["None"] }.count == 2)
         viewModel.selectedFilter = "Core"
         #expect(viewModel.filteredExercises.count == 22)
         viewModel.selectedFilter = "All"
-        #expect(viewModel.filteredExercises.count == 100)
+        #expect(viewModel.filteredExercises.count == 140)
 
-        #expect(viewModel.equipmentOptions.contains("Ab Wheel"))
-        viewModel.selectedEquipment = "Ab Wheel"
+        let allGroupedEquipment = ExerciseEquipmentCatalog.filterGroups.flatMap(\.equipment)
+        #expect(allGroupedEquipment.count == Set(allGroupedEquipment).count)
+        #expect(Set(allGroupedEquipment) == Set(ExerciseCatalog.equipment))
+
+        #expect(viewModel.equipmentOptions == ["No Equipment", "Bars & Rings", "Supports & Props"])
+        viewModel.selectedEquipment = "Supports & Props"
+        #expect(viewModel.filteredExercises.contains { $0.name == "Ab Wheel Rollout" })
+        #expect(!viewModel.filteredExercises.contains { $0.name == "Foot-Assisted Pull-Ups" })
+        viewModel.searchText = "Ab Wheel"
         #expect(viewModel.filteredExercises.map(\.name) == ["Ab Wheel Rollout"])
+
+        viewModel.searchText = ""
+        viewModel.selectedEquipment = "Bars & Rings"
+        #expect(viewModel.filteredExercises.contains { $0.name == "Foot-Assisted Pull-Ups" })
     }
 }

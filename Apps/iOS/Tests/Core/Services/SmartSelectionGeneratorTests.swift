@@ -15,7 +15,8 @@ struct SmartSelectionGeneratorTests {
     @Test func repetitionProfilesLeaveFullCatalogIntact() throws {
         let exercises = try catalog()
         let nonRepetitions: Set<String> = ["Plank", "Side Plank", "Hollow Body Hold", "Wall Sit", "Short-Lever Copenhagen Plank",
-            "Knee Side Plank", "Kneeling Plank", "Reverse Plank", "Dumbbell Farmer Carry", "Dumbbell Suitcase Carry"]
+            "Knee Side Plank", "Kneeling Plank", "Reverse Plank", "Wall Handstand Hold", "Flexed-Arm Hang",
+            "Dead Hang", "Active Hang", "Towel Hang", "Dumbbell Farmer Carry", "Dumbbell Suitcase Carry"]
         #expect(Set(exercises.filter { $0.smartMetadata == nil }.map(\.name)) == Set(exercises.map(\.name)).intersection(nonRepetitions))
         for exercise in exercises where !nonRepetitions.contains(exercise.name) {
             let profile = try #require(exercise.smartMetadata)

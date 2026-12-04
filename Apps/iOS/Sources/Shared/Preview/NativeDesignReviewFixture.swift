@@ -131,7 +131,11 @@ struct NativeDesignReviewFixture {
         case 17: NotificationsView(viewModel: notifications)
         case 18: ActiveWorkoutSessionList(viewModel: active,
                                           makeMovement: { MovementDetailViewModel(exercise: $0, allowsVideoLoading: false) }, onClose: {}, onEnd: {})
-        default: ExerciseFilterSheet(muscle: .constant("Chest"), equipment: .constant("None"), equipmentOptions: ["None", "Dumbbells"])
+        default: ExerciseFilterSheet(
+            muscle: .constant("Chest"),
+            equipment: .constant(ExerciseEquipmentCatalog.filterGroups.first?.key),
+            equipmentOptions: ExerciseEquipmentCatalog.filterGroups.map(\.key)
+        )
         }
     }
 }

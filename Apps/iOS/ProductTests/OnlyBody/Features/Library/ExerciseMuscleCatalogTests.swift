@@ -5,7 +5,7 @@ import Testing
 @MainActor
 struct ExerciseMuscleCatalogTests {
     @Test func everyReleasedExerciseHasValidDisjointRolesAndDrawableRegions() {
-        #expect(ExerciseMuscleCatalog.profiles.count == 100)
+        #expect(ExerciseMuscleCatalog.profiles.count == 140)
         let allowed = Set(MuscleGroup.allCases.map(\.rawValue))
         for profile in ExerciseMuscleCatalog.profiles.values {
             #expect(!profile.primary.isEmpty)

@@ -20,8 +20,14 @@ struct GymCatalogTests {
         repository.stubbedAllExercises = exercises
         let library = LibraryViewModel(exercises: repository)
         await library.load()
+        let allGroupedEquipment = ExerciseEquipmentCatalog.filterGroups.flatMap(\.equipment)
+        #expect(allGroupedEquipment.count == Set(allGroupedEquipment).count)
+        #expect(Set(allGroupedEquipment) == Set(ExerciseCatalog.equipment))
+        #expect(library.equipmentOptions == ["Dumbbells", "Barbell", "Machines", "Cables", "Kettlebell", "Bodyweight & Bars"])
+
         library.selectedFilter = "Back"
-        library.selectedEquipment = "Seated Row Machine"
+        library.selectedEquipment = "Machines"
+        library.searchText = "Seated Row"
         #expect(library.filteredExercises.map(\.name) == ["Machine Row"])
         library.selectedFilter = "Shoulders"
         library.selectedEquipment = "Barbell"
@@ -95,11 +101,21 @@ struct GymCatalogTests {
             "Single-Arm Kettlebell Row", "Kettlebell Clean and Press", "Kettlebell Goblet Squat",
             "Kettlebell Swing", "Kettlebell Romanian Deadlift", "Kettlebell Turkish Get-Up", "Kettlebell Windmill"
         ])
-        library.selectedEquipment = "All"
+        library.selectedEquipment = nil
         library.selectedFilter = "Back"
-        library.selectedEquipment = "Pull-up Bar"
+        library.selectedEquipment = "Bodyweight & Bars"
         library.searchText = "wEiGhTeD"
+        #expect(Set(library.filteredExercises.map(\.name)) == [
+            "Weighted Pull-Ups", "Weighted Chin-Ups", "Weighted 45-Degree Back Extension"
+        ])
+        library.searchText = "Pull-up Bar"
         #expect(Set(library.filteredExercises.map(\.name)) == ["Weighted Pull-Ups", "Weighted Chin-Ups"])
+        library.searchText = ""
+        library.selectedFilter = "Chest"
+        library.selectedEquipment = "Barbell"
+        #expect(library.filteredExercises.contains { $0.name == "Barbell Bench Press" })
+        library.selectedEquipment = "Bodyweight & Bars"
+        #expect(!library.filteredExercises.contains { $0.name == "Barbell Bench Press" })
         let exercise = try #require(catalog.first { $0.name == "Machine Row" })
         let workout = WorkoutSnapshot(name: "Gym routine", items: [WorkoutItemSnapshot(exercise: exercise)])
         let workouts = SwiftDataWorkoutRepository(context: ModelContext(container), catalog: catalog)
