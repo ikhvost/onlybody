@@ -18,7 +18,7 @@ final class ActiveWorkoutViewModel {
     private var finishedAt: Date?
     private var hasLoaded = false
     private var isDiscarded = false
-    private var sessionID = UUID()
+    private(set) var sessionID = UUID()
     private let activeWorkouts: (any ActiveWorkoutRepository)?
     private let recovery: ActiveWorkoutSnapshot?
     private(set) var checkpointTask: Task<Void, Never>?

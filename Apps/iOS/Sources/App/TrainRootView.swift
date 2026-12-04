@@ -12,6 +12,7 @@ struct TrainRootView: View {
     @State private var didRestore = false
     @State private var recoveryError = false
     @State private var activeWorkout: ActiveWorkoutViewModel?
+    @State private var isSceneActive = true
 
     init(
         composition: AppComposition,
@@ -85,18 +86,37 @@ struct TrainRootView: View {
         .alert(locale.string(.uiCouldNotLoadWorkout), isPresented: $recoveryError) {
             Button(locale.string(.uiRetry)) { Task { await restoreWorkout() } }
         }
+        .onAppear {
+            isSceneActive = scenePhase == .active
+        }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await viewModel.load() } }
+            isSceneActive = phase == .active
+            if phase == .active {
+                Task { await viewModel.load() }
+            } else {
+                composition.reviewPrompts?.cancelPendingPrompt()
+            }
+        }
+        .onChange(of: activeWorkout != nil) { _, isActive in
+            if isActive { composition.reviewPrompts?.cancelPendingPrompt() }
         }
         .onChange(of: path) { _, value in
             if value.isEmpty { Task { await viewModel.load() } }
         }
-        .fullScreenCover(isPresented: Binding(get: { activeWorkout != nil }, set: { if !$0 { dismissWorkout() } })) {
-            if let activeWorkout {
-                ActiveWorkoutRootView(composition: composition, viewModel: activeWorkout, onEnd: dismissWorkout)
-                    .interactiveDismissDisabled()
+        .fullScreenCover(
+            isPresented: Binding(get: { activeWorkout != nil }, set: { if !$0 { dismissWorkout() } }),
+            onDismiss: {
+                composition.reviewPrompts?.schedulePromptIfEligible {
+                    activeWorkout == nil && isSceneActive && !recoveryError
+                }
+            },
+            content: {
+                if let activeWorkout {
+                    ActiveWorkoutRootView(composition: composition, viewModel: activeWorkout, onEnd: dismissWorkout)
+                        .interactiveDismissDisabled()
+                }
             }
-        }
+        )
     }
 
     private func restoreWorkout() async {
@@ -117,7 +137,10 @@ struct TrainRootView: View {
     }
 
     private func dismissWorkout() {
-        if activeWorkout?.saveState == .saved { onSessionSaved() }
+        if let activeWorkout, activeWorkout.saveState == .saved {
+            onSessionSaved()
+            composition.reviewPrompts?.recordCompletedSession(id: activeWorkout.sessionID)
+        }
         activeWorkout?.cleanup()
         activeWorkout = nil
         Task { await viewModel.load() }

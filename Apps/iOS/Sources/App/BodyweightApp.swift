@@ -17,6 +17,7 @@ struct BodyweightApp: App {
     let systemNotifications: SystemWorkoutNotificationClient?
     let restAlerts: WorkoutRestAlerts?
     let liveActivity: SystemWorkoutLiveActivity?
+    let reviewPrompts: AppReviewCoordinator
 
     init() {
         #if DEBUG
@@ -35,6 +36,7 @@ struct BodyweightApp: App {
             reminders = WorkoutReminderCoordinator(
                 preferences: preferences, workouts: workouts, notifications: PreviewWorkoutNotificationClient()
             )
+            reviewPrompts = AppReviewCoordinator(sessions: sessions, client: nil)
             return
         }
         #endif
@@ -98,6 +100,11 @@ struct BodyweightApp: App {
             restAlerts = alerts
             system.restAlerts = alerts
             liveActivity = isolatedUITest ? nil : SystemWorkoutLiveActivity()
+            reviewPrompts = Self.makeReviewCoordinator(
+                sessions: sessions,
+                namespace: preferenceNamespace,
+                isolatedUITest: isolatedUITest
+            )
             if let systemNotifications {
                 Task { await systemNotifications.removeAbandonedRestAlerts() }
             }
@@ -107,13 +114,29 @@ struct BodyweightApp: App {
         }
     }
 
+    private static func makeReviewCoordinator(
+        sessions: any SessionRepository,
+        namespace: String?,
+        isolatedUITest: Bool
+    ) -> AppReviewCoordinator {
+        let reviewStore = AppReviewHistoryStore(namespace: namespace)
+        let currentVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        return AppReviewCoordinator(
+            sessions: sessions,
+            client: isolatedUITest ? nil : SystemAppReviewClient(),
+            currentVersion: currentVersion,
+            initialHistory: reviewStore.load(),
+            saveHistory: { reviewStore.save($0) }
+        )
+    }
+
     var body: some Scene {
         WindowGroup {
             AppContentView(composition: AppComposition(
                 configuration: configuration, exercises: exercises, workouts: workouts,
                 sessions: sessions, preferences: preferences, reminders: reminders, smartVariants: smartVariants,
                 restAlerts: restAlerts, restNotifications: systemNotifications, liveActivity: liveActivity,
-                activeWorkouts: activeWorkouts, backups: backups
+                activeWorkouts: activeWorkouts, backups: backups, reviewPrompts: reviewPrompts
             ))
             .environment(\.locale, preferences.appLanguage.resolvedLocale)
             .task(id: preferences.appLanguage) { await reminders.refresh() }

@@ -16,6 +16,7 @@ struct AppComposition {
     var liveActivity: (any WorkoutLiveActivity)?
     var activeWorkouts: (any ActiveWorkoutRepository)?
     var backups: (any BackupRepository)?
+    var reviewPrompts: AppReviewCoordinator?
 
     private var currentLocale: @MainActor () -> Locale {
         { [preferences] in preferences.appLanguage.resolvedLocale }
