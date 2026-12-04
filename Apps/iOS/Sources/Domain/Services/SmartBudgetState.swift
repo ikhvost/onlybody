@@ -3,8 +3,16 @@ nonisolated struct SmartBudgetState: Sendable {
     var movements: [GeneratedMovement] = []
     var seconds = 0
     var preferenceCost = 0
+    var mainCount = 0
+    var patternMask = 0
 
-    var key: SmartBudgetKey {
-        SmartBudgetKey(seconds: seconds, exerciseCount: movements.count, finalRestSeconds: movements.last?.restSeconds ?? 0)
+    func key(maxMainCap: Int) -> SmartBudgetKey {
+        SmartBudgetKey(
+            seconds: seconds,
+            exerciseCount: movements.count,
+            mainCount: min(mainCount, maxMainCap),
+            finalRestSeconds: movements.last?.restSeconds ?? 0,
+            patternMask: patternMask
+        )
     }
 }

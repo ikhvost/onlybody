@@ -97,7 +97,7 @@ nonisolated enum SmartExerciseProfiles {
         "Mountain Climbers": SmartExerciseMetadata(movement: .core, role: .accessory, family: "core-mountain-climbers",
             repetitionRule: .perSide, repetitionSeconds: 3, setupSeconds: 10, transitionSeconds: 20, loads: [.palmSupport]),
         "Burpees": SmartExerciseMetadata(movement: .locomotion, role: .accessory, family: "locomotion",
-            repetitionRule: .total, repetitionSeconds: 3, setupSeconds: 10, transitionSeconds: 20, loads: [.jumping, .palmSupport, .standing]),
+            repetitionRule: .total, repetitionSeconds: 5, setupSeconds: 10, transitionSeconds: 20, loads: [.jumping, .palmSupport, .standing]),
         "Scapular Push-Ups": SmartExerciseMetadata(movement: .push, role: .accessory, family: "push-up",
             repetitionRule: .total, repetitionSeconds: 3, setupSeconds: 10, transitionSeconds: 20, loads: [.palmSupport]),
         "Scapular Pull-Ups": SmartExerciseMetadata(movement: .pull, role: .accessory, family: "scapular",
@@ -618,7 +618,7 @@ nonisolated enum SmartExerciseProfiles {
             repetitionRule: .total, repetitionSeconds: 3, setupSeconds: 20, transitionSeconds: 20, loads: [.overhead]),
         "Kettlebell Turkish Get-Up": SmartExerciseMetadata(
             movement: .core, role: .accessory, family: "core-turkish-get-up",
-            repetitionRule: .perSide, repetitionSeconds: 3, setupSeconds: 20, transitionSeconds: 20, loads: [.overhead, .palmSupport, .kneeSupport, .standing]),
+            repetitionRule: .perSide, repetitionSeconds: 6, setupSeconds: 20, transitionSeconds: 20, loads: [.overhead, .palmSupport, .kneeSupport, .standing]),
         "Kettlebell Windmill": SmartExerciseMetadata(movement: .core, role: .accessory, family: "core-windmill",
             repetitionRule: .perSide, repetitionSeconds: 3, setupSeconds: 20, transitionSeconds: 20, loads: [.overhead, .standing]),
     ]

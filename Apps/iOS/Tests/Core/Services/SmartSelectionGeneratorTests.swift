@@ -75,10 +75,77 @@ struct SmartSelectionGeneratorTests {
         let prescription = SmartPrescription()
         let first = prescription.movement(main)
         let second = prescription.movement(accessory)
-        #expect(first.sets == 4 && first.reps == 10 && first.restSeconds == 90)
+        #expect(first.sets == 3 && first.reps == 10 && first.restSeconds == 90)
         #expect(second.sets == 2 && second.reps == 12 && second.restSeconds == 60)
-        #expect(prescription.setRange(for: main) == 4...4)
+        #expect(prescription.setRange(for: main) == 3...4)
         #expect(prescription.setRange(for: accessory) == 2...3)
+    }
+
+    @Test func executionOrderPlacesBilateralMainsBeforeUnilateralMainsAndCoreLast() throws {
+        let exercises = try catalog()
+        let generator = SmartSelectionGenerator()
+        for targets in [["Full Body"], ["Upper"], ["Lower"]] {
+            let configuration = SmartWorkoutConfiguration(targetMuscleGroups: targets, durationMinutes: 45, equipmentMode: .standardGym)
+            let plan = generator.plan(configuration: configuration, from: exercises,
+                                      context: SmartGenerationContext(variationSeed: 123, variesMainExercises: true))
+            let tiers = plan.movements.map { movement -> Int in
+                guard let metadata = movement.exercise.smartMetadata else { return 4 }
+                if metadata.role == .main { return metadata.repetitionRule == .total ? 0 : 1 }
+                if metadata.movement == .core { return 3 }
+                if metadata.movement == .locomotion { return 4 }
+                return 2
+            }
+            #expect(tiers == tiers.sorted())
+        }
+    }
+
+    @Test func fullBodyCrossRegionExercisesDoNotLeakIntoFocusedTargets() throws {
+        let exercises = try catalog()
+        let generator = SmartSelectionGenerator()
+        for targets in [["Upper"], ["Lower"], ["Chest"], ["Quads"]] {
+            let configuration = SmartWorkoutConfiguration(targetMuscleGroups: targets, durationMinutes: 60, equipmentMode: .standardGym)
+            let plan = generator.plan(configuration: configuration, from: exercises,
+                                      context: SmartGenerationContext(variationSeed: 99, variesMainExercises: true))
+            let allowedMuscles = SmartTargetPolicy().muscles(for: targets)
+            for movement in plan.movements where movement.exercise.muscleProfile.isFullBody {
+                #expect(movement.exercise.smartMetadata?.movement != .locomotion)
+                #expect(Set(movement.exercise.primaryMuscles).isSubset(of: allowedMuscles))
+            }
+        }
+    }
+
+    @Test func movementBalanceCoversPushPullLowerAndCoreWhenAvailable() throws {
+        let exercises = try catalog()
+        let generator = SmartSelectionGenerator()
+        let fullBody = generator.plan(
+            configuration: SmartWorkoutConfiguration(targetMuscleGroups: ["Full Body"], durationMinutes: 45, equipmentMode: .standardGym),
+            from: exercises,
+            context: SmartGenerationContext(variationSeed: 77, variesMainExercises: true)
+        )
+        let fullBodyMainMovements = Set(fullBody.movements.filter { $0.exercise.smartMetadata?.role == .main }
+            .compactMap { $0.exercise.smartMetadata?.movement })
+        #expect(fullBodyMainMovements.contains(.push))
+        #expect(fullBodyMainMovements.contains(.pull))
+        #expect(!fullBodyMainMovements.isDisjoint(with: [.squat, .hinge]))
+        #expect(fullBody.movements.contains { $0.exercise.smartMetadata?.movement == .core })
+
+        let upper = generator.plan(
+            configuration: SmartWorkoutConfiguration(targetMuscleGroups: ["Upper"], durationMinutes: 45, equipmentMode: .standardGym),
+            from: exercises,
+            context: SmartGenerationContext(variationSeed: 77, variesMainExercises: true)
+        )
+        let upperMovements = Set(upper.movements.compactMap { $0.exercise.smartMetadata?.movement })
+        #expect(upperMovements.contains(.push))
+        #expect(upperMovements.contains(.pull))
+
+        let lower = generator.plan(
+            configuration: SmartWorkoutConfiguration(targetMuscleGroups: ["Lower"], durationMinutes: 45, equipmentMode: .standardGym),
+            from: exercises,
+            context: SmartGenerationContext(variationSeed: 77, variesMainExercises: true)
+        )
+        let lowerMovements = Set(lower.movements.compactMap { $0.exercise.smartMetadata?.movement })
+        #expect(lowerMovements.contains(.squat))
+        #expect(lowerMovements.contains(.hinge))
     }
 
     @Test func unilateralTimeIncludesBothSidesAndClockUsesLocalCivilDate() throws {

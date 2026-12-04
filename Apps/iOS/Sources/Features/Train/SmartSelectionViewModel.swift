@@ -116,11 +116,6 @@ final class SmartSelectionViewModel {
             }
             let daily = try await SmartDailyPlanner(variants: variants).resolve(
                 workout: template, settings: settings, exercises: catalog, date: now())
-            if settings.mainExerciseNames.isEmpty {
-                settings.mainExerciseNames = daily.items.compactMap {
-                    $0.exercise?.smartMetadata?.role == .main ? $0.exercise?.name : nil
-                }
-            }
             var workout = template
             workout.mode = WorkoutMode.smart.rawValue
             workout.targetMuscleGroups = configuration.targetMuscleGroups

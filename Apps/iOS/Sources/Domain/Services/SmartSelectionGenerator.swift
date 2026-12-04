@@ -16,7 +16,7 @@ nonisolated struct SmartSelectionGenerator: Sendable {
         let targets = policy.muscles(for: configuration.targetMuscleGroups)
         let candidates = exercises.filter {
             isEligible($0, configuration: configuration) && !Set($0.primaryMuscles).isDisjoint(with: targets)
-        }.sorted { precedes($0, $1, context: context) }
+        }.sorted { precedes($0, $1, targets: configuration.targetMuscleGroups, context: context) }
         let anchors = context.variesMainExercises ? [] : context.mainExerciseNames
         let required = coverage(configuration: configuration, candidates: candidates, anchors: anchors)
         let requiredNames = Set(required.map(\.exercise.name))
@@ -26,7 +26,13 @@ nonisolated struct SmartSelectionGenerator: Sendable {
         }
         let movements = SmartDurationFiller().fill(required: required, candidates: fillingCandidates,
                                                   configuration: configuration, fixedNames: Set(anchors))
-            .sorted { precedes($0.exercise, $1.exercise, context: context) }
+            .sorted {
+                SmartMovementPolicy().executionOrder(
+                    $0.exercise, $1.exercise,
+                    mainSeed: context.variesMainExercises ? context.variationSeed : 0,
+                    accessorySeed: context.variationSeed
+                )
+            }
         let items = movements.enumerated().map {
             WorkoutItemSnapshot(order: $0.offset, sets: $0.element.sets, targetReps: $0.element.reps,
                                 restSeconds: $0.element.restSeconds, exercise: $0.element.exercise)
@@ -38,6 +44,7 @@ nonisolated struct SmartSelectionGenerator: Sendable {
 
     func isEligible(_ exercise: ExerciseSnapshot, configuration: SmartWorkoutConfiguration, ignoringLoads: Bool = false) -> Bool {
         guard let metadata = exercise.smartMetadata,
+              SmartMovementPolicy().isEligibleForTargets(exercise, targets: configuration.targetMuscleGroups),
               SmartRegionRestrictions.allows(exercise.name, excluding: configuration.excludedRegions) else { return false }
         let equipmentMatches = configuration.equipmentMode == .standardGym || exercise.equipment.allSatisfy {
             $0 == "None" || configuration.availableEquipment.contains($0)
@@ -111,18 +118,26 @@ nonisolated struct SmartSelectionGenerator: Sendable {
         return next
     }
 
-    private func precedes(_ first: ExerciseSnapshot, _ second: ExerciseSnapshot, context: SmartGenerationContext) -> Bool {
+    private func precedes(_ first: ExerciseSnapshot, _ second: ExerciseSnapshot,
+                          targets: [String], context: SmartGenerationContext) -> Bool {
         let firstMain = first.smartMetadata?.role == .main
         let secondMain = second.smartMetadata?.role == .main
         if firstMain != secondMain { return firstMain }
         let firstAnchor = !context.variesMainExercises && context.mainExerciseNames.contains(first.name)
         let secondAnchor = !context.variesMainExercises && context.mainExerciseNames.contains(second.name)
         if firstAnchor != secondAnchor { return firstAnchor }
+        let policy = SmartMovementPolicy()
+        let firstOffTarget = policy.isOffTargetMovement(first, targets: targets)
+        let secondOffTarget = policy.isOffTargetMovement(second, targets: targets)
+        if firstOffTarget != secondOffTarget { return !firstOffTarget }
         if !firstMain || context.variesMainExercises {
             let firstPrevious = context.previousExerciseNames.contains(first.name)
             let secondPrevious = context.previousExerciseNames.contains(second.name)
             if firstPrevious != secondPrevious { return !firstPrevious }
         }
+        let firstLocomotion = first.smartMetadata?.movement == .locomotion
+        let secondLocomotion = second.smartMetadata?.movement == .locomotion
+        if firstLocomotion != secondLocomotion { return !firstLocomotion }
         let seed = firstMain && !context.variesMainExercises ? 0 : context.variationSeed
         let clock = SmartPlanningClock()
         let firstScore = clock.stableScore(first.name, seed: seed)

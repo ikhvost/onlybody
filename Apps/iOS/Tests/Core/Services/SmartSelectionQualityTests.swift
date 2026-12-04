@@ -47,7 +47,7 @@ struct SmartSelectionQualityTests {
         #expect(result.status != .unavailable)
         #expect(result.movements.count <= 5)
         #expect(result.estimatedSeconds <= 2100)
-        #expect(result.movements.filter { $0.exercise.smartMetadata?.role == .main }.allSatisfy { $0.sets == 4 })
+        #expect(result.movements.filter { $0.exercise.smartMetadata?.role == .main }.allSatisfy { (3...4).contains($0.sets) })
     }
 
     @Test func narrowCatalogProducesAShorterPlanInsteadOfMoreSetsOrDuplicateFamilies() {

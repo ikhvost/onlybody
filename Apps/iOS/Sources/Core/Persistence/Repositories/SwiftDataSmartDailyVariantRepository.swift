@@ -11,19 +11,23 @@ final class SwiftDataSmartDailyVariantRepository: SmartDailyVariantRepository {
     }
 
     func variant(workoutID: UUID, localDay: String, settingsRevision: UUID) async throws -> SmartDailyVariant? {
+        let readContext = ModelContext(context.container)
+        readContext.autosaveEnabled = false
         var descriptor = FetchDescriptor<SmartDailyVariantRecord>(predicate: #Predicate {
             $0.workoutID == workoutID && $0.localDay == localDay && $0.settingsRevision == settingsRevision
         })
         descriptor.fetchLimit = 1
-        guard let record = try context.fetch(descriptor).first else { return nil }
+        guard let record = try readContext.fetch(descriptor).first else { return nil }
         return try JSONDecoder().decode(SmartDailyVariant.self, from: record.payload)
     }
 
     func latestVariant(workoutID: UUID) async throws -> SmartDailyVariant? {
+        let readContext = ModelContext(context.container)
+        readContext.autosaveEnabled = false
         var descriptor = FetchDescriptor<SmartDailyVariantRecord>(predicate: #Predicate { $0.workoutID == workoutID },
                                                                  sortBy: [SortDescriptor(\.createdAt, order: .reverse)])
         descriptor.fetchLimit = 1
-        guard let record = try context.fetch(descriptor).first else { return nil }
+        guard let record = try readContext.fetch(descriptor).first else { return nil }
         return try JSONDecoder().decode(SmartDailyVariant.self, from: record.payload)
     }
 

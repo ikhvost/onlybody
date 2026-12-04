@@ -12,11 +12,10 @@ struct SmartDailyPlanner {
         if let existing = try await variants.variant(workoutID: workout.id, localDay: day, settingsRevision: settings.revision) {
             return existing
         }
-        let previous = try await variants.latestVariant(workoutID: workout.id)
         let result = SmartSelectionGenerator().plan(configuration: settings.configuration, from: exercises,
-            context: SmartGenerationContext(mainExerciseNames: settings.mainExerciseNames,
-                previousExerciseNames: previous?.items.compactMap { $0.exercise?.name } ?? [],
-                variationSeed: clock.variationSeed(workoutID: workout.id, localDay: day)))
+            context: SmartGenerationContext(
+                variationSeed: clock.variationSeed(workoutID: workout.id, localDay: day),
+                variesMainExercises: true))
         return SmartDailyVariant(workoutID: workout.id, localDay: day, settingsRevision: settings.revision,
                                  items: result.items, estimatedSeconds: result.estimatedSeconds,
                                  uncoveredNeeds: result.uncoveredNeeds, createdAt: date)

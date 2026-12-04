@@ -25,4 +25,26 @@ nonisolated struct SmartDurationPolicy: Sendable {
         default: 9
         }
     }
+
+    func preferredMaximumMainExercises(minutes: Int) -> Int {
+        switch minutes {
+        case ...0: 0
+        case 1...15: 2
+        case 16...30: 3
+        case 31...45: 3
+        case 46...60: 4
+        default: 5
+        }
+    }
+
+    func preferredMinimumAccessoryExercises(minutes: Int) -> Int {
+        switch minutes {
+        case ...0: 0
+        case 1...15: 1
+        case 16...30: 1
+        case 31...45: 2
+        case 46...60: 2
+        default: 3
+        }
+    }
 }

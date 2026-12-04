@@ -51,6 +51,32 @@ struct SmartDailySaveTests {
             .variant(workoutID: workout.id, localDay: daily.localDay, settingsRevision: settings.revision) == daily)
     }
 
+    @Test func variantRepositorySeesSameDayUpdatesCommittedInAnotherContext() async throws {
+        let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = try container(directory.appending(path: "fresh.store"))
+        let exercise = ExerciseSnapshot(name: "Stored", primaryMuscle: "Chest")
+        try await SwiftDataExerciseRepository(context: ModelContext(store)).save(exercise)
+        let workouts = SwiftDataWorkoutRepository(context: ModelContext(store))
+        let variants = SwiftDataSmartDailyVariantRepository(context: ModelContext(store))
+        let settings = SmartWorkoutSettings(configuration: SmartWorkoutConfiguration(targetMuscleGroups: ["Chest"]))
+        let firstItem = WorkoutItemSnapshot(sets: 3, targetReps: 10, restSeconds: 90, exercise: exercise)
+        var workout = WorkoutSnapshot(name: "Daily", smartSettings: settings, items: [firstItem])
+        var daily = SmartDailyVariant(workoutID: workout.id, localDay: "2026-12-04", settingsRevision: settings.revision,
+            items: workout.items, estimatedSeconds: 600, uncoveredNeeds: [], createdAt: Date())
+        try await workouts.save(workout, dailyVariant: daily)
+        #expect(try await variants.variant(workoutID: workout.id, localDay: daily.localDay, settingsRevision: settings.revision) == daily)
+
+        let updatedItem = WorkoutItemSnapshot(sets: 4, targetReps: 12, restSeconds: 60, exercise: exercise)
+        workout.items = [updatedItem]
+        daily.items = [updatedItem]
+        daily.estimatedSeconds = 720
+        try await workouts.save(workout, dailyVariant: daily)
+        #expect(try await variants.variant(workoutID: workout.id, localDay: daily.localDay, settingsRevision: settings.revision) == daily)
+        #expect(try await variants.latestVariant(workoutID: workout.id) == daily)
+    }
+
     private func write(_ workout: WorkoutSnapshot, daily: SmartDailyVariant, exercise: ExerciseSnapshot, url: URL) async throws {
         let store = try container(url)
         let repository = SwiftDataWorkoutRepository(context: ModelContext(store), catalog: [exercise])
