@@ -71,7 +71,8 @@ struct AppComposition {
         ActiveWorkoutViewModel(
             workouts: workouts, sessions: sessions, workoutId: workoutID, exercises: exercises,
             preferences: preferences, alwaysShowsWeight: configuration.alwaysShowsWeight, reviewedWorkout: reviewedWorkout,
-            restAlerts: restAlerts, liveActivity: liveActivity, activeWorkouts: activeWorkouts, recovery: recovery
+            restAlerts: restAlerts, liveActivity: liveActivity, activeWorkouts: activeWorkouts, recovery: recovery,
+            productBrand: configuration.brand, productDisplayName: configuration.displayName
         )
     }
     func exerciseHistory(exerciseName: String) -> ExerciseHistoryViewModel {

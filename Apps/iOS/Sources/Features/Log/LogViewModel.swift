@@ -96,33 +96,6 @@ final class LogViewModel {
         return "\(monthName) \(year)"
     }
     private func buildHeatmap(sessions: [SessionSnapshot]) -> [[Bool]] {
-        let todayStart = calendar.startOfDay(for: now())
-
-        let weekday = calendar.component(.weekday, from: todayStart)
-        let daysSinceMonday = weekday >= 2 ? weekday - 2 : 6
-        guard let currentMonday = calendar.date(byAdding: .day, value: -daysSinceMonday, to: todayStart) else {
-            return Array(repeating: Array(repeating: false, count: 20), count: 7)
-        }
-
-        guard let startMonday = calendar.date(byAdding: .day, value: -(19 * 7), to: currentMonday) else {
-            return Array(repeating: Array(repeating: false, count: 20), count: 7)
-        }
-
-        var cells = Array(repeating: Array(repeating: false, count: 20), count: 7)
-
-        for session in sessions {
-            let day = calendar.startOfDay(for: session.date)
-            let daysFromStart = calendar.dateComponents([.day], from: startMonday, to: day).day ?? -1
-            guard daysFromStart >= 0, daysFromStart < 20 * 7 else { continue }
-
-            let column = daysFromStart / 7
-            let sessionWeekday = calendar.component(.weekday, from: day)
-            let row = (sessionWeekday + 5) % 7
-
-            guard row >= 0, row < 7, column >= 0, column < 20 else { continue }
-            cells[row][column] = true
-        }
-
-        return cells
+        ActivityHeatmapCalculator().calculate(sessions: sessions, weeks: 20, today: now(), calendar: calendar).grid
     }
 }

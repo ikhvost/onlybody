@@ -17,6 +17,7 @@ struct NativeDesignReviewFixture {
     let notifications: NotificationsViewModel
     let exercise: ExerciseSnapshot
     let session: SessionSnapshot
+    let completionSummary: WorkoutCompletionSummary
 
     init() async {
         let date = Date(timeIntervalSince1970: 1_793_404_800)
@@ -52,6 +53,14 @@ struct NativeDesignReviewFixture {
         )
         let reminders = WorkoutReminderCoordinator(preferences: preferences, workouts: workouts, notifications: PreviewWorkoutNotificationClient())
         notifications = NotificationsViewModel(preferences: preferences, reminders: reminders)
+        let rows: [WorkoutSetID: WorkoutSetDraft] = [
+            WorkoutSetID(itemID: item.id, index: 0): WorkoutSetDraft(reps: 14, weightKg: 5, isDone: true),
+            WorkoutSetID(itemID: item.id, index: 1): WorkoutSetDraft(reps: 12, weightKg: 5, isDone: true),
+        ]
+        completionSummary = WorkoutCompletionSummaryCalculator().calculate(WorkoutCompletionSummaryInput(
+            sessionID: UUID(), workoutName: workout.name, finishedAt: date, durationSeconds: 240,
+            items: [item], completedRows: rows, priorSessions: [session]
+        ))
         await train.load()
         await emptyTrain.load()
         await builder.loadExercises()
@@ -91,14 +100,22 @@ struct NativeDesignReviewFixture {
         case 7: ActiveWorkoutContentView(viewModel: active, onGuide: {}, onHistory: {})
         case 8: ActiveWorkoutContentView(viewModel: active, onGuide: {}, onHistory: {})
                 .onAppear { active.restTimer.start(seconds: 35) }
-        default: ActiveWorkoutCompletionView(elapsedString: "04:00", completedSets: 2, saveState: .saved, onRetry: {}, errorMessage: nil, onEnd: {})
+        default: ActiveWorkoutCompletionView(
+            elapsedString: "04:00", completedSets: 2, saveState: .saved, onRetry: {}, errorMessage: nil, onEnd: {},
+            summary: completionSummary, weightUnit: .kilograms,
+            productBrand: AppConfiguration.current.brand, productDisplayName: AppConfiguration.current.displayName
+        )
         }
     }
 
     @ViewBuilder private func historyScreen(_ index: Int) -> some View {
         switch index {
-        case 10: ActiveWorkoutCompletionView(elapsedString: "04:00", completedSets: 2, saveState: .failed,
-                                           onRetry: {}, errorMessage: String(localized: .uiCouldNotSaveSession), onEnd: {})
+        case 10: ActiveWorkoutCompletionView(
+            elapsedString: "04:00", completedSets: 2, saveState: .failed,
+            onRetry: {}, errorMessage: String(localized: .uiCouldNotSaveSession), onEnd: {},
+            summary: completionSummary, weightUnit: .kilograms,
+            productBrand: AppConfiguration.current.brand, productDisplayName: AppConfiguration.current.displayName
+        )
         case 11: ExerciseHistoryView(viewModel: history)
         case 12: LogView(viewModel: log, showSessionDetail: { _ in })
         case 13: SessionDetailView(viewModel: SessionDetailViewModel(session: session))

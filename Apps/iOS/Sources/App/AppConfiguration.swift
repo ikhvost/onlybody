@@ -2,6 +2,7 @@ import Foundation
 
 /// Immutable product choices assembled at the application boundary.
 nonisolated struct AppConfiguration: Sendable {
+    let brand: ProductBrand
     let displayName: String
     var alwaysShowsWeight = false
     let workoutFallback: WorkoutFallbackPolicy
@@ -9,11 +10,13 @@ nonisolated struct AppConfiguration: Sendable {
     var smartEquipmentMode: SmartEquipmentMode = .confirmed
 
     static let onlyBody = AppConfiguration(
+        brand: .onlyBody,
         displayName: "OnlyBody",
         workoutFallback: .bodyweight,
         appStoreReviewURL: URL(string: "https://apps.apple.com/app/id6827692702?action=write-review")
     )
     static let onlyWeights = AppConfiguration(
+        brand: .onlyWeights,
         displayName: "OnlyWeights",
         alwaysShowsWeight: true,
         workoutFallback: .matchingCatalog,

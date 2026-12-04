@@ -168,4 +168,31 @@ struct ActiveWorkoutViewModelTests {
         await vm.load()
         #expect(vm.errorMessage != nil)
     }
+
+    @Test func completionSummaryPopulatesOnEndSessionWithConfiguredBrand() async {
+        let workouts = MockWorkoutRepository()
+        let exercise = ExerciseSnapshot(name: "Push-Ups", primaryMuscle: "Chest", secondaryMuscles: ["Triceps"])
+        workouts.stubbedWorkouts = [WorkoutSnapshot(name: "Push", items: [
+            WorkoutItemSnapshot(order: 0, sets: 2, targetReps: 12, exercise: exercise)
+        ])]
+        let sessions = MockSessionRepository()
+        let prefs = WorkoutPreferences(weightUnit: .pounds)
+        let vm = ActiveWorkoutViewModel(
+            workouts: workouts, sessions: sessions, workoutId: workouts.stubbedWorkouts[0].id,
+            time: ManualWorkoutTimeSource(), preferences: prefs,
+            productBrand: .onlyWeights, productDisplayName: "OnlyWeights"
+        )
+        defer { vm.cleanup() }
+        await vm.load()
+        vm.beginSession()
+        let key = WorkoutSetID(itemID: vm.items[0].id, index: 0)
+        vm.enterReps("10", for: key)
+        vm.toggleSet(key)
+        await vm.endSession()
+        #expect(vm.productBrand == .onlyWeights)
+        #expect(vm.weightUnit == .pounds)
+        #expect(vm.completionSummary?.completedSets == 1)
+        #expect(vm.completionSummary?.totalReps == 10)
+        #expect(vm.completionSummary?.muscleSummary.higherVolume == ["Chest"])
+    }
 }

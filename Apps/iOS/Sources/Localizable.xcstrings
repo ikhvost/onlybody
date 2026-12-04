@@ -22400,6 +22400,236 @@
           }
         }
       }
+    },
+    "uiCompletionActivity": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Aktivität" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Activity" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Activité" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Aktywność" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Активність" } }
+      }
+    },
+    "uiCompletionDaysCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%lld T" } },
+        "en": { "stringUnit": { "state": "translated", "value": "%lld d" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "%lld j" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "%lld d" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "%lld дн." } }
+      }
+    },
+    "uiCompletionDurationFaster": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%@ schneller als zuletzt" } },
+        "en": { "stringUnit": { "state": "translated", "value": "%@ faster than last time" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "%@ plus rapide que la dernière fois" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "O %@ szybciej niż ostatnio" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "На %@ швидше, ніж минулого разу" } }
+      }
+    },
+    "uiCompletionDurationSlower": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%@ länger als zuletzt" } },
+        "en": { "stringUnit": { "state": "translated", "value": "%@ longer than last time" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "%@ plus long que la dernière fois" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "O %@ dłużej niż ostatnio" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "На %@ довше, ніж минулого разу" } }
+      }
+    },
+    "uiCompletionExercises": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Übungen" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Exercises" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Exercices" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Ćwiczenia" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Вправи" } }
+      }
+    },
+    "uiCompletionLast12Weeks": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Letzte 12 Wochen" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Last 12 weeks" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "12 dernières semaines" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Ostatnie 12 tygodni" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Останні 12 тижнів" } }
+      }
+    },
+    "uiCompletionMuscles": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Muskeln" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Muscles" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Muscles" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Mięśnie" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "М’язи" } }
+      }
+    },
+    "uiCompletionNewBestStreak": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Neue Bestserie" } },
+        "en": { "stringUnit": { "state": "translated", "value": "New best streak" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Nouveau record de série" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Nowy rekord serii" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Новий рекорд серії" } }
+      }
+    },
+    "uiCompletionNoWorkoutsOnDay": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Ruhetag" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Rest day" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Jour de repos" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Dzień odpoczynku" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "День відпочинку" } }
+      }
+    },
+    "uiCompletionPRBadge": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "PR" } },
+        "en": { "stringUnit": { "state": "translated", "value": "PR" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "RP" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "PR" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "PR" } }
+      }
+    },
+    "uiCompletionPersonalRecords": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Persönliche Bestleistungen" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Personal records" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Records personnels" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Rekordy osobiste" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Персональні рекорди" } }
+      }
+    },
+    "uiCompletionPrimaryRole": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Primär" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Primary" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Principal" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Główny" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Основна" } }
+      }
+    },
+    "uiCompletionRecordBestSet": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Bester Satz" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Best set reps" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Meilleure série" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Najlepsza seria" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Найкращий підхід" } }
+      }
+    },
+    "uiCompletionRecordBestVolume": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Bestes Volumen" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Best volume" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Meilleur volume" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Największa objętość" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Найбільший об’єм" } }
+      }
+    },
+    "uiCompletionRecordMaxWeight": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Höchstes Gewicht" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Heaviest set" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Charge maximale" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Najcięższa seria" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Максимальна вага" } }
+      }
+    },
+    "uiCompletionSetsCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "%lld Sätze" } },
+        "en": { "stringUnit": { "state": "translated", "value": "%lld sets" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "%lld séries" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "%lld ser." } },
+        "uk": { "stringUnit": { "state": "translated", "value": "%lld підх." } }
+      }
+    },
+    "uiCompletionShare": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Teilen" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Share" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Partager" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Udostępnij" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Поділитися" } }
+      }
+    },
+    "uiCompletionShareStyleStats": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Statistik" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Stats" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Statistiques" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Statystyki" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Статистика" } }
+      }
+    },
+    "uiCompletionShareWorkout": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Training teilen" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Share workout" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Partager la séance" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Udostępnij trening" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Поділитися тренуванням" } }
+      }
+    },
+    "uiCompletionSupportingRole": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Unterstützend" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Supporting" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Secondaire" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Wspomagający" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Допоміжна" } }
+      }
+    },
+    "uiCompletionTapMuscleHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Tippe auf einen Muskel oder eine Gruppe für Übungen" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Tap a muscle or group to see exercises" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Touchez un muscle ou un groupe pour voir les exercices" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Dotknij mięsień lub grupę, aby zobaczyć ćwiczenia" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Торкніться м’яза або групи, щоб побачити вправи" } }
+      }
+    },
+    "uiCompletionViewHistory": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Verlauf ansehen" } },
+        "en": { "stringUnit": { "state": "translated", "value": "View history" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Voir l’historique" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Zobacz historię" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Історія вправи" } }
+      }
+    },
+    "uiCompletionVolume": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": { "stringUnit": { "state": "translated", "value": "Volumen" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Volume" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Volume" } },
+        "pl": { "stringUnit": { "state": "translated", "value": "Objętość" } },
+        "uk": { "stringUnit": { "state": "translated", "value": "Тоннаж" } }
+      }
     }
   },
   "version": "1.0"

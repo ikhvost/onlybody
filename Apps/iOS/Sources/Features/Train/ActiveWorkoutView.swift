@@ -28,7 +28,12 @@ struct ActiveWorkoutView: View {
                     saveState: viewModel.saveState,
                     onRetry: { Task { await viewModel.retrySave() } },
                     errorMessage: viewModel.errorMessage,
-                    onEnd: onEnd
+                    onEnd: onEnd,
+                    summary: viewModel.completionSummary,
+                    weightUnit: viewModel.weightUnit,
+                    productBrand: viewModel.productBrand,
+                    productDisplayName: viewModel.productDisplayName,
+                    onHistory: onHistory
                 )
             } else if !viewModel.items.isEmpty {
                 if viewModel.showsExerciseList {

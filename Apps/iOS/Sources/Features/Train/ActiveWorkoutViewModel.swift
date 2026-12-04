@@ -30,6 +30,7 @@ final class ActiveWorkoutViewModel {
     private var removedSetOrdinals: [UUID: [UInt64]] = [:]
     private var numberEditingOriginals: [WorkoutSetField: WorkoutSetDraft] = [:]
     private var previousPerformances: [String: [SessionItemSnapshot]] = [:]
+    private var allPriorSessions: [SessionSnapshot] = []
     private var previousOccurrence: [UUID: Int] = [:]
     private var historyLoadFailed = false
     var historyErrorMessage: String? { historyLoadFailed ? preferences.appLanguage.resolvedLocale.string(.uiCouldNotLoadExerciseHistory) : nil }
@@ -37,6 +38,10 @@ final class ActiveWorkoutViewModel {
 
     let workoutId: UUID
     let restTimer: RestTimer
+    let productBrand: ProductBrand
+    let productDisplayName: String
+    var weightUnit: WeightUnit { preferences.weightUnit }
+    private(set) var completionSummary: WorkoutCompletionSummary?
     private(set) var workoutName = ""
     private(set) var items: [WorkoutItemSnapshot] = []
     private(set) var currentItemID: UUID?
@@ -133,7 +138,8 @@ final class ActiveWorkoutViewModel {
         time: any WorkoutTimeSource = SystemWorkoutTimeSource(), preferences: WorkoutPreferences = WorkoutPreferences(),
         alwaysShowsWeight: Bool = false, reviewedWorkout: WorkoutSnapshot? = nil,
         restAlerts: WorkoutRestAlerts? = nil, liveActivity: (any WorkoutLiveActivity)? = nil,
-        activeWorkouts: (any ActiveWorkoutRepository)? = nil, recovery: ActiveWorkoutSnapshot? = nil
+        activeWorkouts: (any ActiveWorkoutRepository)? = nil, recovery: ActiveWorkoutSnapshot? = nil,
+        productBrand: ProductBrand = .onlyBody, productDisplayName: String = "OnlyBody"
     ) {
         self.activeWorkouts = activeWorkouts
         self.recovery = recovery
@@ -147,6 +153,8 @@ final class ActiveWorkoutViewModel {
         self.alwaysShowsWeight = alwaysShowsWeight
         self.restAlerts = restAlerts ?? WorkoutRestAlerts(time: time, isEnabled: { preferences.isTimerSoundEnabled })
         self.liveActivity = liveActivity
+        self.productBrand = productBrand
+        self.productDisplayName = productDisplayName
         self.restTimer = RestTimer(time: time)
         restTimer.onFinished = { [weak self] in self?.restDidFinish() }
     }
@@ -230,7 +238,9 @@ final class ActiveWorkoutViewModel {
     /// Retrying history loading changes only untouched rows; edits and completion stay in `rows`.
     func loadPreviousPerformances() async {
         do {
-            previousPerformances = LatestExercisePerformances().items(in: try await sessionsRepository.allSessions())
+            let loaded = try await sessionsRepository.allSessions()
+            allPriorSessions = loaded
+            previousPerformances = LatestExercisePerformances().items(in: loaded)
             historyLoadFailed = false
         } catch {
             historyLoadFailed = true
@@ -530,6 +540,7 @@ final class ActiveWorkoutViewModel {
         guard hasStarted, !items.isEmpty, !isDiscarded, !hasInvalidNumbers else { return }
         isComplete = true
         finishTiming()
+        refreshCompletionSummary()
         cancelRest()
         liveActivity?.end()
         checkpoint()
@@ -572,6 +583,10 @@ final class ActiveWorkoutViewModel {
 
         do {
             await checkpointTask?.value
+            if allPriorSessions.isEmpty, let loaded = try? await sessionsRepository.allSessions() {
+                allPriorSessions = loaded
+                refreshCompletionSummary()
+            }
             try await sessionsRepository.save(session)
             try await activeWorkouts?.clear()
             saveState = .saved
@@ -646,6 +661,7 @@ final class ActiveWorkoutViewModel {
         hasStarted = true
         isComplete = finishedAt != nil
         elapsedSeconds = max(0, Int((finishedAt ?? time.now).timeIntervalSince(snapshot.startedAt)))
+        if isComplete { refreshCompletionSummary() }
         guard !isComplete else { return }
         if let deadline = snapshot.restDeadline, deadline > time.now {
             restOrigin = snapshot.restOrigin
@@ -655,6 +671,13 @@ final class ActiveWorkoutViewModel {
         }
         startElapsedTimer()
         liveActivity?.start(sessionID: sessionID, workoutName: workoutName, state: activityState())
+    }
+
+    private func refreshCompletionSummary() {
+        completionSummary = WorkoutCompletionSummaryCalculator().calculate(WorkoutCompletionSummaryInput(
+            sessionID: sessionID, workoutName: workoutName, finishedAt: finishedAt ?? time.now,
+            durationSeconds: elapsedSeconds, items: items, completedRows: rows, priorSessions: allPriorSessions
+        ))
     }
 
 }
