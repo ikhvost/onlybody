@@ -14,9 +14,6 @@ struct ActiveWorkoutCompletionView: View {
     var productDisplayName: String = "OnlyBody"
     var onHistory: ((String) -> Void)?
 
-    @State private var selectedTab: CompletionVisualTab = .muscles
-    @State private var selectedMuscle: MuscleGroup?
-    @State private var selectedDate: Date?
     @State private var expandedExerciseIDs: Set<UUID> = []
     @State private var showShareSheet = false
 
@@ -32,14 +29,7 @@ struct ActiveWorkoutCompletionView: View {
                         statusText: status
                     )
                     CompletionMetricsGrid(summary: summary, weightUnit: weightUnit)
-                    CompletionVisualCard(
-                        summary: summary,
-                        saveState: saveState,
-                        weightUnit: weightUnit,
-                        selectedTab: $selectedTab,
-                        selectedMuscle: $selectedMuscle,
-                        selectedDate: $selectedDate
-                    )
+                    CompletionMusclesCard(summary: summary)
                     CompletionRecordsSection(records: summary.records, weightUnit: weightUnit) { exerciseName in
                         if let match = summary.exercises.first(where: { $0.exerciseName == exerciseName }) {
                             expandedExerciseIDs.insert(match.id)

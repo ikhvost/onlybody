@@ -30,36 +30,6 @@ struct CompletionShareStyleContent: View {
             .frame(maxWidth: .infinity)
             .padding(Theme.space12)
             .background(Theme.surface, in: .rect(cornerRadius: Theme.cornerRadius))
-        case .activity:
-            VStack(alignment: .leading, spacing: Theme.space12) {
-                MonoLabel(
-                    text: locale.string(.uiCompletionLast12Weeks),
-                    size: Theme.type11,
-                    color: Theme.text3,
-                    tracking: 1.0
-                )
-
-                VStack(spacing: Theme.space3) {
-                    ForEach(0..<summary.activityHeatmap.rows.count, id: \.self) { row in
-                        HStack(spacing: Theme.space3) {
-                            ForEach(0..<summary.activityHeatmap.rows[row].count, id: \.self) { col in
-                                let day = summary.activityHeatmap.rows[row][col]
-                                RoundedRectangle(cornerRadius: Theme.activityCellCornerRadius)
-                                    .fill(day.isActive ? Theme.accent : (day.isFuture ? Theme.surface2.opacity(0.35) : Theme.surface2))
-                                    .frame(height: Theme.space10)
-                            }
-                        }
-                    }
-                }
-
-                HStack(spacing: Theme.space8) {
-                    CompletionShareStatPill(label: locale.string(.uiDesignStreak), value: "\(summary.streakStats.current)")
-                    CompletionShareStatPill(label: locale.string(.uiDesignBest), value: "\(summary.streakStats.longest)")
-                    CompletionShareStatPill(label: locale.string(.uiDesignSessions), value: "\(summary.streakStats.total)")
-                }
-            }
-            .padding(Theme.space14)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.cornerRadius))
         case .stats:
             VStack(alignment: .leading, spacing: Theme.space8) {
                 if !summary.records.isEmpty {

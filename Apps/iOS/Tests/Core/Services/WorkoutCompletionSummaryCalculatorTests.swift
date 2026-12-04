@@ -73,10 +73,6 @@ struct WorkoutCompletionSummaryCalculatorTests {
         #expect(summary.records.contains { $0.kind == .maxSetReps && $0.value == 10 })
         #expect(summary.streakStats.current == 2)
         #expect(summary.streakStats.longest == 2)
-        #expect(summary.streakIncreased)
-        #expect(summary.isNewLongestStreak)
-        #expect(summary.exercises(targeting: "Chest").count == 1)
-        #expect(summary.exercises(targeting: "Triceps").first?.isPrimary == false)
     }
 
     @Test func skipsFakeRecordsOnFirstSessionAndStaysIdempotentWhenSavedSessionIncluded() throws {

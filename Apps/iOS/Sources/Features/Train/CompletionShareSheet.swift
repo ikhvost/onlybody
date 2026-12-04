@@ -105,7 +105,6 @@ struct CompletionShareSheet: View {
     private func styleTitle(for style: CompletionShareStyle) -> String {
         switch style {
         case .muscles: locale.string(.uiCompletionMuscles)
-        case .activity: locale.string(.uiCompletionActivity)
         case .stats: locale.string(.uiCompletionShareStyleStats)
         }
     }

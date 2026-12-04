@@ -35,7 +35,7 @@ nonisolated struct WorkoutCompletionSummaryCalculator: Sendable {
             previousSessions: previousSessions
         )
 
-        let streakResult = computeStreakAndHeatmap(
+        let streakStats = computeStreakStats(
             input: input,
             exercises: builtExercises,
             completedSetCount: completedSetCount,
@@ -55,10 +55,7 @@ nonisolated struct WorkoutCompletionSummaryCalculator: Sendable {
             muscleSummary: muscleSummary,
             exercises: builtExercises,
             records: allRecords,
-            streakStats: streakResult.stats,
-            isNewLongestStreak: streakResult.isNewLongest,
-            streakIncreased: streakResult.increased,
-            activityHeatmap: streakResult.heatmap
+            streakStats: streakStats
         )
     }
 
@@ -267,18 +264,12 @@ nonisolated struct WorkoutCompletionSummaryCalculator: Sendable {
         return durationSeconds - latest.durationSeconds
     }
 
-    private func computeStreakAndHeatmap(
+    private func computeStreakStats(
         input: WorkoutCompletionSummaryInput,
         exercises: [WorkoutCompletionExerciseItem],
         completedSetCount: Int,
         previousSessions: [SessionSnapshot]
-    ) -> (stats: StreakStats, isNewLongest: Bool, increased: Bool, heatmap: ActivityHeatmap) {
-        let streakCalculator = StreakCalculator()
-        let previousStats = streakCalculator.calculate(
-            sessions: previousSessions,
-            today: input.finishedAt,
-            calendar: input.calendar
-        )
+    ) -> StreakStats {
         var sessionsForStats = previousSessions
         if completedSetCount > 0 {
             let syntheticItems = exercises.enumerated().map { idx, item in
@@ -300,19 +291,10 @@ nonisolated struct WorkoutCompletionSummaryCalculator: Sendable {
                 items: syntheticItems
             ))
         }
-        let stats = streakCalculator.calculate(
+        return StreakCalculator().calculate(
             sessions: sessionsForStats,
             today: input.finishedAt,
             calendar: input.calendar
         )
-        let increased = stats.current > previousStats.current
-        let isNewLongest = stats.current > 0 && stats.current > previousStats.longest
-        let heatmap = ActivityHeatmapCalculator().calculate(
-            sessions: sessionsForStats,
-            weeks: 12,
-            today: input.finishedAt,
-            calendar: input.calendar
-        )
-        return (stats, isNewLongest, increased, heatmap)
     }
 }

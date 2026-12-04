@@ -89,14 +89,10 @@ enum Theme {
     static let muscleDiagramNeutral = Color(white: 0.66)
     static let muscleDiagramSecondary = Color(red: 143 / 255, green: 171 / 255, blue: 176 / 255).opacity(0.6)
     static let muscleLegendMarkerSize: CGFloat = 8
-    static let completionHeatmapCellHeight: CGFloat = 14
-    static let completionHeatmapCellCornerRadius: CGFloat = 3
     static let completionProgressHeight: CGFloat = 4
     static let completionBadgeCornerRadius: CGFloat = 8
     static let completionShareCardWidth: CGFloat = 335
     static let completionShareCardHeight: CGFloat = 420
-    static let completionDimmedRegionOpacity: Double = 0.28
-    static let completionTodayGlowRadius: CGFloat = 6
 
     static func fontSans(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
         .system(size: size, weight: weight)

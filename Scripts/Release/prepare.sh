@@ -92,6 +92,12 @@ mkdir -p "$archive_derived_data"
 trap 'echo "Release preparation failed. Retained artifacts: $output" >&2' ERR
 echo "Release artifacts: $output"
 echo "Archive build cache: $archive_derived_data"
+
+xcconfig_version=$(sed -n 's/^MARKETING_VERSION[[:space:]]*=[[:space:]]*//p' "$root/Apps/iOS/Configuration/App.xcconfig" | tr -d '[:space:]')
+xcconfig_build=$(sed -n 's/^CURRENT_PROJECT_VERSION[[:space:]]*=[[:space:]]*//p' "$root/Apps/iOS/Configuration/App.xcconfig" | tr -d '[:space:]')
+if [[ "$xcconfig_version" != "$version" || "$xcconfig_build" != "$build" ]]; then
+    echo "Warning: Apps/iOS/Configuration/App.xcconfig has MARKETING_VERSION=${xcconfig_version:-unset} CURRENT_PROJECT_VERSION=${xcconfig_build:-unset}; update it to keep Settings and local builds in sync with $version ($build)." >&2
+fi
 {
     echo "Target: $target"
     echo "Products: ${products[*]}"
