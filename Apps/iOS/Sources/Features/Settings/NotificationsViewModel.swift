@@ -23,7 +23,7 @@ final class NotificationsViewModel {
         isEnabled && !reminders.isRefreshing && reminders.errorMessage == nil && !reminders.hasScheduledDays
     }
     var errorMessage: String? {
-        settingsOpenFailed ? String(localized: .uiCouldNotOpenSystemSettingsPleaseTryAgain) : reminders.errorMessage
+        settingsOpenFailed ? preferences.appLanguage.resolvedLocale.string(.uiCouldNotOpenSystemSettingsPleaseTryAgain) : reminders.errorMessage
     }
     var selectedTime: WorkoutReminderTime {
         get { preferences.workoutReminderTime }

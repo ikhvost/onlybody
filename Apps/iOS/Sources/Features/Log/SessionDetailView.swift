@@ -19,7 +19,7 @@ struct SessionDetailView: View {
                             .contentShape(.rect)
                     }
                     .buttonStyle(.glass).buttonBorderShape(.circle)
-                    .accessibilityLabel(String(localized: .uiBackToLog))
+                    .accessibilityLabel(Text(.uiBackToLog))
                 }
 
                 ScrollView {

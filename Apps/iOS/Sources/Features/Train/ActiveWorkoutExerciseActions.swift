@@ -17,7 +17,7 @@ struct ActiveWorkoutExerciseActions: View {
                 .padding(.horizontal, Theme.space8)
             }
             .disabled(!canShowGuide)
-            .accessibilityLabel(String(localized: .uiOpenExerciseGuide))
+            .accessibilityLabel(Text(.uiOpenExerciseGuide))
             .accessibilityIdentifier("active.guide")
 
             Button(action: onHistory) {
@@ -29,7 +29,7 @@ struct ActiveWorkoutExerciseActions: View {
                 .padding(.horizontal, Theme.space8)
             }
             .disabled(!canShowHistory)
-            .accessibilityLabel(String(localized: .uiShowExerciseHistory))
+            .accessibilityLabel(Text(.uiShowExerciseHistory))
             .accessibilityIdentifier("active.history")
         }
         .font(Theme.fontSans(Theme.typeMeta, .semibold))

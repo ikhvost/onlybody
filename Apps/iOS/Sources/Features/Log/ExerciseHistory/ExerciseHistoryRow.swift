@@ -7,7 +7,7 @@ struct ExerciseHistoryRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.space12) {
             VStack(alignment: .leading, spacing: Theme.space4) {
-                Text(entry.date.formatted(date: .abbreviated, time: .shortened))
+                Text(entry.date, format: Date.FormatStyle(date: .abbreviated, time: .shortened))
                     .font(Theme.fontSans(Theme.typeCard, .bold))
                     .foregroundStyle(Theme.text)
                     .accessibilityIdentifier("exerciseHistory.date")
@@ -19,10 +19,10 @@ struct ExerciseHistoryRow: View {
                 VStack(alignment: .leading, spacing: Theme.space8) {
                     ForEach(item.setReps.indices, id: \.self) { index in
                         HStack {
-                            Text(String(localized: .uiSetNumber(index + 1)))
+                            Text(.uiSetNumber(index + 1))
                                 .foregroundStyle(Theme.text2)
                             Spacer()
-                            Text(String(localized: .uiRepsCount(item.setReps[index])))
+                            Text(.uiRepsCount(item.setReps[index]))
                                 .foregroundStyle(Theme.text)
                             Text("· \(weightText(item.weightForSet(at: index)))")
                                 .foregroundStyle(Theme.accent)

@@ -14,7 +14,7 @@ struct ExerciseReorderHandle: View {
             .frame(width: Theme.touchSize, height: Theme.touchSize)
             .contentShape(.rect)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(String(localized: .uiWorkoutReorder))
+            .accessibilityLabel(Text(.uiWorkoutReorder))
             .accessibilityValue(Text(position, format: .number))
             .accessibilityAdjustableAction(onAdjust)
             .gesture(

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct TrainRootView: View {
+    @Environment(\.locale) private var locale
     let composition: AppComposition
     @Environment(\.scenePhase) private var scenePhase
     @Binding var path: [TrainRoute]
@@ -47,7 +48,7 @@ struct TrainRootView: View {
                                         onExercise: { selectedExercise = $0; path.append(.guide(exerciseID: $0.id)) })
                 case .guide(let id):
                     if let selectedExercise, selectedExercise.id == id {
-                        MovementDetailView(viewModel: composition.movement(selectedExercise), backLabel: String(localized: .uiDesignOverview))
+                        MovementDetailView(viewModel: composition.movement(selectedExercise), backLabel: .uiDesignOverview)
                     } else {
                         Text(.uiMovementUnavailable).foregroundStyle(Theme.text2)
                     }
@@ -71,8 +72,8 @@ struct TrainRootView: View {
         }
         .task { await restoreWorkout() }
         .disabled(!didRestore)
-        .alert(String(localized: .uiCouldNotLoadWorkout), isPresented: $recoveryError) {
-            Button(String(localized: .uiRetry)) { Task { await restoreWorkout() } }
+        .alert(locale.string(.uiCouldNotLoadWorkout), isPresented: $recoveryError) {
+            Button(locale.string(.uiRetry)) { Task { await restoreWorkout() } }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await viewModel.load() } }

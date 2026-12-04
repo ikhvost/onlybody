@@ -10,7 +10,8 @@ final class ExerciseHistoryViewModel {
     private let preferences: WorkoutPreferences
     private(set) var entries: [ExerciseHistoryEntry] = []
     private(set) var isLoading = false
-    private(set) var errorMessage: String?
+    private var loadFailed = false
+    var errorMessage: String? { loadFailed ? preferences.appLanguage.resolvedLocale.string(.uiCouldNotLoadExerciseHistory) : nil }
 
     init(exerciseName: String, sessions: any SessionRepository, preferences: WorkoutPreferences = WorkoutPreferences()) {
         self.exerciseName = exerciseName
@@ -25,7 +26,7 @@ final class ExerciseHistoryViewModel {
     func load() async {
         guard !isLoading else { return }
         isLoading = true
-        errorMessage = nil
+        loadFailed = false
         defer { isLoading = false }
         do {
             let history = try await sessions.allSessions()
@@ -42,7 +43,7 @@ final class ExerciseHistoryViewModel {
                 return $0.id.uuidString < $1.id.uuidString
             }
         } catch {
-            errorMessage = String(localized: .uiCouldNotLoadExerciseHistory)
+            loadFailed = true
         }
     }
 }

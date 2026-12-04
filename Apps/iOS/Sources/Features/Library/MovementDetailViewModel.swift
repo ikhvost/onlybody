@@ -4,6 +4,7 @@ import Observation
 @MainActor
 @Observable
 final class MovementDetailViewModel {
+    private let locale: @MainActor () -> Locale
     private let timeSource: any WorkoutTimeSource
     private let allowsVideoLoading: Bool
     private let usesLocalPlayer: Bool
@@ -29,16 +30,19 @@ final class MovementDetailViewModel {
     }
 
     var muscleDiagramDescription: String {
+        let locale = locale()
         let diagram = muscleDiagram
-        var descriptions = [String(localized: .uiMuscleGroupsFrontAndBackViews)]
-        if diagram.isFullBody { descriptions.append(String(localized: .uiFullBodyExercisePrimaryAndSecondaryGroupsAreHighlighted)) }
+        var descriptions = [locale.string(.uiMuscleGroupsFrontAndBackViews)]
+        if diagram.isFullBody { descriptions.append(locale.string(.uiFullBodyExercisePrimaryAndSecondaryGroupsAreHighlighted)) }
         if !diagram.primary.isEmpty {
-            descriptions.append(String(localized: .uiPrimaryGroups(diagram.primary.map { CatalogLocalization.label($0.rawValue) }.joined(separator: ", "))))
+            let groups = diagram.primary.map { CatalogLocalization.label($0.rawValue, locale: locale) }.joined(separator: ", ")
+            descriptions.append(locale.string(.uiPrimaryGroups(groups)))
         }
         if !diagram.secondary.isEmpty {
-            descriptions.append(String(localized: .uiSecondaryGroups(diagram.secondary.map { CatalogLocalization.label($0.rawValue) }.joined(separator: ", "))))
+            let groups = diagram.secondary.map { CatalogLocalization.label($0.rawValue, locale: locale) }.joined(separator: ", ")
+            descriptions.append(locale.string(.uiSecondaryGroups(groups)))
         }
-        if !diagram.hasHighlightedRegions { descriptions.append(String(localized: .uiNoMuscleGroupsSpecifiedMessage08A1)) }
+        if !diagram.hasHighlightedRegions { descriptions.append(locale.string(.uiNoMuscleGroupsSpecifiedMessage08A1)) }
         return descriptions.joined(separator: " ")
     }
 
@@ -49,8 +53,10 @@ final class MovementDetailViewModel {
         allowsVideoLoading: Bool = true,
         localPlayerDocument: YouTubeEmbedDocument? = nil,
         network: any NetworkAvailabilitySource = SystemNetworkAvailabilitySource(),
-        timeSource: any WorkoutTimeSource = SystemWorkoutTimeSource()
+        timeSource: any WorkoutTimeSource = SystemWorkoutTimeSource(),
+        locale: @escaping @MainActor () -> Locale = { .autoupdatingCurrent }
     ) {
+        self.locale = locale
         self.exercise = exercise
         self.demonstration = demonstration
         usesLocalPlayer = localPlayerDocument != nil

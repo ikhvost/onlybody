@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LibraryRootView: View {
+    @Environment(\.locale) private var locale
     let composition: AppComposition
     @Binding var path: [UUID]
     @State private var viewModel: LibraryViewModel
@@ -19,7 +20,7 @@ struct LibraryRootView: View {
                     if let exercise = viewModel.exercise(id: id) {
                         MovementDetailView(viewModel: composition.movement(exercise))
                     } else {
-                        MonoLabel(text: String(localized: .uiMovementUnavailable), size: Theme.type10, color: Theme.text2)
+                        MonoLabel(text: locale.string(.uiMovementUnavailable), size: Theme.type10, color: Theme.text2)
                     }
                 }
         }

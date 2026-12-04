@@ -1,14 +1,15 @@
 import SwiftUI
 
 struct MovementMuscleDiagramView: View {
+    @Environment(\.locale) private var locale
     let viewModel: MovementDetailViewModel
 
     var body: some View {
         VStack(spacing: Theme.space12) {
             HStack(spacing: Theme.space0) {
-                MonoLabel(text: String(localized: .uiFront), size: Theme.typeMeta, tracking: 0.8)
+                MonoLabel(text: locale.string(.uiFront), size: Theme.typeMeta, tracking: 0.8)
                     .frame(maxWidth: .infinity)
-                MonoLabel(text: String(localized: .uiRearView), size: Theme.typeMeta, tracking: 0.8)
+                MonoLabel(text: locale.string(.uiRearView), size: Theme.typeMeta, tracking: 0.8)
                     .frame(maxWidth: .infinity)
             }
 
@@ -16,10 +17,10 @@ struct MovementMuscleDiagramView: View {
 
             HStack(spacing: Theme.space16) {
                 if !viewModel.muscleDiagram.primary.isEmpty {
-                    MuscleDiagramLegendItem(title: String(localized: .uiPrimary), color: Theme.accent)
+                    MuscleDiagramLegendItem(title: locale.string(.uiPrimary), color: Theme.accent)
                 }
                 if !viewModel.muscleDiagram.secondary.isEmpty {
-                    MuscleDiagramLegendItem(title: String(localized: .uiSecondary), color: Theme.muscleDiagramSecondary)
+                    MuscleDiagramLegendItem(title: locale.string(.uiSecondary), color: Theme.muscleDiagramSecondary)
                 }
             }
 

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LogRootView: View {
+    @Environment(\.locale) private var locale
     @State var viewModel: LogViewModel
     @Binding var path: [UUID]
     let revision: Int
@@ -14,7 +15,7 @@ struct LogRootView: View {
                     if let session = viewModel.sessions.first(where: { $0.id == id }) {
                         SessionDetailView(viewModel: makeDetail(session))
                     } else {
-                        MonoLabel(text: String(localized: .uiSessionUnavailable), size: Theme.type10, color: Theme.text2)
+                        MonoLabel(text: locale.string(.uiSessionUnavailable), size: Theme.type10, color: Theme.text2)
                     }
                 }
         }

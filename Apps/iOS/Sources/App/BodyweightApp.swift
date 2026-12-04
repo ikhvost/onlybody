@@ -73,7 +73,8 @@ struct BodyweightApp: App {
             workouts = SwiftDataWorkoutRepository(context: ModelContext(storeContainer), catalog: catalog)
             sessions = SwiftDataSessionRepository(context: ModelContext(storeContainer))
             smartVariants = SwiftDataSmartDailyVariantRepository(context: ModelContext(storeContainer))
-            let system = SystemWorkoutNotificationClient()
+            let preferences = preferences
+            let system = SystemWorkoutNotificationClient(locale: { preferences.appLanguage.resolvedLocale })
             #if DEBUG
             let isolatedUITest = preferenceNamespace != nil
             let useReminderFixture = isolatedUITest && ProcessInfo.processInfo.environment["ONLYBODY_NOTIFICATION_FIXTURE"] == "authorized"
@@ -85,7 +86,6 @@ struct BodyweightApp: App {
             systemNotifications = isolatedUITest ? nil : system
             reminders = WorkoutReminderCoordinator(preferences: preferences, workouts: workouts, notifications: notificationClient)
             let cue = WorkoutCuePlayer()
-            let preferences = preferences
             let alerts = WorkoutRestAlerts(
                 notifications: systemNotifications,
                 isEnabled: { preferences.isTimerSoundEnabled },
@@ -111,7 +111,8 @@ struct BodyweightApp: App {
                 sessions: sessions, preferences: preferences, reminders: reminders, smartVariants: smartVariants,
                 restAlerts: restAlerts, restNotifications: systemNotifications, liveActivity: liveActivity, activeWorkouts: activeWorkouts
             ))
-            .task { await reminders.refresh() }
+            .environment(\.locale, preferences.appLanguage.resolvedLocale)
+            .task(id: preferences.appLanguage) { await reminders.refresh() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { Task { await reminders.refresh() } }
             }

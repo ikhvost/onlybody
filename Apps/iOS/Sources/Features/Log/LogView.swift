@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LogView: View {
+    @Environment(\.locale) private var locale
     let viewModel: LogViewModel
     let showSessionDetail: (UUID) -> Void
 
@@ -21,7 +22,7 @@ struct LogView: View {
             } else if let errorMessage = viewModel.errorMessage, viewModel.sessions.isEmpty {
                 VStack(spacing: Theme.space10) {
                     MonoLabel(text: errorMessage, size: Theme.typeMeta, color: Theme.text2, tracking: 0.4)
-                    Button(String(localized: .uiRetry)) {
+                    Button(locale.string(.uiRetry)) {
                         Task { await viewModel.load() }
                     }
                     .font(Theme.fontMono(Theme.typeMeta, .medium))

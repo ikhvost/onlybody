@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct BuilderMovementCard: View {
+    @Environment(\.locale) private var locale
     let viewModel: SessionBuilderViewModel
     let makeMovement: (ExerciseSnapshot) -> MovementDetailViewModel
     let movement: MovementConfig
@@ -11,7 +12,7 @@ struct BuilderMovementCard: View {
     @State private var committed = false
 
     var body: some View {
-        WorkoutMovementCard(name: movement.exercise.displayName, sets: movement.sets, reps: movement.reps,
+        WorkoutMovementCard(name: movement.exercise.displayName(locale: locale), sets: movement.sets, reps: movement.reps,
                             restSeconds: movement.restSeconds, reorderHandle: reorderHandle,
                             editIdentifier: "builder.movement.\(movement.id)", dragIdentifier: "builder.drag.\(movement.id)",
                             replaceIdentifier: "builder.replace.\(movement.id)", onEdit: { original = movement; committed = false; showingEditor = true },
@@ -24,8 +25,8 @@ struct BuilderMovementCard: View {
                 .presentationDetents([.large]).presentationDragIndicator(.visible)
         })
         .sheet(isPresented: $showingReplacement) {
-            ExercisePickerView(viewModel: ExercisePickerViewModel(exercises: viewModel.allExercises), makeMovement: makeMovement,
-                               title: String(localized: .uiWorkoutReplace)) { exercise in
+            ExercisePickerView(viewModel: ExercisePickerViewModel(exercises: viewModel.allExercises, locale: { [locale] in locale }),
+                               makeMovement: makeMovement, title: .uiWorkoutReplace) { exercise in
                 viewModel.replaceMovement(movement.id, with: exercise)
             }.presentationDetents([.large]).presentationDragIndicator(.hidden)
         }

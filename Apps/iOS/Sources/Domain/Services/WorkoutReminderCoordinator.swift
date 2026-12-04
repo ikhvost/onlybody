@@ -50,7 +50,7 @@ final class WorkoutReminderCoordinator {
             preferences.areWorkoutRemindersEnabled = false
             await refresh()
             permissionRequestFailed = true
-            errorMessage = String(localized: .uiCouldNotRequestNotificationPermissionPleaseTryAgain)
+            errorMessage = preferences.appLanguage.resolvedLocale.string(.uiCouldNotRequestNotificationPermissionPleaseTryAgain)
         }
     }
 
@@ -108,7 +108,7 @@ final class WorkoutReminderCoordinator {
         } catch {
             await notifications.removePendingReminders()
             guard currentRevision == revision else { return }
-            errorMessage = String(localized: .uiRemindersCouldNotBeUpdatedPleaseTryAgain)
+            errorMessage = preferences.appLanguage.resolvedLocale.string(.uiRemindersCouldNotBeUpdatedPleaseTryAgain)
         }
     }
 }

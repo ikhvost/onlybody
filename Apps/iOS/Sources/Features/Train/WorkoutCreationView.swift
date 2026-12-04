@@ -1,24 +1,25 @@
 import SwiftUI
 
 struct WorkoutCreationView: View {
+    @Environment(\.locale) private var locale
     let onManual: () -> Void
     let onSmart: () -> Void
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         VStack(spacing: Theme.space0) {
-            NavBarView(title: String(localized: .uiNewSession)) {
+            NavBarView(title: locale.string(.uiNewSession)) {
                 Button { dismiss() } label: { ChevronIcon(isBack: true).frame(width: Theme.touchSize, height: Theme.touchSize) }
-                    .accessibilityLabel(String(localized: .uiBack))
+                    .accessibilityLabel(Text(.uiBack))
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.sectionGap) {
                     Text(.uiDesignChooseMethod).font(Theme.fontSans(Theme.typeHeading, .bold))
-                    WorkoutCreationChoice(title: String(localized: .uiDesignManual),
-                                          hint: String(localized: .uiDesignManualHint), action: onManual)
+                    WorkoutCreationChoice(title: locale.string(.uiDesignManual),
+                                          hint: locale.string(.uiDesignManualHint), action: onManual)
                         .accessibilityIdentifier("creation.manual")
-                    WorkoutCreationChoice(title: String(localized: .uiDesignSmart),
-                                          hint: String(localized: .uiDesignSmartHint), action: onSmart)
+                    WorkoutCreationChoice(title: locale.string(.uiDesignSmart),
+                                          hint: locale.string(.uiDesignSmartHint), action: onSmart)
                         .accessibilityIdentifier("creation.smart")
                 }.padding(Theme.horizontalPadding)
             }.scrollIndicators(.hidden)

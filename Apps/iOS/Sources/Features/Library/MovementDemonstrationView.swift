@@ -1,13 +1,14 @@
 import SwiftUI
 
 struct MovementDemonstrationView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     let viewModel: MovementDetailViewModel
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.space8) {
-            MonoLabel(text: String(localized: .uiDemonstration), size: Theme.typeMeta, tracking: 0.8)
+            MonoLabel(text: locale.string(.uiDemonstration), size: Theme.typeMeta, tracking: 0.8)
 
             if let demonstration = viewModel.demonstration {
                 if viewModel.isPlayerActive,
@@ -35,7 +36,7 @@ struct MovementDemonstrationView: View {
                     DemonstrationPlaceholderView(state: viewModel.demonstrationState, onRetry: viewModel.loadDemonstration)
                 }
 
-                Text(String(localized: .uiVideoBy(demonstration.author)))
+                Text(.uiVideoBy(demonstration.author))
                     .font(Theme.fontSans(Theme.typeMeta))
                     .foregroundStyle(Theme.text2)
                     .accessibilityIdentifier("demonstration.author")

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ExerciseCatalogControls: View {
+    @Environment(\.locale) private var locale
     @Binding var search: String
     @Binding var muscle: String
     @Binding var equipment: String?
@@ -15,7 +16,7 @@ struct ExerciseCatalogControls: View {
             HStack(spacing: Theme.space8) {
                 HStack(spacing: Theme.space10) {
                     SearchIcon(color: Theme.text2)
-                    TextField(String(localized: .uiSearch), text: $search, prompt: Text(.uiSearch).foregroundStyle(Theme.text3))
+                    TextField(locale.string(.uiSearch), text: $search, prompt: Text(.uiSearch).foregroundStyle(Theme.text3))
                         .font(Theme.fontSans(Theme.typeBody)).foregroundStyle(Theme.text)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                         .accessibilityIdentifier(searchIdentifier)
@@ -36,12 +37,13 @@ struct ExerciseCatalogControls: View {
                             }
                         }
                 }
-                .accessibilityLabel(String(localized: .uiDesignFilters))
+                .accessibilityLabel(Text(.uiDesignFilters))
                 .accessibilityValue(count.formatted())
                 .accessibilityIdentifier("catalog.filters")
             }
             if count > 0 {
-                Text([muscle == "All" ? "" : CatalogLocalization.label(muscle), equipment.map { CatalogLocalization.label($0) } ?? ""]
+                Text([muscle == "All" ? "" : CatalogLocalization.label(muscle, locale: locale),
+                      equipment.map { CatalogLocalization.label($0, locale: locale) } ?? ""]
                     .filter { !$0.isEmpty }.joined(separator: " · "))
                     .font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
             }

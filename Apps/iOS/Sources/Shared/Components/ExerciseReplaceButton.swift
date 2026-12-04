@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Opens exercise replacement directly, without an intermediate actions sheet.
 struct ExerciseReplaceButton: View {
+    @Environment(\.locale) private var locale
     var canReplace = true
     let identifier: String
     let onReplace: () -> Void
@@ -20,6 +21,6 @@ struct ExerciseReplaceButton: View {
         .buttonStyle(PressableButtonStyle(animates: false))
         .disabled(!canReplace)
         .accessibilityIdentifier(identifier)
-        .accessibilityHint(canReplace ? "" : String(localized: .uiWorkoutReplaceLocked))
+        .accessibilityHint(canReplace ? "" : locale.string(.uiWorkoutReplaceLocked))
     }
 }

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct BuilderTiming: View {
+    @Environment(\.locale) private var locale
     let viewModel: SessionBuilderViewModel
     @State private var selectedField: WorkoutTimingField?
 
@@ -10,8 +11,8 @@ struct BuilderTiming: View {
                 if viewModel.mode == .smart && !viewModel.isDailySmart {
                     Button { selectedField = .duration } label: {
                         VStack(alignment: .leading, spacing: Theme.space6) {
-                            MonoLabel(text: String(localized: .uiDuration), size: Theme.typeMeta, color: Theme.text2)
-                            Text(String(localized: .uiMinutesCount(viewModel.durationMinutes)))
+                            MonoLabel(text: locale.string(.uiDuration), size: Theme.typeMeta, color: Theme.text2)
+                            Text(.uiMinutesCount(viewModel.durationMinutes))
                                 .font(Theme.fontMono(Theme.type18, .medium))
                                 .foregroundStyle(Theme.accent)
                         }
@@ -19,13 +20,13 @@ struct BuilderTiming: View {
                         .padding(Theme.space14)
                         .background(Theme.surface, in: .rect(cornerRadius: Theme.cornerRadius))
                     }
-                    .accessibilityLabel(String(localized: .uiWorkoutDuration(viewModel.durationMinutes)))
+                    .accessibilityLabel(Text(.uiWorkoutDuration(viewModel.durationMinutes)))
                     .accessibilityIdentifier("builder.duration")
                 }
                 Button { selectedField = .rest } label: {
                     VStack(alignment: .leading, spacing: Theme.space6) {
-                        MonoLabel(text: String(localized: .uiSetRest), size: Theme.typeMeta, color: Theme.text2)
-                        Text(viewModel.hasMixedRest ? String(localized: .uiMixed) : String(localized: .uiSecondsCount(viewModel.restSeconds)))
+                        MonoLabel(text: locale.string(.uiSetRest), size: Theme.typeMeta, color: Theme.text2)
+                        Text(viewModel.hasMixedRest ? locale.string(.uiMixed) : locale.string(.uiSecondsCount(viewModel.restSeconds)))
                             .font(Theme.fontMono(Theme.type18, .medium))
                             .foregroundStyle(Theme.accent)
                     }
@@ -34,8 +35,8 @@ struct BuilderTiming: View {
                     .background(Theme.surface, in: .rect(cornerRadius: Theme.cornerRadius))
                 }
                 .accessibilityLabel(viewModel.hasMixedRest
-                    ? String(localized: .uiSetRestVariesByExercise)
-                    : String(localized: .uiSetRestSeconds(viewModel.restSeconds)))
+                    ? locale.string(.uiSetRestVariesByExercise)
+                    : locale.string(.uiSetRestSeconds(viewModel.restSeconds)))
                 .accessibilityIdentifier("builder.rest")
             }
             .buttonStyle(PressableButtonStyle(animates: false))
@@ -51,10 +52,10 @@ struct BuilderTiming: View {
         .sheet(item: $selectedField) { field in
             switch field {
             case .duration:
-                WorkoutTimingPicker(title: String(localized: .uiDuration), unit: String(localized: .uiMin), options: WorkoutTimingOptions.durations,
+                WorkoutTimingPicker(title: locale.string(.uiDuration), unit: locale.string(.uiMin), options: WorkoutTimingOptions.durations,
                                     selection: viewModel.durationMinutes, onSelect: viewModel.setDurationMinutes)
             case .rest:
-                WorkoutTimingPicker(title: String(localized: .uiSetRest), unit: String(localized: .uiSec), options: WorkoutTimingOptions.rests,
+                WorkoutTimingPicker(title: locale.string(.uiSetRest), unit: locale.string(.uiSec), options: WorkoutTimingOptions.rests,
                                     selection: viewModel.restSeconds, onSelect: viewModel.setDefaultRestSeconds)
             }
         }

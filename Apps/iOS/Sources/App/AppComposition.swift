@@ -16,16 +16,22 @@ struct AppComposition {
     var liveActivity: (any WorkoutLiveActivity)?
     var activeWorkouts: (any ActiveWorkoutRepository)?
 
-    func overview(workoutID: UUID) -> WorkoutOverviewViewModel {
-        WorkoutOverviewViewModel(workoutID: workoutID, workouts: workouts)
+    private var currentLocale: @MainActor () -> Locale {
+        { [preferences] in preferences.appLanguage.resolvedLocale }
     }
 
-    func train() -> TrainViewModel { TrainViewModel(workouts: workouts, appName: configuration.displayName, activeWorkouts: activeWorkouts) }
-    func log() -> LogViewModel { LogViewModel(sessions: sessions) }
+    func overview(workoutID: UUID) -> WorkoutOverviewViewModel {
+        WorkoutOverviewViewModel(workoutID: workoutID, workouts: workouts, locale: currentLocale)
+    }
+
+    func train() -> TrainViewModel {
+        TrainViewModel(workouts: workouts, appName: configuration.displayName, activeWorkouts: activeWorkouts, locale: currentLocale)
+    }
+    func log() -> LogViewModel { LogViewModel(sessions: sessions, locale: currentLocale) }
     func sessionDetail(_ session: SessionSnapshot) -> SessionDetailViewModel {
         SessionDetailViewModel(session: session, preferences: preferences)
     }
-    func library() -> LibraryViewModel { LibraryViewModel(exercises: exercises) }
+    func library() -> LibraryViewModel { LibraryViewModel(exercises: exercises, locale: currentLocale) }
     func settings() -> SettingsViewModel {
         SettingsViewModel(
             appName: configuration.displayName,
@@ -43,12 +49,13 @@ struct AppComposition {
         SessionBuilderViewModel(
             workouts: workouts, exercises: exercises, workout: workout, targetMuscleGroups: targets, workoutID: workoutID,
             generator: SmartWorkoutGenerator(fallbackPolicy: configuration.workoutFallback),
+            locale: currentLocale,
             onScheduleChanged: { await reminders.refresh() }
         )
     }
     func dailyBuilder(_ context: SmartEditorContext) -> SessionBuilderViewModel {
         SessionBuilderViewModel(workouts: workouts, exercises: exercises, smartContext: context,
-                                onScheduleChanged: { await reminders.refresh() })
+                                locale: currentLocale, onScheduleChanged: { await reminders.refresh() })
     }
     func notifications() -> NotificationsViewModel {
         NotificationsViewModel(preferences: preferences, reminders: reminders, openSystemSettings: {
@@ -58,7 +65,7 @@ struct AppComposition {
     }
     func smart(workoutID: UUID?, targets: [String] = [], opensPreview: Bool = false) -> SmartSelectionViewModel {
         SmartSelectionViewModel(workouts: workouts, exercises: exercises, variants: smartVariants,
-            workoutID: workoutID, targets: targets, equipmentMode: configuration.smartEquipmentMode, opensPreview: opensPreview)
+            workoutID: workoutID, targets: targets, equipmentMode: configuration.smartEquipmentMode, opensPreview: opensPreview, locale: currentLocale)
     }
     func active(workoutID: UUID, reviewedWorkout: WorkoutSnapshot? = nil, recovery: ActiveWorkoutSnapshot? = nil) -> ActiveWorkoutViewModel {
         ActiveWorkoutViewModel(
@@ -90,7 +97,7 @@ struct AppComposition {
             bundleIdentifier: Bundle.main.bundleIdentifier ?? "",
             allowsVideoLoading: allowsVideoLoading,
             localPlayerDocument: localPlayerDocument,
-            network: SystemNetworkAvailabilitySource()
+            network: SystemNetworkAvailabilitySource(), locale: currentLocale
         )
     }
 }

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WorkoutOverviewView: View {
+    @Environment(\.locale) private var locale
     @State var viewModel: WorkoutOverviewViewModel
     let onEdit: () -> Void
     let onStart: () -> Void
@@ -9,21 +10,21 @@ struct WorkoutOverviewView: View {
 
     var body: some View {
         VStack(spacing: Theme.space0) {
-            NavBarView(title: String(localized: .uiDesignOverview)) {
+            NavBarView(title: locale.string(.uiDesignOverview)) {
                 Button { dismiss() } label: { ChevronIcon(isBack: true).frame(width: Theme.touchSize, height: Theme.touchSize) }
-                    .accessibilityLabel(String(localized: .uiBack))
+                    .accessibilityLabel(Text(.uiBack))
             }
             if viewModel.isLoading {
                 ProgressView().tint(Theme.accent).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let error = viewModel.errorMessage {
                 Text(error).foregroundStyle(Theme.text2)
-                GhostButton(title: String(localized: .uiRetry)) { Task { await viewModel.load() } }
+                GhostButton(title: locale.string(.uiRetry)) { Task { await viewModel.load() } }
                 Spacer()
             } else if let workout = viewModel.workout {
                 ScrollView {
                     VStack(alignment: .leading, spacing: Theme.sectionGap) {
                         WorkoutOverviewHeader(name: workout.name,
-                            subtitle: workout.scheduledDays.map { CatalogLocalization.label($0) }.joined(separator: " · "),
+                            subtitle: workout.scheduledDays.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: " · "),
                             focus: viewModel.summary.focus, nameIdentifier: "overview.name")
                         HStack {
                             Text(.uiDesignPlannedSets)
@@ -41,8 +42,8 @@ struct WorkoutOverviewView: View {
                 .scrollIndicators(.hidden)
                 .safeAreaInset(edge: .bottom, spacing: Theme.space0) {
                     HStack(spacing: Theme.space12) {
-                        GhostButton(title: String(localized: .uiDesignEdit), action: onEdit)
-                        PrimaryButton(title: String(localized: .uiDesignStart), action: onStart, disabled: workout.items.isEmpty)
+                        GhostButton(title: locale.string(.uiDesignEdit), action: onEdit)
+                        PrimaryButton(title: locale.string(.uiDesignStart), action: onStart, disabled: workout.items.isEmpty)
                     }
                     .padding(Theme.cardInset).background(Theme.bg)
                 }

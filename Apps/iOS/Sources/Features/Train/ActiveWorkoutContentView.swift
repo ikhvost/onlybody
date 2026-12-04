@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ActiveWorkoutContentView: View {
+    @Environment(\.locale) private var locale
     let viewModel: ActiveWorkoutViewModel
     let onGuide: () -> Void
     let onHistory: () -> Void
@@ -16,7 +17,7 @@ struct ActiveWorkoutContentView: View {
                 Button { dismissInteractions(); viewModel.showList() } label: {
                     ChevronIcon(isBack: true).frame(width: Theme.touchSize, height: Theme.touchSize)
                 }
-                .accessibilityLabel(String(localized: .uiBackToWorkout))
+                .accessibilityLabel(Text(.uiBackToWorkout))
                 .accessibilityIdentifier("active.list").disabled(viewModel.hasInvalidNumbers)
             } trailing: {
                 Text(Duration.seconds(viewModel.elapsedSeconds), format: .time(pattern: .minuteSecond(padMinuteToLength: 2)))
@@ -29,20 +30,20 @@ struct ActiveWorkoutContentView: View {
                          : viewModel.currentItemID == viewModel.viewedItemID
                          ? .uiWorkoutCurrent : .uiWorkoutUpcoming) : .uiWorkoutPreview)
                         .font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
-                    Text(CatalogLocalization.exercise(viewModel.currentExerciseName))
+                    Text(CatalogLocalization.exercise(viewModel.currentExerciseName, locale: locale))
                         .font(Theme.fontSans(Theme.typeExercise, .bold))
-                    Text(viewModel.currentTargetReps > 0 ? String(localized: .uiTargetReps(viewModel.currentTargetReps))
-                         : String(localized: .uiMaxHold))
+                    Text(viewModel.currentTargetReps > 0 ? locale.string(.uiTargetReps(viewModel.currentTargetReps))
+                         : locale.string(.uiMaxHold))
                         .font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
                     if viewModel.smartConfiguration != nil, let rule = viewModel.currentItem?.exercise?.smartMetadata?.repetitionRule, rule != .total {
-                        Text(rule.label).font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.accent)
+                        Text(rule.label(locale: locale)).font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.accent)
                     }
                     ActiveWorkoutExerciseActions(canShowGuide: viewModel.currentItem?.exercise != nil,
                                                  canShowHistory: !viewModel.currentExerciseName.isEmpty,
                                                  onGuide: { dismissInteractions(); onGuide() },
                                                  onHistory: { dismissInteractions(); onHistory() }).disabled(viewModel.hasInvalidNumbers)
                     if !viewModel.showsWeight {
-                        GhostButton(title: String(localized: .uiDesignAddWeight), action: viewModel.revealWeight)
+                        GhostButton(title: locale.string(.uiDesignAddWeight), action: viewModel.revealWeight)
                             .accessibilityIdentifier("active.addWeight")
                     }
                     HStack(spacing: Theme.space10) {

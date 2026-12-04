@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct CompactRestTimerView: View {
+    @Environment(\.locale) private var locale
     let viewModel: ActiveWorkoutViewModel
 
     var body: some View {
@@ -13,11 +14,11 @@ struct CompactRestTimerView: View {
                         .accessibilityIdentifier("rest.remaining")
                 }
                 Spacer(minLength: Theme.space0)
-                Button("+" + String(localized: .uiSecondsCount(15))) { viewModel.extendRest() }
+                Button("+" + locale.string(.uiSecondsCount(15))) { viewModel.extendRest() }
                     .frame(minWidth: Theme.touchSize, minHeight: Theme.touchSize)
                     .padding(.horizontal, Theme.space12).background(Theme.glassTint, in: .capsule)
                     .accessibilityIdentifier("rest.add")
-                Button(String(localized: .uiSkipRest)) { viewModel.skipRest() }
+                Button(locale.string(.uiSkipRest)) { viewModel.skipRest() }
                     .frame(minWidth: Theme.touchSize, minHeight: Theme.touchSize)
                     .padding(.horizontal, Theme.space12).background(Theme.glassTint, in: .capsule)
                     .accessibilityIdentifier("rest.skip")

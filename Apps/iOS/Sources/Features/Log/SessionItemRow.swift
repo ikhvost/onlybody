@@ -2,6 +2,7 @@ import Foundation
 import SwiftUI
 
 struct SessionItemRow: View {
+    @Environment(\.locale) private var locale
     let item: SessionItemSnapshot
     let isLast: Bool
     let weightText: (Double?) -> String
@@ -9,7 +10,7 @@ struct SessionItemRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.space0) {
             HStack(alignment: .top) {
-                Text(CatalogLocalization.exercise(item.exerciseName))
+                Text(CatalogLocalization.exercise(item.exerciseName, locale: locale))
                     .font(Theme.fontSans(Theme.typeCard, .bold))
                     .foregroundStyle(Theme.text)
 
@@ -17,7 +18,7 @@ struct SessionItemRow: View {
 
                 VStack(alignment: .trailing, spacing: Theme.space6) {
                     MonoLabel(
-                        text: String(localized: .uiTotalReps(item.setReps.reduce(0, +))),
+                        text: locale.string(.uiTotalReps(item.setReps.reduce(0, +))),
                         size: Theme.typeMeta,
                         color: Theme.text3,
                         tracking: 0.3
@@ -35,7 +36,7 @@ struct SessionItemRow: View {
             ForEach(item.setReps.indices, id: \.self) { setIndex in
                 HStack(spacing: Theme.space12) {
                     MonoLabel(
-                        text: String(localized: .uiSetReps(setIndex + 1, item.setReps[setIndex])),
+                        text: locale.string(.uiSetReps(setIndex + 1, item.setReps[setIndex])),
                         size: Theme.typeMeta,
                         color: Theme.text3,
                         tracking: 0.3

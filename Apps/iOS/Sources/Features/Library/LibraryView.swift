@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LibraryView: View {
+    @Environment(\.locale) private var locale
     @Bindable var viewModel: LibraryViewModel
     @FocusState private var isSearchFocused: Bool
 
@@ -19,7 +20,7 @@ struct LibraryView: View {
             VStack(alignment: .leading, spacing: Theme.space0) {
                 HStack(alignment: .bottom) {
                     VStack(alignment: .leading, spacing: Theme.space3) {
-                        MonoLabel(text: String(localized: .uiMovementCatalog), size: Theme.typeMeta, tracking: 1.2)
+                        MonoLabel(text: locale.string(.uiMovementCatalog), size: Theme.typeMeta, tracking: 1.2)
 
                         Text(.uiDesignExercises)
                             .accessibilityIdentifier("library.title")
@@ -45,22 +46,22 @@ struct LibraryView: View {
                 ZStack {
                     if viewModel.isLoading {
                         VStack(spacing: Theme.space8) {
-                            MonoLabel(text: String(localized: .uiLoadingLibrary), size: Theme.typeMeta, tracking: 1.0)
+                            MonoLabel(text: locale.string(.uiLoadingLibrary), size: Theme.typeMeta, tracking: 1.0)
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .transition(.opacity)
                     } else if let errorMessage = viewModel.errorMessage {
                         VStack(spacing: Theme.space8) {
                             MonoLabel(text: errorMessage, size: Theme.typeMeta, color: Theme.text2, tracking: 0.4)
-                            GhostButton(title: String(localized: .uiRetry)) { Task { await viewModel.load() } }
+                            GhostButton(title: locale.string(.uiRetry)) { Task { await viewModel.load() } }
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .padding(.horizontal, Theme.horizontalPadding)
                         .transition(.opacity)
                     } else if viewModel.filteredExercises.isEmpty {
                         VStack(spacing: Theme.space8) {
-                            MonoLabel(text: String(localized: .uiNoMovementsFound), size: Theme.typeMeta, color: Theme.text2, tracking: 0.4)
-                            GhostButton(title: String(localized: .uiDesignClearFilters), action: viewModel.clearFilters)
+                            MonoLabel(text: locale.string(.uiNoMovementsFound), size: Theme.typeMeta, color: Theme.text2, tracking: 0.4)
+                            GhostButton(title: locale.string(.uiDesignClearFilters), action: viewModel.clearFilters)
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .padding(.horizontal, Theme.horizontalPadding)

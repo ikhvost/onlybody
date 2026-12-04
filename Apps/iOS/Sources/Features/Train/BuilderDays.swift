@@ -1,16 +1,17 @@
 import SwiftUI
 
 struct BuilderDays: View {
+    @Environment(\.locale) private var locale
     @Bindable var viewModel: SessionBuilderViewModel
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.space8) {
-            MonoLabel(text: String(localized: .uiTrainingDays), size: Theme.typeMeta, color: Theme.text2, tracking: 0.5)
+            MonoLabel(text: locale.string(.uiTrainingDays), size: Theme.typeMeta, color: Theme.text2, tracking: 0.5)
 
             FlowLayout(spacing: Theme.space8) {
                 ForEach(viewModel.dayNames, id: \.self) { day in
                     ChipView(
-                        label: CatalogLocalization.label(day),
+                        label: CatalogLocalization.label(day, locale: locale),
                         isActive: viewModel.scheduledDays.contains(day),
                         size: Theme.typeMeta,
                         horizontalPadding: Theme.space12,
@@ -23,7 +24,7 @@ struct BuilderDays: View {
 
             if viewModel.scheduledDays.isEmpty {
                 MonoLabel(
-                    text: String(localized: .uiNoDaysScheduled),
+                    text: locale.string(.uiNoDaysScheduled),
                     size: Theme.typeMeta,
                     color: Theme.text3,
                     tracking: 0.3

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ActiveWorkoutReplacementView: View {
+    @Environment(\.locale) private var locale
     let viewModel: ActiveWorkoutViewModel
     let makeMovement: (ExerciseSnapshot) -> MovementDetailViewModel
     let itemID: UUID
@@ -13,11 +14,11 @@ struct ActiveWorkoutReplacementView: View {
                 ProgressView().tint(Theme.accent)
             } else if let error = viewModel.replacementError {
                 Text(error).foregroundStyle(Theme.text2)
-                GhostButton(title: String(localized: .uiRetry)) { Task { await viewModel.loadReplacementExercises() } }
-                GhostButton(title: String(localized: .uiCancel)) { dismiss() }
+                GhostButton(title: locale.string(.uiRetry)) { Task { await viewModel.loadReplacementExercises() } }
+                GhostButton(title: locale.string(.uiCancel)) { dismiss() }
             } else {
-                ExercisePickerView(viewModel: ExercisePickerViewModel(exercises: viewModel.allExercises), makeMovement: makeMovement,
-                                   title: String(localized: .uiWorkoutReplace)) { exercise in
+                ExercisePickerView(viewModel: ExercisePickerViewModel(exercises: viewModel.allExercises, locale: { [locale] in locale }),
+                                   makeMovement: makeMovement, title: .uiWorkoutReplace) { exercise in
                     viewModel.replaceExercise(itemID, with: exercise)
                 }
             }

@@ -165,7 +165,7 @@ struct SmartSelectionViewModelTests {
         #expect(active.row(WorkoutSetID(itemID: item.id, index: 0)).reps == 8)
         #expect(active.hasStarted)
         #expect(liveActivity.workoutName == reviewed.name)
-        #expect(liveActivity.states.last?.exerciseName == exercise.displayName)
+        #expect(liveActivity.states.last?.exerciseName == exercise.displayName(locale: .current))
         #expect(liveActivity.states.last?.setNumber == 1)
         active.markSetDone()
         #expect(liveActivity.states.last?.setNumber == 2)

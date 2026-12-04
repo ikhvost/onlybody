@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ActiveWorkoutSessionCard: View {
+    @Environment(\.locale) private var locale
     let viewModel: ActiveWorkoutViewModel
     let item: WorkoutItemSnapshot
     let index: Int
@@ -16,9 +17,9 @@ struct ActiveWorkoutSessionCard: View {
                         Text(viewModel.completedCount(for: item.id) == item.sets ? .uiWorkoutCompleted
                              : viewModel.currentItemID == item.id ? .uiWorkoutCurrent : .uiWorkoutUpcoming)
                             .font(Theme.fontSans(Theme.type13)).foregroundStyle(Theme.text2)
-                        Text(CatalogLocalization.exercise(item.exercise?.name ?? ""))
+                        Text(CatalogLocalization.exercise(item.exercise?.name ?? "", locale: locale))
                             .font(Theme.fontSans(Theme.typeBody, .semibold)).foregroundStyle(Theme.text)
-                        Text(String(localized: .uiSetProgress(viewModel.completedCount(for: item.id), item.sets)))
+                        Text(locale.string(.uiSetProgress(viewModel.completedCount(for: item.id), item.sets)))
                             .font(Theme.fontMono(Theme.type13)).foregroundStyle(Theme.text2)
                     }.frame(maxWidth: .infinity, minHeight: Theme.touchSize, alignment: .leading)
                 }

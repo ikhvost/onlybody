@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WorkoutMuscleSummaryView: View {
+    @Environment(\.locale) private var locale
     let summary: WorkoutMuscleSummary
     var identifier = "overview.muscles"
 
@@ -20,8 +21,8 @@ struct WorkoutMuscleSummaryView: View {
             .accessibilityIdentifier(identifier + ".diagram")
             if summary.diagram.hasHighlightedRegions {
                 VStack(alignment: .leading, spacing: Theme.space8) {
-                    MuscleDiagramLegendItem(title: String(localized: .uiMuscleHigherVolume), color: Theme.accent)
-                    MuscleDiagramLegendItem(title: String(localized: .uiMuscleLowerVolume), color: Theme.muscleDiagramSecondary)
+                    MuscleDiagramLegendItem(title: locale.string(.uiMuscleHigherVolume), color: Theme.accent)
+                    MuscleDiagramLegendItem(title: locale.string(.uiMuscleLowerVolume), color: Theme.muscleDiagramSecondary)
                 }
             } else {
                 Text(summary.totalSets == 0 ? .uiMuscleAddExercises : .uiNoMuscleGroupsSpecified)
@@ -41,17 +42,17 @@ struct WorkoutMuscleSummaryView: View {
     }
 
     private var diagramDescription: String {
-        var parts = [String(localized: .uiMuscleGroupsFrontAndBackViews)]
+        var parts = [locale.string(.uiMuscleGroupsFrontAndBackViews)]
         if !summary.higherVolume.isEmpty {
-            parts.append(String(localized: .uiMuscleHigherVolume) + ": "
-                + summary.higherVolume.map { CatalogLocalization.label($0) }.joined(separator: ", "))
+            parts.append(locale.string(.uiMuscleHigherVolume) + ": "
+                + summary.higherVolume.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: ", "))
         }
         if !summary.lowerVolume.isEmpty {
-            parts.append(String(localized: .uiMuscleLowerVolume) + ": "
-                + summary.lowerVolume.map { CatalogLocalization.label($0) }.joined(separator: ", "))
+            parts.append(locale.string(.uiMuscleLowerVolume) + ": "
+                + summary.lowerVolume.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: ", "))
         }
         if !summary.diagram.hasHighlightedRegions {
-            parts.append(String(localized: .uiNoMuscleGroupsSpecified))
+            parts.append(locale.string(.uiNoMuscleGroupsSpecified))
         }
         return parts.joined(separator: ". ")
     }

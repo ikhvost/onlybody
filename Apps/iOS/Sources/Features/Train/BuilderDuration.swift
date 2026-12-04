@@ -12,7 +12,7 @@ struct BuilderDuration: View {
 
                 Spacer()
 
-                Text(String(localized: .uiEstimatedMinutes(viewModel.estimatedDurationMinutes)))
+                Text(.uiEstimatedMinutes(viewModel.estimatedDurationMinutes))
                     .font(Theme.fontMono(Theme.typeMeta, .medium))
                     .foregroundStyle(Theme.accent)
             }

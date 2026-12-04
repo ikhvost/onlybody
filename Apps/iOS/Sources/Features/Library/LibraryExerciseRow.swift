@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LibraryExerciseRow: View {
+    @Environment(\.locale) private var locale
     let exercise: ExerciseSnapshot
     let action: () -> Void
 
@@ -8,12 +9,12 @@ struct LibraryExerciseRow: View {
         Button(action: action) {
             HStack(spacing: Theme.space10) {
                 VStack(alignment: .leading, spacing: Theme.space2) {
-                    Text(exercise.displayName)
+                    Text(exercise.displayName(locale: locale))
                         .font(Theme.fontSans(Theme.typeCard, .bold))
                         .foregroundStyle(Theme.text)
 
                     MonoLabel(
-                        text: "\(exercise.primaryMuscleLabel) · \(exercise.equipmentLabel)",
+                        text: "\(exercise.primaryMuscleLabel(locale: locale)) · \(exercise.equipmentLabel(locale: locale))",
                         size: Theme.typeMeta,
                         color: Theme.text3,
                         tracking: 0.3

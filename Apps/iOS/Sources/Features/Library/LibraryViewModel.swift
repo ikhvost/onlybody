@@ -4,6 +4,7 @@ import Observation
 @MainActor
 @Observable
 final class LibraryViewModel {
+    private let locale: @MainActor () -> Locale
     private let exercisesRepository: any ExerciseRepository
 
     var allExercises: [ExerciseSnapshot] = []
@@ -11,29 +12,31 @@ final class LibraryViewModel {
     var selectedFilter = "All"
     var selectedEquipment: String?
     var equipmentOptions: [String] {
-        Set(allExercises.flatMap { $0.equipment.isEmpty ? ["None"] : $0.equipment })
-            .sorted { CatalogLocalization.label($0).localizedStandardCompare(CatalogLocalization.label($1)) == .orderedAscending }
+        ExerciseCatalog.equipmentOptions(for: allExercises, locale: locale())
     }
     var isLoading = false
-    var errorMessage: String?
+    private var loadFailed = false
+    var errorMessage: String? { loadFailed ? locale().string(.uiCouldNotLoadExerciseLibrary) : nil }
 
     let filters = ExerciseCatalog.filters
 
     var filteredExercises: [ExerciseSnapshot] {
-        allExercises.filter {
+        let locale = locale()
+        return allExercises.filter {
             $0.matchesMuscleFilter(selectedFilter) &&
             $0.matchesEquipmentFilter(selectedEquipment) &&
-            $0.matchesSearch(searchText)
+            $0.matchesSearch(searchText, locale: locale)
         }
     }
 
     var displayedExercises: [ExerciseSnapshot] {
-        filteredExercises.sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
+        ExerciseCatalog.sortedExercises(filteredExercises, locale: locale())
     }
 
     func clearFilters() { selectedFilter = "All"; selectedEquipment = nil; searchText = "" }
 
-    init(exercises: any ExerciseRepository) {
+    init(exercises: any ExerciseRepository, locale: @escaping @MainActor () -> Locale = { .autoupdatingCurrent }) {
+        self.locale = locale
         self.exercisesRepository = exercises
     }
 
@@ -47,13 +50,13 @@ final class LibraryViewModel {
         }
 
         isLoading = true
-        errorMessage = nil
+        loadFailed = false
         defer { isLoading = false }
 
         do {
             allExercises = try await exercisesRepository.allExercises()
         } catch {
-            errorMessage = String(localized: .uiCouldNotLoadExerciseLibrary)
+            loadFailed = true
         }
     }
 }

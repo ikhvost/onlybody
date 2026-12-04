@@ -23,7 +23,7 @@ struct TrainHeader: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .contentShape(.rect)
             }
-            .accessibilityLabel(String(localized: .uiSettings))
+            .accessibilityLabel(Text(.uiSettings))
             .accessibilityIdentifier("train.settings")
             .buttonStyle(.glass).buttonBorderShape(.circle)
             .frame(width: Theme.touchSize, height: Theme.touchSize)
@@ -35,7 +35,7 @@ struct TrainHeader: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .contentShape(.circle)
             }
-            .accessibilityLabel(String(localized: .uiCreateWorkout))
+            .accessibilityLabel(Text(.uiCreateWorkout))
             .accessibilityIdentifier("workout.create")
             .buttonStyle(.glassProminent)
             .buttonBorderShape(.circle)

@@ -11,6 +11,6 @@ struct NavigationBackButton: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.glass).buttonBorderShape(.circle)
-        .accessibilityLabel(String(localized: .uiBack))
+        .accessibilityLabel(Text(.uiBack))
     }
 }

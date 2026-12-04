@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct MusclePickerView: View {
+    @Environment(\.locale) private var locale
     @State var viewModel: MusclePickerViewModel
 
     let onBuild: ([String]) -> Void
@@ -13,7 +14,7 @@ struct MusclePickerView: View {
             Theme.bg.ignoresSafeArea()
 
             VStack(spacing: Theme.space0) {
-                NavBarView(title: String(localized: .uiNewSession)) {
+                NavBarView(title: locale.string(.uiNewSession)) {
                     NavigationBackButton { dismiss() }
                     .accessibilityIdentifier("picker.back")
                 }
@@ -26,13 +27,13 @@ struct MusclePickerView: View {
                             .foregroundStyle(Theme.text)
                             .padding(.bottom, Theme.space5)
 
-                        MonoLabel(text: String(localized: .uiSelectMuscleGroups), size: Theme.typeMeta, color: Theme.text3, tracking: 1)
+                        MonoLabel(text: locale.string(.uiSelectMuscleGroups), size: Theme.typeMeta, color: Theme.text3, tracking: 1)
                             .padding(.bottom, Theme.space24)
 
                         FlowLayout(spacing: Theme.space8) {
                             ForEach(viewModel.muscles, id: \.self) { muscle in
                                 ChipView(
-                                    label: CatalogLocalization.label(muscle),
+                                    label: CatalogLocalization.label(muscle, locale: locale),
                                     isActive: viewModel.selectedMuscles.contains(muscle)
                                 ) {
                                     viewModel.toggle(muscle)
@@ -60,7 +61,7 @@ struct MusclePickerView: View {
                 .scrollIndicators(.hidden)
 
                 VStack(spacing: Theme.space10) {
-                    PrimaryButton(title: String(localized: .uiBuildSession),
+                    PrimaryButton(title: locale.string(.uiBuildSession),
                                   action: { onBuild(viewModel.selectedMuscles) }, disabled: !viewModel.canBuild)
                         .accessibilityIdentifier("picker.build")
 

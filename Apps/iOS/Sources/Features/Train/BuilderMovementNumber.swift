@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct BuilderMovementNumber: View {
+    @Environment(\.locale) private var locale
     let viewModel: SessionBuilderViewModel
     let movement: MovementConfig
     let field: String
@@ -29,9 +30,9 @@ struct BuilderMovementNumber: View {
 
     private var title: String {
         switch field {
-        case "Sets": String(localized: .uiSets)
-        case "Reps": String(localized: .uiReps)
-        default: String(localized: .uiRest)
+        case "Sets": locale.string(.uiSets)
+        case "Reps": locale.string(.uiReps)
+        default: locale.string(.uiRest)
         }
     }
 }

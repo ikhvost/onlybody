@@ -2,13 +2,16 @@ OnlyBody and OnlyWeights localization
 
 Languages: English (source/fallback), Ukrainian, Polish, German and French.
 Both targets compile the shared Apps/iOS/Sources/Localizable.xcstrings catalog.
-iOS selects the app language; there is no independent in-app language setting.
+Settings → General → Language lets each app follow iOS (the default) or use one
+of the five translations immediately. Each app stores its choice locally.
 
 Edit translations in Xcode's String Catalog editor. Keep symbolic keys stable.
-Use generated symbols with Text(.uiKey) or String(localized: .uiKey).
+Use generated symbols with Text(.uiKey). When a caller needs a String, use
+locale.string(.uiKey) with the locale from the SwiftUI environment or composition.
 Parameterized sentences use generated functions and positional format arguments.
 Count summaries use explicit labels (for example, “Reps: 12”) to avoid incorrect
-plural endings. Dates and numbers use the device locale.
+plural endings. Calendar labels follow the app language. Weight entry and
+formatting use the device's regional settings.
 
 ExerciseSnapshot.name, muscle/equipment identifiers, stored weekday codes,
 video/muscle catalog keys and session exerciseName remain canonical English.

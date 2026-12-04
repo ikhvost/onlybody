@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct BuilderMovements: View {
+    @Environment(\.locale) private var locale
     @Bindable var viewModel: SessionBuilderViewModel
     let makeMovement: (ExerciseSnapshot) -> MovementDetailViewModel
     @Binding var isShowingExercisePicker: Bool
@@ -10,7 +11,7 @@ struct BuilderMovements: View {
         if viewModel.mode == .manual || viewModel.isDailySmart || !viewModel.movements.isEmpty {
             VStack(alignment: .leading, spacing: Theme.space10) {
                 HStack {
-                    MonoLabel(text: String(localized: .uiMovements), size: Theme.typeMeta, color: Theme.text2, tracking: 0.5)
+                    MonoLabel(text: locale.string(.uiMovements), size: Theme.typeMeta, color: Theme.text2, tracking: 0.5)
                     Spacer()
                     if viewModel.mode == .manual || viewModel.isDailySmart {
                     Button {
@@ -40,7 +41,7 @@ struct BuilderMovements: View {
 
                 if viewModel.movements.isEmpty {
                     MonoLabel(
-                        text: String(localized: .uiNoMovementsYet),
+                        text: locale.string(.uiNoMovementsYet),
                         size: Theme.typeMeta,
                         color: Theme.text3,
                         tracking: 0.5

@@ -2,6 +2,7 @@ import SwiftUI
 
 /// The same workout identity and focus hierarchy for manual and Smart plans.
 struct WorkoutOverviewHeader: View {
+    @Environment(\.locale) private var locale
     let name: String
     let subtitle: String
     let focus: [String]
@@ -22,7 +23,7 @@ struct WorkoutOverviewHeader: View {
             if !focus.isEmpty {
                 VStack(alignment: .leading, spacing: Theme.space8) {
                     Text(.uiDesignFocus).foregroundStyle(Theme.text2)
-                    Text(focus.map { CatalogLocalization.label($0) }.joined(separator: " · "))
+                    Text(focus.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: " · "))
                         .font(Theme.fontSans(Theme.typeCard, .bold)).foregroundStyle(Theme.accent)
                 }
             }

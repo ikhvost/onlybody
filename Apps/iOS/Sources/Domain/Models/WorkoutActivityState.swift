@@ -9,4 +9,9 @@ nonisolated struct WorkoutActivityState: Codable, Hashable, Sendable {
     var restStartedAt: Date?
     var restDeadline: Date?
     var startedAt: Date?
+    var languageIdentifier: String?
+
+    var displayLocale: Locale {
+        languageIdentifier.map { Locale(identifier: $0) } ?? .autoupdatingCurrent
+    }
 }

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ExerciseFilterSheet: View {
+    @Environment(\.locale) private var locale
     @Binding var muscle: String
     @Binding var equipment: String?
     let equipmentOptions: [String]
@@ -23,31 +24,31 @@ struct ExerciseFilterSheet: View {
                     Text(.uiDesignFilters).font(Theme.fontSans(Theme.typeHeading, .bold))
                     Spacer()
                     Button { dismiss() } label: { CloseIcon().frame(width: Theme.touchSize, height: Theme.touchSize) }
-                        .buttonStyle(.glass).buttonBorderShape(.circle).accessibilityLabel(String(localized: .uiCancel))
+                        .buttonStyle(.glass).buttonBorderShape(.circle).accessibilityLabel(Text(.uiCancel))
                         .accessibilityIdentifier("filters.close")
                 }
                 Text(.uiPrimaryMuscles).font(Theme.fontSans(Theme.typeCard, .semibold))
                 FlowLayout(spacing: Theme.space8) {
                     ForEach(ExerciseCatalog.filters, id: \.self) { filter in
-                        ChipView(label: CatalogLocalization.label(filter), isActive: draftMuscle == filter) { draftMuscle = filter }
+                        ChipView(label: CatalogLocalization.label(filter, locale: locale), isActive: draftMuscle == filter) { draftMuscle = filter }
                             .accessibilityIdentifier("filter.\(filter)")
                     }
                 }
                 Text(.uiEquipment).font(Theme.fontSans(Theme.typeCard, .semibold))
                 FlowLayout(spacing: Theme.space8) {
-                    ChipView(label: CatalogLocalization.label("All"), isActive: draftEquipment == nil) { draftEquipment = nil }
+                    ChipView(label: CatalogLocalization.label("All", locale: locale), isActive: draftEquipment == nil) { draftEquipment = nil }
                         .accessibilityIdentifier("equipment.all")
                     ForEach(equipmentOptions, id: \.self) { option in
-                        ChipView(label: CatalogLocalization.label(option), isActive: draftEquipment == option) { draftEquipment = option }
+                        ChipView(label: CatalogLocalization.label(option, locale: locale), isActive: draftEquipment == option) { draftEquipment = option }
                             .accessibilityIdentifier("equipment.\(option)")
                     }
                 }
-                GhostButton(title: String(localized: .uiDesignClearFilters)) { draftMuscle = "All"; draftEquipment = nil }
+                GhostButton(title: locale.string(.uiDesignClearFilters)) { draftMuscle = "All"; draftEquipment = nil }
                     .accessibilityIdentifier("filters.clear")
             }.padding(Theme.horizontalPadding)
         }.scrollIndicators(.hidden)
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: String(localized: .uiDone)) { muscle = draftMuscle; equipment = draftEquipment; dismiss() }
+            PrimaryButton(title: locale.string(.uiDone)) { muscle = draftMuscle; equipment = draftEquipment; dismiss() }
                 .accessibilityIdentifier("filters.done").padding(Theme.cardInset).background(Theme.bg)
         }
         .foregroundStyle(Theme.text).background(Theme.bg).preferredColorScheme(.dark)

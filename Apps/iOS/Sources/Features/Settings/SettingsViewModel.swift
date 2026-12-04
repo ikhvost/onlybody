@@ -16,6 +16,11 @@ final class SettingsViewModel {
     private var restAlertsUnavailable = false
     let weightUnits = WeightUnit.allCases
 
+    var appLanguage: AppLanguage {
+        get { preferences.appLanguage }
+        set { preferences.appLanguage = newValue }
+    }
+
     var feedbackURL: URL? {
         var components = URLComponents()
         components.scheme = "mailto"

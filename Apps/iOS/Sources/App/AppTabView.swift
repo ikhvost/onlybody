@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct AppTabView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let composition: AppComposition
     @State private var selectedTab: AppTab = .train
@@ -11,21 +12,21 @@ struct AppTabView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            Tab(String(localized: .uiDesignTrain), systemImage: "figure.strengthtraining.traditional", value: AppTab.train) {
+            Tab(locale.string(.uiDesignTrain), systemImage: "figure.strengthtraining.traditional", value: AppTab.train) {
                 TrainRootView(composition: composition, path: $trainPath, onSessionSaved: { historyRevision += 1 })
                     .font(Theme.fontSans(Theme.typeBody))
                     .toolbar(trainPath.isEmpty ? .visible : .hidden, for: .tabBar)
             }
             .accessibilityIdentifier("tab.train")
 
-            Tab(String(localized: .uiDesignLog), systemImage: "clock.arrow.circlepath", value: AppTab.log) {
+            Tab(locale.string(.uiDesignLog), systemImage: "clock.arrow.circlepath", value: AppTab.log) {
                 LogRootView(viewModel: composition.log(), path: $logPath, revision: historyRevision, makeDetail: composition.sessionDetail)
                     .font(Theme.fontSans(Theme.typeBody))
                     .toolbar(logPath.isEmpty ? .visible : .hidden, for: .tabBar)
             }
             .accessibilityIdentifier("tab.log")
 
-            Tab(String(localized: .uiDesignExercises), systemImage: "books.vertical", value: AppTab.library) {
+            Tab(locale.string(.uiDesignExercises), systemImage: "books.vertical", value: AppTab.library) {
                 LibraryRootView(composition: composition, path: $libraryPath)
                     .font(Theme.fontSans(Theme.typeBody))
                     .toolbar(libraryPath.isEmpty ? .visible : .hidden, for: .tabBar)

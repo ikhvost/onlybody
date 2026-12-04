@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WorkoutTimingPicker: View {
+    @Environment(\.locale) private var locale
     let title: String
     let unit: String
     let options: [Int]
@@ -11,12 +12,12 @@ struct WorkoutTimingPicker: View {
     var body: some View {
         VStack(spacing: Theme.space12) {
             HStack {
-                Button(String(localized: .uiCancel)) { dismiss() }
+                Button(locale.string(.uiCancel)) { dismiss() }
                     .foregroundStyle(Theme.text2).frame(minWidth: Theme.touchSize, minHeight: Theme.touchSize)
                 Spacer()
                 Text(title).foregroundStyle(Theme.text)
                 Spacer()
-                Button(String(localized: .uiDone)) { onSelect(selection); dismiss() }
+                Button(locale.string(.uiDone)) { onSelect(selection); dismiss() }
                     .foregroundStyle(Theme.accent).frame(minWidth: Theme.touchSize, minHeight: Theme.touchSize)
                     .accessibilityIdentifier("timing.done")
             }

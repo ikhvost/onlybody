@@ -9,6 +9,6 @@ struct NavigationCloseButton: View {
             CloseIcon().frame(width: Theme.touchSize, height: Theme.touchSize).contentShape(.rect)
         }
         .buttonStyle(.glass).buttonBorderShape(.circle)
-        .accessibilityLabel(String(localized: .uiCancel))
+        .accessibilityLabel(Text(.uiCancel))
     }
 }

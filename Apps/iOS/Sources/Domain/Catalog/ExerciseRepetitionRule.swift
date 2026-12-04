@@ -5,11 +5,11 @@ nonisolated enum ExerciseRepetitionRule: String, Codable, Sendable {
     case total, perSide, fullCycle
 
     var multiplier: Int { self == .perSide ? 2 : 1 }
-    var label: String {
+    func label(locale: Locale) -> String {
         switch self {
         case .total: ""
-        case .perSide: String(localized: .smartPerSide)
-        case .fullCycle: String(localized: .smartFullCycles)
+        case .perSide: locale.string(.smartPerSide)
+        case .fullCycle: locale.string(.smartFullCycles)
         }
     }
 }

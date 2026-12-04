@@ -6,11 +6,11 @@ nonisolated enum DemonstrationFailure: Equatable {
     case unavailable
     case configuration
 
-    var message: String {
+    var message: LocalizedStringResource {
         switch self {
-        case .connection: String(localized: .uiTheVideoCouldNotLoadCheckYourInternetConnectionAnd)
-        case .unavailable: String(localized: .uiThisVideoIsUnavailableHereTryAgainOrOpenIt)
-        case .configuration: String(localized: .uiTheVideoPlayerCouldNotStartTryAgainOrOpen)
+        case .connection: .uiTheVideoCouldNotLoadCheckYourInternetConnectionAnd
+        case .unavailable: .uiThisVideoIsUnavailableHereTryAgainOrOpenIt
+        case .configuration: .uiTheVideoPlayerCouldNotStartTryAgainOrOpen
         }
     }
 

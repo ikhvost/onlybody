@@ -2,10 +2,11 @@ import SwiftUI
 
 /// Opens a configured link or shows an unavailable destination.
 struct SettingsRow: View {
+    @Environment(\.locale) private var locale
     let title: String
     let identifier: String
     var destination: URL?
-    var destinationDescription = String(localized: .uiOpensInBrowser)
+    var destinationDescription: LocalizedStringResource = .uiOpensInBrowser
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -22,7 +23,7 @@ struct SettingsRow: View {
                 if destination != nil {
                     ChevronIcon(color: Theme.text2, size: Theme.type18)
                 } else {
-                    MonoLabel(text: String(localized: .uiSoon), size: Theme.typeMeta, color: Theme.text2, tracking: 0.5)
+                    MonoLabel(text: locale.string(.uiSoon), size: Theme.typeMeta, color: Theme.text2, tracking: 0.5)
                 }
             }
             .frame(minHeight: Theme.touchSize)
@@ -32,7 +33,7 @@ struct SettingsRow: View {
         .buttonStyle(PressableButtonStyle(animates: false))
         .disabled(destination == nil)
         .accessibilityLabel(title)
-        .accessibilityValue(destination == nil ? String(localized: .uiComingSoon) : destinationDescription)
+        .accessibilityValue(locale.string(destination == nil ? .uiComingSoon : destinationDescription))
         .accessibilityIdentifier(identifier)
     }
 }

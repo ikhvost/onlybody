@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SessionBuilderView: View {
+    @Environment(\.locale) private var locale
     @State var viewModel: SessionBuilderViewModel
     let makeMovement: (ExerciseSnapshot) -> MovementDetailViewModel
 
@@ -25,13 +26,13 @@ struct SessionBuilderView: View {
             Theme.bg.ignoresSafeArea()
 
             VStack(spacing: Theme.space0) {
-                NavBarView(title: viewModel.isEditMode ? String(localized: .uiEditSession) : String(localized: .uiNewSession)) {
+                NavBarView(title: viewModel.isEditMode ? locale.string(.uiEditSession) : locale.string(.uiNewSession)) {
                     NavigationBackButton(action: requestBack)
                     .accessibilityIdentifier("builder.back")
                     .disabled(viewModel.isSaving)
                 } trailing: {
                     if let onSettings {
-                        Button(String(localized: .smartSettings)) {
+                        Button(locale.string(.smartSettings)) {
                             if viewModel.hasUnsavedChanges { showSettingsPrompt = true } else { onSettings() }
                         }.frame(minHeight: Theme.touchSize).accessibilityIdentifier("smart.edit")
                             .disabled(viewModel.isSaving)
@@ -43,7 +44,7 @@ struct SessionBuilderView: View {
                         BuilderName(viewModel: viewModel)
                         if viewModel.mode == .smart && !viewModel.isDailySmart {
                             BuilderTargets(viewModel: viewModel)
-                            Button(String(localized: .uiSelectMuscleGroups)) { showTargets = true }
+                            Button(locale.string(.uiSelectMuscleGroups)) { showTargets = true }
                                 .frame(minHeight: Theme.touchSize).padding(.horizontal, Theme.horizontalPadding)
                                 .foregroundStyle(Theme.accent)
                         }
@@ -56,7 +57,7 @@ struct SessionBuilderView: View {
                         BuilderTiming(viewModel: viewModel)
                         BuilderDuration(viewModel: viewModel)
                         if viewModel.isEditMode {
-                            Button(String(localized: .uiDeleteWorkout), role: .destructive) { showDeletePrompt = true }
+                            Button(locale.string(.uiDeleteWorkout), role: .destructive) { showDeletePrompt = true }
                                 .font(Theme.fontSans(Theme.type15, .semibold))
                                 .foregroundStyle(Theme.danger)
                                 .padding(Theme.horizontalPadding)
@@ -72,12 +73,12 @@ struct SessionBuilderView: View {
                 .safeAreaInset(edge: .bottom, spacing: Theme.space0) {
                     HStack(spacing: Theme.space12) {
                         if onStart != nil {
-                            GhostButton(title: String(localized: .uiSave)) { handleSave(start: false) }
+                            GhostButton(title: locale.string(.uiSave)) { handleSave(start: false) }
                                 .disabled(!viewModel.canSave).accessibilityIdentifier("builder.save")
-                            PrimaryButton(title: String(localized: .uiDesignStart), action: { handleSave(start: true) },
+                            PrimaryButton(title: locale.string(.uiDesignStart), action: { handleSave(start: true) },
                                           disabled: !viewModel.canSave).accessibilityIdentifier("smart.start")
                         } else {
-                            GlassActionButton(title: viewModel.isSaving ? String(localized: .uiDesignSaving) : String(localized: .uiSave),
+                            GlassActionButton(title: viewModel.isSaving ? locale.string(.uiDesignSaving) : locale.string(.uiSave),
                                               action: { handleSave(start: false) }, disabled: !viewModel.canSave)
                                 .accessibilityIdentifier("builder.save")
                         }
@@ -89,7 +90,7 @@ struct SessionBuilderView: View {
         .interactiveDismissDisabled(viewModel.isRerolling)
         .sheet(isPresented: $isShowingExercisePicker) {
             ExercisePickerView(
-                viewModel: ExercisePickerViewModel(exercises: viewModel.allExercises), makeMovement: makeMovement
+                viewModel: ExercisePickerViewModel(exercises: viewModel.allExercises, locale: { [locale] in locale }), makeMovement: makeMovement
             ) { exercise in
                 viewModel.addMovement(exercise)
             }
@@ -107,12 +108,12 @@ struct SessionBuilderView: View {
                 isShowingExercisePicker = true
             }
         }
-        .alert(String(localized: .uiError), isPresented: Binding(
+        .alert(locale.string(.uiError), isPresented: Binding(
             get: { viewModel.errorMessage != nil },
-            set: { if !$0 { viewModel.errorMessage = nil } }
+            set: { if !$0 { viewModel.clearError() } }
         )) {
-            Button(String(localized: .uiOkUppercase)) {
-                viewModel.errorMessage = nil
+            Button(locale.string(.uiOkUppercase)) {
+                viewModel.clearError()
             }
         } message: {
             Text(viewModel.errorMessage ?? "")
@@ -129,23 +130,23 @@ struct SessionBuilderView: View {
                 }.allowsHitTesting(false)
             }
         }
-        .alert(String(localized: .uiDiscardUnsavedChanges), isPresented: $showDiscardPrompt) {
-            Button(String(localized: .uiDiscardChanges), role: .destructive, action: leaveEditor)
-            Button(String(localized: .uiStay), role: .cancel) {}
+        .alert(locale.string(.uiDiscardUnsavedChanges), isPresented: $showDiscardPrompt) {
+            Button(locale.string(.uiDiscardChanges), role: .destructive, action: leaveEditor)
+            Button(locale.string(.uiStay), role: .cancel) {}
         }
-        .alert(String(localized: .uiDiscardUnsavedChanges), isPresented: $showSettingsPrompt) {
-            Button(String(localized: .uiDiscardChanges), role: .destructive) { onSettings?() }
-            Button(String(localized: .uiStay), role: .cancel) {}
+        .alert(locale.string(.uiDiscardUnsavedChanges), isPresented: $showSettingsPrompt) {
+            Button(locale.string(.uiDiscardChanges), role: .destructive) { onSettings?() }
+            Button(locale.string(.uiStay), role: .cancel) {}
         }
-        .alert(String(localized: .uiDeleteWorkoutMessage4Dbb), isPresented: $showDeletePrompt) {
-            Button(String(localized: .uiDeleteWorkout), role: .destructive) {
+        .alert(locale.string(.uiDeleteWorkoutMessage4Dbb), isPresented: $showDeletePrompt) {
+            Button(locale.string(.uiDeleteWorkout), role: .destructive) {
                 Task {
                     if await viewModel.deleteWorkout() {
                         if let onDeleted { onDeleted() } else if let onSaved { onSaved() } else { dismiss() }
                     }
                 }
             }
-            Button(String(localized: .uiCancel), role: .cancel) {}
+            Button(locale.string(.uiCancel), role: .cancel) {}
         } message: {
             Text(.uiThisRemovesTheSavedWorkoutTemplateYourTrainingHistoryExercise)
         }

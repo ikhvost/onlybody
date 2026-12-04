@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ActiveWorkoutSwipeRow: View {
+    @Environment(\.locale) private var locale
     let viewModel: ActiveWorkoutViewModel
     let presentation: ActiveWorkoutSetPresentation
     var focusedField: FocusState<WorkoutSetField?>.Binding
@@ -25,7 +26,7 @@ struct ActiveWorkoutSwipeRow: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("active.set.\(presentation.setID.index).delete")
-                .accessibilityLabel(String(localized: .uiRemoveSetNumber(presentation.setID.index + 1)))
+                .accessibilityLabel(Text(.uiRemoveSetNumber(presentation.setID.index + 1)))
             }
             ActiveWorkoutSetRow(viewModel: viewModel, setID: presentation.setID, focusedField: focusedField,
                                 onDismissKeyboard: onDismissKeyboard)
@@ -37,7 +38,7 @@ struct ActiveWorkoutSwipeRow: View {
         .accessibilityIdentifier("active.set.\(presentation.setID.index).row")
         .accessibilityActions {
             if canRemove {
-                Button(String(localized: .uiRemoveSetNumber(presentation.setID.index + 1)), action: onRemove)
+                Button(locale.string(.uiRemoveSetNumber(presentation.setID.index + 1)), action: onRemove)
             }
         }
         .background {

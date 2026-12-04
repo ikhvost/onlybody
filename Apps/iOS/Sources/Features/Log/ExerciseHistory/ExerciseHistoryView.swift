@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ExerciseHistoryView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State var viewModel: ExerciseHistoryViewModel
 
@@ -18,26 +19,26 @@ struct ExerciseHistoryView: View {
                         .frame(minHeight: Theme.space44)
                     }
                     .buttonStyle(.glass).buttonBorderShape(.circle)
-                    .accessibilityLabel(String(localized: .uiBackToWorkout))
+                    .accessibilityLabel(Text(.uiBackToWorkout))
                     .accessibilityIdentifier("exerciseHistory.back")
                 }
                 ScrollView {
                     VStack(alignment: .leading, spacing: Theme.space20) {
-                        Text(CatalogLocalization.exercise(viewModel.exerciseName))
+                        Text(CatalogLocalization.exercise(viewModel.exerciseName, locale: locale))
                             .font(Theme.fontSans(Theme.type28, .heavy))
                             .foregroundStyle(Theme.text)
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("exerciseHistory.name")
 
                         if viewModel.isLoading {
-                            ProgressView(String(localized: .uiLoadingHistory))
+                            ProgressView(locale.string(.uiLoadingHistory))
                                 .tint(Theme.accent)
                                 .foregroundStyle(Theme.text2)
                         } else if let error = viewModel.errorMessage {
                             Text(error)
                                 .font(Theme.fontSans(Theme.typeMeta))
                                 .foregroundStyle(Theme.text2)
-                            GhostButton(title: String(localized: .uiRetry)) { Task { await viewModel.load() } }
+                            GhostButton(title: locale.string(.uiRetry)) { Task { await viewModel.load() } }
                                 .accessibilityIdentifier("exerciseHistory.retry")
                         } else if viewModel.entries.isEmpty {
                             Text(.uiNoCompletedSetsYet)
@@ -48,7 +49,7 @@ struct ExerciseHistoryView: View {
                                 .font(Theme.fontSans(Theme.typeMeta))
                                 .foregroundStyle(Theme.text2)
                         } else {
-                            MonoLabel(text: String(localized: .uiSessions), size: Theme.typeMeta, color: Theme.text2)
+                            MonoLabel(text: locale.string(.uiSessions), size: Theme.typeMeta, color: Theme.text2)
                             LazyVStack(spacing: Theme.space14) {
                                 ForEach(viewModel.entries) { entry in
                                     ExerciseHistoryRow(entry: entry, weightText: viewModel.weightText)

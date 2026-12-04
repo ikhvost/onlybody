@@ -1,9 +1,10 @@
 import SwiftUI
 
 struct MovementDetailView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State var viewModel: MovementDetailViewModel
-    var backLabel = String(localized: .uiBackToLibrary)
+    var backLabel: LocalizedStringResource = .uiBackToLibrary
 
     var body: some View {
         ZStack {
@@ -19,14 +20,14 @@ struct MovementDetailView: View {
                             .contentShape(.rect)
                     }
                     .buttonStyle(.glass).buttonBorderShape(.circle)
-                    .accessibilityLabel(backLabel)
+                    .accessibilityLabel(Text(backLabel))
                     .accessibilityIdentifier("movement.back")
                 }
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: Theme.space16) {
                         VStack(alignment: .leading, spacing: Theme.space4) {
-                            Text(viewModel.exercise.displayName)
+                            Text(viewModel.exercise.displayName(locale: locale))
                                 .font(Theme.fontSans(Theme.typeHeading, .bold))
                                 .tracking(-0.8)
                                 .foregroundStyle(Theme.text)
@@ -46,13 +47,13 @@ struct MovementDetailView: View {
 
                             Spacer()
 
-                            Text(viewModel.exercise.equipmentLabel)
+                            Text(viewModel.exercise.equipmentLabel(locale: locale))
                                 .font(Theme.fontMono(Theme.typeMeta, .bold))
                                 .foregroundStyle(Theme.text)
                         }
 
                         VStack(alignment: .leading, spacing: Theme.space8) {
-                            MonoLabel(text: String(localized: .uiPrimaryMuscles), size: Theme.typeMeta, tracking: 0.8)
+                            MonoLabel(text: locale.string(.uiPrimaryMuscles), size: Theme.typeMeta, tracking: 0.8)
 
                             HStack(spacing: Theme.space8) {
                                 Rectangle()
@@ -60,14 +61,14 @@ struct MovementDetailView: View {
                                     .frame(width: 8, height: 8)
                                     .clipShape(.rect(cornerRadius: 1))
 
-                                Text(viewModel.exercise.primaryMuscleLabel)
+                                Text(viewModel.exercise.primaryMuscleLabel(locale: locale))
                                     .font(Theme.fontSans(Theme.type15, .semibold))
                                     .foregroundStyle(Theme.text)
                             }
                         }
 
                         VStack(alignment: .leading, spacing: Theme.space8) {
-                            MonoLabel(text: String(localized: .uiSecondary), size: Theme.typeMeta, tracking: 0.8)
+                            MonoLabel(text: locale.string(.uiSecondary), size: Theme.typeMeta, tracking: 0.8)
 
                             HStack(alignment: .top, spacing: Theme.space8) {
                                 Rectangle()
@@ -76,7 +77,7 @@ struct MovementDetailView: View {
                                     .clipShape(.rect(cornerRadius: 1))
                                     .padding(.top, Theme.space4)
 
-                                Text(viewModel.exercise.supportingMuscleLabel)
+                                Text(viewModel.exercise.supportingMuscleLabel(locale: locale))
                                     .font(Theme.fontSans(Theme.typeMeta))
                                     .foregroundStyle(Theme.text2)
                             }

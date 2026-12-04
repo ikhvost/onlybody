@@ -5,10 +5,10 @@ nonisolated enum WeightUnit: String, CaseIterable, Sendable {
     case kilograms = "kg"
     case pounds = "lb"
 
-    var title: String {
+    func title(locale: Locale) -> String {
         switch self {
-        case .kilograms: String(localized: .uiKilogramsKg)
-        case .pounds: String(localized: .uiPoundsLb)
+        case .kilograms: locale.string(.uiKilogramsKg)
+        case .pounds: locale.string(.uiPoundsLb)
         }
     }
 

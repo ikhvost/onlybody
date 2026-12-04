@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct NotificationReminderControls: View {
+    @Environment(\.locale) private var locale
     @Bindable var viewModel: NotificationsViewModel
 
     var body: some View {
@@ -22,8 +23,8 @@ struct NotificationReminderControls: View {
             if viewModel.isEnabled {
                 Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
                 VStack(alignment: .leading, spacing: Theme.space8) {
-                    MonoLabel(text: String(localized: .uiReminderTime), size: Theme.typeMeta, color: Theme.text2, tracking: 1)
-                    Picker(String(localized: .uiReminderTime), selection: $viewModel.selectedTime) {
+                    MonoLabel(text: locale.string(.uiReminderTime), size: Theme.typeMeta, color: Theme.text2, tracking: 1)
+                    Picker(locale.string(.uiReminderTime), selection: $viewModel.selectedTime) {
                         ForEach(viewModel.timeOptions, id: \.self) { time in
                             Text(time.label)
                                 .font(Theme.fontMono(Theme.type20))

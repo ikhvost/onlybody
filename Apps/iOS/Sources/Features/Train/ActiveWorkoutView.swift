@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ActiveWorkoutView: View {
+    @Environment(\.locale) private var locale
     @State var viewModel: ActiveWorkoutViewModel
     let makeMovement: (ExerciseSnapshot) -> MovementDetailViewModel
     let onEnd: () -> Void
@@ -45,22 +46,22 @@ struct ActiveWorkoutView: View {
             if let error = viewModel.recoveryErrorMessage ?? viewModel.historyErrorMessage, !viewModel.items.isEmpty, !viewModel.isComplete {
                 HStack(spacing: Theme.space12) {
                     Text(error).font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
-                    Button(String(localized: .uiRetry)) { Task { viewModel.checkpoint(); await viewModel.loadPreviousPerformances() } }
+                    Button(locale.string(.uiRetry)) { Task { viewModel.checkpoint(); await viewModel.loadPreviousPerformances() } }
                         .font(Theme.fontSans(Theme.typeMeta, .bold)).frame(minHeight: Theme.touchSize)
                 }.padding(.horizontal, Theme.horizontalPadding).background(Theme.surface)
             }
         }
-        .alert(String(localized: .uiEndWorkout), isPresented: $showEndPrompt) {
-            Button(String(localized: .uiEndSave)) {
+        .alert(locale.string(.uiEndWorkout), isPresented: $showEndPrompt) {
+            Button(locale.string(.uiEndSave)) {
                 Task {
                     await viewModel.endSession()
                     // Keep the result screen visible for success, failure, and empty completion.
                 }
             }
-            Button(String(localized: .uiEndWithoutSaving), role: .destructive) {
+            Button(locale.string(.uiEndWithoutSaving), role: .destructive) {
                 Task { if await viewModel.discardSession() { onEnd() } }
             }
-            Button(String(localized: .uiContinue), role: .cancel) {}
+            Button(locale.string(.uiContinue), role: .cancel) {}
         } message: {
             Text(.uiSaveYourCompletedSetsOrEndWithoutAddingThisWorkout)
         }

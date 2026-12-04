@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ActiveWorkoutCompletionView: View {
+    @Environment(\.locale) private var locale
     let elapsedString: String
     let completedSets: Int
     let saveState: SessionSaveState
@@ -23,10 +24,10 @@ struct ActiveWorkoutCompletionView: View {
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: Theme.space12) {
                 if saveState == .failed {
-                    PrimaryButton(title: String(localized: .uiRetrySave), action: onRetry)
+                    PrimaryButton(title: locale.string(.uiRetrySave), action: onRetry)
                         .accessibilityIdentifier("completion.retry")
                 } else {
-                    PrimaryButton(title: String(localized: .uiClose), action: onEnd,
+                    PrimaryButton(title: locale.string(.uiClose), action: onEnd,
                                   disabled: saveState != .saved && saveState != .noCompletedSets)
                         .accessibilityIdentifier("active.close")
                 }
@@ -37,10 +38,10 @@ struct ActiveWorkoutCompletionView: View {
 
     private var status: String {
         switch saveState {
-        case .saved: String(localized: .uiDesignSaved)
-        case .failed: errorMessage ?? String(localized: .uiCouldNotSaveSession)
-        case .noCompletedSets: String(localized: .uiDesignNoSets)
-        case .idle, .saving: String(localized: .uiDesignSaving)
+        case .saved: locale.string(.uiDesignSaved)
+        case .failed: errorMessage ?? locale.string(.uiCouldNotSaveSession)
+        case .noCompletedSets: locale.string(.uiDesignNoSets)
+        case .idle, .saving: locale.string(.uiDesignSaving)
         }
     }
 }

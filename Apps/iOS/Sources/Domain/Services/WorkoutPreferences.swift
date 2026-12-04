@@ -15,6 +15,14 @@ final class WorkoutPreferences {
     private let saveRemindersEnabled: @MainActor (Bool) -> Void
     private let saveReminderTime: @MainActor (WorkoutReminderTime) -> Void
     private let saveWeightUnit: @MainActor (WeightUnit) -> Void
+    private let saveAppLanguage: @MainActor (AppLanguage) -> Void
+
+    var appLanguage: AppLanguage {
+        didSet {
+            guard appLanguage != oldValue else { return }
+            saveAppLanguage(appLanguage)
+        }
+    }
 
     var weightUnit: WeightUnit {
         didSet {
@@ -45,7 +53,9 @@ final class WorkoutPreferences {
         saveRemindersEnabled: @escaping @MainActor (Bool) -> Void = { _ in },
         saveReminderTime: @escaping @MainActor (WorkoutReminderTime) -> Void = { _ in },
         weightUnit: WeightUnit = .kilograms,
-        saveWeightUnit: @escaping @MainActor (WeightUnit) -> Void = { _ in }
+        saveWeightUnit: @escaping @MainActor (WeightUnit) -> Void = { _ in },
+        appLanguage: AppLanguage = .system,
+        saveAppLanguage: @escaping @MainActor (AppLanguage) -> Void = { _ in }
     ) {
         self.isTimerSoundEnabled = isTimerSoundEnabled
         self.saveTimerSound = saveTimerSound
@@ -55,5 +65,7 @@ final class WorkoutPreferences {
         self.saveReminderTime = saveReminderTime
         self.weightUnit = weightUnit
         self.saveWeightUnit = saveWeightUnit
+        self.appLanguage = appLanguage
+        self.saveAppLanguage = saveAppLanguage
     }
 }

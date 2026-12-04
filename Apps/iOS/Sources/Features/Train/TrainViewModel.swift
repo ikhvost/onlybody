@@ -4,12 +4,14 @@ import Observation
 @MainActor
 @Observable
 final class TrainViewModel {
+    private let locale: @MainActor () -> Locale
     private let activeWorkouts: (any ActiveWorkoutRepository)?
     private let workoutsRepository: any WorkoutRepository
 
     var workouts: [WorkoutSnapshot] = []
     var isLoading = false
-    var errorMessage: String?
+    private var loadFailed = false
+    var errorMessage: String? { loadFailed ? locale().string(.uiCouldNotLoadWorkouts) : nil }
 
     private let now: () -> Date
     private let calendar: Calendar
@@ -40,13 +42,16 @@ final class TrainViewModel {
                 .weekday(.abbreviated)
                 .month(.abbreviated)
                 .day()
+                .locale(locale())
         )
     }
 
     init(
         workouts: any WorkoutRepository, appName: String, activeWorkouts: (any ActiveWorkoutRepository)? = nil,
-        now: @escaping () -> Date = Date.init, calendar: Calendar = .autoupdatingCurrent
+        now: @escaping () -> Date = Date.init, calendar: Calendar = .autoupdatingCurrent,
+        locale: @escaping @MainActor () -> Locale = { .autoupdatingCurrent }
     ) {
+        self.locale = locale
         self.activeWorkouts = activeWorkouts
         self.now = now
         self.calendar = calendar
@@ -59,13 +64,13 @@ final class TrainViewModel {
     func load() async {
         guard !isLoading else { return }
         isLoading = true
-        errorMessage = nil
+        loadFailed = false
         defer { isLoading = false }
 
         do {
             workouts = try await workoutsRepository.allWorkouts()
         } catch {
-            errorMessage = String(localized: .uiCouldNotLoadWorkouts)
+            loadFailed = true
         }
     }
 }

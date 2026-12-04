@@ -1,10 +1,11 @@
 import SwiftUI
 
 struct ExercisePickerView<Options: View>: View {
+    @Environment(\.locale) private var locale
     @State var viewModel: ExercisePickerViewModel
     let makeMovement: (ExerciseSnapshot) -> MovementDetailViewModel
-    var title = String(localized: .uiAddMovement)
-    let emptyMessage: String
+    let title: LocalizedStringResource
+    let emptyMessage: LocalizedStringResource
     let isDismissDisabled: Bool
     let options: Options
     let onAdd: (ExerciseSnapshot) -> Void
@@ -13,7 +14,7 @@ struct ExercisePickerView<Options: View>: View {
     @Environment(\.dismiss) private var dismiss
 
     init(viewModel: ExercisePickerViewModel, makeMovement: @escaping (ExerciseSnapshot) -> MovementDetailViewModel,
-         title: String = String(localized: .uiAddMovement), emptyMessage: String = String(localized: .uiNoMovementsFound),
+         title: LocalizedStringResource = .uiAddMovement, emptyMessage: LocalizedStringResource = .uiNoMovementsFound,
          isDismissDisabled: Bool = false,
          @ViewBuilder options: () -> Options = { EmptyView() },
          onAdd: @escaping (ExerciseSnapshot) -> Void) {
@@ -29,7 +30,7 @@ struct ExercisePickerView<Options: View>: View {
     var body: some View {
         NavigationStack(path: $path) {
             VStack(spacing: Theme.space0) {
-                NavBarView(title: title) {
+                NavBarView(title: locale.string(title)) {
                     NavigationCloseButton { dismiss() }.accessibilityIdentifier("exercisePicker.close").disabled(isDismissDisabled)
                 }
                 options
@@ -41,7 +42,7 @@ struct ExercisePickerView<Options: View>: View {
                         .multilineTextAlignment(.center).padding(.horizontal, Theme.horizontalPadding)
                         .accessibilityIdentifier("exercisePicker.empty")
                     if viewModel.hasActiveFilters {
-                        GhostButton(title: String(localized: .uiDesignClearFilters), action: viewModel.clearFilters)
+                        GhostButton(title: locale.string(.uiDesignClearFilters), action: viewModel.clearFilters)
                             .accessibilityIdentifier("exercisePicker.clearFilters")
                     }
                     Spacer()
@@ -63,7 +64,7 @@ struct ExercisePickerView<Options: View>: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: UUID.self) { id in
                 if let exercise = viewModel.filteredExercises.first(where: { $0.id == id }) {
-                    MovementDetailView(viewModel: makeMovement(exercise), backLabel: String(localized: .uiBack))
+                    MovementDetailView(viewModel: makeMovement(exercise), backLabel: .uiBack)
                 }
             }
         }

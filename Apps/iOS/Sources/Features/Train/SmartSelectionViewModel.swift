@@ -5,6 +5,7 @@ import Observation
 @MainActor
 @Observable
 final class SmartSelectionViewModel {
+    private let locale: @MainActor () -> Locale
     private let workouts: any WorkoutRepository
     private let exercises: any ExerciseRepository
     private let variants: any SmartDailyVariantRepository
@@ -20,7 +21,8 @@ final class SmartSelectionViewModel {
     private(set) var catalog: [ExerciseSnapshot] = []
     private(set) var editorContext: SmartEditorContext?
     private(set) var isBusy = false
-    var errorMessage: String?
+    private var errorResource: LocalizedStringResource?
+    var errorMessage: String? { errorResource.map { locale().string($0) } }
     var hasUnsavedChanges: Bool { initialConfiguration.map { $0 != configuration } ?? false }
     var hasValidTargets: Bool { SmartTargetPolicy().isValid(configuration.targetMuscleGroups) }
     var targets: [String] { ExerciseCatalog.sessionTargets }
@@ -30,7 +32,9 @@ final class SmartSelectionViewModel {
 
     init(workouts: any WorkoutRepository, exercises: any ExerciseRepository, variants: any SmartDailyVariantRepository,
          workoutID: UUID? = nil, targets: [String] = [], equipmentMode: SmartEquipmentMode = .confirmed,
-         opensPreview: Bool = false, now: @escaping @MainActor () -> Date = { Date() }) {
+         opensPreview: Bool = false, now: @escaping @MainActor () -> Date = { Date() },
+         locale: @escaping @MainActor () -> Locale = { .autoupdatingCurrent }) {
+        self.locale = locale
         self.workouts = workouts
         self.exercises = exercises
         self.variants = variants
@@ -44,12 +48,12 @@ final class SmartSelectionViewModel {
     func load() async {
         guard !loaded, !isBusy else { return }
         isBusy = true
-        errorMessage = nil
+        errorResource = nil
         do {
             catalog = try await exercises.allExercises()
             if let requestedID {
                 guard let existing = try await workouts.workout(by: requestedID) else {
-                    errorMessage = String(localized: .uiWorkoutNotFound)
+                    errorResource = .uiWorkoutNotFound
                     isBusy = false
                     return
                 }
@@ -61,7 +65,7 @@ final class SmartSelectionViewModel {
             }
             initialConfiguration = configuration
             loaded = true
-        } catch { errorMessage = String(localized: .uiCouldNotLoadWorkout) }
+        } catch { errorResource = .uiCouldNotLoadWorkout }
         isBusy = false
         if loaded, opensPreview { await preview() }
     }
@@ -97,7 +101,7 @@ final class SmartSelectionViewModel {
     func preview() async {
         guard loaded, !isBusy else { return }
         isBusy = true
-        errorMessage = nil
+        errorResource = nil
         defer { isBusy = false }
         do {
             if let editorContext, editorContext.workout.smartSettings?.configuration == configuration {
@@ -123,10 +127,10 @@ final class SmartSelectionViewModel {
             workout.durationMinutes = configuration.durationMinutes
             workout.smartSettings = settings
             workout.items = daily.items
-            if workout.name.isEmpty { workout.name = String(localized: .smartSmart) }
+            if workout.name.isEmpty { workout.name = locale().string(.smartSmart) }
             editorContext = SmartEditorContext(workout: workout, variant: daily, isExisting: requestedID != nil,
                                                requiresSave: requestedID == nil || workout != template)
             stage = .preview
-        } catch { errorMessage = String(localized: .uiCouldNotLoadWorkout) }
+        } catch { errorResource = .uiCouldNotLoadWorkout }
     }
 }

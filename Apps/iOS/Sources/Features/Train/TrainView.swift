@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct TrainView: View {
+    @Environment(\.locale) private var locale
     let viewModel: TrainViewModel
     let showSettings: () -> Void
     let showMusclePicker: () -> Void
@@ -44,7 +45,7 @@ struct TrainView: View {
                             Spacer()
                             VStack(spacing: Theme.space10) {
                                 MonoLabel(text: errorMessage, size: Theme.typeMeta, color: Theme.text2, tracking: 0.4)
-                                Button(String(localized: .uiRetry)) {
+                                Button(locale.string(.uiRetry)) {
                                     Task { await viewModel.load() }
                                 }
                                 .font(Theme.fontMono(Theme.typeMeta, .medium))

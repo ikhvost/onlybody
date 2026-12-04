@@ -1,30 +1,31 @@
 import SwiftUI
 
 struct LogActivityView: View {
+    @Environment(\.locale) private var locale
     let viewModel: LogViewModel
 
     var body: some View {
         VStack(spacing: Theme.space20) {
             HStack(spacing: Theme.space8) {
                 StatCard(
-                    label: String(localized: .uiDesignStreak),
+                    label: locale.string(.uiDesignStreak),
                     value: "\(viewModel.stats.current)",
                     isAccent: false
                 )
                 StatCard(
-                    label: String(localized: .uiDesignBest),
+                    label: locale.string(.uiDesignBest),
                     value: "\(viewModel.stats.longest)",
                     isAccent: true
                 )
                 StatCard(
-                    label: String(localized: .uiDesignSessions),
+                    label: locale.string(.uiDesignSessions),
                     value: "\(viewModel.stats.total)",
                     isAccent: true
                 )
             }
 
             VStack(alignment: .leading, spacing: Theme.space10) {
-                MonoLabel(text: String(localized: .uiActivityLast20Weeks), size: Theme.typeMeta, color: Theme.text3, tracking: 1)
+                MonoLabel(text: locale.string(.uiActivityLast20Weeks), size: Theme.typeMeta, color: Theme.text3, tracking: 1)
 
                 VStack(spacing: Theme.space3) {
                     ForEach(0..<7, id: \.self) { row in
@@ -39,7 +40,7 @@ struct LogActivityView: View {
                     }
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(String(localized: .uiActivityDays(viewModel.activeDaysInHeatmap)))
+                .accessibilityLabel(Text(.uiActivityDays(viewModel.activeDaysInHeatmap)))
                 .padding(Theme.space10)
                 .background(Theme.surface)
                 .clipShape(.rect(cornerRadius: Theme.cornerRadius))

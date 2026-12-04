@@ -4,6 +4,7 @@ import Observation
 @MainActor
 @Observable
 final class LogViewModel {
+    private let locale: @MainActor () -> Locale
     private let sessionsRepository: any SessionRepository
 
     var stats = StreakStats(current: 0, longest: 0, total: 0)
@@ -13,7 +14,8 @@ final class LogViewModel {
 
     var sessions: [SessionSnapshot] = []
     var isLoading = false
-    var errorMessage: String?
+    private var loadFailed = false
+    var errorMessage: String? { loadFailed ? locale().string(.uiCouldNotLoadTrainingHistory) : nil }
 
     var monthSections: [(label: String, sessions: [SessionSnapshot])] {
         let grouped = Dictionary(grouping: sessions) { session in
@@ -27,7 +29,11 @@ final class LogViewModel {
         }
     }
 
-    init(sessions: any SessionRepository, now: @escaping () -> Date = Date.init, calendar: Calendar = .current) {
+    init(
+        sessions: any SessionRepository, now: @escaping () -> Date = Date.init, calendar: Calendar = .current,
+        locale: (@MainActor () -> Locale)? = nil
+    ) {
+        self.locale = locale ?? { calendar.locale ?? .autoupdatingCurrent }
         self.now = now
         self.calendar = calendar
         self.sessionsRepository = sessions
@@ -36,7 +42,7 @@ final class LogViewModel {
     func load() async {
         guard !isLoading else { return }
         isLoading = true
-        errorMessage = nil
+        loadFailed = false
         defer { isLoading = false }
 
         do {
@@ -45,16 +51,16 @@ final class LogViewModel {
             stats = StreakCalculator().calculate(sessions: sessions, today: now(), calendar: calendar)
             heatmap = buildHeatmap(sessions: sessions)
         } catch {
-            errorMessage = String(localized: .uiCouldNotLoadTrainingHistory)
+            loadFailed = true
         }
     }
 
     func dayText(for session: SessionSnapshot) -> String {
-        session.date.formatted(.dateTime.day())
+        session.date.formatted(.dateTime.day().locale(locale()))
     }
 
     func weekdayText(for session: SessionSnapshot) -> String {
-        session.date.formatted(.dateTime.weekday(.wide))
+        session.date.formatted(.dateTime.weekday(.wide).locale(locale()))
     }
 
     func durationText(for session: SessionSnapshot) -> String {
@@ -79,7 +85,9 @@ final class LogViewModel {
               let year = Int(parts[0]),
               let month = Int(parts[1]) else { return key }
 
-        let monthName = calendar.standaloneMonthSymbols[month - 1]
+        var displayCalendar = calendar
+        displayCalendar.locale = locale()
+        let monthName = displayCalendar.standaloneMonthSymbols[month - 1]
         let currentYear = calendar.component(.year, from: now())
 
         if year == currentYear {

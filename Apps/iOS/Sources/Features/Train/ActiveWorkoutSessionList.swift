@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ActiveWorkoutSessionList: View {
+    @Environment(\.locale) private var locale
     let viewModel: ActiveWorkoutViewModel
     let makeMovement: (ExerciseSnapshot) -> MovementDetailViewModel
     let onClose: () -> Void
@@ -15,10 +16,10 @@ struct ActiveWorkoutSessionList: View {
                 if !viewModel.hasStarted {
                     Button(action: onClose) {
                         ChevronIcon(isBack: true).frame(width: Theme.touchSize, height: Theme.touchSize)
-                    }.accessibilityLabel(String(localized: .uiBack)).accessibilityIdentifier("active.back")
+                    }.accessibilityLabel(Text(.uiBack)).accessibilityIdentifier("active.back")
                 }
             } trailing: {
-                Button(viewModel.hasStarted ? String(localized: .uiWorkoutResume) : String(localized: .uiDesignStart)) {
+                Button(viewModel.hasStarted ? locale.string(.uiWorkoutResume) : locale.string(.uiDesignStart)) {
                     if viewModel.hasStarted { viewModel.resume() } else { viewModel.beginSession() }
                 }
                 .font(Theme.fontSans(Theme.typeMeta, .bold)).foregroundStyle(Theme.accentDark)
@@ -37,7 +38,7 @@ struct ActiveWorkoutSessionList: View {
                 VStack(alignment: .leading, spacing: Theme.space12) {
                     Text(.uiWorkoutToday).font(Theme.fontSans(Theme.type13)).foregroundStyle(Theme.text2)
                     Text(viewModel.workoutName).font(Theme.fontSans(Theme.typeHeading, .bold))
-                    Button(String(localized: .uiWorkoutMuscles)) { showsMuscles = true }
+                    Button(locale.string(.uiWorkoutMuscles)) { showsMuscles = true }
                         .font(Theme.fontSans(Theme.typeMeta, .semibold)).foregroundStyle(Theme.accent)
                         .frame(minHeight: Theme.touchSize)
                         .accessibilityIdentifier("active.muscles")
@@ -60,7 +61,7 @@ struct ActiveWorkoutSessionList: View {
             .scrollIndicators(.hidden)
             .modifier(ExerciseReorderAutoScroll(location: $dragLocation))
             if viewModel.hasStarted {
-                PrimaryButton(title: String(localized: .uiEndWorkout), action: onEnd)
+                PrimaryButton(title: locale.string(.uiEndWorkout), action: onEnd)
                     .accessibilityIdentifier("active.end").padding(Theme.cardInset).background(Theme.bg)
             }
         }

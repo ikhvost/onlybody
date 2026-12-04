@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SmartSelectionView: View {
+    @Environment(\.locale) private var locale
     @State var viewModel: SmartSelectionViewModel
     let makeBuilder: (SmartEditorContext) -> SessionBuilderViewModel
     let makeMovement: (ExerciseSnapshot) -> MovementDetailViewModel
@@ -19,14 +20,14 @@ struct SmartSelectionView: View {
                     .id(context.id)
             } else {
                 VStack(spacing: Theme.space0) {
-                    NavBarView(title: String(localized: .smartSmart)) {
+                    NavBarView(title: locale.string(.smartSmart)) {
                         NavigationBackButton(action: requestBack).accessibilityIdentifier("smart.back")
                     }
                     ScrollView {
                         VStack(alignment: .leading, spacing: Theme.sectionGap) {
                             if let error = viewModel.errorMessage {
                                 Text(error).foregroundStyle(Theme.danger)
-                                GhostButton(title: String(localized: .uiRetry)) { Task { await viewModel.retry() } }
+                                GhostButton(title: locale.string(.uiRetry)) { Task { await viewModel.retry() } }
                             }
                             if viewModel.stage == .setup {
                                 SmartSetupView(viewModel: viewModel)
@@ -37,11 +38,11 @@ struct SmartSelectionView: View {
                     }.scrollIndicators(.hidden)
                         .safeAreaInset(edge: .bottom, spacing: Theme.space0) {
                             if viewModel.stage == .setup {
-                                GlassActionButton(title: String(localized: .smartNext), action: { viewModel.showConditions() },
+                                GlassActionButton(title: locale.string(.smartNext), action: { viewModel.showConditions() },
                                                   disabled: !viewModel.hasValidTargets || viewModel.isBusy)
                                     .accessibilityIdentifier("smart.continue").padding(Theme.cardInset)
                             } else {
-                                GlassActionButton(title: String(localized: .smartPreview), action: { Task { await viewModel.preview() } },
+                                GlassActionButton(title: locale.string(.smartPreview), action: { Task { await viewModel.preview() } },
                                                   disabled: viewModel.isBusy)
                                     .accessibilityIdentifier("smart.preview").padding(Theme.cardInset)
                             }
@@ -65,9 +66,9 @@ struct SmartSelectionView: View {
         .font(Theme.fontSans(Theme.typeBody)).foregroundStyle(Theme.text).tint(Theme.accent)
         .background(Theme.bg.ignoresSafeArea()).toolbar(.hidden, for: .navigationBar)
         .task { await viewModel.load() }
-        .alert(String(localized: .uiDiscardUnsavedChanges), isPresented: $confirmDiscard) {
-            Button(String(localized: .uiDiscardChanges), role: .destructive) { dismiss() }
-            Button(String(localized: .uiStay), role: .cancel) {}
+        .alert(locale.string(.uiDiscardUnsavedChanges), isPresented: $confirmDiscard) {
+            Button(locale.string(.uiDiscardChanges), role: .destructive) { dismiss() }
+            Button(locale.string(.uiStay), role: .cancel) {}
         }
     }
 

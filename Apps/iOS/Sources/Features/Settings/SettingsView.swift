@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @Environment(\.locale) private var locale
     @Bindable var viewModel: SettingsViewModel
     let onNotifications: () -> Void
     @Environment(\.dismiss) private var dismiss
@@ -11,7 +12,7 @@ struct SettingsView: View {
             Theme.bg.ignoresSafeArea()
 
             VStack(spacing: Theme.space0) {
-                NavBarView(title: String(localized: .uiSettings)) {
+                NavBarView(title: locale.string(.uiSettings)) {
                     Button {
                         dismiss()
                     } label: {
@@ -20,7 +21,7 @@ struct SettingsView: View {
                             .contentShape(.rect)
                     }
                     .buttonStyle(.glass).buttonBorderShape(.circle)
-                    .accessibilityLabel(String(localized: .uiBackToTraining))
+                    .accessibilityLabel(locale.string(.uiBackToTraining))
                     .accessibilityIdentifier("settings.back")
                 } trailing: {
                     Color.clear
@@ -30,7 +31,7 @@ struct SettingsView: View {
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: Theme.space28) {
-                        SettingsSection(title: String(localized: .uiTraining)) {
+                        SettingsSection(title: locale.string(.uiTraining)) {
                             SettingsSoundToggle(isEnabled: $viewModel.isTimerSoundEnabled)
                             if viewModel.showsRestAlertSettings {
                                 Button {
@@ -50,31 +51,33 @@ struct SettingsView: View {
                             SettingsWeightUnitPicker(viewModel: viewModel)
                         }
 
-                        SettingsSection(title: String(localized: .uiSupport)) {
+                        SettingsLanguageSection(viewModel: viewModel)
+
+                        SettingsSection(title: locale.string(.uiSupport)) {
                             SettingsRow(
-                                title: String(localized: .uiSendFeedback),
+                                title: locale.string(.uiSendFeedback),
                                 identifier: "settings.feedback",
                                 destination: viewModel.feedbackURL,
-                                destinationDescription: String(localized: .uiOpensEmailApp)
+                                destinationDescription: .uiOpensEmailApp
                             )
                             Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
                             SettingsRow(
-                                title: String(localized: .uiRateApp),
+                                title: locale.string(.uiRateApp),
                                 identifier: "settings.rate",
                                 destination: viewModel.appStoreReviewURL,
-                                destinationDescription: String(localized: .uiOpensAppStore)
+                                destinationDescription: .uiOpensAppStore
                             )
                         }
 
-                        SettingsSection(title: String(localized: .uiLegal)) {
+                        SettingsSection(title: locale.string(.uiLegal)) {
                             SettingsRow(
-                                title: String(localized: .uiPrivacyPolicy),
+                                title: locale.string(.uiPrivacyPolicy),
                                 identifier: "settings.privacy",
                                 destination: viewModel.privacyPolicyURL
                             )
                             Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
                             SettingsRow(
-                                title: String(localized: .uiTermsOfUse),
+                                title: locale.string(.uiTermsOfUse),
                                 identifier: "settings.terms",
                                 destination: viewModel.termsOfUseURL
                             )
@@ -84,7 +87,7 @@ struct SettingsView: View {
                             Text(viewModel.appName)
                                 .font(Theme.fontSans(Theme.typeMeta, .bold))
                                 .foregroundStyle(Theme.text2)
-                            Text(String(localized: .uiVersion(viewModel.version)))
+                            Text(locale.string(.uiVersion(viewModel.version)))
                                 .font(Theme.fontMono(Theme.typeMeta))
                                 .foregroundStyle(Theme.text3)
                         }
@@ -109,22 +112,26 @@ struct SettingsView: View {
 
 #if DEBUG
 #Preview("Settings — OnlyBody") {
+    @Previewable @State var preferences = WorkoutPreferences()
     SettingsView(
         viewModel: SettingsViewModel(
-            appName: "OnlyBody", version: "1.0", appStoreReviewURL: AppConfiguration.onlyBody.appStoreReviewURL
+            appName: "OnlyBody", version: "1.0", appStoreReviewURL: AppConfiguration.onlyBody.appStoreReviewURL, preferences: preferences
         ),
         onNotifications: {}
     )
+    .environment(\.locale, preferences.appLanguage.resolvedLocale)
     .preferredColorScheme(.dark)
 }
 
 #Preview("Settings — OnlyWeights") {
+    @Previewable @State var preferences = WorkoutPreferences()
     SettingsView(
         viewModel: SettingsViewModel(
-            appName: "OnlyWeights", version: "1.0", appStoreReviewURL: AppConfiguration.onlyWeights.appStoreReviewURL
+            appName: "OnlyWeights", version: "1.0", appStoreReviewURL: AppConfiguration.onlyWeights.appStoreReviewURL, preferences: preferences
         ),
         onNotifications: {}
     )
+    .environment(\.locale, preferences.appLanguage.resolvedLocale)
     .preferredColorScheme(.dark)
 }
 #endif

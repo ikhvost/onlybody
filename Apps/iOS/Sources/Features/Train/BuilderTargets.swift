@@ -1,16 +1,17 @@
 import SwiftUI
 
 struct BuilderTargets: View {
+    @Environment(\.locale) private var locale
     @Bindable var viewModel: SessionBuilderViewModel
 
     var body: some View {
         if !viewModel.targetMuscleGroups.isEmpty {
             VStack(alignment: .leading, spacing: Theme.space8) {
-                MonoLabel(text: String(localized: .uiTargets), size: Theme.typeMeta, color: Theme.text2, tracking: 0.5)
+                MonoLabel(text: locale.string(.uiTargets), size: Theme.typeMeta, color: Theme.text2, tracking: 0.5)
 
                 FlowLayout(spacing: Theme.space6) {
                     ForEach(viewModel.targetMuscleGroups, id: \.self) { muscleID in
-                        Text(CatalogLocalization.label(muscleID))
+                        Text(CatalogLocalization.label(muscleID, locale: locale))
                 .font(Theme.fontSans(Theme.typeMeta, .semibold))
                             .foregroundStyle(Theme.accent)
                             .padding(.horizontal, Theme.space10)

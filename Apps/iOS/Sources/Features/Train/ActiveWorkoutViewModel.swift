@@ -22,7 +22,8 @@ final class ActiveWorkoutViewModel {
     private let activeWorkouts: (any ActiveWorkoutRepository)?
     private let recovery: ActiveWorkoutSnapshot?
     private(set) var checkpointTask: Task<Void, Never>?
-    private(set) var recoveryErrorMessage: String?
+    private var recoverySaveFailed = false
+    var recoveryErrorMessage: String? { recoverySaveFailed ? preferences.appLanguage.resolvedLocale.string(.uiCouldNotSaveSession) : nil }
     private var elapsedTask: Task<Void, Never>?
     private var rows: [WorkoutSetID: WorkoutSetDraft] = [:]
     // Sparse presentation tombstones preserve row identity without allocating every planned set.
@@ -30,7 +31,8 @@ final class ActiveWorkoutViewModel {
     private var numberEditingOriginals: [WorkoutSetField: WorkoutSetDraft] = [:]
     private var previousPerformances: [String: [SessionItemSnapshot]] = [:]
     private var previousOccurrence: [UUID: Int] = [:]
-    private(set) var historyErrorMessage: String?
+    private var historyLoadFailed = false
+    var historyErrorMessage: String? { historyLoadFailed ? preferences.appLanguage.resolvedLocale.string(.uiCouldNotLoadExerciseHistory) : nil }
     private var revealedWeightExercises: Set<UUID> = []
 
     let workoutId: UUID
@@ -46,10 +48,12 @@ final class ActiveWorkoutViewModel {
     private(set) var elapsedSeconds = 0
     private(set) var saveState: SessionSaveState = .idle
     private(set) var saveTask: Task<Void, Never>?
-    var errorMessage: String?
+    private var errorResource: LocalizedStringResource?
+    var errorMessage: String? { errorResource.map { preferences.appLanguage.resolvedLocale.string($0) } }
     private(set) var allExercises: [ExerciseSnapshot] = []
     private(set) var isLoadingExercises = false
-    var replacementError: String?
+    private var replacementLoadFailed = false
+    var replacementError: String? { replacementLoadFailed ? preferences.appLanguage.resolvedLocale.string(.uiCouldNotLoadExercises) : nil }
 
     var currentItem: WorkoutItemSnapshot? { items.first { $0.id == viewedItemID } }
     var muscleSummary: WorkoutMuscleSummary { WorkoutMuscleSummaryCalculator().calculate(items: items) }
@@ -153,7 +157,7 @@ final class ActiveWorkoutViewModel {
     func load() async {
         guard !isLoading, !hasLoaded else { return }
         isLoading = true
-        errorMessage = nil
+        errorResource = nil
         defer { isLoading = false }
         if let recovery {
             restore(recovery)
@@ -163,7 +167,7 @@ final class ActiveWorkoutViewModel {
         do {
             let storedWorkout = reviewedWorkout == nil ? try await workoutsRepository.workout(by: workoutId) : nil
             guard let workout = reviewedWorkout ?? storedWorkout else {
-                errorMessage = String(localized: .uiWorkoutNotFound)
+                errorResource = .uiWorkoutNotFound
                 return
             }
             workoutName = workout.name
@@ -174,12 +178,12 @@ final class ActiveWorkoutViewModel {
                 previousOccurrence[item.id] = occurrences[name, default: 0]
                 occurrences[name, default: 0] += 1
             }
-            guard !items.isEmpty else { errorMessage = String(localized: .uiWorkoutHasNoExercises); return }
+            guard !items.isEmpty else { errorResource = .uiWorkoutHasNoExercises; return }
             viewedItemID = items.first?.id
             await loadPreviousPerformances()
             hasLoaded = true
             if reviewedWorkout != nil { beginSession() }
-        } catch { errorMessage = String(localized: .uiCouldNotLoadWorkout) }
+        } catch { errorResource = .uiCouldNotLoadWorkout }
     }
 
     func beginSession() {
@@ -227,9 +231,9 @@ final class ActiveWorkoutViewModel {
     func loadPreviousPerformances() async {
         do {
             previousPerformances = LatestExercisePerformances().items(in: try await sessionsRepository.allSessions())
-            historyErrorMessage = nil
+            historyLoadFailed = false
         } catch {
-            historyErrorMessage = String(localized: .uiCouldNotLoadExerciseHistory)
+            historyLoadFailed = true
         }
     }
 
@@ -402,9 +406,9 @@ final class ActiveWorkoutViewModel {
     func loadReplacementExercises() async {
         guard !isLoadingExercises else { return }
         isLoadingExercises = true
-        replacementError = nil
+        replacementLoadFailed = false
         defer { isLoadingExercises = false }
-        do { allExercises = try await exercisesRepository?.allExercises() ?? [] } catch { replacementError = String(localized: .uiCouldNotLoadExercises) }
+        do { allExercises = try await exercisesRepository?.allExercises() ?? [] } catch { replacementLoadFailed = true }
     }
 
     func toggleSet(_ id: WorkoutSetID) {
@@ -459,10 +463,13 @@ final class ActiveWorkoutViewModel {
     private func activityState() -> WorkoutActivityState {
         let item = items.first { $0.id == currentItemID }
         let setNumber = item.flatMap { firstIncompleteSet(for: $0) }.map { $0 + 1 }
-        let name = item?.exercise.map { String($0.displayName.prefix(100)) }
+        let name = item?.exercise.map { exercise in
+            String(exercise.displayName(locale: preferences.appLanguage.resolvedLocale).prefix(100))
+        }
         return WorkoutActivityState(
             exerciseName: name, setNumber: setNumber, totalSets: item?.sets, allSetsCompleted: allSetsCompleted,
-            restStartedAt: restStartedAt, restDeadline: restTimer.deadline, startedAt: startedAt
+            restStartedAt: restStartedAt, restDeadline: restTimer.deadline, startedAt: startedAt,
+            languageIdentifier: preferences.appLanguage.locale?.identifier
         )
     }
 
@@ -510,7 +517,7 @@ final class ActiveWorkoutViewModel {
         await checkpointTask?.value
         do { try await activeWorkouts?.clear() } catch {
             isDiscarded = false
-            recoveryErrorMessage = String(localized: .uiCouldNotSaveSession)
+            recoverySaveFailed = true
             return false
         }
         finishTiming()
@@ -545,12 +552,12 @@ final class ActiveWorkoutViewModel {
                     saveState = .noCompletedSets
                 } catch {
                     saveState = .failed
-                    errorMessage = String(localized: .uiCouldNotSaveSession)
+                    errorResource = .uiCouldNotSaveSession
                 }
             }
             return
         }
-        errorMessage = nil
+        errorResource = nil
         saveTask = Task { [self] in await saveSession() }
     }
 
@@ -570,7 +577,7 @@ final class ActiveWorkoutViewModel {
             saveState = .saved
         } catch {
             saveState = .failed
-            errorMessage = String(localized: .uiCouldNotSaveSession)
+            errorResource = .uiCouldNotSaveSession
         }
     }
 
@@ -617,8 +624,8 @@ final class ActiveWorkoutViewModel {
             await previous?.value
             do {
                 try await activeWorkouts.save(snapshot)
-                recoveryErrorMessage = nil
-            } catch { recoveryErrorMessage = String(localized: .uiCouldNotSaveSession) }
+                recoverySaveFailed = false
+            } catch { recoverySaveFailed = true }
         }
     }
 

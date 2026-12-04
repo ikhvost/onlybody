@@ -13,25 +13,27 @@ struct SystemWorkoutNotificationTests {
         let now = Date(timeIntervalSince1970: 1_700_000_000)
         let id = WorkoutRestAlerts.requestPrefix + UUID().uuidString
         let request = try #require(SystemWorkoutNotificationClient.restNotificationRequest(
-            id: id, deadline: now.addingTimeInterval(45), now: now
+            id: id, deadline: now.addingTimeInterval(45), now: now, locale: Locale(identifier: "uk")
         ))
         let trigger = try #require(request.trigger as? UNTimeIntervalNotificationTrigger)
         #expect(request.identifier == id)
+        #expect(request.content.title == "Відпочинок завершено")
+        #expect(request.content.body == "Час наступного підходу")
         #expect(!WorkoutReminderRequest.identifiers.contains(request.identifier))
         #expect(!trigger.repeats)
         #expect(trigger.timeInterval == 45)
         #expect(request.content.sound == UNNotificationSound(named: UNNotificationSoundName("rest-complete.wav")))
         #expect(request.content.interruptionLevel == .active)
-        #expect(SystemWorkoutNotificationClient.restNotificationRequest(id: id, deadline: now, now: now) == nil)
+        #expect(SystemWorkoutNotificationClient.restNotificationRequest(id: id, deadline: now, now: now, locale: .current) == nil)
     }
 
     @Test func requestUsesWeeklyLocalTimeAndSystemSoundWithoutBadge() throws {
         let planned = WorkoutReminderRequest(weekday: 7, time: WorkoutReminderTime(minutes: 795))
-        let request = SystemWorkoutNotificationClient.notificationRequest(for: planned)
+        let request = SystemWorkoutNotificationClient.notificationRequest(for: planned, locale: Locale(identifier: "uk"))
         let trigger = try #require(request.trigger as? UNCalendarNotificationTrigger)
         #expect(request.identifier == planned.identifier)
-        #expect(request.content.title == "Training day")
-        #expect(request.content.body == "You have a workout scheduled for today.")
+        #expect(request.content.title == "День тренування")
+        #expect(request.content.body == "На сьогодні заплановано тренування.")
         #expect(request.content.sound != nil)
         #expect(request.content.badge == nil)
         #expect(trigger.repeats)
@@ -47,7 +49,7 @@ struct SystemWorkoutNotificationTests {
         let now = Date.now
         let weekday = Calendar.current.component(.weekday, from: now)
         let request = SystemWorkoutNotificationClient.notificationRequest(
-            for: WorkoutReminderRequest(weekday: weekday, time: WorkoutReminderTime(minutes: 0))
+            for: WorkoutReminderRequest(weekday: weekday, time: WorkoutReminderTime(minutes: 0)), locale: .current
         )
         let trigger = try #require(request.trigger as? UNCalendarNotificationTrigger)
         let next = try #require(trigger.nextTriggerDate())

@@ -26,7 +26,7 @@ struct WorkoutNumberInput: View {
                         .background(Theme.surface2, in: .rect(cornerRadius: Theme.buttonRadius))
                 }
                 .disabled(!canDecrease || hasError).buttonStyle(PressableButtonStyle(animates: false))
-                .accessibilityLabel(String(localized: .uiDecrease(title)))
+                .accessibilityLabel(Text(.uiDecrease(title)))
                 .accessibilityIdentifier("stepper.\(identifier).decrease")
                 TextField(title, text: Binding(get: { text }, set: { if focused { text = $0 } }),
                           prompt: Text(title).foregroundStyle(Theme.text3))
@@ -45,7 +45,7 @@ struct WorkoutNumberInput: View {
                         .background(Theme.surface2, in: .rect(cornerRadius: Theme.buttonRadius))
                 }
                 .disabled(hasError).buttonStyle(PressableButtonStyle(animates: false))
-                .accessibilityLabel(String(localized: .uiIncrease(title)))
+                .accessibilityLabel(Text(.uiIncrease(title)))
                 .accessibilityIdentifier("stepper.\(identifier).increase")
             }
             if hasError {

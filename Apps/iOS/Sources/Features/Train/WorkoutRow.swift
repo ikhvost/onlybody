@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WorkoutRow: View {
+    @Environment(\.locale) private var locale
     let workout: WorkoutSnapshot
     let isToday: Bool
     let onEditTap: () -> Void
@@ -17,12 +18,12 @@ struct WorkoutRow: View {
                         }
                         Text(workout.name).font(Theme.fontSans(Theme.typeCard, .bold)).foregroundStyle(Theme.text)
                         if let settings = workout.smartSettings {
-                            Text(String(localized: .uiMinutesCount(settings.configuration.durationMinutes)))
+                            Text(.uiMinutesCount(settings.configuration.durationMinutes))
                                 .font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
                         } else {
-                            Text(String(localized: .uiWorkoutSummary(
-                                workout.scheduledDays.isEmpty ? String(localized: .uiUnscheduled)
-                                    : workout.scheduledDays.map { CatalogLocalization.label($0) }.joined(separator: " · "), workout.items.count)))
+                            let days = workout.scheduledDays.map { CatalogLocalization.label($0, locale: locale) }
+                            let schedule = days.isEmpty ? locale.string(.uiUnscheduled) : days.joined(separator: " · ")
+                            Text(.uiWorkoutSummary(schedule, workout.items.count))
                                 .font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
                         }
                     }
@@ -32,12 +33,12 @@ struct WorkoutRow: View {
             }
             .buttonStyle(PressableButtonStyle(animates: false)).accessibilityIdentifier("workout.overview.\(workout.name)")
             HStack(spacing: Theme.space12) {
-                GhostButton(title: String(localized: .uiDesignEdit), action: onEditTap)
-                    .accessibilityLabel(String(localized: .uiEditWorkout(workout.name)))
+                GhostButton(title: locale.string(.uiDesignEdit), action: onEditTap)
+                    .accessibilityLabel(Text(.uiEditWorkout(workout.name)))
                     .accessibilityIdentifier("workout.edit.\(workout.name)")
-                PrimaryButton(title: String(localized: .uiDesignStart), action: onStartTap,
+                PrimaryButton(title: locale.string(.uiDesignStart), action: onStartTap,
                               disabled: workout.items.isEmpty && workout.mode != WorkoutMode.smart.rawValue)
-                    .accessibilityLabel(String(localized: .uiStartWorkout(workout.name)))
+                    .accessibilityLabel(Text(.uiStartWorkout(workout.name)))
                     .accessibilityIdentifier("workout.start.\(workout.name)")
             }
         }

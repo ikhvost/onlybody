@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct BuilderSmartInfo: View {
+    @Environment(\.locale) private var locale
     @Bindable var viewModel: SessionBuilderViewModel
 
     var body: some View {
@@ -28,12 +29,12 @@ struct BuilderSmartInfo: View {
         }
     }
     private var smartInfoDescription: String {
-        if viewModel.isDailySmart { return String(localized: .smartDailyHint) }
+        if viewModel.isDailySmart { return locale.string(.smartDailyHint) }
         if viewModel.targetMuscleGroups.isEmpty {
-            return String(localized: .uiSmartDescription)
+            return locale.string(.uiSmartDescription)
         }
 
-        let formatted = viewModel.targetMuscleGroups.map { CatalogLocalization.label($0) }.joined(separator: ", ")
-        return String(localized: .uiSmartDescriptionTargets(formatted))
+        let formatted = viewModel.targetMuscleGroups.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: ", ")
+        return locale.string(.uiSmartDescriptionTargets(formatted))
     }
 }

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct NotificationsView: View {
+    @Environment(\.locale) private var locale
     @State var viewModel: NotificationsViewModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
@@ -9,14 +10,14 @@ struct NotificationsView: View {
         ZStack {
             Theme.bg.ignoresSafeArea()
             VStack(spacing: Theme.space0) {
-                NavBarView(title: String(localized: .uiNotifications)) {
+                NavBarView(title: locale.string(.uiNotifications)) {
                     Button { dismiss() } label: {
                         ChevronIcon(isBack: true, color: Theme.text, size: Theme.type18, inset: 8)
                             .frame(width: Theme.space44, height: Theme.space44)
                             .contentShape(.rect)
                     }
                     .buttonStyle(.glass).buttonBorderShape(.circle)
-                    .accessibilityLabel(String(localized: .uiBackToSettings))
+                    .accessibilityLabel(locale.string(.uiBackToSettings))
                     .accessibilityIdentifier("notifications.back")
                 } trailing: {
                     Color.clear.frame(width: Theme.space44, height: Theme.space44)
@@ -25,7 +26,7 @@ struct NotificationsView: View {
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: Theme.space24) {
-                        SettingsSection(title: String(localized: .uiTraining)) {
+                        SettingsSection(title: locale.string(.uiTraining)) {
                             NotificationReminderControls(viewModel: viewModel)
                         }
                         Text(.uiOneReminderOnYourScheduledTrainingDaysEvenIfYou)
@@ -48,7 +49,7 @@ struct NotificationsView: View {
                                 Text(message)
                                     .font(Theme.fontSans(Theme.typeMeta))
                                     .foregroundStyle(Theme.danger)
-                                Button(String(localized: .uiRetry)) { Task { await viewModel.retry() } }
+                                Button(locale.string(.uiRetry)) { Task { await viewModel.retry() } }
                                     .font(Theme.fontSans(Theme.typeMeta, .semibold))
                                     .foregroundStyle(Theme.accent)
                                     .accessibilityIdentifier("notifications.retry")

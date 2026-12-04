@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Static presentation also used by previews; never creates a web view or makes a request.
 struct DemonstrationPlaceholderView: View {
+    @Environment(\.locale) private var locale
     let state: DemonstrationPlaybackState
     let onRetry: () -> Void
 
@@ -13,20 +14,20 @@ struct DemonstrationPlaceholderView: View {
             } else if case .failed(let failure) = state {
                 Text(failure.message)
                     .accessibilityIdentifier("demonstration.error")
-                Button(String(localized: .uiRetry), action: onRetry)
+                Button(locale.string(.uiRetry), action: onRetry)
                     .font(Theme.fontSans(Theme.type15, .semibold))
                     .foregroundStyle(Theme.accent)
                     .frame(minHeight: Theme.space44)
-                    .accessibilityLabel(String(localized: .uiRetryLoadingDemonstration))
+                    .accessibilityLabel(Text(.uiRetryLoadingDemonstration))
                     .accessibilityIdentifier("demonstration.retry")
             } else if state == .loading || state == .idle {
                 ProgressView()
                     .tint(Theme.accent)
-                    .accessibilityLabel(String(localized: .uiLoadingVideoMessageC189))
+                    .accessibilityLabel(Text(.uiLoadingVideoMessageC189))
                 Text(.uiLoadingVideo)
             } else {
                 PlayIcon(color: Theme.accent, size: Theme.space48)
-                    .accessibilityLabel(String(localized: .uiVideoPreview))
+                    .accessibilityLabel(Text(.uiVideoPreview))
                     .accessibilityIdentifier("demonstration.preview")
             }
         }

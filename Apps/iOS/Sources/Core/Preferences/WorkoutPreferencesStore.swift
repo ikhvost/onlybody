@@ -8,6 +8,7 @@ struct WorkoutPreferencesStore {
     private let remindersEnabledKey: String
     private let reminderTimeKey: String
     private let weightUnitKey: String
+    private let appLanguageKey: String
 
     init(defaults: UserDefaults = .standard, namespace: String? = nil) {
         self.defaults = defaults
@@ -15,6 +16,7 @@ struct WorkoutPreferencesStore {
         remindersEnabledKey = namespace.map { "\($0).workoutRemindersEnabled" } ?? "workoutRemindersEnabled"
         reminderTimeKey = namespace.map { "\($0).workoutReminderMinutes" } ?? "workoutReminderMinutes"
         weightUnitKey = namespace.map { "\($0).weightUnit" } ?? "weightUnit"
+        appLanguageKey = namespace.map { "\($0).appLanguage" } ?? "appLanguage"
     }
 
     func makePreferences() -> WorkoutPreferences {
@@ -28,7 +30,9 @@ struct WorkoutPreferencesStore {
             saveRemindersEnabled: { defaults.set($0, forKey: remindersEnabledKey) },
             saveReminderTime: { defaults.set($0.minutes, forKey: reminderTimeKey) },
             weightUnit: defaults.string(forKey: weightUnitKey).flatMap(WeightUnit.init(rawValue:)) ?? .kilograms,
-            saveWeightUnit: { defaults.set($0.rawValue, forKey: weightUnitKey) }
+            saveWeightUnit: { defaults.set($0.rawValue, forKey: weightUnitKey) },
+            appLanguage: defaults.string(forKey: appLanguageKey).flatMap(AppLanguage.init(rawValue:)) ?? .system,
+            saveAppLanguage: { defaults.set($0.rawValue, forKey: appLanguageKey) }
         )
     }
 }

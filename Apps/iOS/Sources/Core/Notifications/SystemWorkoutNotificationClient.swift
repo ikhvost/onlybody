@@ -5,10 +5,12 @@ import UserNotifications
 final class SystemWorkoutNotificationClient: NSObject, WorkoutNotificationClient, WorkoutRestNotificationClient,
     UNUserNotificationCenterDelegate {
     private let center: UNUserNotificationCenter
+    private let locale: @MainActor () -> Locale
     weak var restAlerts: WorkoutRestAlerts?
 
-    init(center: UNUserNotificationCenter = .current()) {
+    init(center: UNUserNotificationCenter = .current(), locale: @escaping @MainActor () -> Locale = { .autoupdatingCurrent }) {
         self.center = center
+        self.locale = locale
         super.init()
         center.delegate = self
     }
@@ -32,7 +34,7 @@ final class SystemWorkoutNotificationClient: NSObject, WorkoutNotificationClient
     }
 
     func add(_ request: WorkoutReminderRequest) async throws {
-        try await center.add(Self.notificationRequest(for: request))
+        try await center.add(Self.notificationRequest(for: request, locale: locale()))
     }
 
     func restAlertAuthorization() async -> ReminderAuthorization {
@@ -45,7 +47,7 @@ final class SystemWorkoutNotificationClient: NSObject, WorkoutNotificationClient
     }
 
     func scheduleRestAlert(id: String, deadline: Date) async throws -> Bool {
-        guard let request = Self.restNotificationRequest(id: id, deadline: deadline, now: .now) else { return false }
+        guard let request = Self.restNotificationRequest(id: id, deadline: deadline, now: .now, locale: locale()) else { return false }
         try await center.add(request)
         return true
     }
@@ -64,21 +66,21 @@ final class SystemWorkoutNotificationClient: NSObject, WorkoutNotificationClient
         }
     }
 
-    static func restNotificationRequest(id: String, deadline: Date, now: Date) -> UNNotificationRequest? {
+    static func restNotificationRequest(id: String, deadline: Date, now: Date, locale: Locale) -> UNNotificationRequest? {
         let interval = deadline.timeIntervalSince(now)
         guard interval > 0 else { return nil }
         let content = UNMutableNotificationContent()
-        content.title = String(localized: .uiRestFinished)
-        content.body = String(localized: .uiTimeForNextSet)
+        content.title = locale.string(.uiRestFinished)
+        content.body = locale.string(.uiTimeForNextSet)
         content.sound = UNNotificationSound(named: UNNotificationSoundName("rest-complete.wav"))
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
     }
 
-    static func notificationRequest(for request: WorkoutReminderRequest) -> UNNotificationRequest {
+    static func notificationRequest(for request: WorkoutReminderRequest, locale: Locale) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
-        content.title = WorkoutReminderRequest.title
-        content.body = WorkoutReminderRequest.body
+        content.title = locale.string(.uiReminderTitle)
+        content.body = locale.string(.uiReminderBody)
         content.sound = .default
         // No fixed time zone or date: the trigger follows the device's local weekly clock.
         var date = DateComponents()

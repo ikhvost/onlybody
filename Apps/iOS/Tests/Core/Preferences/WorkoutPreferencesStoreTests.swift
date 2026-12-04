@@ -8,6 +8,21 @@ import Testing
 
 @MainActor
 struct WorkoutPreferencesStoreTests {
+    @Test func appLanguageSurvivesRelaunchAndRespectsTheStoreNamespace() throws {
+        let suite = "WorkoutPreferencesTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = WorkoutPreferencesStore(defaults: defaults, namespace: "UI-test")
+        #expect(store.makePreferences().appLanguage == .system)
+        for language in AppLanguage.allCases {
+            store.makePreferences().appLanguage = language
+            #expect(store.makePreferences().appLanguage == language)
+        }
+        #expect(WorkoutPreferencesStore(defaults: defaults).makePreferences().appLanguage == .system)
+        defaults.set("unknown", forKey: "UI-test.appLanguage")
+        #expect(store.makePreferences().appLanguage == .system)
+    }
+
     @Test func weightUnitsPersistWithIsolatedNamespacesAndSafeDefaults() throws {
         let suite = "WorkoutPreferencesTests.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))

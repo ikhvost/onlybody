@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ActiveWorkoutSetRow: View {
+    @Environment(\.locale) private var locale
     let viewModel: ActiveWorkoutViewModel
     let setID: WorkoutSetID
     var focusedField: FocusState<WorkoutSetField?>.Binding
@@ -11,7 +12,7 @@ struct ActiveWorkoutSetRow: View {
             Text(setID.index + 1, format: .number)
                 .font(Theme.fontMono(Theme.typeMeta)).foregroundStyle(Theme.text2)
                 .frame(width: Theme.touchSize)
-            TextField(String(localized: .uiReps), text: Binding(
+            TextField(locale.string(.uiReps), text: Binding(
                 get: { viewModel.repsText(for: setID) }, set: { text in
                     guard focusedField.wrappedValue == .reps(setID) else { return }
                     viewModel.enterReps(text, for: setID)
@@ -22,7 +23,7 @@ struct ActiveWorkoutSetRow: View {
             .overlay { RoundedRectangle(cornerRadius: Theme.buttonRadius)
                     .stroke(viewModel.row(setID).invalidReps ? Theme.danger : Theme.border2) }
             .keyboardType(.numberPad).focused(focusedField, equals: .reps(setID))
-            .accessibilityLabel(String(localized: .uiReps) + " \(setID.index + 1)")
+            .accessibilityLabel(locale.string(.uiReps) + " \(setID.index + 1)")
             .accessibilityIdentifier("active.set.\(setID.index).reps")
             if viewModel.showsWeight {
                 TextField(viewModel.weightUnitSymbol, text: Binding(
@@ -49,9 +50,9 @@ struct ActiveWorkoutSetRow: View {
                                 in: .circle)
                     .overlay { Circle().stroke(Theme.border2) }
             }
-            .accessibilityLabel(String(localized: viewModel.row(setID).isDone ? .uiWorkoutUncheckSet : .uiWorkoutCheckSet)
+            .accessibilityLabel(locale.string(viewModel.row(setID).isDone ? .uiWorkoutUncheckSet : .uiWorkoutCheckSet)
                                 + " \(setID.index + 1)")
-            .accessibilityValue(String(localized: viewModel.row(setID).isDone ? .uiWorkoutCompleted : .uiWorkoutUpcoming))
+            .accessibilityValue(locale.string(viewModel.row(setID).isDone ? .uiWorkoutCompleted : .uiWorkoutUpcoming))
             .accessibilityIdentifier("active.set.\(setID.index).done")
             .disabled(!viewModel.hasStarted || viewModel.hasInvalidNumbers)
             .buttonStyle(PressableButtonStyle(animates: false))

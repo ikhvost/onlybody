@@ -1,13 +1,14 @@
 import SwiftUI
 
 struct SettingsWeightUnitPicker: View {
+    @Environment(\.locale) private var locale
     @Bindable var viewModel: SettingsViewModel
 
     var body: some View {
         Menu {
-            Picker(String(localized: .uiWeightUnits), selection: $viewModel.weightUnit) {
+            Picker(locale.string(.uiWeightUnits), selection: $viewModel.weightUnit) {
                 ForEach(viewModel.weightUnits, id: \.self) { unit in
-                    Text(unit.title).tag(unit)
+                    Text(unit.title(locale: locale)).tag(unit)
                 }
             }
         } label: {
@@ -26,8 +27,8 @@ struct SettingsWeightUnitPicker: View {
             .padding(Theme.space16)
             .contentShape(.rect)
         }
-        .accessibilityLabel(String(localized: .uiWeightUnits))
-        .accessibilityValue(viewModel.weightUnit.title)
+        .accessibilityLabel(locale.string(.uiWeightUnits))
+        .accessibilityValue(viewModel.weightUnit.title(locale: locale))
         .accessibilityIdentifier("settings.weightUnit")
     }
 }

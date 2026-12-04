@@ -11,15 +11,17 @@ nonisolated struct ExerciseSnapshot: Identifiable, Sendable, Equatable, Codable 
     var frequencyPreference: String = ExerciseFrequency.normal.rawValue
 
     /// Translated display only; `name` remains the catalog and persistence key.
-    var displayName: String { CatalogLocalization.exercise(name) }
-
-    func matchesSearch(_ query: String) -> Bool {
-        query.isEmpty || displayName.localizedStandardContains(query) || name.localizedStandardContains(query)
+    func displayName(locale: Locale) -> String {
+        CatalogLocalization.exercise(name, locale: locale)
     }
 
-    var supportingMuscleLabel: String {
-        supportingMuscles.isEmpty ? CatalogLocalization.label("None")
-            : supportingMuscles.map { CatalogLocalization.label($0) }.joined(separator: ", ")
+    func matchesSearch(_ query: String, locale: Locale) -> Bool {
+        query.isEmpty || displayName(locale: locale).localizedStandardContains(query) || name.localizedStandardContains(query)
+    }
+
+    func supportingMuscleLabel(locale: Locale) -> String {
+        supportingMuscles.isEmpty ? CatalogLocalization.label("None", locale: locale)
+            : supportingMuscles.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: ", ")
     }
 
     var muscleProfile: ExerciseMuscleProfile {
@@ -31,7 +33,9 @@ nonisolated struct ExerciseSnapshot: Identifiable, Sendable, Equatable, Codable 
 
     var primaryMuscles: [String] { muscleProfile.primary }
     var supportingMuscles: [String] { muscleProfile.secondary.filter { !primaryMuscles.contains($0) } }
-    var primaryMuscleLabel: String { primaryMuscles.map { CatalogLocalization.label($0) }.joined(separator: ", ") }
+    func primaryMuscleLabel(locale: Locale) -> String {
+        primaryMuscles.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: ", ")
+    }
 
     func matchesMuscleFilter(_ filter: String) -> Bool {
         filter == "All" || primaryMuscles.contains(filter) || (filter == "Full Body" && muscleProfile.isFullBody)
@@ -49,8 +53,8 @@ nonisolated struct ExerciseSnapshot: Identifiable, Sendable, Equatable, Codable 
 
     var smartMetadata: SmartExerciseMetadata? { SmartExerciseProfiles.entries[name] }
 
-    var equipmentLabel: String {
-        equipment.isEmpty ? CatalogLocalization.label("None")
-            : equipment.map { CatalogLocalization.label($0) }.joined(separator: ", ")
+    func equipmentLabel(locale: Locale) -> String {
+        equipment.isEmpty ? CatalogLocalization.label("None", locale: locale)
+            : equipment.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: ", ")
     }
 }

@@ -11,7 +11,7 @@ struct ActiveWorkoutSetActions: View {
                 Text(.uiAddSet)
             }
             .buttonStyle(ActiveWorkoutAddSetButtonStyle())
-            .accessibilityLabel(String(localized: .uiAddSet))
+            .accessibilityLabel(Text(.uiAddSet))
             .accessibilityIdentifier("active.set.add")
             .disabled(!viewModel.canAddSet)
             .opacity(viewModel.canAddSet ? 1 : Theme.disabledControlOpacity)

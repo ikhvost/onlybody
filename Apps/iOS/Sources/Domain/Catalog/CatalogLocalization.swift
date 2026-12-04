@@ -3,15 +3,13 @@ import Foundation
 /// Localizes stable catalog identifiers without changing persisted names or lookup keys.
 nonisolated enum CatalogLocalization {
     static func exercise(_ name: String, locale: Locale = .current) -> String {
-        guard var resource = ExerciseLocalizationCatalog.resources[name] else { return name }
-        resource.locale = locale
-        return String(localized: resource)
+        guard let resource = ExerciseLocalizationCatalog.resources[name] else { return name }
+        return locale.string(resource)
     }
 
     static func label(_ name: String, locale: Locale = .current) -> String {
-        guard var resource = labels[name] else { return name }
-        resource.locale = locale
-        return String(localized: resource)
+        guard let resource = labels[name] else { return name }
+        return locale.string(resource)
     }
 
     private static let labels: [String: LocalizedStringResource] = [

@@ -2,12 +2,13 @@ import SwiftUI
 
 /// Consistent workout-name editing, including Done, scrolling and outside-tap keyboard dismissal.
 struct WorkoutNameField: View {
+    @Environment(\.locale) private var locale
     @Binding var name: String
     let identifier: String
     @FocusState private var isFocused: Bool
 
     var body: some View {
-        TextField(String(localized: .uiEGFullBody), text: $name,
+        TextField(locale.string(.uiEGFullBody), text: $name,
                   prompt: Text(.uiEGFullBody).foregroundStyle(Theme.text3))
             .accessibilityIdentifier(identifier)
             .focused($isFocused).submitLabel(.done)

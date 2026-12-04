@@ -4,6 +4,7 @@ import Observation
 @MainActor
 @Observable
 final class SessionBuilderViewModel {
+    private let locale: @MainActor () -> Locale
     private let workoutsRepository: any WorkoutRepository
     private let exercisesRepository: any ExerciseRepository
     private let smartGenerator: SmartWorkoutGenerator
@@ -46,14 +47,18 @@ final class SessionBuilderViewModel {
     var hasMixedRest: Bool { movements.contains { $0.restSeconds != restSeconds } }
     private(set) var isLoading = false
     var isSaving = false
-    var errorMessage: String?
+    private var errorResource: LocalizedStringResource?
+    var errorMessage: String? { errorResource.map { locale().string($0) } }
     var allExercises: [ExerciseSnapshot] = []
     private(set) var isRerolling = false
-    private(set) var rerollMessage: String?
+    private var hasNoAlternative = false
+    var rerollMessage: String? { hasNoAlternative ? locale().string(.smartNoAlternative) : nil }
     var canReroll: Bool { isDailySmart && !isLoading && !isSaving && !isRerolling && !allExercises.isEmpty }
     var muscleSummary: WorkoutMuscleSummary { WorkoutMuscleSummaryCalculator().calculate(items: workoutItems) }
 
     let dayNames = Weekdays.shortNames
+
+    func clearError() { errorResource = nil }
 
     var isEditMode: Bool {
         smartContext?.isExisting ?? (editingWorkout != nil || requestedWorkoutID != nil)
@@ -79,8 +84,10 @@ final class SessionBuilderViewModel {
         workoutID: UUID? = nil,
         generator: SmartWorkoutGenerator = SmartWorkoutGenerator(),
         smartContext: SmartEditorContext? = nil,
+        locale: @escaping @MainActor () -> Locale = { .autoupdatingCurrent },
         onScheduleChanged: @escaping @MainActor () async -> Void = {}
     ) {
+        self.locale = locale
         self.requestedWorkoutID = workoutID
         self.workoutsRepository = workouts
         self.exercisesRepository = exercises
@@ -105,13 +112,13 @@ final class SessionBuilderViewModel {
     func loadExercises() async {
         guard !isLoading else { return }
         isLoading = true
-        errorMessage = nil
+        errorResource = nil
         defer { isLoading = false }
         do {
             allExercises = try await exercisesRepository.allExercises()
             if let requestedWorkoutID, editingWorkout == nil {
                 guard let saved = try await workoutsRepository.workout(by: requestedWorkoutID) else {
-                    errorMessage = String(localized: .uiWorkoutNotFound)
+                    errorResource = .uiWorkoutNotFound
                     return
                 }
                 editingWorkout = saved
@@ -122,7 +129,7 @@ final class SessionBuilderViewModel {
             }
             refreshSmartMovements()
         } catch {
-            errorMessage = String(localized: .uiCouldNotLoadExercises)
+            errorResource = .uiCouldNotLoadExercises
         }
     }
 
@@ -135,7 +142,7 @@ final class SessionBuilderViewModel {
     func reroll(seed: UInt64 = .random(in: .min ... .max)) async {
         guard canReroll, let configuration = smartContext?.workout.smartSettings?.configuration else { return }
         isRerolling = true
-        rerollMessage = nil
+        hasNoAlternative = false
         defer { isRerolling = false }
         let catalog = allExercises
         let items = workoutItems
@@ -144,7 +151,7 @@ final class SessionBuilderViewModel {
         }.value
         guard !Task.isCancelled else { return }
         guard let result else {
-            rerollMessage = String(localized: .smartNoAlternative)
+            hasNoAlternative = true
             return
         }
         movements = result.movements.map {
@@ -285,14 +292,14 @@ final class SessionBuilderViewModel {
     func deleteWorkout() async -> Bool {
         guard let editingWorkout, !isSaving, !isRerolling else { return false }
         isSaving = true
-        errorMessage = nil
+        errorResource = nil
         defer { isSaving = false }
         do {
             try await workoutsRepository.delete(by: editingWorkout.id)
             await onScheduleChanged()
             return true
         } catch {
-            errorMessage = String(localized: .uiCouldNotDeleteWorkoutYourTrainingHistoryIsUnchanged)
+            errorResource = .uiCouldNotDeleteWorkoutYourTrainingHistoryIsUnchanged
             return false
         }
     }
@@ -301,19 +308,19 @@ final class SessionBuilderViewModel {
         endNumberEditing()
         guard canSave, requestedWorkoutID == nil || editingWorkout != nil else { return false }
         isSaving = true
-        errorMessage = nil
+        errorResource = nil
         defer { isSaving = false }
 
         do {
             if !isEditMode && mode == .smart && targetMuscleGroups.isEmpty {
-                errorMessage = String(localized: .uiNoExercisesMatchTryDifferentMuscleGroups)
+                errorResource = .uiNoExercisesMatchTryDifferentMuscleGroups
                 return false
             }
 
             refreshSmartMovements()
             applySmartTimeBudget()
             if mode == .smart && movements.isEmpty {
-                errorMessage = String(localized: .uiNoExercisesMatchTryDifferentMuscleGroups)
+                errorResource = .uiNoExercisesMatchTryDifferentMuscleGroups
                 return false
             }
 
@@ -325,7 +332,7 @@ final class SessionBuilderViewModel {
             }
 
             workout.name = name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                ? String(localized: .uiMySession)
+                ? locale().string(.uiMySession)
                 : name.trimmingCharacters(in: .whitespacesAndNewlines)
             workout.mode = mode.rawValue
             workout.durationMinutes = mode == .smart ? durationMinutes : nil
@@ -351,7 +358,7 @@ final class SessionBuilderViewModel {
             await onScheduleChanged()
             return true
         } catch {
-            errorMessage = String(localized: .uiCouldNotSaveSession)
+            errorResource = .uiCouldNotSaveSession
             return false
         }
     }

@@ -6,7 +6,7 @@ import Observation
     let session: SessionSnapshot
     private let preferences: WorkoutPreferences
     var items: [SessionItemSnapshot] { session.items.sorted { $0.order < $1.order } }
-    var formattedDate: String { session.date.formatted(.dateTime.weekday(.wide).month(.wide).day().locale(.current)) }
+    var formattedDate: String { session.date.formatted(.dateTime.weekday(.wide).month(.wide).day().locale(preferences.appLanguage.resolvedLocale)) }
 
     init(session: SessionSnapshot, preferences: WorkoutPreferences = WorkoutPreferences()) {
         self.session = session

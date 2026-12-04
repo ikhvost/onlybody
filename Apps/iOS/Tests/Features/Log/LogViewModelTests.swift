@@ -168,6 +168,18 @@ struct LogViewModelTests {
         #expect(viewModel.monthSections.map(\.label) == [expectedMonth, "\(expectedMonth) 2025"])
     }
 
+    @Test func changingAppLanguageUpdatesExistingMonthHeaders() throws {
+        let calendar = Calendar(identifier: .gregorian)
+        let date = try #require(calendar.date(from: DateComponents(year: 2026, month: 10, day: 15)))
+        let preferences = WorkoutPreferences(appLanguage: .english)
+        let model = LogViewModel(sessions: MockSessionRepository(), now: { date }, calendar: calendar,
+                                 locale: { preferences.appLanguage.resolvedLocale })
+        model.sessions = [SessionSnapshot(date: date)]
+        #expect(model.monthSections.first?.label == "October")
+        preferences.appLanguage = .ukrainian
+        #expect(model.monthSections.first?.label == "жовтень")
+    }
+
     @Test
     func loadGuardsAgainstConcurrentCalls() async {
         let sessionRepo = MockSessionRepository()
