@@ -15,6 +15,7 @@ struct AppComposition {
     var restNotifications: (any WorkoutRestNotificationClient)?
     var liveActivity: (any WorkoutLiveActivity)?
     var activeWorkouts: (any ActiveWorkoutRepository)?
+    var backups: (any BackupRepository)?
 
     private var currentLocale: @MainActor () -> Locale {
         { [preferences] in preferences.appLanguage.resolvedLocale }
@@ -32,7 +33,7 @@ struct AppComposition {
         SessionDetailViewModel(session: session, preferences: preferences)
     }
     func library() -> LibraryViewModel { LibraryViewModel(exercises: exercises, locale: currentLocale) }
-    func settings() -> SettingsViewModel {
+    func settings(onDataImported: @escaping @MainActor () async -> Void = {}) -> SettingsViewModel {
         SettingsViewModel(
             appName: configuration.displayName,
             version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—",
@@ -42,6 +43,13 @@ struct AppComposition {
             openNotificationSettings: {
                 guard let url = URL(string: UIApplication.openNotificationSettingsURLString) else { return }
                 await UIApplication.shared.open(url)
+            },
+            productBrand: configuration.brand,
+            backups: backups,
+            activeWorkouts: activeWorkouts,
+            onDataImported: {
+                await reminders.refresh()
+                await onDataImported()
             }
         )
     }

@@ -6,16 +6,23 @@ struct TrainRootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Binding var path: [TrainRoute]
     let onSessionSaved: () -> Void
+    let onDataImported: () -> Void
     @State private var viewModel: TrainViewModel
     @State private var selectedExercise: ExerciseSnapshot?
     @State private var didRestore = false
     @State private var recoveryError = false
     @State private var activeWorkout: ActiveWorkoutViewModel?
 
-    init(composition: AppComposition, path: Binding<[TrainRoute]>, onSessionSaved: @escaping () -> Void) {
+    init(
+        composition: AppComposition,
+        path: Binding<[TrainRoute]>,
+        onSessionSaved: @escaping () -> Void,
+        onDataImported: @escaping () -> Void = {}
+    ) {
         self.composition = composition
         _path = path
         self.onSessionSaved = onSessionSaved
+        self.onDataImported = onDataImported
         _viewModel = State(initialValue: composition.train())
     }
 
@@ -53,7 +60,10 @@ struct TrainRootView: View {
                         Text(.uiMovementUnavailable).foregroundStyle(Theme.text2)
                     }
                 case .settings:
-                    SettingsView(viewModel: composition.settings(), onNotifications: { path.append(.notifications) })
+                    SettingsView(
+                        viewModel: composition.settings(onDataImported: { onDataImported() }),
+                        onNotifications: { path.append(.notifications) }
+                    )
                 case .notifications:
                     NotificationsView(viewModel: composition.notifications())
                 case .sessionBuilder(let id, let targets):

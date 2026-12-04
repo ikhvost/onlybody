@@ -1,11 +1,13 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @Environment(\.locale) private var locale
-    @Bindable var viewModel: SettingsViewModel
+    @State var viewModel: SettingsViewModel
     let onNotifications: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
+    @State private var isImportingBackup = false
 
     var body: some View {
         ZStack {
@@ -52,6 +54,10 @@ struct SettingsView: View {
                         }
 
                         SettingsLanguageSection(viewModel: viewModel)
+
+                        SettingsDataSection(viewModel: viewModel) {
+                            isImportingBackup = true
+                        }
 
                         SettingsSection(title: locale.string(.uiSupport)) {
                             SettingsRow(
@@ -103,9 +109,77 @@ struct SettingsView: View {
             }
         }
         .background(BackSwipeBridge().allowsHitTesting(false))
+        .background(
+            ShareSheetBridge(file: viewModel.exportedFile, onComplete: viewModel.clearExportedFile)
+                .allowsHitTesting(false)
+        )
         .toolbar(.hidden, for: .navigationBar)
         .task(id: scenePhase) {
             if scenePhase == .active { await viewModel.refreshRestAlertStatus() }
+        }
+        .fileImporter(
+            isPresented: $isImportingBackup,
+            allowedContentTypes: [.json],
+            allowsMultipleSelection: false
+        ) { result in
+            switch result {
+            case .success(let urls):
+                if let url = urls.first {
+                    viewModel.prepareBackupImport(from: url)
+                } else {
+                    viewModel.handleImportPickerFailure()
+                }
+            case .failure:
+                viewModel.handleImportPickerFailure()
+            }
+        }
+        .alert(
+            locale.string(.uiReplaceCurrentData),
+            isPresented: Binding(
+                get: { viewModel.pendingImport != nil },
+                set: { if !$0 { viewModel.cancelImport() } }
+            ),
+            presenting: viewModel.pendingImport
+        ) { _ in
+            Button(locale.string(.uiReplace), role: .destructive) {
+                Task { await viewModel.confirmImport() }
+            }
+            Button(locale.string(.uiCancel), role: .cancel) {
+                viewModel.cancelImport()
+            }
+        } message: { pending in
+            Text(locale.string(.uiBackupImportConfirmationMessage(
+                viewModel.pendingImportDateText(pending.exportedAt),
+                pending.workoutCount,
+                pending.sessionCount
+            )))
+        }
+        .alert(
+            locale.string(.uiBackupImported),
+            isPresented: Binding(
+                get: { viewModel.importSuccessSummary != nil },
+                set: { if !$0 { viewModel.importSuccessSummary = nil } }
+            ),
+            presenting: viewModel.importSuccessSummary
+        ) { _ in
+            Button(locale.string(.uiOkUppercase)) {
+                viewModel.importSuccessSummary = nil
+            }
+        } message: { summary in
+            Text(locale.string(.uiBackupImportedMessage(summary.workoutCount, summary.sessionCount)))
+        }
+        .alert(
+            locale.string(.uiError),
+            isPresented: Binding(
+                get: { viewModel.dataErrorMessage != nil },
+                set: { if !$0 { viewModel.dataErrorMessage = nil } }
+            )
+        ) {
+            Button(locale.string(.uiOkUppercase)) {
+                viewModel.dataErrorMessage = nil
+            }
+        } message: {
+            Text(viewModel.dataErrorMessage ?? "")
         }
     }
 }
@@ -115,7 +189,8 @@ struct SettingsView: View {
     @Previewable @State var preferences = WorkoutPreferences()
     SettingsView(
         viewModel: SettingsViewModel(
-            appName: "OnlyBody", version: "1.0", appStoreReviewURL: AppConfiguration.onlyBody.appStoreReviewURL, preferences: preferences
+            appName: "OnlyBody", version: "1.0", appStoreReviewURL: AppConfiguration.onlyBody.appStoreReviewURL,
+            preferences: preferences, productBrand: .onlyBody, backups: PreviewBackupRepository()
         ),
         onNotifications: {}
     )
@@ -127,7 +202,8 @@ struct SettingsView: View {
     @Previewable @State var preferences = WorkoutPreferences()
     SettingsView(
         viewModel: SettingsViewModel(
-            appName: "OnlyWeights", version: "1.0", appStoreReviewURL: AppConfiguration.onlyWeights.appStoreReviewURL, preferences: preferences
+            appName: "OnlyWeights", version: "1.0", appStoreReviewURL: AppConfiguration.onlyWeights.appStoreReviewURL,
+            preferences: preferences, productBrand: .onlyWeights, backups: PreviewBackupRepository()
         ),
         onNotifications: {}
     )

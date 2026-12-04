@@ -1,7 +1,7 @@
 import Foundation
 
 /// The app follows the device language until the user chooses a supported translation.
-nonisolated enum AppLanguage: String, CaseIterable, Sendable {
+nonisolated enum AppLanguage: String, CaseIterable, Sendable, Codable {
     case system
     case english = "en"
     case ukrainian = "uk"

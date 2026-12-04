@@ -11,6 +11,7 @@ struct BodyweightApp: App {
     let sessions: any SessionRepository
     let smartVariants: any SmartDailyVariantRepository
     let activeWorkouts: any ActiveWorkoutRepository
+    let backups: any BackupRepository
     let preferences: WorkoutPreferences
     let reminders: WorkoutReminderCoordinator
     let systemNotifications: SystemWorkoutNotificationClient?
@@ -26,6 +27,7 @@ struct BodyweightApp: App {
             workouts = PreviewWorkoutRepository()
             sessions = PreviewSessionRepository()
             smartVariants = PreviewSmartDailyVariantRepository()
+            backups = PreviewBackupRepository()
             preferences = WorkoutPreferences()
             systemNotifications = nil
             restAlerts = nil
@@ -73,6 +75,7 @@ struct BodyweightApp: App {
             workouts = SwiftDataWorkoutRepository(context: ModelContext(storeContainer), catalog: catalog)
             sessions = SwiftDataSessionRepository(context: ModelContext(storeContainer))
             smartVariants = SwiftDataSmartDailyVariantRepository(context: ModelContext(storeContainer))
+            backups = SwiftDataBackupRepository(container: storeContainer, catalog: catalog)
             let preferences = preferences
             let system = SystemWorkoutNotificationClient(locale: { preferences.appLanguage.resolvedLocale })
             #if DEBUG
@@ -109,7 +112,8 @@ struct BodyweightApp: App {
             AppContentView(composition: AppComposition(
                 configuration: configuration, exercises: exercises, workouts: workouts,
                 sessions: sessions, preferences: preferences, reminders: reminders, smartVariants: smartVariants,
-                restAlerts: restAlerts, restNotifications: systemNotifications, liveActivity: liveActivity, activeWorkouts: activeWorkouts
+                restAlerts: restAlerts, restNotifications: systemNotifications, liveActivity: liveActivity,
+                activeWorkouts: activeWorkouts, backups: backups
             ))
             .environment(\.locale, preferences.appLanguage.resolvedLocale)
             .task(id: preferences.appLanguage) { await reminders.refresh() }

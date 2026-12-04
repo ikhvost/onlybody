@@ -4,42 +4,48 @@ import SwiftData
 /// Maps detached values to a private context and commits each aggregate atomically.
 @MainActor
 final class SwiftDataWorkoutRepository: WorkoutRepository {
-    private let context: ModelContext
+    private let container: ModelContainer
     private let catalog: [ExerciseSnapshot]
 
     init(context: ModelContext, catalog: [ExerciseSnapshot] = []) {
-        self.context = context
+        self.container = context.container
         self.catalog = catalog
         context.autosaveEnabled = false
     }
 
     func allWorkouts() async throws -> [WorkoutSnapshot] {
+        let workContext = ModelContext(container)
+        workContext.autosaveEnabled = false
         let descriptor = FetchDescriptor<Workout>(sortBy: [SortDescriptor(\Workout.name)])
-        return try context.fetch(descriptor).map { try snapshot($0) }
+        return try workContext.fetch(descriptor).map { try snapshot($0, in: workContext) }
     }
 
     func workout(by id: UUID) async throws -> WorkoutSnapshot? {
+        let workContext = ModelContext(container)
+        workContext.autosaveEnabled = false
         var descriptor = FetchDescriptor<Workout>(predicate: #Predicate { $0.id == id })
         descriptor.fetchLimit = 1
-        guard let model = try context.fetch(descriptor).first else { return nil }
-        return try snapshot(model)
+        guard let model = try workContext.fetch(descriptor).first else { return nil }
+        return try snapshot(model, in: workContext)
     }
 
     func delete(by id: UUID) async throws {
+        let workContext = ModelContext(container)
+        workContext.autosaveEnabled = false
         do {
             var descriptor = FetchDescriptor<Workout>(predicate: #Predicate { $0.id == id })
             descriptor.fetchLimit = 1
-            guard let model = try context.fetch(descriptor).first else { return }
-            for record in try context.fetch(FetchDescriptor<SmartWorkoutSettingsRecord>(predicate: #Predicate { $0.workoutID == id })) {
-                context.delete(record)
+            guard let model = try workContext.fetch(descriptor).first else { return }
+            for record in try workContext.fetch(FetchDescriptor<SmartWorkoutSettingsRecord>(predicate: #Predicate { $0.workoutID == id })) {
+                workContext.delete(record)
             }
-            for record in try context.fetch(FetchDescriptor<SmartDailyVariantRecord>(predicate: #Predicate { $0.workoutID == id })) {
-                context.delete(record)
+            for record in try workContext.fetch(FetchDescriptor<SmartDailyVariantRecord>(predicate: #Predicate { $0.workoutID == id })) {
+                workContext.delete(record)
             }
-            context.delete(model)
-            try context.save()
+            workContext.delete(model)
+            try workContext.save()
         } catch {
-            context.rollback()
+            workContext.rollback()
             throw error
         }
     }
@@ -55,14 +61,16 @@ final class SwiftDataWorkoutRepository: WorkoutRepository {
     }
 
     private func saveAggregate(_ value: WorkoutSnapshot, dailyVariant: SmartDailyVariant?) throws {
+        let workContext = ModelContext(container)
+        workContext.autosaveEnabled = false
         do {
             let id = value.id
             var descriptor = FetchDescriptor<Workout>(predicate: #Predicate { $0.id == id })
             descriptor.fetchLimit = 1
-            let model = try context.fetch(descriptor).first ?? Workout()
-            if model.modelContext == nil { context.insert(model) }
-            try saveSettings(value.smartSettings, workoutID: value.id)
-            if let dailyVariant { try saveDailyVariant(dailyVariant) }
+            let model = try workContext.fetch(descriptor).first ?? Workout()
+            if model.modelContext == nil { workContext.insert(model) }
+            try saveSettings(value.smartSettings, workoutID: value.id, in: workContext)
+            if let dailyVariant { try saveDailyVariant(dailyVariant, in: workContext) }
             model.id = value.id
             model.name = value.name
             model.mode = value.mode
@@ -70,7 +78,7 @@ final class SwiftDataWorkoutRepository: WorkoutRepository {
             model.scheduledDays = value.scheduledDays
             model.durationMinutes = value.durationMinutes
             model.restSeconds = value.restSeconds
-            for item in model.items ?? [] { context.delete(item) }
+            for item in model.items ?? [] { workContext.delete(item) }
             model.items = []
             for valueItem in value.items {
                 let item = WorkoutItem()
@@ -80,24 +88,24 @@ final class SwiftDataWorkoutRepository: WorkoutRepository {
                 item.targetReps = valueItem.targetReps
                 item.restSeconds = valueItem.restSeconds
                 if let exercise = valueItem.exercise {
-                    item.exercise = try resolveExercise(exercise)
+                    item.exercise = try resolveExercise(exercise, in: workContext)
                 }
                 item.workout = model
                 model.items?.append(item)
             }
-            try context.save()
+            try workContext.save()
         } catch {
-            context.rollback()
+            workContext.rollback()
             throw error
         }
     }
 
-    private func saveDailyVariant(_ variant: SmartDailyVariant) throws {
+    private func saveDailyVariant(_ variant: SmartDailyVariant, in workContext: ModelContext) throws {
         let key = variant.id
         var descriptor = FetchDescriptor<SmartDailyVariantRecord>(predicate: #Predicate { $0.key == key })
         descriptor.fetchLimit = 1
-        let record = try context.fetch(descriptor).first ?? SmartDailyVariantRecord()
-        if record.modelContext == nil { context.insert(record) }
+        let record = try workContext.fetch(descriptor).first ?? SmartDailyVariantRecord()
+        if record.modelContext == nil { workContext.insert(record) }
         record.key = key
         record.workoutID = variant.workoutID
         record.localDay = variant.localDay
@@ -106,37 +114,37 @@ final class SwiftDataWorkoutRepository: WorkoutRepository {
         record.payload = try JSONEncoder().encode(variant)
     }
 
-    private func snapshot(_ model: Workout) throws -> WorkoutSnapshot {
+    private func snapshot(_ model: Workout, in workContext: ModelContext) throws -> WorkoutSnapshot {
         var result = model.snapshot()
         let id = model.id
         var descriptor = FetchDescriptor<SmartWorkoutSettingsRecord>(predicate: #Predicate { $0.workoutID == id })
         descriptor.fetchLimit = 1
-        if let record = try context.fetch(descriptor).first {
+        if let record = try workContext.fetch(descriptor).first {
             result.smartSettings = try JSONDecoder().decode(SmartWorkoutSettings.self, from: record.payload)
         }
         return result
     }
 
-    private func saveSettings(_ settings: SmartWorkoutSettings?, workoutID: UUID) throws {
+    private func saveSettings(_ settings: SmartWorkoutSettings?, workoutID: UUID, in workContext: ModelContext) throws {
         var descriptor = FetchDescriptor<SmartWorkoutSettingsRecord>(predicate: #Predicate { $0.workoutID == workoutID })
         descriptor.fetchLimit = 1
-        let existing = try context.fetch(descriptor).first
+        let existing = try workContext.fetch(descriptor).first
         guard let settings else {
-            if let existing { context.delete(existing) }
+            if let existing { workContext.delete(existing) }
             return
         }
         let record = existing ?? SmartWorkoutSettingsRecord()
-        if record.modelContext == nil { context.insert(record) }
+        if record.modelContext == nil { workContext.insert(record) }
         record.workoutID = workoutID
         record.payload = try JSONEncoder().encode(settings)
     }
 
     /// Materialize only a selected new catalog entry in the workout's atomic transaction.
-    private func resolveExercise(_ value: ExerciseSnapshot) throws -> Exercise {
+    private func resolveExercise(_ value: ExerciseSnapshot, in workContext: ModelContext) throws -> Exercise {
         let id = value.id
         var descriptor = FetchDescriptor<Exercise>(predicate: #Predicate { $0.id == id })
         descriptor.fetchLimit = 1
-        if let existing = try context.fetch(descriptor).first { return existing }
+        if let existing = try workContext.fetch(descriptor).first { return existing }
         guard let entry = catalog.first(where: { $0.id == value.id && $0.name == value.name }) else {
             throw PersistenceError.exerciseUnavailable
         }
@@ -144,14 +152,14 @@ final class SwiftDataWorkoutRepository: WorkoutRepository {
         let name = entry.name
         var byName = FetchDescriptor<Exercise>(predicate: #Predicate { $0.name == name })
         byName.fetchLimit = 1
-        if let existing = try context.fetch(byName).first { return existing }
+        if let existing = try workContext.fetch(byName).first { return existing }
         let model = Exercise()
         model.id = entry.id
         model.name = entry.name
         model.primaryMuscle = entry.primaryMuscle
         model.secondaryMuscles = entry.secondaryMuscles
         model.equipment = entry.equipment
-        context.insert(model)
+        workContext.insert(model)
         return model
     }
 }

@@ -1,7 +1,7 @@
 import Foundation
 
 /// User-facing mass units. Persisted workout weights always remain in kilograms.
-nonisolated enum WeightUnit: String, CaseIterable, Sendable {
+nonisolated enum WeightUnit: String, CaseIterable, Sendable, Codable {
     case kilograms = "kg"
     case pounds = "lb"
 

@@ -13,7 +13,15 @@ struct AppTabView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             Tab(locale.string(.uiDesignTrain), systemImage: "figure.strengthtraining.traditional", value: AppTab.train) {
-                TrainRootView(composition: composition, path: $trainPath, onSessionSaved: { historyRevision += 1 })
+                TrainRootView(
+                    composition: composition,
+                    path: $trainPath,
+                    onSessionSaved: { historyRevision += 1 },
+                    onDataImported: {
+                        logPath = []
+                        historyRevision += 1
+                    }
+                )
                     .font(Theme.fontSans(Theme.typeBody))
                     .toolbar(trainPath.isEmpty ? .visible : .hidden, for: .tabBar)
             }

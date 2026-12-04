@@ -22404,221 +22404,771 @@
     "uiCompletionDaysCount": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%lld T" } },
-        "en": { "stringUnit": { "state": "translated", "value": "%lld d" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "%lld j" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "%lld d" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "%lld дн." } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld T"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld d"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld j"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld d"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld дн."
+          }
+        }
       }
     },
     "uiCompletionDurationFaster": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%@ schneller als zuletzt" } },
-        "en": { "stringUnit": { "state": "translated", "value": "%@ faster than last time" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "%@ plus rapide que la dernière fois" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "O %@ szybciej niż ostatnio" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "На %@ швидше, ніж минулого разу" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ schneller als zuletzt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ faster than last time"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ plus rapide que la dernière fois"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O %@ szybciej niż ostatnio"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На %@ швидше, ніж минулого разу"
+          }
+        }
       }
     },
     "uiCompletionDurationSlower": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%@ länger als zuletzt" } },
-        "en": { "stringUnit": { "state": "translated", "value": "%@ longer than last time" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "%@ plus long que la dernière fois" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "O %@ dłużej niż ostatnio" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "На %@ довше, ніж минулого разу" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ länger als zuletzt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ longer than last time"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ plus long que la dernière fois"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O %@ dłużej niż ostatnio"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На %@ довше, ніж минулого разу"
+          }
+        }
       }
     },
     "uiCompletionExercises": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Übungen" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Exercises" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Exercices" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Ćwiczenia" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Вправи" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercises"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercices"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ćwiczenia"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вправи"
+          }
+        }
       }
     },
     "uiCompletionMuscles": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Muskeln" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Muscles" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Muscles" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Mięśnie" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "М’язи" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muskeln"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muscles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muscles"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mięśnie"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "М’язи"
+          }
+        }
       }
     },
     "uiCompletionPRBadge": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "PR" } },
-        "en": { "stringUnit": { "state": "translated", "value": "PR" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "RP" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "PR" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "PR" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PR"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PR"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RP"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PR"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PR"
+          }
+        }
       }
     },
     "uiCompletionPersonalRecords": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Persönliche Bestleistungen" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Personal records" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Records personnels" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Rekordy osobiste" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Персональні рекорди" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persönliche Bestleistungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal records"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records personnels"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekordy osobiste"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Персональні рекорди"
+          }
+        }
       }
     },
     "uiCompletionRecordBestSet": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Bester Satz" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Best set reps" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Meilleure série" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Najlepsza seria" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Найкращий підхід" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bester Satz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best set reps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meilleure série"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najlepsza seria"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найкращий підхід"
+          }
+        }
       }
     },
     "uiCompletionRecordBestVolume": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Bestes Volumen" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Best volume" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Meilleur volume" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Największa objętość" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Найбільший об’єм" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestes Volumen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best volume"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meilleur volume"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Największa objętość"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найбільший об’єм"
+          }
+        }
       }
     },
     "uiCompletionRecordMaxWeight": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Höchstes Gewicht" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Heaviest set" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Charge maximale" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Najcięższa seria" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Максимальна вага" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höchstes Gewicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heaviest set"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charge maximale"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najcięższa seria"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Максимальна вага"
+          }
+        }
       }
     },
     "uiCompletionSetsCount": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "%lld Sätze" } },
-        "en": { "stringUnit": { "state": "translated", "value": "%lld sets" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "%lld séries" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "%lld ser." } },
-        "uk": { "stringUnit": { "state": "translated", "value": "%lld підх." } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Sätze"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sets"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld séries"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ser."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld підх."
+          }
+        }
       }
     },
     "uiCompletionShare": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Teilen" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Share" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Partager" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Udostępnij" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Поділитися" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępnij"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поділитися"
+          }
+        }
       }
     },
     "uiCompletionShareStyleStats": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Statistik" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Stats" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Statistiques" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Statystyki" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Статистика" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistik"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stats"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistiques"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statystyki"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Статистика"
+          }
+        }
       }
     },
     "uiCompletionShareWorkout": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Training teilen" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Share workout" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Partager la séance" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Udostępnij trening" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Поділитися тренуванням" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Training teilen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share workout"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager la séance"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępnij trening"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поділитися тренуванням"
+          }
+        }
       }
     },
     "uiCompletionViewHistory": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Verlauf ansehen" } },
-        "en": { "stringUnit": { "state": "translated", "value": "View history" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Voir l’historique" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Zobacz historię" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Історія вправи" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf ansehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View history"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir l’historique"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz historię"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Історія вправи"
+          }
+        }
       }
     },
     "uiCompletionVolume": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Volumen" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Volume" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Volume" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Objętość" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Тоннаж" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objętość"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тоннаж"
+          }
+        }
       }
     },
     "catalogNoEquipment": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Ohne Geräte" } },
-        "en": { "stringUnit": { "state": "translated", "value": "No Equipment" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Sans matériel" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Bez sprzętu" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Без обладнання" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Geräte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Equipment"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans matériel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez sprzętu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без обладнання"
+          }
+        }
       }
     },
     "catalogBarsAndRings": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Stangen & Ringe" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Bars & Rings" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Barres et anneaux" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Drążki i kółka" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Турнік і кільця" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stangen & Ringe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bars & Rings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barres et anneaux"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drążki i kółka"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Турнік і кільця"
+          }
+        }
       }
     },
     "catalogSupportsAndProps": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Stützen & Hilfsmittel" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Supports & Props" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Supports et accessoires" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Podpory i akcesoria" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Опори й інвентар" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stützen & Hilfsmittel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supports & Props"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supports et accessoires"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podpory i akcesoria"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Опори й інвентар"
+          }
+        }
       }
     },
     "catalogMachines": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Geräte" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Machines" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Machines" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Maszyny" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Тренажери" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geräte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machines"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machines"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maszyny"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тренажери"
+          }
+        }
       }
     },
     "catalogCables": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Kabelzug" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Cables" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Poulies" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Wyciągi" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Блоки" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabelzug"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cables"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poulies"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyciągi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Блоки"
+          }
+        }
       }
     },
     "catalogBodyweightAndBars": {
       "extractionState": "manual",
       "localizations": {
-        "de": { "stringUnit": { "state": "translated", "value": "Körpergewicht & Stangen" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Bodyweight & Bars" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Poids du corps et barres" } },
-        "pl": { "stringUnit": { "state": "translated", "value": "Masa ciała i drążki" } },
-        "uk": { "stringUnit": { "state": "translated", "value": "Власна вага й турнік" } }
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Körpergewicht & Stangen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bodyweight & Bars"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poids du corps et barres"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa ciała i drążki"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Власна вага й турнік"
+          }
+        }
       }
     },
     "exerciseWallWalks": {
@@ -24017,6 +24567,636 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тяга у дверному отворі"
+          }
+        }
+      }
+    },
+    "uiData": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дані"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dane"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données"
+          }
+        }
+      }
+    },
+    "uiExportBackup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export backup"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експортувати бекап"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuj kopię zapasową"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup exportieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter la sauvegarde"
+          }
+        }
+      }
+    },
+    "uiImportBackup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import backup"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортувати бекап"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importuj kopię zapasową"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup importieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer une sauvegarde"
+          }
+        }
+      }
+    },
+    "uiExportHistory": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export history"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експортувати історію"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksportuj historię"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf exportieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter l'historique"
+          }
+        }
+      }
+    },
+    "uiReplaceCurrentData": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace current data?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Замінити поточні дані?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastąpić obecne dane?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuelle Daten ersetzen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer les données actuelles ?"
+          }
+        }
+      }
+    },
+    "uiReplace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Замінити"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastąp"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ersetzen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer"
+          }
+        }
+      }
+    },
+    "uiBackupImportConfirmationMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This will replace your current workouts, history, and settings with the backup from %1$@ (%2$lld workouts, %3$lld sessions)."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поточні тренування, історію та налаштування буде замінено бекапом від %1$@ (тренувань: %2$lld, сесій: %3$lld)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obecne treningi, historia i ustawienia zostaną zastąpione kopią z dnia %1$@ (%2$lld treningów, %3$lld sesji)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine aktuellen Workouts, dein Verlauf und deine Einstellungen werden durch das Backup vom %1$@ (%2$lld Workouts, %3$lld Einheiten) ersetzt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos entraînements, votre historique et vos réglages actuels seront remplacés par la sauvegarde du %1$@ (%2$lld entraînements, %3$lld séances)."
+          }
+        }
+      }
+    },
+    "uiBackupImported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup imported"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бекап імпортовано"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaimportowano kopię zapasową"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup importiert"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarde importée"
+          }
+        }
+      }
+    },
+    "uiBackupImportedMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restored %1$lld workouts and %2$lld sessions."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відновлено тренувань: %1$lld, сесій: %2$lld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przywrócono %1$lld treningów i %2$lld sesji."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld Workouts und %2$lld Einheiten wiederhergestellt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld entraînements et %2$lld séances restaurés."
+          }
+        }
+      }
+    },
+    "uiNoHistoryToExport": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no completed workouts in history yet."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В історії ще немає завершених тренувань."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W historii nie ma jeszcze ukończonych treningów."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Verlauf sind noch keine abgeschlossenen Workouts vorhanden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun entraînement terminé n'est encore enregistré dans l'historique."
+          }
+        }
+      }
+    },
+    "uiBackupInvalidFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected file is not a valid backup."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вибраний файл не є коректним бекапом."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybrany plik nie jest prawidłową kopią zapasową."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausgewählte Datei ist kein gültiges Backup."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier sélectionné n'est pas une sauvegarde valide."
+          }
+        }
+      }
+    },
+    "uiBackupFileTooLarge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected backup file is too large."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вибраний файл бекапу занадто великий."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybrany plik kopii zapasowej jest za duży."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausgewählte Backup-Datei ist zu groß."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier de sauvegarde sélectionné est trop volumineux."
+          }
+        }
+      }
+    },
+    "uiBackupUnsupportedVersion": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup was created with an unsupported version."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей бекап створено в непідтримуваній версії."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta kopia zapasowa została utworzona w nieobsługiwanej wersji."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Backup wurde mit einer nicht unterstützten Version erstellt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette sauvegarde a été créée avec une version non prise en charge."
+          }
+        }
+      }
+    },
+    "uiBackupWrongProduct": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup belongs to %@. Open it in that app instead."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей бекап належить до %@. Відкрийте його в тій програмі."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta kopia zapasowa należy do %@. Otwórz ją w tamtej aplikacji."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Backup gehört zu %@. Öffne es stattdessen in jener App."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette sauvegarde appartient à %@. Ouvrez-la plutôt dans cette app."
+          }
+        }
+      }
+    },
+    "uiCouldNotExportBackup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not export backup. Please try again."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося експортувати бекап. Спробуйте ще раз."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wyeksportować kopii zapasowej. Spróbuj ponownie."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup konnte nicht exportiert werden. Bitte versuche es erneut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'exporter la sauvegarde. Veuillez réessayer."
+          }
+        }
+      }
+    },
+    "uiCouldNotExportHistory": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not export history. Please try again."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося експортувати історію. Спробуйте ще раз."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wyeksportować historii. Spróbuj ponownie."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf konnte nicht exportiert werden. Bitte versuche es erneut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'exporter l'historique. Veuillez réessayer."
+          }
+        }
+      }
+    },
+    "uiCouldNotReadBackupFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read the selected backup file."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося прочитати вибраний файл бекапу."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać wybranego pliku kopii zapasowej."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausgewählte Backup-Datei konnte nicht gelesen werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire le fichier de sauvegarde sélectionné."
+          }
+        }
+      }
+    },
+    "uiCouldNotImportBackup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not import backup. Your existing data was kept unchanged."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося імпортувати бекап. Ваші наявні дані залишилися без змін."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zaimportować kopii zapasowej. Twoje obecne dane pozostały bez zmian."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup konnte nicht importiert werden. Deine vorhandenen Daten blieben unverändert."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'importer la sauvegarde. Vos données existantes n'ont pas été modifiées."
           }
         }
       }
