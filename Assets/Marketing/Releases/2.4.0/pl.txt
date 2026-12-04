@@ -1,0 +1,4 @@
+• Nowy ekran podsumowania po treningu ze statystykami sesji, rekordami życiowymi, mapą zaangażowanych mięśni, rozwijaną listą ćwiczeń i kartą do udostępnienia.
+• Przełącznik języka w aplikacji (Ustawienia → Ogólne → Język): natychmiastowe przełączanie między angielskim, ukraińskim, polskim, niemieckim i francuskim, także w Live Activities.
+• Mapy zaangażowanych mięśni w podglądzie, edytorze i podczas treningu oraz odświeżanie zestawu ćwiczeń w Smart Selection.
+• Wygodniejsze zarządzanie seriami w trakcie treningu: przycisk dodawania serii oraz przesunięcie w prawo, aby usunąć dowolną nieukończoną serię.

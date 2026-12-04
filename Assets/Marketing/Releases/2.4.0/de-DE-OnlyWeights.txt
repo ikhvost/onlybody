@@ -1,0 +1,5 @@
+• Neuer Abschlussbildschirm nach dem Workout mit Trainingsdaten, persönlichen Rekorden, Muskelübersicht, aufklappbarer Übungsliste und einer teilbaren Trainingskarte.
+• Sprachwechsel direkt in der App (Einstellungen → Allgemein → Sprache) für Englisch, Ukrainisch, Polnisch, Deutsch und Französisch — sofort wirksam inklusive Live Activities.
+• Muskelkarten in der Übersicht, im Editor und während des Trainings sowie Aktualisierung der Übungsauswahl in Smart Selection.
+• Einfachere Satzverwaltung im Workout: neue Schaltfläche zum Hinzufügen von Sätzen und Wischen nach rechts, um jeden offenen Satz zu löschen.
+• OnlyWeights: Trainingsbibliothek von 105 auf 184 Studio-Übungen erweitert (inklusive Kettlebell- und Geräteübungen) mit Muskelkarten, Übersetzungen und Videoanleitungen.

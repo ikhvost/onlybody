@@ -3,6 +3,36 @@
 Changes for OnlyBody and OnlyWeights, newest version first. Record the app version,
 build number when assigned and user-facing changes for each update.
 
+## 2.4.0 — Build 8
+
+- Redesigned post-workout completion screen with session metrics, personal records,
+  muscles trained, an expandable exercise breakdown with history links, and a
+  shareable workout card.
+- In-app language switcher (`Settings → General → Language`) to follow iOS or
+  switch immediately between English, Ukrainian, Polish, German and French,
+  updating the interface, exercise search and sorting, calendar labels, reminders
+  and Live Activities.
+- Workout muscle maps in overview, builder and an active-workout sheet, plus
+  Smart workout refresh to generate an alternative daily exercise lineup.
+- Improved active-workout set controls with a pill "Add set" button and
+  swipe-right deletion for any unfinished set while keeping at least one set.
+- OnlyWeights: expanded the gym exercise catalog from 105 to 184 exercises
+  (+79 exercises and 10 equipment types, including kettlebell and machine
+  variations) with muscle diagrams, five-language localizations and video
+  demonstrations.
+
+[App Store release notes in five languages](Assets/Marketing/Releases/2.4.0/README.md)
+include the OnlyWeights catalog expansion separately.
+
+### Preparation record
+
+- Version `2.4.0`, build `8`, is assigned to both products in
+  `Apps/iOS/Configuration/App.xcconfig` and verified through archive preparation.
+  Upload and App Review submission are separate steps.
+- Media review remains partial. The [dated release review](Scripts/ExerciseMedia/Reviews/2026-12-04/v2.4.0-RELEASE-REVIEW.md)
+  is a local, gitignored record; see the [media review status](Scripts/ExerciseMedia/README.md)
+  for outstanding content, physical-device and agreement checks.
+
 ## 2.3.0 — Build 7
 
 - Resume an unfinished workout automatically after reopening the app, with its

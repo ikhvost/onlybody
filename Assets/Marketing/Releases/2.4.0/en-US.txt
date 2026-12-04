@@ -1,0 +1,4 @@
+• New post-workout completion screen with session stats, personal records, trained muscle summary, expandable exercise breakdown and a shareable workout card.
+• In-app language switcher in Settings → General → Language (English, Ukrainian, Polish, German and French), applied immediately across the app and Live Activities.
+• Muscle coverage maps in workout overview, builder and active workouts, plus Smart Selection refresh to generate a new daily exercise lineup.
+• Easier set management during workouts: tap the new "Add set" button or swipe right to delete any unfinished set.

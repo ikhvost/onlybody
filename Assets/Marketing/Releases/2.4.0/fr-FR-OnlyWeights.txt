@@ -1,0 +1,5 @@
+• Nouvel écran de fin de séance avec statistiques, records personnels, carte des muscles sollicités, détail dépliable des exercices et carte à partager.
+• Sélecteur de langue intégré (Réglages → Général → Langue) pour basculer immédiatement entre anglais, ukrainien, polonais, allemand et français, y compris dans les Live Activities.
+• Cartes musculaires dans l’aperçu, l’éditeur et la séance active, ainsi que le renouvellement complet des exercices dans Smart Selection.
+• Gestion simplifiée des séries pendant l’entraînement : bouton d’ajout de série et balayage vers la droite pour supprimer toute série non terminée.
+• OnlyWeights : bibliothèque de musculation élargie de 105 à 184 exercices (avec kettlebells et machines), cartes musculaires, traductions et vidéos explicatives.
