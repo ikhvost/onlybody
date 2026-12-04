@@ -2,405 +2,110 @@
 /// Qualitative roles for the named variants, not measured activation percentages.
 nonisolated enum ExerciseMuscleCatalog {
     static let profiles: [String: ExerciseMuscleProfile] = [
-        "Wall Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Serratus", "Core"],
-            isFullBody: false),
-        "Incline Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Serratus", "Core"],
-            isFullBody: false),
-        "Knee Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Serratus", "Core"],
-            isFullBody: false),
-        "Standard Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Serratus", "Core"],
-            isFullBody: false),
-        "Decline Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Serratus", "Core"],
-            isFullBody: false),
-        "Archer Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Serratus", "Core"],
-            isFullBody: false),
-        "Superman": ExerciseMuscleProfile(
-            primary: ["Back", "Glutes"],
-            secondary: ["Hamstrings"],
-            isFullBody: false),
-        "Prone Y Raises": ExerciseMuscleProfile(
-            primary: ["Back", "Shoulders"],
-            secondary: ["Core"],
-            isFullBody: false),
-        "Reverse Snow Angels": ExerciseMuscleProfile(
-            primary: ["Back", "Shoulders"],
-            secondary: ["Core"],
-            isFullBody: false),
-        "Inverted Rows": ExerciseMuscleProfile(
-            primary: ["Back", "Biceps"],
-            secondary: ["Shoulders", "Forearms", "Core"],
-            isFullBody: false),
-        "Foot-Assisted Pull-Ups": ExerciseMuscleProfile(
-            primary: ["Back", "Biceps"],
-            secondary: ["Shoulders", "Forearms", "Core"],
-            isFullBody: false),
-        "Negative Pull-Ups": ExerciseMuscleProfile(
-            primary: ["Back", "Biceps"],
-            secondary: ["Shoulders", "Forearms", "Core"],
-            isFullBody: false),
-        "Chin-Ups": ExerciseMuscleProfile(
-            primary: ["Back", "Biceps"],
-            secondary: ["Shoulders", "Forearms", "Core"],
-            isFullBody: false),
-        "Pull-Ups": ExerciseMuscleProfile(
-            primary: ["Back", "Biceps"],
-            secondary: ["Shoulders", "Forearms", "Core"],
-            isFullBody: false),
-        "Archer Pull-Ups": ExerciseMuscleProfile(
-            primary: ["Back", "Biceps"],
-            secondary: ["Shoulders", "Forearms", "Core"],
-            isFullBody: false),
-        "Pike Push-Ups": ExerciseMuscleProfile(
-            primary: ["Shoulders", "Triceps"],
-            secondary: ["Serratus", "Chest", "Core"],
-            isFullBody: false),
+        "Wall Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Serratus", "Core"], isFullBody: false),
+        "Incline Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Serratus", "Core"], isFullBody: false),
+        "Knee Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Serratus", "Core"], isFullBody: false),
+        "Standard Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Serratus", "Core"], isFullBody: false),
+        "Decline Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Serratus", "Core"], isFullBody: false),
+        "Archer Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Serratus", "Core"], isFullBody: false),
+        "Superman": ExerciseMuscleProfile(primary: ["Back", "Glutes"], secondary: ["Hamstrings"], isFullBody: false),
+        "Prone Y Raises": ExerciseMuscleProfile(primary: ["Back", "Shoulders"], secondary: ["Core"], isFullBody: false),
+        "Reverse Snow Angels": ExerciseMuscleProfile(primary: ["Back", "Shoulders"], secondary: ["Core"], isFullBody: false),
+        "Inverted Rows": ExerciseMuscleProfile(primary: ["Back", "Biceps"], secondary: ["Shoulders", "Forearms", "Core"], isFullBody: false),
+        "Foot-Assisted Pull-Ups": ExerciseMuscleProfile(primary: ["Back", "Biceps"], secondary: ["Shoulders", "Forearms", "Core"], isFullBody: false),
+        "Negative Pull-Ups": ExerciseMuscleProfile(primary: ["Back", "Biceps"], secondary: ["Shoulders", "Forearms", "Core"], isFullBody: false),
+        "Chin-Ups": ExerciseMuscleProfile(primary: ["Back", "Biceps"], secondary: ["Shoulders", "Forearms", "Core"], isFullBody: false),
+        "Pull-Ups": ExerciseMuscleProfile(primary: ["Back", "Biceps"], secondary: ["Shoulders", "Forearms", "Core"], isFullBody: false),
+        "Archer Pull-Ups": ExerciseMuscleProfile(primary: ["Back", "Biceps"], secondary: ["Shoulders", "Forearms", "Core"], isFullBody: false),
+        "Pike Push-Ups": ExerciseMuscleProfile(primary: ["Shoulders", "Triceps"], secondary: ["Serratus", "Chest", "Core"], isFullBody: false),
         "Feet-Elevated Pike Push-Ups": ExerciseMuscleProfile(
-            primary: ["Shoulders", "Triceps"],
-            secondary: ["Serratus", "Chest", "Core"],
-            isFullBody: false),
-        "Wall Handstand Push-Ups": ExerciseMuscleProfile(
-            primary: ["Shoulders", "Triceps"],
-            secondary: ["Serratus", "Chest", "Core"],
-            isFullBody: false),
-        "Foot-Assisted Dips": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders"],
-            isFullBody: false),
-        "Diamond Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Serratus", "Core"],
-            isFullBody: false),
-        "Dips": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders"],
-            isFullBody: false),
-        "Dead Bug": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Hip Flexors"],
-            isFullBody: false),
-        "Plank": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Shoulders", "Serratus", "Glutes"],
-            isFullBody: false),
-        "Side Plank": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Shoulders", "Serratus", "Glutes"],
-            isFullBody: false),
-        "Reverse Crunch": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Hip Flexors"],
-            isFullBody: false),
-        "Hanging Leg Raises": ExerciseMuscleProfile(
-            primary: ["Hip Flexors", "Core"],
-            secondary: ["Forearms", "Back"],
-            isFullBody: false),
-        "Assisted Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core", "Calves"],
-            isFullBody: false),
-        "Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core", "Calves"],
-            isFullBody: false),
-        "Split Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core", "Hamstrings", "Calves"],
-            isFullBody: false),
-        "Reverse Lunges": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core", "Hamstrings", "Calves"],
-            isFullBody: false),
-        "Step-Ups": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core", "Hamstrings", "Calves"],
-            isFullBody: false),
+            primary: ["Shoulders", "Triceps"], secondary: ["Serratus", "Chest", "Core"], isFullBody: false),
+        "Wall Handstand Push-Ups": ExerciseMuscleProfile(primary: ["Shoulders", "Triceps"], secondary: ["Serratus", "Chest", "Core"], isFullBody: false),
+        "Foot-Assisted Dips": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders"], isFullBody: false),
+        "Diamond Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Serratus", "Core"], isFullBody: false),
+        "Dips": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders"], isFullBody: false),
+        "Dead Bug": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Hip Flexors"], isFullBody: false),
+        "Plank": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Shoulders", "Serratus", "Glutes"], isFullBody: false),
+        "Side Plank": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Shoulders", "Serratus", "Glutes"], isFullBody: false),
+        "Reverse Crunch": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Hip Flexors"], isFullBody: false),
+        "Hanging Leg Raises": ExerciseMuscleProfile(primary: ["Hip Flexors", "Core"], secondary: ["Forearms", "Back"], isFullBody: false),
+        "Assisted Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core", "Calves"], isFullBody: false),
+        "Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core", "Calves"], isFullBody: false),
+        "Split Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core", "Hamstrings", "Calves"], isFullBody: false),
+        "Reverse Lunges": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core", "Hamstrings", "Calves"], isFullBody: false),
+        "Step-Ups": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core", "Hamstrings", "Calves"], isFullBody: false),
         "Bulgarian Split Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core", "Hamstrings", "Calves"],
-            isFullBody: false),
-        "Assisted Pistol Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core", "Calves"],
-            isFullBody: false),
-        "Cossack Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes", "Adductors"],
-            secondary: ["Core", "Hamstrings"],
-            isFullBody: false),
-        "Pistol Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core", "Calves"],
-            isFullBody: false),
-        "Glute Bridge": ExerciseMuscleProfile(
-            primary: ["Glutes"],
-            secondary: ["Hamstrings", "Core"],
-            isFullBody: false),
-        "Side-Lying Hip Abduction": ExerciseMuscleProfile(
-            primary: ["Glutes"],
-            secondary: ["Core"],
-            isFullBody: false),
-        "Single-Leg Glute Bridge": ExerciseMuscleProfile(
-            primary: ["Glutes"],
-            secondary: ["Hamstrings", "Core"],
-            isFullBody: false),
-        "Single-Leg Hip Thrusts": ExerciseMuscleProfile(
-            primary: ["Glutes"],
-            secondary: ["Hamstrings", "Core"],
-            isFullBody: false),
+            primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core", "Hamstrings", "Calves"], isFullBody: false),
+        "Assisted Pistol Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core", "Calves"], isFullBody: false),
+        "Cossack Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes", "Adductors"], secondary: ["Core", "Hamstrings"], isFullBody: false),
+        "Pistol Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core", "Calves"], isFullBody: false),
+        "Glute Bridge": ExerciseMuscleProfile(primary: ["Glutes"], secondary: ["Hamstrings", "Core"], isFullBody: false),
+        "Side-Lying Hip Abduction": ExerciseMuscleProfile(primary: ["Glutes"], secondary: ["Core"], isFullBody: false),
+        "Single-Leg Glute Bridge": ExerciseMuscleProfile(primary: ["Glutes"], secondary: ["Hamstrings", "Core"], isFullBody: false),
+        "Single-Leg Hip Thrusts": ExerciseMuscleProfile(primary: ["Glutes"], secondary: ["Hamstrings", "Core"], isFullBody: false),
         "Single-Leg Romanian Deadlift": ExerciseMuscleProfile(
-            primary: ["Hamstrings", "Glutes"],
-            secondary: ["Back", "Core", "Adductors"],
-            isFullBody: false),
-        "Hamstring Walkouts": ExerciseMuscleProfile(
-            primary: ["Hamstrings"],
-            secondary: ["Glutes", "Core"],
-            isFullBody: false),
-        "Sliding Leg Curls": ExerciseMuscleProfile(
-            primary: ["Hamstrings"],
-            secondary: ["Glutes", "Core"],
-            isFullBody: false),
-        "Nordic Curls": ExerciseMuscleProfile(
-            primary: ["Hamstrings"],
-            secondary: ["Calves", "Glutes", "Core"],
-            isFullBody: false),
-        "Calf Raises": ExerciseMuscleProfile(
-            primary: ["Calves"],
-            secondary: [],
-            isFullBody: false),
-        "Single-Leg Calf Raises": ExerciseMuscleProfile(
-            primary: ["Calves"],
-            secondary: [],
-            isFullBody: false),
-        "Walking Jacks": ExerciseMuscleProfile(
-            primary: ["Glutes", "Shoulders"],
-            secondary: ["Calves", "Core"],
-            isFullBody: true),
-        "Jumping Jacks": ExerciseMuscleProfile(
-            primary: ["Calves", "Glutes", "Shoulders"],
-            secondary: ["Quads", "Core", "Adductors"],
-            isFullBody: true),
+            primary: ["Hamstrings", "Glutes"], secondary: ["Back", "Core", "Adductors"], isFullBody: false),
+        "Hamstring Walkouts": ExerciseMuscleProfile(primary: ["Hamstrings"], secondary: ["Glutes", "Core"], isFullBody: false),
+        "Sliding Leg Curls": ExerciseMuscleProfile(primary: ["Hamstrings"], secondary: ["Glutes", "Core"], isFullBody: false),
+        "Nordic Curls": ExerciseMuscleProfile(primary: ["Hamstrings"], secondary: ["Calves", "Glutes", "Core"], isFullBody: false),
+        "Calf Raises": ExerciseMuscleProfile(primary: ["Calves"], secondary: [], isFullBody: false),
+        "Single-Leg Calf Raises": ExerciseMuscleProfile(primary: ["Calves"], secondary: [], isFullBody: false),
+        "Walking Jacks": ExerciseMuscleProfile(primary: ["Glutes", "Shoulders"], secondary: ["Calves", "Core"], isFullBody: true),
+        "Jumping Jacks": ExerciseMuscleProfile(primary: ["Calves", "Glutes", "Shoulders"], secondary: ["Quads", "Core", "Adductors"], isFullBody: true),
         "Mountain Climbers": ExerciseMuscleProfile(
-            primary: ["Hip Flexors", "Core"],
-            secondary: ["Shoulders", "Serratus", "Triceps", "Quads"],
-            isFullBody: true),
+            primary: ["Hip Flexors", "Core"], secondary: ["Shoulders", "Serratus", "Triceps", "Quads"], isFullBody: true),
         "Burpees": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes", "Chest", "Triceps"],
-            secondary: ["Shoulders", "Core", "Calves", "Serratus"],
-            isFullBody: true),
-        "Scapular Push-Ups": ExerciseMuscleProfile(
-            primary: ["Serratus"],
-            secondary: ["Core", "Shoulders"],
-            isFullBody: false),
-        "Scapular Pull-Ups": ExerciseMuscleProfile(
-            primary: ["Back"],
-            secondary: ["Forearms", "Core"],
-            isFullBody: false),
-        "Close-Grip Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Serratus", "Core"],
-            isFullBody: false),
-        "Bird Dog": ExerciseMuscleProfile(
-            primary: ["Core", "Back"],
-            secondary: ["Glutes", "Shoulders"],
-            isFullBody: false),
-        "Hollow Body Hold": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Hip Flexors"],
-            isFullBody: false),
-        "Bicycle Crunches": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Hip Flexors"],
-            isFullBody: false),
-        "Flutter Kicks": ExerciseMuscleProfile(
-            primary: ["Hip Flexors"],
-            secondary: ["Core", "Quads"],
-            isFullBody: false),
-        "Hanging Knee Raises": ExerciseMuscleProfile(
-            primary: ["Hip Flexors", "Core"],
-            secondary: ["Forearms", "Back"],
-            isFullBody: false),
-        "Wall Sit": ExerciseMuscleProfile(
-            primary: ["Quads"],
-            secondary: ["Glutes", "Core"],
-            isFullBody: false),
-        "Lateral Lunges": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes", "Adductors"],
-            secondary: ["Core", "Hamstrings"],
-            isFullBody: false),
-        "Jump Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes", "Calves"],
-            secondary: ["Core", "Adductors"],
-            isFullBody: false),
-        "Donkey Kicks": ExerciseMuscleProfile(
-            primary: ["Glutes"],
-            secondary: ["Core"],
-            isFullBody: false),
-        "Fire Hydrants": ExerciseMuscleProfile(
-            primary: ["Glutes"],
-            secondary: ["Core"],
-            isFullBody: false),
-        "Bear Crawl": ExerciseMuscleProfile(
-            primary: ["Core", "Shoulders", "Serratus"],
-            secondary: ["Quads", "Triceps", "Hip Flexors"],
-            isFullBody: true),
-        "High Knees": ExerciseMuscleProfile(
-            primary: ["Hip Flexors", "Calves"],
-            secondary: ["Quads", "Core", "Glutes"],
-            isFullBody: true),
-        "Bent-Knee Calf Raises": ExerciseMuscleProfile(
-            primary: ["Calves"],
-            secondary: [],
-            isFullBody: false),
-        "Wide Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Core"],
-            isFullBody: false),
-        "Hand-Release Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Core"],
-            isFullBody: false),
-        "Ring Push-Ups": ExerciseMuscleProfile(
-            primary: ["Chest", "Triceps"],
-            secondary: ["Shoulders", "Core"],
-            isFullBody: false),
-        "Bar Bodyweight Triceps Extensions": ExerciseMuscleProfile(
-            primary: ["Triceps"],
-            secondary: ["Shoulders", "Core"],
-            isFullBody: false),
-        "Neutral-Grip Pull-Ups": ExerciseMuscleProfile(
-            primary: ["Back", "Biceps"],
-            secondary: ["Forearms", "Core"],
-            isFullBody: false),
-        "Bent-Knee Inverted Rows": ExerciseMuscleProfile(
-            primary: ["Back", "Biceps"],
-            secondary: ["Shoulders", "Forearms"],
-            isFullBody: false),
-        "Feet-Elevated Inverted Rows": ExerciseMuscleProfile(
-            primary: ["Back", "Biceps"],
-            secondary: ["Shoulders", "Core", "Forearms"],
-            isFullBody: false),
-        "Ring Rows": ExerciseMuscleProfile(
-            primary: ["Back", "Biceps"],
-            secondary: ["Shoulders", "Core", "Forearms"],
-            isFullBody: false),
-        "Ring Biceps Curls": ExerciseMuscleProfile(
-            primary: ["Biceps"],
-            secondary: ["Forearms", "Shoulders", "Core"],
-            isFullBody: false),
-        "Bodyweight Box Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Hamstrings", "Core"],
-            isFullBody: false),
-        "Heel-Elevated Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Core"],
-            isFullBody: false),
-        "Walking Lunges": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core", "Calves"],
-            isFullBody: false),
-        "Front-Foot-Elevated Split Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core"],
-            isFullBody: false),
-        "Lateral Step-Ups": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Calves", "Core"],
-            isFullBody: false),
-        "Bodyweight Good Mornings": ExerciseMuscleProfile(
-            primary: ["Hamstrings", "Glutes"],
-            secondary: ["Back", "Core"],
-            isFullBody: false),
-        "Skater Squats": ExerciseMuscleProfile(
-            primary: ["Quads", "Glutes"],
-            secondary: ["Adductors", "Core"],
-            isFullBody: false),
-        "Reverse Nordic Curls": ExerciseMuscleProfile(
-            primary: ["Quads"],
-            secondary: ["Core", "Glutes"],
-            isFullBody: false),
-        "Bodyweight Hip Thrusts": ExerciseMuscleProfile(
-            primary: ["Glutes"],
-            secondary: ["Hamstrings", "Core"],
-            isFullBody: false),
-        "Long-Lever Glute Bridge": ExerciseMuscleProfile(
-            primary: ["Hamstrings", "Glutes"],
-            secondary: ["Core"],
-            isFullBody: false),
-        "Single-Leg Sliding Leg Curls": ExerciseMuscleProfile(
-            primary: ["Hamstrings"],
-            secondary: ["Glutes", "Core"],
-            isFullBody: false),
-        "Hand-Assisted Nordic Curls": ExerciseMuscleProfile(
-            primary: ["Hamstrings"],
-            secondary: ["Glutes", "Core"],
-            isFullBody: false),
-        "Suspension Hamstring Curls": ExerciseMuscleProfile(
-            primary: ["Hamstrings"],
-            secondary: ["Glutes", "Core"],
-            isFullBody: false),
-        "Short-Lever Copenhagen Plank": ExerciseMuscleProfile(
-            primary: ["Adductors", "Core"],
-            secondary: ["Shoulders", "Glutes"],
-            isFullBody: false),
-        "Single-Leg Calf Raises on a Step": ExerciseMuscleProfile(
-            primary: ["Calves"],
-            secondary: ["Core"],
-            isFullBody: false),
-        "Wall Tibialis Raises": ExerciseMuscleProfile(
-            primary: ["Calves"],
-            secondary: [],
-            isFullBody: false),
-        "Crunches": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: [],
-            isFullBody: false),
-        "Lying Leg Raises": ExerciseMuscleProfile(
-            primary: ["Hip Flexors", "Core"],
-            secondary: ["Quads"],
-            isFullBody: false),
-        "Knee Side Plank": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Shoulders", "Glutes"],
-            isFullBody: false),
-        "Side Plank Hip Lifts": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Glutes", "Shoulders"],
-            isFullBody: false),
-        "Kneeling Plank": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Shoulders", "Serratus"],
-            isFullBody: false),
-        "Plank Shoulder Taps": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Shoulders", "Serratus", "Triceps"],
-            isFullBody: false),
-        "Plank Up-Downs": ExerciseMuscleProfile(
-            primary: ["Core", "Triceps"],
-            secondary: ["Shoulders", "Serratus", "Chest"],
-            isFullBody: false),
-        "Hollow Body Rocks": ExerciseMuscleProfile(
-            primary: ["Core", "Hip Flexors"],
-            secondary: ["Quads"],
-            isFullBody: false),
-        "Reverse Plank": ExerciseMuscleProfile(
-            primary: ["Core", "Glutes"],
-            secondary: ["Shoulders", "Triceps", "Hamstrings"],
-            isFullBody: false),
-        "Ab Wheel Rollout": ExerciseMuscleProfile(
-            primary: ["Core"],
-            secondary: ["Serratus", "Shoulders", "Back"],
-            isFullBody: false),
+            primary: ["Quads", "Glutes", "Chest", "Triceps"], secondary: ["Shoulders", "Core", "Calves", "Serratus"], isFullBody: true),
+        "Scapular Push-Ups": ExerciseMuscleProfile(primary: ["Serratus"], secondary: ["Core", "Shoulders"], isFullBody: false),
+        "Scapular Pull-Ups": ExerciseMuscleProfile(primary: ["Back"], secondary: ["Forearms", "Core"], isFullBody: false),
+        "Close-Grip Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Serratus", "Core"], isFullBody: false),
+        "Bird Dog": ExerciseMuscleProfile(primary: ["Core", "Back"], secondary: ["Glutes", "Shoulders"], isFullBody: false),
+        "Hollow Body Hold": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Hip Flexors"], isFullBody: false),
+        "Bicycle Crunches": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Hip Flexors"], isFullBody: false),
+        "Flutter Kicks": ExerciseMuscleProfile(primary: ["Hip Flexors"], secondary: ["Core", "Quads"], isFullBody: false),
+        "Hanging Knee Raises": ExerciseMuscleProfile(primary: ["Hip Flexors", "Core"], secondary: ["Forearms", "Back"], isFullBody: false),
+        "Wall Sit": ExerciseMuscleProfile(primary: ["Quads"], secondary: ["Glutes", "Core"], isFullBody: false),
+        "Lateral Lunges": ExerciseMuscleProfile(primary: ["Quads", "Glutes", "Adductors"], secondary: ["Core", "Hamstrings"], isFullBody: false),
+        "Jump Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes", "Calves"], secondary: ["Core", "Adductors"], isFullBody: false),
+        "Donkey Kicks": ExerciseMuscleProfile(primary: ["Glutes"], secondary: ["Core"], isFullBody: false),
+        "Fire Hydrants": ExerciseMuscleProfile(primary: ["Glutes"], secondary: ["Core"], isFullBody: false),
+        "Bear Crawl": ExerciseMuscleProfile(primary: ["Core", "Shoulders", "Serratus"], secondary: ["Quads", "Triceps", "Hip Flexors"], isFullBody: true),
+        "High Knees": ExerciseMuscleProfile(primary: ["Hip Flexors", "Calves"], secondary: ["Quads", "Core", "Glutes"], isFullBody: true),
+        "Bent-Knee Calf Raises": ExerciseMuscleProfile(primary: ["Calves"], secondary: [], isFullBody: false),
+        "Wide Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Core"], isFullBody: false),
+        "Hand-Release Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Core"], isFullBody: false),
+        "Ring Push-Ups": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders", "Core"], isFullBody: false),
+        "Bar Bodyweight Triceps Extensions": ExerciseMuscleProfile(primary: ["Triceps"], secondary: ["Shoulders", "Core"], isFullBody: false),
+        "Neutral-Grip Pull-Ups": ExerciseMuscleProfile(primary: ["Back", "Biceps"], secondary: ["Forearms", "Core"], isFullBody: false),
+        "Bent-Knee Inverted Rows": ExerciseMuscleProfile(primary: ["Back", "Biceps"], secondary: ["Shoulders", "Forearms"], isFullBody: false),
+        "Feet-Elevated Inverted Rows": ExerciseMuscleProfile(primary: ["Back", "Biceps"], secondary: ["Shoulders", "Core", "Forearms"], isFullBody: false),
+        "Ring Rows": ExerciseMuscleProfile(primary: ["Back", "Biceps"], secondary: ["Shoulders", "Core", "Forearms"], isFullBody: false),
+        "Ring Biceps Curls": ExerciseMuscleProfile(primary: ["Biceps"], secondary: ["Forearms", "Shoulders", "Core"], isFullBody: false),
+        "Bodyweight Box Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Hamstrings", "Core"], isFullBody: false),
+        "Heel-Elevated Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Core"], isFullBody: false),
+        "Walking Lunges": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core", "Calves"], isFullBody: false),
+        "Front-Foot-Elevated Split Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core"], isFullBody: false),
+        "Lateral Step-Ups": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Calves", "Core"], isFullBody: false),
+        "Bodyweight Good Mornings": ExerciseMuscleProfile(primary: ["Hamstrings", "Glutes"], secondary: ["Back", "Core"], isFullBody: false),
+        "Skater Squats": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Adductors", "Core"], isFullBody: false),
+        "Reverse Nordic Curls": ExerciseMuscleProfile(primary: ["Quads"], secondary: ["Core", "Glutes"], isFullBody: false),
+        "Bodyweight Hip Thrusts": ExerciseMuscleProfile(primary: ["Glutes"], secondary: ["Hamstrings", "Core"], isFullBody: false),
+        "Long-Lever Glute Bridge": ExerciseMuscleProfile(primary: ["Hamstrings", "Glutes"], secondary: ["Core"], isFullBody: false),
+        "Single-Leg Sliding Leg Curls": ExerciseMuscleProfile(primary: ["Hamstrings"], secondary: ["Glutes", "Core"], isFullBody: false),
+        "Hand-Assisted Nordic Curls": ExerciseMuscleProfile(primary: ["Hamstrings"], secondary: ["Glutes", "Core"], isFullBody: false),
+        "Suspension Hamstring Curls": ExerciseMuscleProfile(primary: ["Hamstrings"], secondary: ["Glutes", "Core"], isFullBody: false),
+        "Short-Lever Copenhagen Plank": ExerciseMuscleProfile(primary: ["Adductors", "Core"], secondary: ["Shoulders", "Glutes"], isFullBody: false),
+        "Single-Leg Calf Raises on a Step": ExerciseMuscleProfile(primary: ["Calves"], secondary: ["Core"], isFullBody: false),
+        "Wall Tibialis Raises": ExerciseMuscleProfile(primary: ["Calves"], secondary: [], isFullBody: false),
+        "Crunches": ExerciseMuscleProfile(primary: ["Core"], secondary: [], isFullBody: false),
+        "Lying Leg Raises": ExerciseMuscleProfile(primary: ["Hip Flexors", "Core"], secondary: ["Quads"], isFullBody: false),
+        "Knee Side Plank": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Shoulders", "Glutes"], isFullBody: false),
+        "Side Plank Hip Lifts": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Glutes", "Shoulders"], isFullBody: false),
+        "Kneeling Plank": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Shoulders", "Serratus"], isFullBody: false),
+        "Plank Shoulder Taps": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Shoulders", "Serratus", "Triceps"], isFullBody: false),
+        "Plank Up-Downs": ExerciseMuscleProfile(primary: ["Core", "Triceps"], secondary: ["Shoulders", "Serratus", "Chest"], isFullBody: false),
+        "Hollow Body Rocks": ExerciseMuscleProfile(primary: ["Core", "Hip Flexors"], secondary: ["Quads"], isFullBody: false),
+        "Reverse Plank": ExerciseMuscleProfile(primary: ["Core", "Glutes"], secondary: ["Shoulders", "Triceps", "Hamstrings"], isFullBody: false),
+        "Ab Wheel Rollout": ExerciseMuscleProfile(primary: ["Core"], secondary: ["Serratus", "Shoulders", "Back"], isFullBody: false),
     ]
 }

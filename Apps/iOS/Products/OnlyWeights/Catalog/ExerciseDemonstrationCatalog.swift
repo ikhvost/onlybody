@@ -2,426 +2,374 @@
 /// Release-managed YouTube demonstrations, keyed independently of seed-store UUIDs.
 nonisolated enum ExerciseDemonstrationCatalog {
     static let all: [ExerciseDemonstration] = [
-        ExerciseDemonstration(
-            id: "barbell-bench-press", exerciseName: "Barbell Bench Press",
-            videoID: "CayG6UYqL8g", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "incline-dumbbell-press", exerciseName: "Incline Dumbbell Press",
-            videoID: "jMQA3XtJSgo", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "lat-pulldown", exerciseName: "Lat Pulldown",
-            videoID: "lueEJGjTuPQ", author: "Bodybuilding.com", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "seated-cable-row", exerciseName: "Seated Cable Row",
-            videoID: "xQNrFHEMhI4", author: "Bodybuilding.com", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-shoulder-press", exerciseName: "Dumbbell Shoulder Press",
-            videoID: "MMjBnEBnZKM", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-lateral-raise", exerciseName: "Dumbbell Lateral Raise",
-            videoID: "8aUc9snLOxU", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "cable-face-pull", exerciseName: "Cable Face Pull",
-            videoID: "eTCBSFlCJ_s", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-curl", exerciseName: "Dumbbell Curl",
-            videoID: "3OZ2MT_5r3Q", author: "Bodybuilding.com", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "cable-triceps-pushdown", exerciseName: "Cable Triceps Pushdown",
-            videoID: "HIKzvHkibWc", author: "Bodybuilding.com", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "barbell-back-squat", exerciseName: "Barbell Back Squat",
-            videoID: "Akd5xmZlsvg", author: "Catalyst Athletics", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "leg-press", exerciseName: "Leg Press",
-            videoID: "q4W4_VJbKW0", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "barbell-romanian-deadlift", exerciseName: "Barbell Romanian Deadlift",
-            videoID: "bT5OOBgY4bc", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "leg-extension", exerciseName: "Leg Extension",
-            videoID: "4ZDm5EbiFI8", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "seated-leg-curl", exerciseName: "Seated Leg Curl",
-            videoID: "ELOCsoDSmrg", author: "ScottHermanFitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "standing-calf-raise", exerciseName: "Standing Calf Raise",
-            videoID: "yYBAQGtpIyM", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "cable-crunch", exerciseName: "Cable Crunch",
-            videoID: "dkGwcfo9zto", author: "Kade Howell", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "incline-barbell-bench-press", exerciseName: "Incline Barbell Bench Press",
-            videoID: "8YgkJN0gmNM", author: "Bodybuilding.com", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-bench-press", exerciseName: "Dumbbell Bench Press",
-            videoID: "ZaDlbm8E8Tg", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-fly", exerciseName: "Dumbbell Fly",
-            videoID: "Z5tiomY67Mk", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "cable-chest-fly", exerciseName: "Cable Chest Fly",
-            videoID: "QcTcWpkn_bw", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "machine-chest-press", exerciseName: "Machine Chest Press",
-            videoID: "CIykDiF4sfg", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "pec-deck-fly", exerciseName: "Pec Deck Fly",
-            videoID: "eGjt4lk6g34", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "barbell-bent-over-row", exerciseName: "Barbell Bent-Over Row",
-            videoID: "FsK19s8eGFs", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "one-arm-dumbbell-row", exerciseName: "One-Arm Dumbbell Row",
-            videoID: "pYcpY20QaE8", author: "ScottHermanFitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "chest-supported-dumbbell-row", exerciseName: "Chest-Supported Dumbbell Row",
-            videoID: "0-DXJiceG-0", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "straight-arm-cable-pulldown", exerciseName: "Straight-Arm Cable Pulldown",
-            videoID: "ey9Fv3FGrRg", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "weighted-pull-ups", exerciseName: "Weighted Pull-Ups",
-            videoID: "GzT3B9MXDuk", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "weighted-chin-ups", exerciseName: "Weighted Chin-Ups",
-            videoID: "Ly7C0nkZ7AA", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "barbell-overhead-press", exerciseName: "Barbell Overhead Press",
-            videoID: "_cfNP_VXs_U", author: "Catalyst Athletics", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "arnold-press", exerciseName: "Arnold Press",
-            videoID: "jeJttN2EWCo", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "cable-lateral-raise", exerciseName: "Cable Lateral Raise",
-            videoID: "Z9KwFXXxkKQ", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-reverse-fly", exerciseName: "Dumbbell Reverse Fly",
-            videoID: "hYXnvBRA_SE", author: "OPEX Abbotsford", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "barbell-curl", exerciseName: "Barbell Curl",
-            videoID: "pQfJR-sSIvA", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "ez-bar-curl", exerciseName: "EZ-Bar Curl",
-            videoID: "mANRmIqemHY", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hammer-curl", exerciseName: "Hammer Curl",
-            videoID: "zC3nLlEvin4", author: "ScottHermanFitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "incline-dumbbell-curl", exerciseName: "Incline Dumbbell Curl",
-            videoID: "XVQBeug_9LU", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "cable-curl", exerciseName: "Cable Curl",
-            videoID: "GNlopToAZyg", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "overhead-cable-triceps-extension", exerciseName: "Overhead Cable Triceps Extension",
-            videoID: "NJScewjG7AI", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "ez-bar-skull-crusher", exerciseName: "EZ-Bar Skull Crusher",
-            videoID: "BDAMt_LnmMM", author: "OriGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "close-grip-barbell-bench-press", exerciseName: "Close-Grip Barbell Bench Press",
-            videoID: "OYoc93qAAEY", author: "Bodybuilding.com", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "weighted-dips", exerciseName: "Weighted Dips",
-            videoID: "hVVVEPB2ntw", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "barbell-front-squat", exerciseName: "Barbell Front Squat",
-            videoID: "Q1R0_CbgHpc", author: "Catalyst Athletics", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "barbell-deadlift", exerciseName: "Barbell Deadlift",
-            videoID: "GxsLrTzyGUU", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "sumo-barbell-deadlift", exerciseName: "Sumo Barbell Deadlift",
-            videoID: "JbY72Him34Q", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-goblet-squat", exerciseName: "Dumbbell Goblet Squat",
-            videoID: "Xjo_fY9Hl9w", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-bulgarian-split-squat", exerciseName: "Dumbbell Bulgarian Split Squat",
-            videoID: "hbw7hdyOpq0", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-reverse-lunge", exerciseName: "Dumbbell Reverse Lunge",
-            videoID: "Q2k3kYbtOcI", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-walking-lunge", exerciseName: "Dumbbell Walking Lunge",
-            videoID: "8fZxWTiIJWo", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-step-up", exerciseName: "Dumbbell Step-Up",
-            videoID: "Zp7RG4jFScw", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-romanian-deadlift", exerciseName: "Dumbbell Romanian Deadlift",
-            videoID: "gW-7wKSAhEY", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "barbell-hip-thrust", exerciseName: "Barbell Hip Thrust",
-            videoID: "aweBS7K71l8", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hack-squat", exerciseName: "Hack Squat",
-            videoID: "scs5XcsZuc8", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "lying-leg-curl", exerciseName: "Lying Leg Curl",
-            videoID: "jxctD6fL_FQ", author: "Bodybuilding.com", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hip-abduction-machine", exerciseName: "Hip Abduction Machine",
-            videoID: "G_8LItOiZ0Q", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hip-adduction-machine", exerciseName: "Hip Adduction Machine",
-            videoID: "CjAVezAggkI", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "seated-calf-raise", exerciseName: "Seated Calf Raise",
-            videoID: "3ZRe_QpvRPg", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hanging-knee-raise", exerciseName: "Hanging Knee Raise",
-            videoID: "O7iDA3ory-w", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hanging-leg-raise", exerciseName: "Hanging Leg Raise",
-            videoID: "Yrtvs-nEnk0", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "ab-wheel-rollout", exerciseName: "Ab Wheel Rollout",
-            videoID: "4HZCJLM5wBk", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "cable-woodchop", exerciseName: "Cable Woodchop",
-            videoID: "he4IhLc1d5k", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "machine-row", exerciseName: "Machine Row",
-            videoID: "TeFo51Q_Nsc", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "barbell-upright-row", exerciseName: "Barbell Upright Row",
-            videoID: "8UvsRWUb0YU", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-floor-press", exerciseName: "Dumbbell Floor Press",
-            videoID: "maCG2yJl34o", author: "Colossus Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "decline-barbell-bench-press", exerciseName: "Decline Barbell Bench Press",
-            videoID: "ifWEwZDWMAw", author: "MyTrainingPRO", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "incline-dumbbell-fly", exerciseName: "Incline Dumbbell Fly",
-            videoID: "ajdFwa-qM98", author: "Howcast", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "low-to-high-cable-fly", exerciseName: "Low-to-High Cable Fly",
-            videoID: "eQ_NBB6OBH4", author: "ScottHermanFitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "smith-machine-incline-bench-press", exerciseName: "Smith Machine Incline Bench Press",
-            videoID: "boiOppJzKzQ", author: "Travis Tarrant", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "neutral-grip-lat-pulldown", exerciseName: "Neutral-Grip Lat Pulldown",
-            videoID: "4y-GyEQ74Hk", author: "BEN MIGHTY", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-arm-cable-lat-pulldown", exerciseName: "Single-Arm Cable Lat Pulldown",
-            videoID: "fHQ5Yrc5Sds", author: "Train With Cuz", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-arm-cable-row", exerciseName: "Single-Arm Cable Row",
-            videoID: "di6xdmulLJc", author: "OriGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "landmine-row", exerciseName: "Landmine Row",
-            videoID: "kgqJ_VCfeJI", author: "Onnit", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "machine-assisted-pull-ups", exerciseName: "Machine-Assisted Pull-Ups",
-            videoID: "lgE47t3dr2Q", author: "Zonapablo", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-pullover", exerciseName: "Dumbbell Pullover",
-            videoID: "jCV5t9Cy4hI", author: "Buff Dudes Workouts", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "weighted-45-degree-back-extension", exerciseName: "Weighted 45-Degree Back Extension",
-            videoID: "2abwVvEU-NU", author: "ThriveTraining", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "machine-shoulder-press", exerciseName: "Machine Shoulder Press",
-            videoID: "Gkk-6q7Rq-s", author: "Andrew Kwong (DeltaBolic)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "half-kneeling-landmine-press", exerciseName: "Half-Kneeling Landmine Press",
-            videoID: "bL87S-S4dKk", author: "Gerardi Performance", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "reverse-pec-deck", exerciseName: "Reverse Pec Deck",
-            videoID: "Z84HkxGCBqQ", author: "Lyle McDonald", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "ez-bar-preacher-curl", exerciseName: "EZ-Bar Preacher Curl",
-            videoID: "SO7b4TGoAPY", author: "Vinny Tran", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "concentration-curl", exerciseName: "Concentration Curl",
-            videoID: "0AUGkch3tzc", author: "Howcast", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "reverse-ez-bar-curl", exerciseName: "Reverse EZ-Bar Curl",
-            videoID: "O2nSoaUSGUQ", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "two-hand-dumbbell-overhead-triceps-extension", exerciseName: "Two-Hand Dumbbell Overhead Triceps Extension",
-            videoID: "m4ujXuSuQ0I", author: "MyTraining App", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "machine-assisted-dips", exerciseName: "Machine-Assisted Dips",
-            videoID: "sdp7ya_G52I", author: "Ruth Maleski", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "double-dumbbell-front-squat", exerciseName: "Double-Dumbbell Front Squat",
-            videoID: "YF3FAHS2j1M", author: "BuiltLean®", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-split-squat", exerciseName: "Dumbbell Split Squat",
-            videoID: "YEH854PGpqE", author: "Winning Strength", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-lateral-lunge", exerciseName: "Dumbbell Lateral Lunge",
-            videoID: "lrhTa-GqCPY", author: "Rehab My Patient", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "smith-machine-squat", exerciseName: "Smith Machine Squat",
-            videoID: "iAcRGCsG_PY", author: "Travis Tarrant", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "belt-squat", exerciseName: "Belt Squat",
-            videoID: "FCIZZvIM-I0", author: "Nexus Performance Australia", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "pendulum-squat", exerciseName: "Pendulum Squat",
-            videoID: "RE9k04SVWOo", author: "Julian Execution", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-leg-press", exerciseName: "Single-Leg Press",
-            videoID: "gICYf0sOwYI", author: "James Harrison", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "trap-bar-deadlift", exerciseName: "Trap Bar Deadlift",
-            videoID: "dfYIApfWS5o", author: "Horton Barbell", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-leg-dumbbell-romanian-deadlift", exerciseName: "Single-Leg Dumbbell Romanian Deadlift",
-            videoID: "iS7atZhcRnw", author: "Dr. Jacob Goodin", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "barbell-good-morning", exerciseName: "Barbell Good Morning",
-            videoID: "ivfRflssBW0", author: "Brussels Barbell", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "cable-glute-kickback", exerciseName: "Cable Glute Kickback",
-            videoID: "5jJNfIlKTmg", author: "Colossus Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-hip-thrust", exerciseName: "Dumbbell Hip Thrust",
-            videoID: "29OfN4ztW_g", author: "Mike | J2FIT Strength & Conditioning", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hip-thrust-machine", exerciseName: "Hip Thrust Machine",
-            videoID: "wcJpAwLBniI", author: "Keren Zumba", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-leg-seated-leg-curl", exerciseName: "Single-Leg Seated Leg Curl",
-            videoID: "PXNJ71rksvU", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "glute-ham-raise", exerciseName: "Glute-Ham Raise",
-            videoID: "blX1If7ScxY", author: "TylerPath", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "leg-press-calf-raise", exerciseName: "Leg Press Calf Raise",
-            videoID: "OMUvfMZOcSA", author: "Travis Tarrant", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-leg-dumbbell-calf-raise", exerciseName: "Single-Leg Dumbbell Calf Raise",
-            videoID: "RodSTSylf94", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-shrug", exerciseName: "Dumbbell Shrug",
-            videoID: "uQsgj51WtTo", author: "OriGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-farmer-carry", exerciseName: "Dumbbell Farmer Carry",
-            videoID: "7mzKcADa46c", author: "Lift With Michelle - Exercise Form Tutorials", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "pallof-press", exerciseName: "Pallof Press",
-            videoID: "nB4QoM4eFfU", author: "Travis Tarrant", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "weighted-crunch", exerciseName: "Weighted Crunch",
-            videoID: "it2Lu0OZZco", author: "Travis Tarrant", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "captain-chair-knee-raise", exerciseName: "Captain Chair Knee Raise",
-            videoID: "7KDDZtaUaxw", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dumbbell-suitcase-carry", exerciseName: "Dumbbell Suitcase Carry",
-            videoID: "OkE7zNxstwE", author: "Tinsley Performance", startSeconds: 0
-        )
+        ExerciseDemonstration(id: "barbell-bench-press", exerciseName: "Barbell Bench Press",
+                              videoID: "CayG6UYqL8g", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "incline-dumbbell-press", exerciseName: "Incline Dumbbell Press",
+                              videoID: "jMQA3XtJSgo", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "lat-pulldown", exerciseName: "Lat Pulldown",
+                              videoID: "lueEJGjTuPQ", author: "Bodybuilding.com", startSeconds: 0),
+        ExerciseDemonstration(id: "seated-cable-row", exerciseName: "Seated Cable Row",
+                              videoID: "xQNrFHEMhI4", author: "Bodybuilding.com", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-shoulder-press", exerciseName: "Dumbbell Shoulder Press",
+                              videoID: "MMjBnEBnZKM", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-lateral-raise", exerciseName: "Dumbbell Lateral Raise",
+                              videoID: "8aUc9snLOxU", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-face-pull", exerciseName: "Cable Face Pull",
+                              videoID: "eTCBSFlCJ_s", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-curl", exerciseName: "Dumbbell Curl",
+                              videoID: "3OZ2MT_5r3Q", author: "Bodybuilding.com", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-triceps-pushdown", exerciseName: "Cable Triceps Pushdown",
+                              videoID: "HIKzvHkibWc", author: "Bodybuilding.com", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-back-squat", exerciseName: "Barbell Back Squat",
+                              videoID: "Akd5xmZlsvg", author: "Catalyst Athletics", startSeconds: 0),
+        ExerciseDemonstration(id: "leg-press", exerciseName: "Leg Press",
+                              videoID: "q4W4_VJbKW0", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-romanian-deadlift", exerciseName: "Barbell Romanian Deadlift",
+                              videoID: "bT5OOBgY4bc", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "leg-extension", exerciseName: "Leg Extension",
+                              videoID: "4ZDm5EbiFI8", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "seated-leg-curl", exerciseName: "Seated Leg Curl",
+                              videoID: "ELOCsoDSmrg", author: "ScottHermanFitness", startSeconds: 0),
+        ExerciseDemonstration(id: "standing-calf-raise", exerciseName: "Standing Calf Raise",
+                              videoID: "yYBAQGtpIyM", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-crunch", exerciseName: "Cable Crunch",
+                              videoID: "dkGwcfo9zto", author: "Kade Howell", startSeconds: 0),
+        ExerciseDemonstration(id: "incline-barbell-bench-press", exerciseName: "Incline Barbell Bench Press",
+                              videoID: "8YgkJN0gmNM", author: "Bodybuilding.com", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-bench-press", exerciseName: "Dumbbell Bench Press",
+                              videoID: "ZaDlbm8E8Tg", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-fly", exerciseName: "Dumbbell Fly",
+                              videoID: "Z5tiomY67Mk", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-chest-fly", exerciseName: "Cable Chest Fly",
+                              videoID: "QcTcWpkn_bw", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-chest-press", exerciseName: "Machine Chest Press",
+                              videoID: "CIykDiF4sfg", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "pec-deck-fly", exerciseName: "Pec Deck Fly",
+                              videoID: "eGjt4lk6g34", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-bent-over-row", exerciseName: "Barbell Bent-Over Row",
+                              videoID: "FsK19s8eGFs", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "one-arm-dumbbell-row", exerciseName: "One-Arm Dumbbell Row",
+                              videoID: "pYcpY20QaE8", author: "ScottHermanFitness", startSeconds: 0),
+        ExerciseDemonstration(id: "chest-supported-dumbbell-row", exerciseName: "Chest-Supported Dumbbell Row",
+                              videoID: "0-DXJiceG-0", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "straight-arm-cable-pulldown", exerciseName: "Straight-Arm Cable Pulldown",
+                              videoID: "ey9Fv3FGrRg", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "weighted-pull-ups", exerciseName: "Weighted Pull-Ups",
+                              videoID: "GzT3B9MXDuk", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "weighted-chin-ups", exerciseName: "Weighted Chin-Ups",
+                              videoID: "Ly7C0nkZ7AA", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-overhead-press", exerciseName: "Barbell Overhead Press",
+                              videoID: "_cfNP_VXs_U", author: "Catalyst Athletics", startSeconds: 0),
+        ExerciseDemonstration(id: "arnold-press", exerciseName: "Arnold Press",
+                              videoID: "jeJttN2EWCo", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-lateral-raise", exerciseName: "Cable Lateral Raise",
+                              videoID: "Z9KwFXXxkKQ", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-reverse-fly", exerciseName: "Dumbbell Reverse Fly",
+                              videoID: "hYXnvBRA_SE", author: "OPEX Abbotsford", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-curl", exerciseName: "Barbell Curl",
+                              videoID: "pQfJR-sSIvA", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "ez-bar-curl", exerciseName: "EZ-Bar Curl",
+                              videoID: "mANRmIqemHY", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "hammer-curl", exerciseName: "Hammer Curl",
+                              videoID: "zC3nLlEvin4", author: "ScottHermanFitness", startSeconds: 0),
+        ExerciseDemonstration(id: "incline-dumbbell-curl", exerciseName: "Incline Dumbbell Curl",
+                              videoID: "XVQBeug_9LU", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-curl", exerciseName: "Cable Curl",
+                              videoID: "GNlopToAZyg", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "overhead-cable-triceps-extension", exerciseName: "Overhead Cable Triceps Extension",
+                              videoID: "NJScewjG7AI", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "ez-bar-skull-crusher", exerciseName: "EZ-Bar Skull Crusher",
+                              videoID: "BDAMt_LnmMM", author: "OriGym", startSeconds: 0),
+        ExerciseDemonstration(id: "close-grip-barbell-bench-press", exerciseName: "Close-Grip Barbell Bench Press",
+                              videoID: "OYoc93qAAEY", author: "Bodybuilding.com", startSeconds: 0),
+        ExerciseDemonstration(id: "weighted-dips", exerciseName: "Weighted Dips",
+                              videoID: "hVVVEPB2ntw", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-front-squat", exerciseName: "Barbell Front Squat",
+                              videoID: "Q1R0_CbgHpc", author: "Catalyst Athletics", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-deadlift", exerciseName: "Barbell Deadlift",
+                              videoID: "GxsLrTzyGUU", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "sumo-barbell-deadlift", exerciseName: "Sumo Barbell Deadlift",
+                              videoID: "JbY72Him34Q", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-goblet-squat", exerciseName: "Dumbbell Goblet Squat",
+                              videoID: "Xjo_fY9Hl9w", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-bulgarian-split-squat", exerciseName: "Dumbbell Bulgarian Split Squat",
+                              videoID: "hbw7hdyOpq0", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-reverse-lunge", exerciseName: "Dumbbell Reverse Lunge",
+                              videoID: "Q2k3kYbtOcI", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-walking-lunge", exerciseName: "Dumbbell Walking Lunge",
+                              videoID: "8fZxWTiIJWo", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-step-up", exerciseName: "Dumbbell Step-Up",
+                              videoID: "Zp7RG4jFScw", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-romanian-deadlift", exerciseName: "Dumbbell Romanian Deadlift",
+                              videoID: "gW-7wKSAhEY", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-hip-thrust", exerciseName: "Barbell Hip Thrust",
+                              videoID: "aweBS7K71l8", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "hack-squat", exerciseName: "Hack Squat",
+                              videoID: "scs5XcsZuc8", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "lying-leg-curl", exerciseName: "Lying Leg Curl",
+                              videoID: "jxctD6fL_FQ", author: "Bodybuilding.com", startSeconds: 0),
+        ExerciseDemonstration(id: "hip-abduction-machine", exerciseName: "Hip Abduction Machine",
+                              videoID: "G_8LItOiZ0Q", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "hip-adduction-machine", exerciseName: "Hip Adduction Machine",
+                              videoID: "CjAVezAggkI", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "seated-calf-raise", exerciseName: "Seated Calf Raise",
+                              videoID: "3ZRe_QpvRPg", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "hanging-knee-raise", exerciseName: "Hanging Knee Raise",
+                              videoID: "O7iDA3ory-w", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "hanging-leg-raise", exerciseName: "Hanging Leg Raise",
+                              videoID: "Yrtvs-nEnk0", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "ab-wheel-rollout", exerciseName: "Ab Wheel Rollout",
+                              videoID: "4HZCJLM5wBk", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-woodchop", exerciseName: "Cable Woodchop",
+                              videoID: "he4IhLc1d5k", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-row", exerciseName: "Machine Row",
+                              videoID: "TeFo51Q_Nsc", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-upright-row", exerciseName: "Barbell Upright Row",
+                              videoID: "8UvsRWUb0YU", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-floor-press", exerciseName: "Dumbbell Floor Press",
+                              videoID: "maCG2yJl34o", author: "Colossus Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "decline-barbell-bench-press", exerciseName: "Decline Barbell Bench Press",
+                              videoID: "ifWEwZDWMAw", author: "MyTrainingPRO", startSeconds: 0),
+        ExerciseDemonstration(id: "incline-dumbbell-fly", exerciseName: "Incline Dumbbell Fly",
+                              videoID: "ajdFwa-qM98", author: "Howcast", startSeconds: 0),
+        ExerciseDemonstration(id: "low-to-high-cable-fly", exerciseName: "Low-to-High Cable Fly",
+                              videoID: "eQ_NBB6OBH4", author: "ScottHermanFitness", startSeconds: 0),
+        ExerciseDemonstration(id: "smith-machine-incline-bench-press", exerciseName: "Smith Machine Incline Bench Press",
+                              videoID: "boiOppJzKzQ", author: "Travis Tarrant", startSeconds: 0),
+        ExerciseDemonstration(id: "neutral-grip-lat-pulldown", exerciseName: "Neutral-Grip Lat Pulldown",
+                              videoID: "4y-GyEQ74Hk", author: "BEN MIGHTY", startSeconds: 0),
+        ExerciseDemonstration(id: "single-arm-cable-lat-pulldown", exerciseName: "Single-Arm Cable Lat Pulldown",
+                              videoID: "fHQ5Yrc5Sds", author: "Train With Cuz", startSeconds: 0),
+        ExerciseDemonstration(id: "single-arm-cable-row", exerciseName: "Single-Arm Cable Row",
+                              videoID: "di6xdmulLJc", author: "OriGym", startSeconds: 0),
+        ExerciseDemonstration(id: "landmine-row", exerciseName: "Landmine Row",
+                              videoID: "kgqJ_VCfeJI", author: "Onnit", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-assisted-pull-ups", exerciseName: "Machine-Assisted Pull-Ups",
+                              videoID: "lgE47t3dr2Q", author: "Zonapablo", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-pullover", exerciseName: "Dumbbell Pullover",
+                              videoID: "jCV5t9Cy4hI", author: "Buff Dudes Workouts", startSeconds: 0),
+        ExerciseDemonstration(id: "weighted-45-degree-back-extension", exerciseName: "Weighted 45-Degree Back Extension",
+                              videoID: "2abwVvEU-NU", author: "ThriveTraining", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-shoulder-press", exerciseName: "Machine Shoulder Press",
+                              videoID: "Gkk-6q7Rq-s", author: "Andrew Kwong (DeltaBolic)", startSeconds: 0),
+        ExerciseDemonstration(id: "half-kneeling-landmine-press", exerciseName: "Half-Kneeling Landmine Press",
+                              videoID: "bL87S-S4dKk", author: "Gerardi Performance", startSeconds: 0),
+        ExerciseDemonstration(id: "reverse-pec-deck", exerciseName: "Reverse Pec Deck",
+                              videoID: "Z84HkxGCBqQ", author: "Lyle McDonald", startSeconds: 0),
+        ExerciseDemonstration(id: "ez-bar-preacher-curl", exerciseName: "EZ-Bar Preacher Curl",
+                              videoID: "SO7b4TGoAPY", author: "Vinny Tran", startSeconds: 0),
+        ExerciseDemonstration(id: "concentration-curl", exerciseName: "Concentration Curl",
+                              videoID: "0AUGkch3tzc", author: "Howcast", startSeconds: 0),
+        ExerciseDemonstration(id: "reverse-ez-bar-curl", exerciseName: "Reverse EZ-Bar Curl",
+                              videoID: "O2nSoaUSGUQ", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "two-hand-dumbbell-overhead-triceps-extension", exerciseName: "Two-Hand Dumbbell Overhead Triceps Extension",
+                              videoID: "m4ujXuSuQ0I", author: "MyTraining App", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-assisted-dips", exerciseName: "Machine-Assisted Dips",
+                              videoID: "sdp7ya_G52I", author: "Ruth Maleski", startSeconds: 0),
+        ExerciseDemonstration(id: "double-dumbbell-front-squat", exerciseName: "Double-Dumbbell Front Squat",
+                              videoID: "YF3FAHS2j1M", author: "BuiltLean®", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-split-squat", exerciseName: "Dumbbell Split Squat",
+                              videoID: "YEH854PGpqE", author: "Winning Strength", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-lateral-lunge", exerciseName: "Dumbbell Lateral Lunge",
+                              videoID: "lrhTa-GqCPY", author: "Rehab My Patient", startSeconds: 0),
+        ExerciseDemonstration(id: "smith-machine-squat", exerciseName: "Smith Machine Squat",
+                              videoID: "iAcRGCsG_PY", author: "Travis Tarrant", startSeconds: 0),
+        ExerciseDemonstration(id: "belt-squat", exerciseName: "Belt Squat",
+                              videoID: "FCIZZvIM-I0", author: "Nexus Performance Australia", startSeconds: 0),
+        ExerciseDemonstration(id: "pendulum-squat", exerciseName: "Pendulum Squat",
+                              videoID: "RE9k04SVWOo", author: "Julian Execution", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-press", exerciseName: "Single-Leg Press",
+                              videoID: "gICYf0sOwYI", author: "James Harrison", startSeconds: 0),
+        ExerciseDemonstration(id: "trap-bar-deadlift", exerciseName: "Trap Bar Deadlift",
+                              videoID: "dfYIApfWS5o", author: "Horton Barbell", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-dumbbell-romanian-deadlift", exerciseName: "Single-Leg Dumbbell Romanian Deadlift",
+                              videoID: "iS7atZhcRnw", author: "Dr. Jacob Goodin", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-good-morning", exerciseName: "Barbell Good Morning",
+                              videoID: "ivfRflssBW0", author: "Brussels Barbell", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-glute-kickback", exerciseName: "Cable Glute Kickback",
+                              videoID: "5jJNfIlKTmg", author: "Colossus Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-hip-thrust", exerciseName: "Dumbbell Hip Thrust",
+                              videoID: "29OfN4ztW_g", author: "Mike | J2FIT Strength & Conditioning", startSeconds: 0),
+        ExerciseDemonstration(id: "hip-thrust-machine", exerciseName: "Hip Thrust Machine",
+                              videoID: "wcJpAwLBniI", author: "Keren Zumba", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-seated-leg-curl", exerciseName: "Single-Leg Seated Leg Curl",
+                              videoID: "PXNJ71rksvU", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "glute-ham-raise", exerciseName: "Glute-Ham Raise",
+                              videoID: "blX1If7ScxY", author: "TylerPath", startSeconds: 0),
+        ExerciseDemonstration(id: "leg-press-calf-raise", exerciseName: "Leg Press Calf Raise",
+                              videoID: "OMUvfMZOcSA", author: "Travis Tarrant", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-dumbbell-calf-raise", exerciseName: "Single-Leg Dumbbell Calf Raise",
+                              videoID: "RodSTSylf94", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-shrug", exerciseName: "Dumbbell Shrug",
+                              videoID: "uQsgj51WtTo", author: "OriGym", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-farmer-carry", exerciseName: "Dumbbell Farmer Carry",
+                              videoID: "7mzKcADa46c", author: "Lift With Michelle - Exercise Form Tutorials", startSeconds: 0),
+        ExerciseDemonstration(id: "pallof-press", exerciseName: "Pallof Press",
+                              videoID: "nB4QoM4eFfU", author: "Travis Tarrant", startSeconds: 0),
+        ExerciseDemonstration(id: "weighted-crunch", exerciseName: "Weighted Crunch",
+                              videoID: "it2Lu0OZZco", author: "Travis Tarrant", startSeconds: 0),
+        ExerciseDemonstration(id: "captain-chair-knee-raise", exerciseName: "Captain Chair Knee Raise",
+                              videoID: "7KDDZtaUaxw", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-suitcase-carry", exerciseName: "Dumbbell Suitcase Carry",
+                              videoID: "OkE7zNxstwE", author: "Tinsley Performance", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-floor-press", exerciseName: "Barbell Floor Press",
+                              videoID: "YdiVxhxufG8", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "decline-dumbbell-bench-press", exerciseName: "Decline Dumbbell Bench Press",
+                              videoID: "Pf1nDoqx_1A", author: "Bodybuilding.com", startSeconds: 0),
+        ExerciseDemonstration(id: "single-arm-dumbbell-bench-press", exerciseName: "Single-Arm Dumbbell Bench Press",
+                              videoID: "0L0VmmbjKCM", author: "Buff Dudes Workouts", startSeconds: 0),
+        ExerciseDemonstration(id: "smith-machine-bench-press", exerciseName: "Smith Machine Bench Press",
+                              videoID: "O5viuEPDXKY", author: "Renaissance Periodization", startSeconds: 0),
+        ExerciseDemonstration(id: "incline-machine-chest-press", exerciseName: "Incline Machine Chest Press",
+                              videoID: "VesHgJR14E8", author: "Max Euceda", startSeconds: 0),
+        ExerciseDemonstration(id: "high-to-low-cable-fly", exerciseName: "High-to-Low Cable Fly",
+                              videoID: "hhruLxo9yZU", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "standing-cable-chest-press", exerciseName: "Standing Cable Chest Press",
+                              videoID: "VAtKKIl0v5Q", author: "Testosterone Nation", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-squeeze-press", exerciseName: "Dumbbell Squeeze Press",
+                              videoID: "rHfxaP0iF1E", author: "Mike | J2FIT Strength & Conditioning", startSeconds: 0),
+        ExerciseDemonstration(id: "pendlay-row", exerciseName: "Pendlay Row",
+                              videoID: "cYVkgmPqRMw", author: "Catalyst Athletics", startSeconds: 0),
+        ExerciseDemonstration(id: "chest-supported-t-bar-row", exerciseName: "Chest-Supported T-Bar Row",
+                              videoID: "usyYceih-sI", author: "The Muscle Mentors", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-rack-pull", exerciseName: "Barbell Rack Pull",
+                              videoID: "9vYBWV5OeKg", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "supinated-lat-pulldown", exerciseName: "Supinated Lat Pulldown",
+                              videoID: "VprlTxpB1rk", author: "Renaissance Periodization", startSeconds: 0),
+        ExerciseDemonstration(id: "bent-over-two-dumbbell-row", exerciseName: "Bent-Over Two-Dumbbell Row",
+                              videoID: "--gDUDFKx6Q", author: "Bodybuilding.com", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-assisted-chin-ups", exerciseName: "Machine-Assisted Chin-Ups",
+                              videoID: "B8dA4b3T06c", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-pullover", exerciseName: "Machine Pullover",
+                              videoID: "SBBMysrSGSI", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "single-arm-kettlebell-row", exerciseName: "Single-Arm Kettlebell Row",
+                              videoID: "4awRYeiQErs", author: "Functional Bodybuilding", startSeconds: 0),
+        ExerciseDemonstration(id: "incline-dumbbell-y-raise", exerciseName: "Incline Dumbbell Y-Raise",
+                              videoID: "RRjKNPyeKmE", author: "Athletes Authority", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-shrug", exerciseName: "Barbell Shrug",
+                              videoID: "jTVbilkxSAk", author: "ScottHermanFitness", startSeconds: 0),
+        ExerciseDemonstration(id: "smith-machine-shoulder-press", exerciseName: "Smith Machine Shoulder Press",
+                              videoID: "OLqZDUUD2b0", author: "Renaissance Periodization", startSeconds: 0),
+        ExerciseDemonstration(id: "standing-single-arm-dumbbell-press", exerciseName: "Standing Single-Arm Dumbbell Press",
+                              videoID: "JyJJLEnCcUo", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-push-press", exerciseName: "Barbell Push Press",
+                              videoID: "yklSQG1_Ovc", author: "Catalyst Athletics", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-lateral-raise", exerciseName: "Machine Lateral Raise",
+                              videoID: "tavibkNpZLI", author: "Hammer Strength", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-reverse-fly", exerciseName: "Cable Reverse Fly",
+                              videoID: "JENKmsEZQO8", author: "Labrada Nutrition", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-front-raise", exerciseName: "Dumbbell Front Raise",
+                              videoID: "zkP0MsTcIVU", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-front-raise", exerciseName: "Cable Front Raise",
+                              videoID: "FiMZZgHN5NI", author: "HASfit", startSeconds: 0),
+        ExerciseDemonstration(id: "kettlebell-clean-and-press", exerciseName: "Kettlebell Clean and Press",
+                              videoID: "km3f8_rpDdg", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "side-lying-dumbbell-external-rotation", exerciseName: "Side-Lying Dumbbell External Rotation",
+                              videoID: "YzL3koB1mE4", author: "E3 Rehab Exercise Library", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-serratus-punch", exerciseName: "Cable Serratus Punch",
+                              videoID: "oYeatOF4aoE", author: "Fairway Physio: Physical Therapy & Wellness", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-serratus-punch", exerciseName: "Dumbbell Serratus Punch",
+                              videoID: "y1FPkIS85kY", author: "Elite Performance Institute", startSeconds: 0),
+        ExerciseDemonstration(id: "bayesian-cable-curl", exerciseName: "Bayesian Cable Curl",
+                              videoID: "4O24gFksZ04", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-biceps-curl", exerciseName: "Machine Biceps Curl",
+                              videoID: "7X7ZV4gdvXg", author: "Life Fitness / Hammer Strength", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-preacher-curl", exerciseName: "Dumbbell Preacher Curl",
+                              videoID: "meSoKQmFjmU", author: "Exercises.com.au", startSeconds: 0),
+        ExerciseDemonstration(id: "spider-curl", exerciseName: "Spider Curl",
+                              videoID: "ke2shAeQ0O8", author: "Renaissance Periodization", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-rope-hammer-curl", exerciseName: "Cable Rope Hammer Curl",
+                              videoID: "1Quc_tOv97I", author: "ScottHermanFitness", startSeconds: 0),
+        ExerciseDemonstration(id: "cross-body-hammer-curl", exerciseName: "Cross-Body Hammer Curl",
+                              videoID: "buP9fSqWcw4", author: "OriGym", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-triceps-extension", exerciseName: "Machine Triceps Extension",
+                              videoID: "j4XSuFLiZ6I", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "seated-machine-dip", exerciseName: "Seated Machine Dip",
+                              videoID: "Zg0tT27iYuY", author: "Fitness Lab", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-jm-press", exerciseName: "Barbell JM Press",
+                              videoID: "qPyPCQnwsd8", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "single-arm-dumbbell-overhead-triceps-extension", exerciseName: "Single-Arm Dumbbell Overhead Triceps Extension",
+                              videoID: "2jl4M0Dnq4c", author: "Colossus Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "lying-dumbbell-triceps-extension", exerciseName: "Lying Dumbbell Triceps Extension",
+                              videoID: "ernSa92jYKc", author: "FITTR", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-triceps-kickback", exerciseName: "Dumbbell Triceps Kickback",
+                              videoID: "m_UlDFNX4mk", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-triceps-kickback", exerciseName: "Cable Triceps Kickback",
+                              videoID: "ZvF4Oi_6Vtg", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "single-arm-cable-triceps-pushdown", exerciseName: "Single-Arm Cable Triceps Pushdown",
+                              videoID: "Cp_bShvMY4c", author: "Renaissance Periodization", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-wrist-curl", exerciseName: "Barbell Wrist Curl",
+                              videoID: "qMtmHwaCmYI", author: "ScottHermanFitness", startSeconds: 0),
+        ExerciseDemonstration(id: "reverse-barbell-wrist-curl", exerciseName: "Reverse Barbell Wrist Curl",
+                              videoID: "6fmpTpA4qHA", author: "Hockey Training Exercise Demonstrations", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-zottman-curl", exerciseName: "Dumbbell Zottman Curl",
+                              videoID: "FSGDM9-dZ9w", author: "Bodybuilding.com", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-squat", exerciseName: "Dumbbell Squat",
+                              videoID: "ciUS_Tqh090", author: "Testosterone Nation", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-sumo-squat", exerciseName: "Dumbbell Sumo Squat",
+                              videoID: "QqvTW0pzLFw", author: "Men's Health", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-goblet-box-squat", exerciseName: "Dumbbell Goblet Box Squat",
+                              videoID: "r0dFQWHNrRA", author: "E3 Rehab Exercise Library", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-forward-lunge", exerciseName: "Dumbbell Forward Lunge",
+                              videoID: "t7DBjlOTwAk", author: "Third Space London", startSeconds: 0),
+        ExerciseDemonstration(id: "smith-machine-front-squat", exerciseName: "Smith Machine Front Squat",
+                              videoID: "uIXkPdgaTss", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "smith-machine-bulgarian-split-squat", exerciseName: "Smith Machine Bulgarian Split Squat",
+                              videoID: "adHTwUipN1o", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "smith-machine-reverse-lunge", exerciseName: "Smith Machine Reverse Lunge",
+                              videoID: "SRJWDaHqJII", author: "Hammer Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-extension", exerciseName: "Single-Leg Extension",
+                              videoID: "82IuSLk5zNc", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-box-squat", exerciseName: "Barbell Box Squat",
+                              videoID: "ktMbRDQ_7fc", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-walking-lunge", exerciseName: "Barbell Walking Lunge",
+                              videoID: "XJyUHKWKnxc", author: "Barbell Shrugged", startSeconds: 0),
+        ExerciseDemonstration(id: "kettlebell-goblet-squat", exerciseName: "Kettlebell Goblet Squat",
+                              videoID: "MWHIs0zxkCU", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-thruster", exerciseName: "Dumbbell Thruster",
+                              videoID: "1KYPZ-Jzo3w", author: "Rogue Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "kettlebell-swing", exerciseName: "Kettlebell Swing",
+                              videoID: "8GpQ66AAKU0", author: "ACEfitness", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-pull-through", exerciseName: "Cable Pull-Through",
+                              videoID: "pv8e6OSyETE", author: "Renaissance Periodization", startSeconds: 0),
+        ExerciseDemonstration(id: "smith-machine-hip-thrust", exerciseName: "Smith Machine Hip Thrust",
+                              videoID: "BakGsAociA4", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-glute-bridge", exerciseName: "Barbell Glute Bridge",
+                              videoID: "DQv1IMQDbE4", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-hip-abduction", exerciseName: "Cable Hip Abduction",
+                              videoID: "bGlm-qTnfTI", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-hang-power-clean", exerciseName: "Barbell Hang Power Clean",
+                              videoID: "efHjodEVf9w", author: "Catalyst Athletics", startSeconds: 0),
+        ExerciseDemonstration(id: "stiff-legged-barbell-deadlift", exerciseName: "Stiff-Legged Barbell Deadlift",
+                              videoID: "CN_7cz3P-1U", author: "Renaissance Periodization", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-lying-leg-curl", exerciseName: "Single-Leg Lying Leg Curl",
+                              videoID: "lQSlJHtsnRA", author: "James Kohler", startSeconds: 0),
+        ExerciseDemonstration(id: "standing-leg-curl", exerciseName: "Standing Leg Curl",
+                              videoID: "b2t0LN9NiJQ", author: "Gymleco", startSeconds: 0),
+        ExerciseDemonstration(id: "kettlebell-romanian-deadlift", exerciseName: "Kettlebell Romanian Deadlift",
+                              videoID: "keiZFdUgvKQ", author: "Functional Bodybuilding", startSeconds: 0),
+        ExerciseDemonstration(id: "cable-hip-adduction", exerciseName: "Cable Hip Adduction",
+                              videoID: "5Mkus4JdXDE", author: "ScottHermanFitness", startSeconds: 0),
+        ExerciseDemonstration(id: "dumbbell-cossack-squat", exerciseName: "Dumbbell Cossack Squat",
+                              videoID: "twXorSeA0BM", author: "CROSSLIFTR TRAINING", startSeconds: 0),
+        ExerciseDemonstration(id: "standing-cable-hip-flexion", exerciseName: "Standing Cable Hip Flexion",
+                              videoID: "m-7bfUhHOH4", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "smith-machine-calf-raise", exerciseName: "Smith Machine Calf Raise",
+                              videoID: "hh5516HCu4k", author: "Renaissance Periodization", startSeconds: 0),
+        ExerciseDemonstration(id: "low-to-high-cable-woodchop", exerciseName: "Low-to-High Cable Woodchop",
+                              videoID: "rHfjG2Oflz0", author: "Discovery Learning", startSeconds: 0),
+        ExerciseDemonstration(id: "machine-abdominal-crunch", exerciseName: "Machine Abdominal Crunch",
+                              videoID: "4sJACG-H4Fs", author: "ScottHermanFitness", startSeconds: 0),
+        ExerciseDemonstration(id: "barbell-landmine-rotation", exerciseName: "Barbell Landmine Rotation",
+                              videoID: "4dGj7rES9pY", author: "Functional Bodybuilding", startSeconds: 0),
+        ExerciseDemonstration(id: "decline-weighted-sit-up", exerciseName: "Decline Weighted Sit-Up",
+                              videoID: "PhvG-BQgnBU", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "hanging-toes-to-bar", exerciseName: "Hanging Toes-to-Bar",
+                              videoID: "xX9Hzi7Onnw", author: "CrossFit", startSeconds: 0),
+        ExerciseDemonstration(id: "kettlebell-turkish-get-up", exerciseName: "Kettlebell Turkish Get-Up",
+                              videoID: "0bWRPC49-KI", author: "StrongFirst", startSeconds: 0),
+        ExerciseDemonstration(id: "kettlebell-windmill", exerciseName: "Kettlebell Windmill",
+                              videoID: "ITSmgn_BQgY", author: "Onnit", startSeconds: 0)
     ]
 
     /// Exact names deliberately make catalog renames an explicit content migration.

@@ -6,8 +6,7 @@ import Testing
 @MainActor
 struct GymCatalogTests {
     @Test func requestedUpperBodyMovementsHaveDemonstrationsAndEquipmentFilters() async throws {
-        let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
-        let exercises = try BundledExerciseCatalog.load(from: seed)
+        let exercises = try TestCatalogCache.exercises()
         let names = [
             "Machine Chest Press", "Lat Pulldown", "Pec Deck Fly", "Chest-Supported Dumbbell Row",
             "Machine Row", "Barbell Upright Row", "Cable Face Pull", "EZ-Bar Curl",
@@ -34,9 +33,9 @@ struct GymCatalogTests {
         let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
         let original = try Data(contentsOf: seed)
         let exercises = try BundledExerciseCatalog.load(from: seed)
-        #expect(exercises.count == 105)
-        #expect(Set(exercises.map(\.id)).count == 105)
-        #expect(Set(exercises.map(\.name)).count == 105)
+        #expect(exercises.count == 184)
+        #expect(Set(exercises.map(\.id)).count == 184)
+        #expect(Set(exercises.map(\.name)).count == 184)
         #expect(try Data(contentsOf: seed) == original)
         #expect(Set(exercises.map(\.name)) == Set(ExerciseMuscleCatalog.profiles.keys))
         #expect(!exercises.contains { $0.name == "Standard Push-Ups" })
@@ -65,11 +64,11 @@ struct GymCatalogTests {
             configurations: ModelConfiguration(url: url)
         )
         let context = ModelContext(container)
-        let catalog = try BundledExerciseCatalog.load(from: seed)
+        let catalog = try TestCatalogCache.exercises()
         let library = LibraryViewModel(exercises: SwiftDataExerciseRepository(context: context, catalog: catalog))
         await library.load()
         #expect(library.errorMessage == nil)
-        #expect(library.allExercises.count == 105)
+        #expect(library.allExercises.count == 184)
         #expect(try context.fetchCount(FetchDescriptor<Workout>()) == 0)
         #expect(try context.fetchCount(FetchDescriptor<Session>()) == 0)
         library.selectedFilter = "Quads"
@@ -79,10 +78,24 @@ struct GymCatalogTests {
             "Dumbbell Walking Lunge", "Dumbbell Step-Up", "Hack Squat",
             "Double-Dumbbell Front Squat", "Dumbbell Split Squat", "Dumbbell Lateral Lunge",
             "Smith Machine Squat", "Belt Squat", "Pendulum Squat",
-            "Single-Leg Press", "Trap Bar Deadlift"
+            "Single-Leg Press", "Trap Bar Deadlift",
+            "Dumbbell Squat", "Dumbbell Sumo Squat", "Dumbbell Goblet Box Squat", "Dumbbell Forward Lunge",
+            "Smith Machine Front Squat", "Smith Machine Bulgarian Split Squat", "Smith Machine Reverse Lunge",
+            "Single-Leg Extension", "Barbell Box Squat", "Barbell Walking Lunge",
+            "Kettlebell Goblet Squat", "Dumbbell Thruster", "Dumbbell Cossack Squat"
         ])
         library.searchText = "extension"
-        #expect(library.filteredExercises.map(\.name) == ["Leg Extension"])
+        #expect(Set(library.filteredExercises.map(\.name)) == ["Leg Extension", "Single-Leg Extension"])
+        library.selectedFilter = "Serratus"
+        library.searchText = ""
+        #expect(Set(library.filteredExercises.map(\.name)) == ["Cable Serratus Punch", "Dumbbell Serratus Punch"])
+        library.selectedFilter = "All"
+        library.selectedEquipment = "Kettlebell"
+        #expect(Set(library.filteredExercises.map(\.name)) == [
+            "Single-Arm Kettlebell Row", "Kettlebell Clean and Press", "Kettlebell Goblet Squat",
+            "Kettlebell Swing", "Kettlebell Romanian Deadlift", "Kettlebell Turkish Get-Up", "Kettlebell Windmill"
+        ])
+        library.selectedEquipment = "All"
         library.selectedFilter = "Back"
         library.selectedEquipment = "Pull-up Bar"
         library.searchText = "wEiGhTeD"
@@ -116,11 +129,10 @@ struct GymCatalogTests {
     }
 
     @Test func releaseVideosCoverCatalogAndReachMovementDetails() throws {
-        let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
-        let exercises = try BundledExerciseCatalog.load(from: seed)
+        let exercises = try TestCatalogCache.exercises()
         let demonstrations = ExerciseDemonstrationCatalog.all
-        #expect(demonstrations.count == 105)
-        #expect(Set(demonstrations.map(\.id)).count == 105)
+        #expect(demonstrations.count == 184)
+        #expect(Set(demonstrations.map(\.id)).count == 184)
         #expect(Set(demonstrations.map(\.exerciseName)) == Set(exercises.map(\.name)))
         #expect(demonstrations.allSatisfy { $0.isValid })
         let composition = AppComposition(

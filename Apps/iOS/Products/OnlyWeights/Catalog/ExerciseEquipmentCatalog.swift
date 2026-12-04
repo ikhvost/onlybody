@@ -42,5 +42,15 @@ nonisolated enum ExerciseEquipmentCatalog {
         "Shoulder Press Machine",
         "Smith Machine",
         "Trap Bar",
+          "Kettlebell",
+        "Incline Chest Press Machine",
+        "T-Bar Row Machine",
+        "Pullover Machine",
+        "Lateral Raise Machine",
+        "Biceps Curl Machine",
+        "Triceps Extension Machine",
+        "Seated Dip Machine",
+        "Standing Leg Curl Machine",
+        "Abdominal Crunch Machine",
     ]
 }

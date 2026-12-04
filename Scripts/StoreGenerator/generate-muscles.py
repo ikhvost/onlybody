@@ -22,10 +22,18 @@ for row in rows:
     primary, secondary = row['primaryMuscles'], row['secondaryMuscles']
     assert primary and set(primary + secondary) <= groups
     assert len(set(primary + secondary)) == len(primary + secondary)
-    lines += [f'        {json.dumps(row["name"])}: ExerciseMuscleProfile(',
-              f'            primary: {json.dumps(primary)},',
-              f'            secondary: {json.dumps(secondary)},',
-              f'            isFullBody: {str(row["isFullBody"]).lower()}),']
+    single = (f'        {json.dumps(row["name"])}: ExerciseMuscleProfile(primary: {json.dumps(primary)}, '
+              f'secondary: {json.dumps(secondary)}, isFullBody: {str(row["isFullBody"]).lower()}),')
+    if len(single) <= 155:
+        lines.append(single)
+    else:
+        second = f'            primary: {json.dumps(primary)}, secondary: {json.dumps(secondary)}, isFullBody: {str(row["isFullBody"]).lower()}),'
+        lines.append(f'        {json.dumps(row["name"])}: ExerciseMuscleProfile(')
+        if len(second) <= 155:
+            lines.append(second)
+        else:
+            lines += [f'            primary: {json.dumps(primary)},',
+                      f'            secondary: {json.dumps(secondary)}, isFullBody: {str(row["isFullBody"]).lower()}),']
 lines += ['    ]', '}', '']
 content = '\n'.join(lines)
 if args.check:

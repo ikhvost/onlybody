@@ -1714,5 +1714,1297 @@
     ],
     "frequencyPreference": "normal",
     "isFullBody": true
+  },
+  {
+    "name": "Barbell Floor Press",
+    "primaryMuscle": "Chest",
+    "primaryMuscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "equipment": [
+      "Barbell",
+      "Squat Rack"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Decline Dumbbell Bench Press",
+    "primaryMuscle": "Chest",
+    "primaryMuscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "equipment": [
+      "Dumbbells",
+      "Decline Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Single-Arm Dumbbell Bench Press",
+    "primaryMuscle": "Chest",
+    "primaryMuscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Dumbbells",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Smith Machine Bench Press",
+    "primaryMuscle": "Chest",
+    "primaryMuscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "equipment": [
+      "Smith Machine",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Incline Machine Chest Press",
+    "primaryMuscle": "Chest",
+    "primaryMuscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "equipment": [
+      "Incline Chest Press Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "High-to-Low Cable Fly",
+    "primaryMuscle": "Chest",
+    "primaryMuscles": [
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Standing Cable Chest Press",
+    "primaryMuscle": "Chest",
+    "primaryMuscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Squeeze Press",
+    "primaryMuscle": "Chest",
+    "primaryMuscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "equipment": [
+      "Dumbbells",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Pendlay Row",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Biceps",
+      "Shoulders",
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Barbell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Chest-Supported T-Bar Row",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Biceps",
+      "Shoulders",
+      "Forearms"
+    ],
+    "equipment": [
+      "T-Bar Row Machine",
+      "Weight Plates"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Barbell Rack Pull",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Glutes",
+      "Hamstrings"
+    ],
+    "secondaryMuscles": [
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Barbell",
+      "Squat Rack"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Supinated Lat Pulldown",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms"
+    ],
+    "equipment": [
+      "Lat Pulldown Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Bent-Over Two-Dumbbell Row",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Biceps",
+      "Shoulders",
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Machine-Assisted Chin-Ups",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms"
+    ],
+    "equipment": [
+      "Assisted Pull-up and Dip Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Machine Pullover",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Triceps",
+      "Core"
+    ],
+    "equipment": [
+      "Pullover Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Single-Arm Kettlebell Row",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Biceps",
+      "Shoulders",
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Kettlebell",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Incline Dumbbell Y-Raise",
+    "primaryMuscle": "Back",
+    "primaryMuscles": [
+      "Back",
+      "Shoulders"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Dumbbells",
+      "Incline Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Barbell Shrug",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Forearms"
+    ],
+    "equipment": [
+      "Barbell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Smith Machine Shoulder Press",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "Smith Machine",
+      "Incline Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Standing Single-Arm Dumbbell Press",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Core",
+      "Serratus"
+    ],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Barbell Push Press",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Quads",
+      "Glutes",
+      "Core"
+    ],
+    "equipment": [
+      "Barbell",
+      "Squat Rack"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": true
+  },
+  {
+    "name": "Machine Lateral Raise",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Lateral Raise Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Cable Reverse Fly",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Back"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Front Raise",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Cable Front Raise",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Kettlebell Clean and Press",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Triceps",
+      "Quads",
+      "Hamstrings",
+      "Core",
+      "Forearms"
+    ],
+    "equipment": [
+      "Kettlebell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": true
+  },
+  {
+    "name": "Side-Lying Dumbbell External Rotation",
+    "primaryMuscle": "Shoulders",
+    "primaryMuscles": [
+      "Shoulders"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Dumbbells",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Cable Serratus Punch",
+    "primaryMuscle": "Serratus",
+    "primaryMuscles": [
+      "Serratus"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Serratus Punch",
+    "primaryMuscle": "Serratus",
+    "primaryMuscles": [
+      "Serratus"
+    ],
+    "secondaryMuscles": [
+      "Chest",
+      "Shoulders"
+    ],
+    "equipment": [
+      "Dumbbells",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Bayesian Cable Curl",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms"
+    ],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Machine Biceps Curl",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms"
+    ],
+    "equipment": [
+      "Biceps Curl Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Preacher Curl",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms"
+    ],
+    "equipment": [
+      "Dumbbells",
+      "Preacher Curl Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Spider Curl",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Forearms"
+    ],
+    "equipment": [
+      "Dumbbells",
+      "Incline Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Cable Rope Hammer Curl",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps",
+      "Forearms"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Cross-Body Hammer Curl",
+    "primaryMuscle": "Biceps",
+    "primaryMuscles": [
+      "Biceps",
+      "Forearms"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Machine Triceps Extension",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Triceps Extension Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Seated Machine Dip",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps",
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "equipment": [
+      "Seated Dip Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Barbell JM Press",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps",
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "equipment": [
+      "Barbell",
+      "Flat Bench",
+      "Squat Rack"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Single-Arm Dumbbell Overhead Triceps Extension",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Core"
+    ],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Lying Dumbbell Triceps Extension",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Dumbbells",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Triceps Kickback",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "equipment": [
+      "Dumbbells",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Cable Triceps Kickback",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Single-Arm Cable Triceps Pushdown",
+    "primaryMuscle": "Triceps",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Barbell Wrist Curl",
+    "primaryMuscle": "Forearms",
+    "primaryMuscles": [
+      "Forearms"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Barbell",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Reverse Barbell Wrist Curl",
+    "primaryMuscle": "Forearms",
+    "primaryMuscles": [
+      "Forearms"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Barbell",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Zottman Curl",
+    "primaryMuscle": "Forearms",
+    "primaryMuscles": [
+      "Forearms",
+      "Biceps"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Squat",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Adductors",
+      "Core"
+    ],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Sumo Squat",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Glutes",
+      "Adductors"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Goblet Box Squat",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Adductors",
+      "Core"
+    ],
+    "equipment": [
+      "Dumbbells",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Forward Lunge",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Adductors",
+      "Core"
+    ],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Smith Machine Front Squat",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Adductors",
+      "Core"
+    ],
+    "equipment": [
+      "Smith Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Smith Machine Bulgarian Split Squat",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Adductors",
+      "Core"
+    ],
+    "equipment": [
+      "Smith Machine",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Smith Machine Reverse Lunge",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Adductors",
+      "Core"
+    ],
+    "equipment": [
+      "Smith Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Single-Leg Extension",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Leg Extension Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Barbell Box Squat",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Adductors",
+      "Core",
+      "Back"
+    ],
+    "equipment": [
+      "Barbell",
+      "Squat Rack",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Barbell Walking Lunge",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Adductors",
+      "Core"
+    ],
+    "equipment": [
+      "Barbell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Kettlebell Goblet Squat",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Adductors",
+      "Core"
+    ],
+    "equipment": [
+      "Kettlebell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Thruster",
+    "primaryMuscle": "Quads",
+    "primaryMuscles": [
+      "Quads",
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Glutes",
+      "Triceps",
+      "Core"
+    ],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": true
+  },
+  {
+    "name": "Kettlebell Swing",
+    "primaryMuscle": "Glutes",
+    "primaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "secondaryMuscles": [
+      "Back",
+      "Core",
+      "Forearms"
+    ],
+    "equipment": [
+      "Kettlebell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": true
+  },
+  {
+    "name": "Cable Pull-Through",
+    "primaryMuscle": "Glutes",
+    "primaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "secondaryMuscles": [
+      "Back",
+      "Core"
+    ],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Smith Machine Hip Thrust",
+    "primaryMuscle": "Glutes",
+    "primaryMuscles": [
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Core"
+    ],
+    "equipment": [
+      "Smith Machine",
+      "Flat Bench"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Barbell Glute Bridge",
+    "primaryMuscle": "Glutes",
+    "primaryMuscles": [
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Core"
+    ],
+    "equipment": [
+      "Barbell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Cable Hip Abduction",
+    "primaryMuscle": "Glutes",
+    "primaryMuscles": [
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "Cable Machine",
+      "Cable Ankle Strap"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Barbell Hang Power Clean",
+    "primaryMuscle": "Glutes",
+    "primaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Back"
+    ],
+    "secondaryMuscles": [
+      "Quads",
+      "Shoulders",
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Barbell",
+      "Weight Plates"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": true
+  },
+  {
+    "name": "Stiff-Legged Barbell Deadlift",
+    "primaryMuscle": "Hamstrings",
+    "primaryMuscles": [
+      "Hamstrings",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Back",
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Barbell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Single-Leg Lying Leg Curl",
+    "primaryMuscle": "Hamstrings",
+    "primaryMuscles": [
+      "Hamstrings"
+    ],
+    "secondaryMuscles": [
+      "Calves"
+    ],
+    "equipment": [
+      "Lying Leg Curl Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Standing Leg Curl",
+    "primaryMuscle": "Hamstrings",
+    "primaryMuscles": [
+      "Hamstrings"
+    ],
+    "secondaryMuscles": [
+      "Calves"
+    ],
+    "equipment": [
+      "Standing Leg Curl Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Kettlebell Romanian Deadlift",
+    "primaryMuscle": "Hamstrings",
+    "primaryMuscles": [
+      "Hamstrings",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Back",
+      "Forearms",
+      "Core"
+    ],
+    "equipment": [
+      "Kettlebell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Cable Hip Adduction",
+    "primaryMuscle": "Adductors",
+    "primaryMuscles": [
+      "Adductors"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "Cable Machine",
+      "Cable Ankle Strap"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Dumbbell Cossack Squat",
+    "primaryMuscle": "Adductors",
+    "primaryMuscles": [
+      "Adductors",
+      "Quads",
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "Dumbbells"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Standing Cable Hip Flexion",
+    "primaryMuscle": "Hip Flexors",
+    "primaryMuscles": [
+      "Hip Flexors"
+    ],
+    "secondaryMuscles": [
+      "Core"
+    ],
+    "equipment": [
+      "Cable Machine",
+      "Cable Ankle Strap"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Smith Machine Calf Raise",
+    "primaryMuscle": "Calves",
+    "primaryMuscles": [
+      "Calves"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Smith Machine",
+      "Step Platform"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Low-to-High Cable Woodchop",
+    "primaryMuscle": "Core",
+    "primaryMuscles": [
+      "Core"
+    ],
+    "secondaryMuscles": [
+      "Shoulders"
+    ],
+    "equipment": [
+      "Cable Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Machine Abdominal Crunch",
+    "primaryMuscle": "Core",
+    "primaryMuscles": [
+      "Core"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Abdominal Crunch Machine"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Barbell Landmine Rotation",
+    "primaryMuscle": "Core",
+    "primaryMuscles": [
+      "Core"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Glutes"
+    ],
+    "equipment": [
+      "Landmine Attachment",
+      "Barbell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Decline Weighted Sit-Up",
+    "primaryMuscle": "Core",
+    "primaryMuscles": [
+      "Core",
+      "Hip Flexors"
+    ],
+    "secondaryMuscles": [],
+    "equipment": [
+      "Decline Bench",
+      "Weight Plates"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Hanging Toes-to-Bar",
+    "primaryMuscle": "Core",
+    "primaryMuscles": [
+      "Core",
+      "Hip Flexors"
+    ],
+    "secondaryMuscles": [
+      "Forearms",
+      "Back"
+    ],
+    "equipment": [
+      "Pull-up Bar"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
+  },
+  {
+    "name": "Kettlebell Turkish Get-Up",
+    "primaryMuscle": "Core",
+    "primaryMuscles": [
+      "Core",
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Glutes",
+      "Quads",
+      "Triceps"
+    ],
+    "equipment": [
+      "Kettlebell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": true
+  },
+  {
+    "name": "Kettlebell Windmill",
+    "primaryMuscle": "Core",
+    "primaryMuscles": [
+      "Core",
+      "Shoulders"
+    ],
+    "secondaryMuscles": [
+      "Hamstrings",
+      "Glutes"
+    ],
+    "equipment": [
+      "Kettlebell"
+    ],
+    "frequencyPreference": "normal",
+    "isFullBody": false
   }
 ]

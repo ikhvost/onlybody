@@ -1,6 +1,6 @@
 # OnlyWeights exercise catalog
 
-The catalog contains **105 exercises**, including 43 additions selected for distinct movement patterns, progressions or equipment options. Names are compatibility keys and must not be renamed without an alias migration. Metadata and the bundled seed are generated from `SeedData.json`; no JSON is loaded at runtime.
+The catalog contains **184 exercises**, including 79 additions selected for broad commercial-gym coverage across barbells, dumbbells, cables, machines, Smith machine, landmine, and kettlebells, plus dedicated coverage for serratus, forearms, adductors, and hip flexors. Names are compatibility keys and must not be renamed without an alias migration. Metadata and the bundled seed are generated from `SeedData.json`; no JSON is loaded at runtime.
 
 ## Editorial conventions
 

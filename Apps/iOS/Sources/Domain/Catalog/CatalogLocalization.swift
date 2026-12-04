@@ -90,5 +90,15 @@ nonisolated enum CatalogLocalization {
         "Shoulder Press Machine": .catalogShoulderPressMachine,
         "Smith Machine": .catalogSmithMachine,
         "Trap Bar": .catalogTrapBar,
+          "Kettlebell": .catalogKettlebell,
+        "Incline Chest Press Machine": .catalogInclineChestPressMachine,
+        "T-Bar Row Machine": .catalogTBarRowMachine,
+        "Pullover Machine": .catalogPulloverMachine,
+        "Lateral Raise Machine": .catalogLateralRaiseMachine,
+        "Biceps Curl Machine": .catalogBicepsCurlMachine,
+        "Triceps Extension Machine": .catalogTricepsExtensionMachine,
+        "Seated Dip Machine": .catalogSeatedDipMachine,
+        "Standing Leg Curl Machine": .catalogStandingLegCurlMachine,
+        "Abdominal Crunch Machine": .catalogAbdominalCrunchMachine,
     ]
 }

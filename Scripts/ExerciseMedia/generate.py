@@ -27,7 +27,7 @@ def render(catalog_path, seed_path, require_complete):
         'nonisolated enum ExerciseDemonstrationCatalog {',
         '    static let all: [ExerciseDemonstration] = ['
     ]
-    for row in rows:
+    for index, row in enumerate(rows):
         assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', row['key'])
         assert re.fullmatch(r'[A-Za-z0-9_-]{11}', row['videoID'])
         assert isinstance(row['startSeconds'], int) and row['startSeconds'] >= 0
@@ -38,14 +38,18 @@ def render(catalog_path, seed_path, require_complete):
                 'Missing dated local review reference'
         assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', row['reviewedOn'])
         quote = lambda key: json.dumps(row[key], ensure_ascii=False)
-        output.extend([
-            '        ExerciseDemonstration(',
-            f'            id: {quote("key")}, exerciseName: {quote("exerciseName")},',
-            f'            videoID: {quote("videoID")}, author: {quote("author")}, startSeconds: {row["startSeconds"]}',
-            '        ),'
-        ])
-    if rows:
-        output[-1] = '        )'
+        suffix = '' if index == len(rows) - 1 else ','
+        first = f'        ExerciseDemonstration(id: {quote("key")}, exerciseName: {quote("exerciseName")},'
+        second = f'                              videoID: {quote("videoID")}, author: {quote("author")}, startSeconds: {row["startSeconds"]}){suffix}'
+        if len(first) <= 155 and len(second) <= 155:
+            output.extend([first, second])
+        else:
+            output.extend([
+                '        ExerciseDemonstration(',
+                f'            id: {quote("key")}, exerciseName: {quote("exerciseName")},',
+                f'            videoID: {quote("videoID")}, author: {quote("author")}, startSeconds: {row["startSeconds"]}',
+                f'        ){suffix}',
+            ])
     output.extend([
         '    ]', '',
         '    /// Exact names deliberately make catalog renames an explicit content migration.',

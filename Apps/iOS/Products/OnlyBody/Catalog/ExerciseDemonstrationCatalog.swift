@@ -2,406 +2,206 @@
 /// Release-managed YouTube demonstrations, keyed independently of seed-store UUIDs.
 nonisolated enum ExerciseDemonstrationCatalog {
     static let all: [ExerciseDemonstration] = [
-        ExerciseDemonstration(
-            id: "wall-push-ups", exerciseName: "Wall Push-Ups",
-            videoID: "Yw9RPfBRjx0", author: "Community Health System", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "incline-push-ups", exerciseName: "Incline Push-Ups",
-            videoID: "E--Ls5QtFqI", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "knee-push-ups", exerciseName: "Knee Push-Ups",
-            videoID: "8XQ-okb5NWE", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "standard-push-ups", exerciseName: "Standard Push-Ups",
-            videoID: "WDIpL0pjun0", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "decline-push-ups", exerciseName: "Decline Push-Ups",
-            videoID: "QBlYp-EwHlo", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "archer-push-ups", exerciseName: "Archer Push-Ups",
-            videoID: "_Qbz_54_9Sw", author: "Functional Bodybuilding", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "superman", exerciseName: "Superman",
-            videoID: "v4nNlF3WDs0", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "prone-y-raises", exerciseName: "Prone Y Raises",
-            videoID: "w1AWGKubE5U", author: "Performance Course", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "reverse-snow-angels", exerciseName: "Reverse Snow Angels",
-            videoID: "R4iO4gXC_TY", author: "Advanced Spine & Sports Care", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "inverted-rows", exerciseName: "Inverted Rows",
-            videoID: "9fItzuh9Iok", author: "The Active Life", startSeconds: 16
-        ),
-        ExerciseDemonstration(
-            id: "foot-assisted-pull-ups", exerciseName: "Foot-Assisted Pull-Ups",
-            videoID: "jwFirnEhSX8", author: "Champion Physical Therapy and Performance", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "negative-pull-ups", exerciseName: "Negative Pull-Ups",
-            videoID: "jBSMDqs7OzM", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "chin-ups", exerciseName: "Chin-Ups",
-            videoID: "e1YSApl-QcM", author: "Simonster Strength", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "pull-ups", exerciseName: "Pull-Ups",
-            videoID: "jgFel4wZl3I", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "archer-pull-ups", exerciseName: "Archer Pull-Ups",
-            videoID: "Z7GdTkOEe5Y", author: "Testosterone Nation", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "pike-push-ups", exerciseName: "Pike Push-Ups",
-            videoID: "XckEEwa1BPI", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "feet-elevated-pike-push-ups", exerciseName: "Feet-Elevated Pike Push-Ups",
-            videoID: "8URA3YSur2M", author: "Tom Peto Training", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "wall-handstand-push-ups", exerciseName: "Wall Handstand Push-Ups",
-            videoID: "0wDEO6shVjc", author: "CrossFit", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "foot-assisted-dips", exerciseName: "Foot-Assisted Dips",
-            videoID: "zhWiCuzhISE", author: "Ethos Fitness & Performance", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "diamond-push-ups", exerciseName: "Diamond Push-Ups",
-            videoID: "XtU2VQVuLYs", author: "Marcus Filly", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dips", exerciseName: "Dips",
-            videoID: "U7HeutDqS_w", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "dead-bug", exerciseName: "Dead Bug",
-            videoID: "o4GKiEoYClI", author: "Pursuit Physical Therapy", startSeconds: 8
-        ),
-        ExerciseDemonstration(
-            id: "plank", exerciseName: "Plank",
-            videoID: "3QZlgJ40LfU", author: "Hospital for Special Surgery", startSeconds: 8
-        ),
-        ExerciseDemonstration(
-            id: "side-plank", exerciseName: "Side Plank",
-            videoID: "44ND4bOB-T0", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "reverse-crunch", exerciseName: "Reverse Crunch",
-            videoID: "TJO19eOmax0", author: "PrayFit", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hanging-leg-raises", exerciseName: "Hanging Leg Raises",
-            videoID: "_jLskVdzS4o", author: "The Movement Collective", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "assisted-squats", exerciseName: "Assisted Squats",
-            videoID: "Qa96tmsPlLU", author: "Girls Gone Strong", startSeconds: 50
-        ),
-        ExerciseDemonstration(
-            id: "squats", exerciseName: "Squats",
-            videoID: "l83R5PblSMA", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "split-squats", exerciseName: "Split Squats",
-            videoID: "REflwhg0jNs", author: "Horton Barbell", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "reverse-lunges", exerciseName: "Reverse Lunges",
-            videoID: "xrPteyQLGAo", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "step-ups", exerciseName: "Step-Ups",
-            videoID: "91xCEkwXxv0", author: "Baptist Health", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "bulgarian-split-squats", exerciseName: "Bulgarian Split Squats",
-            videoID: "beqcqA6I0oM", author: "Range Physio", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "assisted-pistol-squats", exerciseName: "Assisted Pistol Squats",
-            videoID: "tiA23NSUm7A", author: "The Barbell Physio", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "cossack-squats", exerciseName: "Cossack Squats",
-            videoID: "iPZNB5GsOnM", author: "The Active Life", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "pistol-squats", exerciseName: "Pistol Squats",
-            videoID: "qDcniqddTeE", author: "CrossFit", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "glute-bridge", exerciseName: "Glute Bridge",
-            videoID: "sh63qy5EV_8", author: "Redefined Health", startSeconds: 28
-        ),
-        ExerciseDemonstration(
-            id: "side-lying-hip-abduction", exerciseName: "Side-Lying Hip Abduction",
-            videoID: "g9FtnmsIYgI", author: "Baptist Health", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-leg-glute-bridge", exerciseName: "Single-Leg Glute Bridge",
-            videoID: "sVfp4LN9niA", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-leg-hip-thrusts", exerciseName: "Single-Leg Hip Thrusts",
-            videoID: "GoqoWSAiOsA", author: "ashleybordenfitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-leg-romanian-deadlift", exerciseName: "Single-Leg Romanian Deadlift",
-            videoID: "JQZqPsmeesc", author: "ConstantlyVariedFitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hamstring-walkouts", exerciseName: "Hamstring Walkouts",
-            videoID: "jQ9BcglfyVo", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "sliding-leg-curls", exerciseName: "Sliding Leg Curls",
-            videoID: "cWSsWpuxmYM", author: "Nick Brattain", startSeconds: 32
-        ),
-        ExerciseDemonstration(
-            id: "nordic-curls", exerciseName: "Nordic Curls",
-            videoID: "kjv4WQXWl_A", author: "Onnit Academy", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "calf-raises", exerciseName: "Calf Raises",
-            videoID: "eMTy3qylqnE", author: "Redefined Health", startSeconds: 10
-        ),
-        ExerciseDemonstration(
-            id: "single-leg-calf-raises", exerciseName: "Single-Leg Calf Raises",
-            videoID: "qPd73snQfUs", author: "Hospital for Special Surgery", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "walking-jacks", exerciseName: "Walking Jacks",
-            videoID: "JHdVMkRBuRA", author: "DAREBEE", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "jumping-jacks", exerciseName: "Jumping Jacks",
-            videoID: "uLVt6u15L98", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "mountain-climbers", exerciseName: "Mountain Climbers",
-            videoID: "hq_0YlyfqGM", author: "Group HIIT", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "burpees", exerciseName: "Burpees",
-            videoID: "auBLPXO8Fww", author: "CrossFit", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "scapular-push-ups", exerciseName: "Scapular Push-Ups",
-            videoID: "VMbyf9RKRIM", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "scapular-pull-ups", exerciseName: "Scapular Pull-Ups",
-            videoID: "tBg1uk2K964", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "close-grip-push-ups", exerciseName: "Close-Grip Push-Ups",
-            videoID: "zGEkpb42jhU", author: "Live Lean TV Daily Exercises", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "bird-dog", exerciseName: "Bird Dog",
-            videoID: "ZdAHe9_HeEw", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hollow-body-hold", exerciseName: "Hollow Body Hold",
-            videoID: "EsnM8eBtazU", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "bicycle-crunches", exerciseName: "Bicycle Crunches",
-            videoID: "wnuLak2onoA", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "flutter-kicks", exerciseName: "Flutter Kicks",
-            videoID: "5V4CETRga4E", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hanging-knee-raises", exerciseName: "Hanging Knee Raises",
-            videoID: "ACnl_apRkqU", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "wall-sit", exerciseName: "Wall Sit",
-            videoID: "6Li55TURhVg", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "lateral-lunges", exerciseName: "Lateral Lunges",
-            videoID: "URQvRQT0XMA", author: "Runna", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "jump-squats", exerciseName: "Jump Squats",
-            videoID: "tZSYZdtbONc", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "donkey-kicks", exerciseName: "Donkey Kicks",
-            videoID: "EtSJ8rwm5M8", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "fire-hydrants", exerciseName: "Fire Hydrants",
-            videoID: "hjMEwbXhya4", author: "Cūro Chiropractic", startSeconds: 32
-        ),
-        ExerciseDemonstration(
-            id: "bear-crawl", exerciseName: "Bear Crawl",
-            videoID: "w089AXf1f_g", author: "OPEX Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "high-knees", exerciseName: "High Knees",
-            videoID: "sTvekaq6vOU", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "bent-knee-calf-raises", exerciseName: "Bent-Knee Calf Raises",
-            videoID: "-KZ0TJydf8M", author: "Rx Rehab", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "wide-push-ups", exerciseName: "Wide Push-Ups",
-            videoID: "UFa702F5WnY", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hand-release-push-ups", exerciseName: "Hand-Release Push-Ups",
-            videoID: "qYlo-awExLE", author: "FITBODY with Julie Lohre", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "ring-push-ups", exerciseName: "Ring Push-Ups",
-            videoID: "7FRwuB1_l7U", author: "Andrew Alinda", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "bar-bodyweight-triceps-extensions", exerciseName: "Bar Bodyweight Triceps Extensions",
-            videoID: "8jQ4TsXJI_s", author: "Ashton Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "neutral-grip-pull-ups", exerciseName: "Neutral-Grip Pull-Ups",
-            videoID: "ayvVeCtp83Q", author: "JustCalisthenics", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "bent-knee-inverted-rows", exerciseName: "Bent-Knee Inverted Rows",
-            videoID: "bicxvRa8Di0", author: "Shubhag Rao", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "feet-elevated-inverted-rows", exerciseName: "Feet-Elevated Inverted Rows",
-            videoID: "oSCqGIPwBKI", author: "Christian Lawal - Mind & Body Coach", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "ring-rows", exerciseName: "Ring Rows",
-            videoID: "VQn3aGSUorc", author: "Leon Thorley", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "ring-biceps-curls", exerciseName: "Ring Biceps Curls",
-            videoID: "dcRGddB4C-g", author: "Ian Acosta", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "bodyweight-box-squats", exerciseName: "Bodyweight Box Squats",
-            videoID: "7LpLZOdz68A", author: "Physio Plus Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "heel-elevated-squats", exerciseName: "Heel-Elevated Squats",
-            videoID: "4_UY8xtPpY0", author: "FITASTIC", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "walking-lunges", exerciseName: "Walking Lunges",
-            videoID: "Pbmj6xPo-Hw", author: "Buff Dudes Workouts", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "front-foot-elevated-split-squats", exerciseName: "Front-Foot-Elevated Split Squats",
-            videoID: "UbIGj-t-YKo", author: "CheapWorkouts", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "lateral-step-ups", exerciseName: "Lateral Step-Ups",
-            videoID: "baKJg6iQ_Ww", author: "PureGym", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "bodyweight-good-mornings", exerciseName: "Bodyweight Good Mornings",
-            videoID: "61zbhuRiwQg", author: "Horton Barbell", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "skater-squats", exerciseName: "Skater Squats",
-            videoID: "YO-247pOeIc", author: "[P]rehab", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "reverse-nordic-curls", exerciseName: "Reverse Nordic Curls",
-            videoID: "DmiMI62lmWM", author: "QED Fitness", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "bodyweight-hip-thrusts", exerciseName: "Bodyweight Hip Thrusts",
-            videoID: "O_6at5HGc3g", author: "Lean Physique Lab", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "long-lever-glute-bridge", exerciseName: "Long-Lever Glute Bridge",
-            videoID: "V2LqK2X9Kj0", author: "Movement Upgraded", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-leg-sliding-leg-curls", exerciseName: "Single-Leg Sliding Leg Curls",
-            videoID: "LZMCkwmkoj0", author: "Core Blend Training", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hand-assisted-nordic-curls", exerciseName: "Hand-Assisted Nordic Curls",
-            videoID: "WhQ-nV-dT0Q", author: "The Sustainable Training Method", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "suspension-hamstring-curls", exerciseName: "Suspension Hamstring Curls",
-            videoID: "Mjsws0TEZSE", author: "The Red Delta Project", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "short-lever-copenhagen-plank", exerciseName: "Short-Lever Copenhagen Plank",
-            videoID: "bU8aazv5voo", author: "Runna", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "single-leg-calf-raises-on-a-step", exerciseName: "Single-Leg Calf Raises on a Step",
-            videoID: "d6Cv1qKF_Jk", author: "AskDoctorJo", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "wall-tibialis-raises", exerciseName: "Wall Tibialis Raises",
-            videoID: "VzIcGAgBiaM", author: "The Barefoot Sprinter", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "crunches", exerciseName: "Crunches",
-            videoID: "McwAT4O3DDk", author: "SWR Sport", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "lying-leg-raises", exerciseName: "Lying Leg Raises",
-            videoID: "Wp4BlxcFTkE", author: "LivestrongWoman", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "knee-side-plank", exerciseName: "Knee Side Plank",
-            videoID: "uTUlAq_6-RI", author: "HolaDoctor", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "side-plank-hip-lifts", exerciseName: "Side Plank Hip Lifts",
-            videoID: "4RTpYx-b9kA", author: "Brian Syuki", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "kneeling-plank", exerciseName: "Kneeling Plank",
-            videoID: "UOXuHkBfDhU", author: "Rehab My Patient", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "plank-shoulder-taps", exerciseName: "Plank Shoulder Taps",
-            videoID: "gKA5LBy7WAI", author: "Wellen", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "plank-up-downs", exerciseName: "Plank Up-Downs",
-            videoID: "3Wn0-JyAZm8", author: "Urbacise", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "hollow-body-rocks", exerciseName: "Hollow Body Rocks",
-            videoID: "HPnFTmjjDDA", author: "Howcast", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "reverse-plank", exerciseName: "Reverse Plank",
-            videoID: "bnu5b61vqGQ", author: "Well+Good", startSeconds: 0
-        ),
-        ExerciseDemonstration(
-            id: "ab-wheel-rollout", exerciseName: "Ab Wheel Rollout",
-            videoID: "4HZCJLM5wBk", author: "OPEX Fitness", startSeconds: 0
-        )
+        ExerciseDemonstration(id: "wall-push-ups", exerciseName: "Wall Push-Ups",
+                              videoID: "Yw9RPfBRjx0", author: "Community Health System", startSeconds: 0),
+        ExerciseDemonstration(id: "incline-push-ups", exerciseName: "Incline Push-Ups",
+                              videoID: "E--Ls5QtFqI", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "knee-push-ups", exerciseName: "Knee Push-Ups",
+                              videoID: "8XQ-okb5NWE", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "standard-push-ups", exerciseName: "Standard Push-Ups",
+                              videoID: "WDIpL0pjun0", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "decline-push-ups", exerciseName: "Decline Push-Ups",
+                              videoID: "QBlYp-EwHlo", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "archer-push-ups", exerciseName: "Archer Push-Ups",
+                              videoID: "_Qbz_54_9Sw", author: "Functional Bodybuilding", startSeconds: 0),
+        ExerciseDemonstration(id: "superman", exerciseName: "Superman",
+                              videoID: "v4nNlF3WDs0", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "prone-y-raises", exerciseName: "Prone Y Raises",
+                              videoID: "w1AWGKubE5U", author: "Performance Course", startSeconds: 0),
+        ExerciseDemonstration(id: "reverse-snow-angels", exerciseName: "Reverse Snow Angels",
+                              videoID: "R4iO4gXC_TY", author: "Advanced Spine & Sports Care", startSeconds: 0),
+        ExerciseDemonstration(id: "inverted-rows", exerciseName: "Inverted Rows",
+                              videoID: "9fItzuh9Iok", author: "The Active Life", startSeconds: 16),
+        ExerciseDemonstration(id: "foot-assisted-pull-ups", exerciseName: "Foot-Assisted Pull-Ups",
+                              videoID: "jwFirnEhSX8", author: "Champion Physical Therapy and Performance", startSeconds: 0),
+        ExerciseDemonstration(id: "negative-pull-ups", exerciseName: "Negative Pull-Ups",
+                              videoID: "jBSMDqs7OzM", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "chin-ups", exerciseName: "Chin-Ups",
+                              videoID: "e1YSApl-QcM", author: "Simonster Strength", startSeconds: 0),
+        ExerciseDemonstration(id: "pull-ups", exerciseName: "Pull-Ups",
+                              videoID: "jgFel4wZl3I", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "archer-pull-ups", exerciseName: "Archer Pull-Ups",
+                              videoID: "Z7GdTkOEe5Y", author: "Testosterone Nation", startSeconds: 0),
+        ExerciseDemonstration(id: "pike-push-ups", exerciseName: "Pike Push-Ups",
+                              videoID: "XckEEwa1BPI", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "feet-elevated-pike-push-ups", exerciseName: "Feet-Elevated Pike Push-Ups",
+                              videoID: "8URA3YSur2M", author: "Tom Peto Training", startSeconds: 0),
+        ExerciseDemonstration(id: "wall-handstand-push-ups", exerciseName: "Wall Handstand Push-Ups",
+                              videoID: "0wDEO6shVjc", author: "CrossFit", startSeconds: 0),
+        ExerciseDemonstration(id: "foot-assisted-dips", exerciseName: "Foot-Assisted Dips",
+                              videoID: "zhWiCuzhISE", author: "Ethos Fitness & Performance", startSeconds: 0),
+        ExerciseDemonstration(id: "diamond-push-ups", exerciseName: "Diamond Push-Ups",
+                              videoID: "XtU2VQVuLYs", author: "Marcus Filly", startSeconds: 0),
+        ExerciseDemonstration(id: "dips", exerciseName: "Dips",
+                              videoID: "U7HeutDqS_w", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "dead-bug", exerciseName: "Dead Bug",
+                              videoID: "o4GKiEoYClI", author: "Pursuit Physical Therapy", startSeconds: 8),
+        ExerciseDemonstration(id: "plank", exerciseName: "Plank",
+                              videoID: "3QZlgJ40LfU", author: "Hospital for Special Surgery", startSeconds: 8),
+        ExerciseDemonstration(id: "side-plank", exerciseName: "Side Plank",
+                              videoID: "44ND4bOB-T0", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "reverse-crunch", exerciseName: "Reverse Crunch",
+                              videoID: "TJO19eOmax0", author: "PrayFit", startSeconds: 0),
+        ExerciseDemonstration(id: "hanging-leg-raises", exerciseName: "Hanging Leg Raises",
+                              videoID: "_jLskVdzS4o", author: "The Movement Collective", startSeconds: 0),
+        ExerciseDemonstration(id: "assisted-squats", exerciseName: "Assisted Squats",
+                              videoID: "Qa96tmsPlLU", author: "Girls Gone Strong", startSeconds: 50),
+        ExerciseDemonstration(id: "squats", exerciseName: "Squats",
+                              videoID: "l83R5PblSMA", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "split-squats", exerciseName: "Split Squats",
+                              videoID: "REflwhg0jNs", author: "Horton Barbell", startSeconds: 0),
+        ExerciseDemonstration(id: "reverse-lunges", exerciseName: "Reverse Lunges",
+                              videoID: "xrPteyQLGAo", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "step-ups", exerciseName: "Step-Ups",
+                              videoID: "91xCEkwXxv0", author: "Baptist Health", startSeconds: 0),
+        ExerciseDemonstration(id: "bulgarian-split-squats", exerciseName: "Bulgarian Split Squats",
+                              videoID: "beqcqA6I0oM", author: "Range Physio", startSeconds: 0),
+        ExerciseDemonstration(id: "assisted-pistol-squats", exerciseName: "Assisted Pistol Squats",
+                              videoID: "tiA23NSUm7A", author: "The Barbell Physio", startSeconds: 0),
+        ExerciseDemonstration(id: "cossack-squats", exerciseName: "Cossack Squats",
+                              videoID: "iPZNB5GsOnM", author: "The Active Life", startSeconds: 0),
+        ExerciseDemonstration(id: "pistol-squats", exerciseName: "Pistol Squats",
+                              videoID: "qDcniqddTeE", author: "CrossFit", startSeconds: 0),
+        ExerciseDemonstration(id: "glute-bridge", exerciseName: "Glute Bridge",
+                              videoID: "sh63qy5EV_8", author: "Redefined Health", startSeconds: 28),
+        ExerciseDemonstration(id: "side-lying-hip-abduction", exerciseName: "Side-Lying Hip Abduction",
+                              videoID: "g9FtnmsIYgI", author: "Baptist Health", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-glute-bridge", exerciseName: "Single-Leg Glute Bridge",
+                              videoID: "sVfp4LN9niA", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-hip-thrusts", exerciseName: "Single-Leg Hip Thrusts",
+                              videoID: "GoqoWSAiOsA", author: "ashleybordenfitness", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-romanian-deadlift", exerciseName: "Single-Leg Romanian Deadlift",
+                              videoID: "JQZqPsmeesc", author: "ConstantlyVariedFitness", startSeconds: 0),
+        ExerciseDemonstration(id: "hamstring-walkouts", exerciseName: "Hamstring Walkouts",
+                              videoID: "jQ9BcglfyVo", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "sliding-leg-curls", exerciseName: "Sliding Leg Curls",
+                              videoID: "cWSsWpuxmYM", author: "Nick Brattain", startSeconds: 32),
+        ExerciseDemonstration(id: "nordic-curls", exerciseName: "Nordic Curls",
+                              videoID: "kjv4WQXWl_A", author: "Onnit Academy", startSeconds: 0),
+        ExerciseDemonstration(id: "calf-raises", exerciseName: "Calf Raises",
+                              videoID: "eMTy3qylqnE", author: "Redefined Health", startSeconds: 10),
+        ExerciseDemonstration(id: "single-leg-calf-raises", exerciseName: "Single-Leg Calf Raises",
+                              videoID: "qPd73snQfUs", author: "Hospital for Special Surgery", startSeconds: 0),
+        ExerciseDemonstration(id: "walking-jacks", exerciseName: "Walking Jacks",
+                              videoID: "JHdVMkRBuRA", author: "DAREBEE", startSeconds: 0),
+        ExerciseDemonstration(id: "jumping-jacks", exerciseName: "Jumping Jacks",
+                              videoID: "uLVt6u15L98", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "mountain-climbers", exerciseName: "Mountain Climbers",
+                              videoID: "hq_0YlyfqGM", author: "Group HIIT", startSeconds: 0),
+        ExerciseDemonstration(id: "burpees", exerciseName: "Burpees",
+                              videoID: "auBLPXO8Fww", author: "CrossFit", startSeconds: 0),
+        ExerciseDemonstration(id: "scapular-push-ups", exerciseName: "Scapular Push-Ups",
+                              videoID: "VMbyf9RKRIM", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "scapular-pull-ups", exerciseName: "Scapular Pull-Ups",
+                              videoID: "tBg1uk2K964", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "close-grip-push-ups", exerciseName: "Close-Grip Push-Ups",
+                              videoID: "zGEkpb42jhU", author: "Live Lean TV Daily Exercises", startSeconds: 0),
+        ExerciseDemonstration(id: "bird-dog", exerciseName: "Bird Dog",
+                              videoID: "ZdAHe9_HeEw", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "hollow-body-hold", exerciseName: "Hollow Body Hold",
+                              videoID: "EsnM8eBtazU", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "bicycle-crunches", exerciseName: "Bicycle Crunches",
+                              videoID: "wnuLak2onoA", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "flutter-kicks", exerciseName: "Flutter Kicks",
+                              videoID: "5V4CETRga4E", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "hanging-knee-raises", exerciseName: "Hanging Knee Raises",
+                              videoID: "ACnl_apRkqU", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "wall-sit", exerciseName: "Wall Sit",
+                              videoID: "6Li55TURhVg", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "lateral-lunges", exerciseName: "Lateral Lunges",
+                              videoID: "URQvRQT0XMA", author: "Runna", startSeconds: 0),
+        ExerciseDemonstration(id: "jump-squats", exerciseName: "Jump Squats",
+                              videoID: "tZSYZdtbONc", author: "National Academy of Sports Medicine (NASM)", startSeconds: 0),
+        ExerciseDemonstration(id: "donkey-kicks", exerciseName: "Donkey Kicks",
+                              videoID: "EtSJ8rwm5M8", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "fire-hydrants", exerciseName: "Fire Hydrants",
+                              videoID: "hjMEwbXhya4", author: "Cūro Chiropractic", startSeconds: 32),
+        ExerciseDemonstration(id: "bear-crawl", exerciseName: "Bear Crawl",
+                              videoID: "w089AXf1f_g", author: "OPEX Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "high-knees", exerciseName: "High Knees",
+                              videoID: "sTvekaq6vOU", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "bent-knee-calf-raises", exerciseName: "Bent-Knee Calf Raises",
+                              videoID: "-KZ0TJydf8M", author: "Rx Rehab", startSeconds: 0),
+        ExerciseDemonstration(id: "wide-push-ups", exerciseName: "Wide Push-Ups",
+                              videoID: "UFa702F5WnY", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "hand-release-push-ups", exerciseName: "Hand-Release Push-Ups",
+                              videoID: "qYlo-awExLE", author: "FITBODY with Julie Lohre", startSeconds: 0),
+        ExerciseDemonstration(id: "ring-push-ups", exerciseName: "Ring Push-Ups",
+                              videoID: "7FRwuB1_l7U", author: "Andrew Alinda", startSeconds: 0),
+        ExerciseDemonstration(id: "bar-bodyweight-triceps-extensions", exerciseName: "Bar Bodyweight Triceps Extensions",
+                              videoID: "8jQ4TsXJI_s", author: "Ashton Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "neutral-grip-pull-ups", exerciseName: "Neutral-Grip Pull-Ups",
+                              videoID: "ayvVeCtp83Q", author: "JustCalisthenics", startSeconds: 0),
+        ExerciseDemonstration(id: "bent-knee-inverted-rows", exerciseName: "Bent-Knee Inverted Rows",
+                              videoID: "bicxvRa8Di0", author: "Shubhag Rao", startSeconds: 0),
+        ExerciseDemonstration(id: "feet-elevated-inverted-rows", exerciseName: "Feet-Elevated Inverted Rows",
+                              videoID: "oSCqGIPwBKI", author: "Christian Lawal - Mind & Body Coach", startSeconds: 0),
+        ExerciseDemonstration(id: "ring-rows", exerciseName: "Ring Rows",
+                              videoID: "VQn3aGSUorc", author: "Leon Thorley", startSeconds: 0),
+        ExerciseDemonstration(id: "ring-biceps-curls", exerciseName: "Ring Biceps Curls",
+                              videoID: "dcRGddB4C-g", author: "Ian Acosta", startSeconds: 0),
+        ExerciseDemonstration(id: "bodyweight-box-squats", exerciseName: "Bodyweight Box Squats",
+                              videoID: "7LpLZOdz68A", author: "Physio Plus Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "heel-elevated-squats", exerciseName: "Heel-Elevated Squats",
+                              videoID: "4_UY8xtPpY0", author: "FITASTIC", startSeconds: 0),
+        ExerciseDemonstration(id: "walking-lunges", exerciseName: "Walking Lunges",
+                              videoID: "Pbmj6xPo-Hw", author: "Buff Dudes Workouts", startSeconds: 0),
+        ExerciseDemonstration(id: "front-foot-elevated-split-squats", exerciseName: "Front-Foot-Elevated Split Squats",
+                              videoID: "UbIGj-t-YKo", author: "CheapWorkouts", startSeconds: 0),
+        ExerciseDemonstration(id: "lateral-step-ups", exerciseName: "Lateral Step-Ups",
+                              videoID: "baKJg6iQ_Ww", author: "PureGym", startSeconds: 0),
+        ExerciseDemonstration(id: "bodyweight-good-mornings", exerciseName: "Bodyweight Good Mornings",
+                              videoID: "61zbhuRiwQg", author: "Horton Barbell", startSeconds: 0),
+        ExerciseDemonstration(id: "skater-squats", exerciseName: "Skater Squats",
+                              videoID: "YO-247pOeIc", author: "[P]rehab", startSeconds: 0),
+        ExerciseDemonstration(id: "reverse-nordic-curls", exerciseName: "Reverse Nordic Curls",
+                              videoID: "DmiMI62lmWM", author: "QED Fitness", startSeconds: 0),
+        ExerciseDemonstration(id: "bodyweight-hip-thrusts", exerciseName: "Bodyweight Hip Thrusts",
+                              videoID: "O_6at5HGc3g", author: "Lean Physique Lab", startSeconds: 0),
+        ExerciseDemonstration(id: "long-lever-glute-bridge", exerciseName: "Long-Lever Glute Bridge",
+                              videoID: "V2LqK2X9Kj0", author: "Movement Upgraded", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-sliding-leg-curls", exerciseName: "Single-Leg Sliding Leg Curls",
+                              videoID: "LZMCkwmkoj0", author: "Core Blend Training", startSeconds: 0),
+        ExerciseDemonstration(id: "hand-assisted-nordic-curls", exerciseName: "Hand-Assisted Nordic Curls",
+                              videoID: "WhQ-nV-dT0Q", author: "The Sustainable Training Method", startSeconds: 0),
+        ExerciseDemonstration(id: "suspension-hamstring-curls", exerciseName: "Suspension Hamstring Curls",
+                              videoID: "Mjsws0TEZSE", author: "The Red Delta Project", startSeconds: 0),
+        ExerciseDemonstration(id: "short-lever-copenhagen-plank", exerciseName: "Short-Lever Copenhagen Plank",
+                              videoID: "bU8aazv5voo", author: "Runna", startSeconds: 0),
+        ExerciseDemonstration(id: "single-leg-calf-raises-on-a-step", exerciseName: "Single-Leg Calf Raises on a Step",
+                              videoID: "d6Cv1qKF_Jk", author: "AskDoctorJo", startSeconds: 0),
+        ExerciseDemonstration(id: "wall-tibialis-raises", exerciseName: "Wall Tibialis Raises",
+                              videoID: "VzIcGAgBiaM", author: "The Barefoot Sprinter", startSeconds: 0),
+        ExerciseDemonstration(id: "crunches", exerciseName: "Crunches",
+                              videoID: "McwAT4O3DDk", author: "SWR Sport", startSeconds: 0),
+        ExerciseDemonstration(id: "lying-leg-raises", exerciseName: "Lying Leg Raises",
+                              videoID: "Wp4BlxcFTkE", author: "LivestrongWoman", startSeconds: 0),
+        ExerciseDemonstration(id: "knee-side-plank", exerciseName: "Knee Side Plank",
+                              videoID: "uTUlAq_6-RI", author: "HolaDoctor", startSeconds: 0),
+        ExerciseDemonstration(id: "side-plank-hip-lifts", exerciseName: "Side Plank Hip Lifts",
+                              videoID: "4RTpYx-b9kA", author: "Brian Syuki", startSeconds: 0),
+        ExerciseDemonstration(id: "kneeling-plank", exerciseName: "Kneeling Plank",
+                              videoID: "UOXuHkBfDhU", author: "Rehab My Patient", startSeconds: 0),
+        ExerciseDemonstration(id: "plank-shoulder-taps", exerciseName: "Plank Shoulder Taps",
+                              videoID: "gKA5LBy7WAI", author: "Wellen", startSeconds: 0),
+        ExerciseDemonstration(id: "plank-up-downs", exerciseName: "Plank Up-Downs",
+                              videoID: "3Wn0-JyAZm8", author: "Urbacise", startSeconds: 0),
+        ExerciseDemonstration(id: "hollow-body-rocks", exerciseName: "Hollow Body Rocks",
+                              videoID: "HPnFTmjjDDA", author: "Howcast", startSeconds: 0),
+        ExerciseDemonstration(id: "reverse-plank", exerciseName: "Reverse Plank",
+                              videoID: "bnu5b61vqGQ", author: "Well+Good", startSeconds: 0),
+        ExerciseDemonstration(id: "ab-wheel-rollout", exerciseName: "Ab Wheel Rollout",
+                              videoID: "4HZCJLM5wBk", author: "OPEX Fitness", startSeconds: 0)
     ]
 
     /// Exact names deliberately make catalog renames an explicit content migration.
