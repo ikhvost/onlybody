@@ -23,7 +23,7 @@ struct SmartPlanAssessmentTests {
     }
 
     private func catalog() throws -> [ExerciseSnapshot] {
-        try BundledExerciseCatalog.load(from: #require(Bundle.main.url(forResource: "default", withExtension: "store")))
+        try TestCatalogCache.exercises()
     }
     @Test func broadTargetsNeedVarietyButOneSpecificMuscleDoesNot() throws {
         let first = try #require(try catalog().first { $0.smartMetadata != nil })

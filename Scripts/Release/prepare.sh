@@ -1,25 +1,30 @@
 #!/bin/bash
-# Validate both products, then archive one product for device distribution.
+# Validate both products once, then archive one or both products for device distribution.
 set -euo pipefail
 
 usage() {
     cat <<'EOF'
-Usage: Scripts/Release/prepare.sh <onlybody|onlyweights> <version> <build>
+Usage: Scripts/Release/prepare.sh <onlybody|onlyweights|both> <version> <build>
 
-Example:
+Examples:
   DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro' \
     Scripts/Release/prepare.sh onlybody 1.2.0 42
+  DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro' \
+    Scripts/Release/prepare.sh both 1.2.0 42
 
 Required environment:
   DESTINATION       Installed iOS Simulator destination for full validation.
 Optional environment:
   DEVELOPER_DIR     Xcode matching .xcode-version.
   RELEASE_OUTPUT    New output directory (must not already exist).
-                    Default: Release/<product>-<version>-<build>-<unique suffix>
+                    Default: Release/<target>-<version>-<build>-<unique suffix>
+  RELEASE_DERIVED_DATA
+                    Shared archive DerivedData cache.
+                    Default: DerivedData/ReleaseArchive
   ALLOW_PROVISIONING_UPDATES=1
                     Allow Xcode to manage signing profiles using its account.
 
-Runs full validation for both apps and creates one signed Release .xcarchive.
+Runs full validation for both apps once and creates signed Release .xcarchive bundle(s).
 Does not export an IPA, upload, submit for review, or modify source versions.
 EOF
 }
@@ -38,12 +43,13 @@ if [[ $# != 3 ]]; then
     exit 1
 fi
 
-product=$1
+target=$1
 version=$2
 build=$3
-case "$product" in
-    onlybody|onlyweights) ;;
-    *) fail 'Product must be onlybody or onlyweights.' ;;
+case "$target" in
+    onlybody|onlyweights) products=("$target") ;;
+    both) products=(onlybody onlyweights) ;;
+    *) fail 'Target must be onlybody, onlyweights, or both.' ;;
 esac
 [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] ||
     fail 'Version must contain three numeric components, for example 1.2.0.'
@@ -55,9 +61,12 @@ case "${ALLOW_PROVISIONING_UPDATES:-0}" in
     *) fail 'ALLOW_PROVISIONING_UPDATES must be 0 or 1.' ;;
 esac
 
-# Resolve a caller-supplied relative output path before changing directories.
+# Resolve caller-supplied relative paths before changing directories.
 if [[ -n "${RELEASE_OUTPUT:-}" && "$RELEASE_OUTPUT" != /* ]]; then
     RELEASE_OUTPUT="$PWD/$RELEASE_OUTPUT"
+fi
+if [[ -n "${RELEASE_DERIVED_DATA:-}" && "$RELEASE_DERIVED_DATA" != /* ]]; then
+    RELEASE_DERIVED_DATA="$PWD/$RELEASE_DERIVED_DATA"
 fi
 cd "$(dirname "$0")/../.."
 root=$PWD
@@ -75,13 +84,17 @@ if [[ -n "${RELEASE_OUTPUT:-}" ]]; then
     output=$(cd "$RELEASE_OUTPUT" && pwd)
 else
     mkdir -p "$root/Release"
-    output=$(mktemp -d "$root/Release/$product-$version-$build-XXXXXX")
+    output=$(mktemp -d "$root/Release/$target-$version-$build-XXXXXX")
 fi
+archive_derived_data="${RELEASE_DERIVED_DATA:-$root/DerivedData/ReleaseArchive}"
+mkdir -p "$archive_derived_data"
+
 trap 'echo "Release preparation failed. Retained artifacts: $output" >&2' ERR
-archive="$output/$product.xcarchive"
 echo "Release artifacts: $output"
+echo "Archive build cache: $archive_derived_data"
 {
-    echo "Product: $product"
+    echo "Target: $target"
+    echo "Products: ${products[*]}"
     echo "Version: $version"
     echo "Build: $build"
     echo "Xcode: $actual"
@@ -98,18 +111,32 @@ signing_options=()
 if [[ "${ALLOW_PROVISIONING_UPDATES:-0}" == 1 ]]; then
     signing_options+=(-allowProvisioningUpdates)
 fi
-xcodebuild archive \
-    -project Apps/iOS/Apps.xcodeproj -scheme "$product" \
-    -configuration Release -destination 'generic/platform=iOS' \
-    -archivePath "$archive" -derivedDataPath "$output/DerivedData" \
-    -resultBundlePath "$output/Archive.xcresult" \
-    ${signing_options[@]+"${signing_options[@]}"} \
-    "MARKETING_VERSION=$version" "CURRENT_PROJECT_VERSION=$build" \
-    CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES \
-    2>&1 | tee "$output/archive.log"
 
-app="$archive/Products/Applications/$product.app"
-python3 - "$app" "$product" "$version" "$build" <<'PY'
+prepared_archives=()
+for product in "${products[@]}"; do
+    archive="$output/$product.xcarchive"
+    if [[ "$target" == both ]]; then
+        archive_result="$output/$product-Archive.xcresult"
+        archive_log="$output/$product-archive.log"
+        signature_log="$output/$product-signature.log"
+    else
+        archive_result="$output/Archive.xcresult"
+        archive_log="$output/archive.log"
+        signature_log="$output/signature.log"
+    fi
+
+    xcodebuild archive \
+        -project Apps/iOS/Apps.xcodeproj -scheme "$product" \
+        -configuration Release -destination 'generic/platform=iOS' \
+        -archivePath "$archive" -derivedDataPath "$archive_derived_data" \
+        -resultBundlePath "$archive_result" \
+        ${signing_options[@]+"${signing_options[@]}"} \
+        "MARKETING_VERSION=$version" "CURRENT_PROJECT_VERSION=$build" \
+        CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES \
+        2>&1 | tee "$archive_log"
+
+    app="$archive/Products/Applications/$product.app"
+    python3 - "$app" "$product" "$version" "$build" <<'PY'
 import plistlib
 import sys
 from pathlib import Path
@@ -132,8 +159,13 @@ if not (bundle / 'embedded.mobileprovision').is_file():
 if list(bundle.rglob('*.store-wal')) or list(bundle.rglob('*.store-shm')):
     raise SystemExit('Archive contains SQLite sidecars')
 PY
-codesign --verify --deep --strict "$app" 2>&1 | tee "$output/signature.log"
+    codesign --verify --deep --strict "$app" 2>&1 | tee "$signature_log"
+    prepared_archives+=("$archive")
+done
+
 touch "$output/PREPARED"
-echo "Prepared archive: $archive"
-echo "Open in Xcode Organizer: open '$archive'"
+for archive in "${prepared_archives[@]}"; do
+    echo "Prepared archive: $archive"
+    echo "Open in Xcode Organizer: open '$archive'"
+done
 echo 'Before distribution, complete the manual release review in Scripts/ExerciseMedia/CHECKLIST.md.'

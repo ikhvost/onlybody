@@ -31,8 +31,7 @@ struct SmartSelectionViewModelTests {
 
     private func exercises() throws -> MockExerciseRepository {
         let repository = MockExerciseRepository()
-        repository.stubbedAllExercises = try BundledExerciseCatalog.load(
-            from: #require(Bundle.main.url(forResource: "default", withExtension: "store")))
+        repository.stubbedAllExercises = try TestCatalogCache.exercises()
         return repository
     }
 

@@ -5,7 +5,14 @@ Library movement details use one generated anatomical reference with front and b
 ## Reference and rendering
 
 - Image: `Apps/iOS/Sources/Resources/Assets.xcassets/MuscleAnatomy.imageset/muscle-anatomy.png`.
-- Generated with the built-in ImageGen tool on 2026-10-24. Original prompt: `generation-prompt.txt`. No third-party anatomy artwork is included.
+- Generated with the built-in ImageGen tool on 2026-10-24. No third-party anatomy artwork is included.
+
+<details>
+<summary>Original generation prompt</summary>
+
+> Use case: scientific-educational. Generate a production raster asset for the OnlyBody iOS bodyweight workout app: a neutral grayscale superficial-muscle anatomy mannequin, exactly TWO full-body orthographic views side by side in one square PNG, anterior view on the LEFT and posterior view on the RIGHT. Transparent background. Both figures are the SAME gender-neutral adult athletic human mannequin with realistic moderate proportions, not a bodybuilder, smooth featureless face, no hair, no genitals, neutral smooth pelvic covering. Both stand straight symmetrically in relaxed anatomical A pose with arms slightly separated from trunk, palms forward in front view; legs slightly apart. Identical scale, straight front/back orthographic camera, head top near 5% and feet bottom near 95% of canvas. Front figure centered at 27% canvas width, back figure at 73%; each complete silhouette approximately 32% width with clean space between figures. Precise readable anatomical muscle separations and restrained fine fiber lines: pectorals, deltoids, biceps/triceps, forearm muscle groups, rectus abdominis and obliques, quadriceps, trapezius, latissimus dorsi, spinal erectors, gluteals, hamstrings and calf muscles. Correct muscle attachment boundaries, bilateral symmetry and realistic joints. Style: premium clean 3D anatomical atlas illustration, matte graphite muscle surfaces in mid-dark warm gray, softly lit raised forms and fine warm-gray outlines, enough contrast to be legible on near-black #161614 UI. All muscles must remain NEUTRAL GRAY, no colored highlights at all. No shadows outside bodies, no ground plane, no glow, no environment, no props, no text, no labels, no headings, no borders, no legend, no arrows, no UI. Keep each muscle-region silhouette clean so colored app overlays can be aligned to these regions. Fully include heads, fingers and feet with generous margins. Output one crisp square transparent image.
+
+</details>
 - PNG: 1254 × 1254, transparent, unchanged from the generated output.
 - SHA-256: `1d29d5095cad9500dfd1e652605fc817aab836acd4f492ab2bce5617a9af716b`.
 - `MuscleRegionPaths.swift` contains the aligned boundaries in reference-image coordinates. `MuscleAnatomyView` applies color while preserving the reference's muscle texture and shading. Theme owns colors and layout metrics.

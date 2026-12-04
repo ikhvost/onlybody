@@ -9,7 +9,7 @@ import Testing
 @MainActor
 struct SmartSelectionQualityTests {
     private func catalog() throws -> [ExerciseSnapshot] {
-        try BundledExerciseCatalog.load(from: #require(Bundle.main.url(forResource: "default", withExtension: "store")))
+        try TestCatalogCache.exercises()
     }
 
     @Test(arguments: [30, 45, 60, 90])

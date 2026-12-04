@@ -16,8 +16,7 @@ struct ScreenshotStoreFixtureTests {
             configurations: ModelConfiguration(isStoredInMemoryOnly: true)
         )
         let context = ModelContext(store)
-        let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
-        for snapshot in try BundledExerciseCatalog.load(from: seed) {
+        for snapshot in try TestCatalogCache.exercises() {
             let exercise = Exercise()
             exercise.name = snapshot.name
             exercise.primaryMuscle = snapshot.primaryMuscle

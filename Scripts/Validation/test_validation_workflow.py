@@ -1,6 +1,7 @@
-"""Verify validation scope and cache reuse without building or launching either app."""
+"""Verify validation scope, parallel configuration, release preparation, and cache reuse."""
 import os
 from pathlib import Path
+import plistlib
 import subprocess
 import tempfile
 import unittest
@@ -25,17 +26,56 @@ fi
 if [ "$name" = xcodebuild ] && [ "$1" = test ] && [ "$WORKFLOW_FAIL_TEST" = 1 ]; then
     exit 42
 fi
+if [ "$name" = xcodebuild ] && [ "$1" = archive ]; then
+    scheme=""
+    archive=""
+    version=""
+    build=""
+    prev=""
+    for arg in "$@"; do
+        case "$prev" in
+            -scheme) scheme="$arg" ;;
+            -archivePath) archive="$arg" ;;
+        esac
+        case "$arg" in
+            MARKETING_VERSION=*) version=${arg#MARKETING_VERSION=} ;;
+            CURRENT_PROJECT_VERSION=*) build=${arg#CURRENT_PROJECT_VERSION=} ;;
+        esac
+        prev="$arg"
+    done
+    if [ -n "$archive" ] && [ -n "$scheme" ]; then
+        app="$archive/Products/Applications/$scheme.app"
+        mkdir -p "$app"
+        touch "$app/embedded.mobileprovision"
+        WORKFLOW_ARCHIVE_APP="$app" WORKFLOW_ARCHIVE_SCHEME="$scheme" \
+            WORKFLOW_ARCHIVE_VERSION="$version" WORKFLOW_ARCHIVE_BUILD="$build" \
+            /usr/bin/python3 -c '
+import os, plistlib
+from pathlib import Path
+app = Path(os.environ["WORKFLOW_ARCHIVE_APP"])
+scheme = os.environ["WORKFLOW_ARCHIVE_SCHEME"]
+data = {
+    "CFBundleIdentifier": f"ikhvost.{scheme}",
+    "CFBundleShortVersionString": os.environ["WORKFLOW_ARCHIVE_VERSION"],
+    "CFBundleVersion": os.environ["WORKFLOW_ARCHIVE_BUILD"],
+    "CFBundleSupportedPlatforms": ["iPhoneOS"],
+}
+(app / "Info.plist").write_bytes(plistlib.dumps(data))
+'
+    fi
+fi
 exit 0
 ''')
         shim.chmod(0o755)
-        for name in ['xcodebuild', 'swiftlint', 'swift', 'python3']:
+        for name in ['xcodebuild', 'swiftlint', 'swift', 'python3', 'codesign']:
             (self.scratch / name).symlink_to(shim)
 
-    def run_validation(self, *arguments, cache=None, fail_test=False):
+    def run_validation(self, *arguments, cache=None, fail_test=False, parallel_workers=None):
         self.run_count += 1
         log = self.scratch / f'commands-{self.run_count}.log'
         environment = dict(os.environ)
         environment.pop('VALIDATION_DERIVED_DATA', None)
+        environment.pop('PARALLEL_WORKERS', None)
         environment.update(
             PATH=f'{self.scratch}:/usr/bin:/bin:/usr/sbin:/sbin',
             DESTINATION='platform=iOS Simulator,name=Fixture',
@@ -46,6 +86,8 @@ exit 0
         )
         if cache is not None:
             environment['VALIDATION_DERIVED_DATA'] = str(cache)
+        if parallel_workers is not None:
+            environment['PARALLEL_WORKERS'] = str(parallel_workers)
         result = subprocess.run(
             ['bash', str(ROOT / 'Scripts/validate.sh'), *arguments],
             env=environment, capture_output=True, text=True, timeout=15,
@@ -64,7 +106,51 @@ exit 0
                     self.assertEqual(call[call.index('-scheme') + 1], product)
                     self.assertIn(f'-only-testing:{product}Tests', call)
                     self.assertIn('Functional', call)
+                    self.assertEqual(call[call.index('-parallel-testing-enabled') + 1], 'NO')
+                    self.assertNotIn('-maximum-concurrent-test-simulator-destinations', call)
                 self.assertFalse(any(call[:2] == ['xcodebuild', 'build'] or call[0] == 'swift' for call in calls))
+
+    def test_single_product_quick_and_smoke_modes(self):
+        result, calls = self.run_validation('quick', 'onlyweights')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        tests = [call for call in calls if call[:2] == ['xcodebuild', 'test']]
+        self.assertEqual(len(tests), 1)
+        self.assertEqual(tests[0][tests[0].index('-scheme') + 1], 'onlyweights')
+        self.assertIn('-only-testing:onlyweightsTests', tests[0])
+
+        result, calls = self.run_validation('smoke')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        tests = [call for call in calls if call[:2] == ['xcodebuild', 'test']]
+        self.assertEqual(len(tests), 2)
+        self.assertIn('-only-testing:onlybodyUITests/WorkoutJourneyTests/testCreateSurvivesRelaunch', tests[0])
+        self.assertIn('-only-testing:onlybodyUITests/LanguageSettingsTests', tests[0])
+        self.assertEqual(tests[0][tests[0].index('-parallel-testing-enabled') + 1], 'NO')
+        self.assertNotIn('-maximum-concurrent-test-simulator-destinations', tests[0])
+        self.assertIn('-only-testing:onlyweightsTests', tests[1])
+        self.assertIn('-only-testing:onlyweightsUITests/LibraryFilterTests', tests[1])
+        self.assertEqual(tests[1][tests[1].index('-parallel-testing-enabled') + 1], 'NO')
+        self.assertNotIn('-maximum-concurrent-test-simulator-destinations', tests[1])
+        self.assertFalse(any(call[:2] == ['xcodebuild', 'build'] or call[0] == 'swift' for call in calls))
+
+        result, calls = self.run_validation('smoke', 'onlybody')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        tests = [call for call in calls if call[:2] == ['xcodebuild', 'test']]
+        self.assertEqual(len(tests), 1)
+        self.assertEqual(tests[0][tests[0].index('-scheme') + 1], 'onlybody')
+
+    def test_parallel_workers_override_and_validation(self):
+        result, calls = self.run_validation('smoke', parallel_workers=2)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        tests = [call for call in calls if call[:2] == ['xcodebuild', 'test']]
+        for call in tests:
+            self.assertEqual(call[call.index('-parallel-testing-enabled') + 1], 'YES')
+            self.assertEqual(call[call.index('-maximum-concurrent-test-simulator-destinations') + 1], '2')
+
+        for invalid in ['0', '-2', 'abc']:
+            with self.subTest(parallel_workers=invalid):
+                result, calls = self.run_validation('smoke', parallel_workers=invalid)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(calls, [])
 
     def test_full_runs_shared_checks_once_and_includes_ui_release_bundles_and_seed_generation(self):
         result, calls = self.run_validation('full')
@@ -78,6 +164,9 @@ exit 0
         self.assertEqual(len(tests), 2)
         self.assertEqual(len(builds), 2)
         self.assertTrue(all('Functional' in call and not any(arg.startswith('-only-testing:') for arg in call) for call in tests))
+        for call in tests:
+            self.assertEqual(call[call.index('-parallel-testing-enabled') + 1], 'NO')
+            self.assertNotIn('-maximum-concurrent-test-simulator-destinations', call)
         self.assertTrue(all('Release' in call for call in builds))
         self.assertEqual(sum(call[0] == 'swift' for call in calls), 2)
 
@@ -104,7 +193,7 @@ exit 0
         self.assertEqual(bundle_check[2], str(cache / 'Build/Products/Release-iphonesimulator'))
 
     def test_removed_ui_mode_and_invalid_arguments_are_rejected_before_running_tools(self):
-        for arguments in [('ui',), ('invalid',), ('quick', 'full')]:
+        for arguments in [('ui',), ('invalid',), ('quick', 'foo'), ('full', 'onlybody'), ('quick', 'onlybody', 'extra')]:
             with self.subTest(arguments=arguments):
                 result, calls = self.run_validation(*arguments)
                 self.assertNotEqual(result.returncode, 0)
@@ -115,6 +204,37 @@ exit 0
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(sum(call[:2] == ['xcodebuild', 'test'] for call in calls), 1)
         self.assertFalse(any(call[:2] == ['xcodebuild', 'build'] or call[0] == 'swift' for call in calls))
+
+    def test_release_prepare_both_validates_once_and_reuses_shared_archive_cache(self):
+        log = self.scratch / 'prepare-commands.log'
+        release_out = self.scratch / 'release-out'
+        archive_cache = self.scratch / 'archive-cache'
+        environment = dict(os.environ)
+        environment.pop('VALIDATION_DERIVED_DATA', None)
+        environment.update(
+            PATH=f'{self.scratch}:/usr/bin:/bin:/usr/sbin:/sbin',
+            DESTINATION='platform=iOS Simulator,name=Fixture',
+            RELEASE_OUTPUT=str(release_out),
+            RELEASE_DERIVED_DATA=str(archive_cache),
+            WORKFLOW_COMMAND_LOG=str(log),
+            WORKFLOW_XCODE_VERSION=(ROOT / '.xcode-version').read_text().strip(),
+            WORKFLOW_FAIL_TEST='0',
+        )
+        result = subprocess.run(
+            ['bash', str(ROOT / 'Scripts/Release/prepare.sh'), 'both', '2.4.0', '10'],
+            env=environment, capture_output=True, text=True, timeout=20,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        calls = [line.split('\0')[:-1] for line in log.read_text().splitlines()]
+        tests = [call for call in calls if call[:2] == ['xcodebuild', 'test']]
+        archives = [call for call in calls if call[:2] == ['xcodebuild', 'archive']]
+        self.assertEqual(len(tests), 2)
+        self.assertEqual(len(archives), 2)
+        self.assertEqual([call[call.index('-scheme') + 1] for call in archives], ['onlybody', 'onlyweights'])
+        self.assertTrue(all(call[call.index('-derivedDataPath') + 1] == str(archive_cache) for call in archives))
+        self.assertTrue((release_out / 'PREPARED').is_file())
+        self.assertTrue((release_out / 'onlybody.xcarchive').is_dir())
+        self.assertTrue((release_out / 'onlyweights.xcarchive').is_dir())
 
 
 if __name__ == '__main__':

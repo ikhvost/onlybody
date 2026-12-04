@@ -45,6 +45,7 @@ Run from the repository root:
 python3 Scripts/Validation/check-boundaries.py
 python3 Scripts/Validation/check-catalogs.py
 DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro' Scripts/validate.sh quick
+DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro' Scripts/validate.sh smoke
 DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro' Scripts/validate.sh full
 ```
 
@@ -55,11 +56,11 @@ Choose validation by the change:
 | Documentation only | Inspect the diff; no app build or tests |
 | Validation script only | Check shell syntax, run workflow and affected validator tests; use real Xcode commands only for unresolved concerns |
 | Local visual change with no behavior, navigation, accessibility semantics or data changes | Build affected product(s), run SwiftLint and inspect the affected screen in a preview or focused simulator capture |
-| ViewModel, service or repository logic | `quick`; add relevant functional UI journeys for interaction or navigation changes |
-| New exercises within the existing schema and stable catalog keys | Regenerate metadata and the affected seed, then `quick`; complete the video checklist for added demonstrations |
+| ViewModel, service or repository logic | `quick`; use `smoke` or relevant functional UI journeys for interaction or navigation changes |
+| New exercises within the existing schema and stable catalog keys | Run `Scripts/StoreGenerator/regenerate.sh`, then `quick` (or `quick <product>` for product-only catalog edits); complete the video checklist for added demonstrations |
 | Existing catalog key renames/removals, persistence/schema, product identity/build configuration, broad architecture change or release preparation | `full` |
 
-Both modes run lint, validator/workflow regression tests and catalog/boundary/localization checks for both products. `quick` (the default with no argument) runs unit/integration tests for both products. `full` includes all `quick` checks and adds functional UI tests, Release simulator builds, bundle isolation checks and temporary seed generation. Tests use the Functional plan; visual screenshot sets remain opt-in. `full` is used for higher-risk changes as well as release preparation; it does not create a distribution archive by itself.
+All modes run lint, validator/workflow regression tests and catalog/boundary/localization checks once, then run tests for both products (or `[onlybody|onlyweights]` in `quick`/`smoke`). `quick` (default) runs unit and integration tests on a single simulator without clone overhead. `smoke` adds fast core UI checks (5 suites on `onlybody`, 3 on `onlyweights`). `full` runs the entire `Functional` plan (all unit, integration, and UI tests for both products), Release simulator builds, bundle isolation checks and temporary seed generation. `PARALLEL_WORKERS` defaults to `1` (serial on the target simulator to avoid simulator clone `RequestDenied` errors) and can be raised opt-in for `smoke` and `full` UI tests. Tests use the `Functional` plan; visual screenshot sets remain opt-in. `full` is used for higher-risk changes as well as release preparation; it does not create a distribution archive by itself.
 
 Builds reuse the gitignored `DerivedData/Validation` directory across both modes, including the StoreGenerator build cache. Override with `VALIDATION_DERIVED_DATA` (an absolute path) when isolation is needed. Each run still writes separate result bundles and generated test stores to a new `/tmp/apps-validation-*` directory; override with `VALIDATION_OUTPUT`, using a new path for each test run. Select another Xcode with `DEVELOPER_DIR` if needed. Reusing the cache avoids unnecessary compilation; it does not skip the selected tests.
 
@@ -98,17 +99,7 @@ Use a new result path for each run; change both the scheme and test target for O
 
 Relaunch opens the existing store without seeding again, even after the workout was deleted. Editing, finishing, history, keyboard/focus, gestures and recovery continue through the real UI and repositories. `testCreateSurvivesRelaunch` retains the full manual creation flow, picker-to-guide return, overview return and Smart creation. The other nine manual-workout scenarios use persisted setup; adding a second exercise in the scroll-position test is also setup. Picker additions remain covered by the edit journey, and library keyboard dismissal remains covered by navigation.
 
-To verify changes to the shared launch helpers, run `WorkoutJourneyTests` for both schemes using the focused command above with `-only-testing:onlybodyUITests/WorkoutJourneyTests` (and the corresponding OnlyWeights target). Fixture safety tests are part of `quick`. Keep each run sequential on the shared build cache; compare XCTest scenario durations separately from build/install time.
-
-Measured on 2026-11-14 with Xcode 27.1 and the iPhone 17 Pro / iOS 26.4 simulator:
-
-| Same 16 `WorkoutJourneyTests` scenarios per product | Previous successful runs | After persisted setup |
-| --- | ---: | ---: |
-| OnlyBody | 19m 05s | 14m 01s |
-| OnlyWeights | 18m 56s | 14m 12s |
-| Both products | 38m 01s | 28m 13s |
-
-All 32 scenarios passed, alongside `quick` for both products. These are sums of XCTest case durations, including scenario setup and teardown but excluding build/install overhead and other UI suites. The baseline uses the latest retained successful result for each case, rather than a simultaneous benchmark; normal simulator variation applies. This run saved about 9m 48s (26%) and reported no animation-completion timeouts. It does not establish that the simulator can never stall.
+To verify changes to the shared launch helpers, run `WorkoutJourneyTests` for both schemes using the focused command above with `-only-testing:onlybodyUITests/WorkoutJourneyTests` (and the corresponding OnlyWeights target). Fixture safety tests are part of `quick`. Keep each run sequential on the shared build cache.
 
 ### Optional screenshots
 
@@ -121,7 +112,7 @@ xcodebuild test -project Apps/iOS/Apps.xcodeproj -scheme onlybody \
   -parallel-testing-enabled NO -resultBundlePath /tmp/OnlyBody-StoreScreenshots.xcresult
 ```
 
-Use a new result path for each run. For OnlyWeights, change the scheme to `onlyweights` and test target to `onlyweightsUITests`. Select `NativeDesignReviewTests` for the screen matrix or `ReleasePreparationTests` for the existing release capture flow. Export store images with `Scripts/Release/export-screenshots.py`. Ordinary validation and archive preparation never select Visual; screenshots required by a specific media review or publication task remain a separate workflow.
+Use a new result path for each run. For OnlyWeights, change the scheme to `onlyweights` and test target to `onlyweightsUITests`. Select `NativeDesignReviewTests` for the screen matrix. Export store images with `Scripts/Release/export-screenshots.py`. Ordinary validation and archive preparation never select Visual; screenshots required by a specific media review or publication task remain a separate workflow.
 
 ### Catalog compatibility
 
@@ -131,16 +122,14 @@ Each product supplies its own `ExerciseLocalizationCatalog` table. The shared `C
 
 ## Release archives
 
-Use the release script from the repository root for either product:
+Use the release script from the repository root for either product or both at once:
 
 ```sh
 DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro' \
-  Scripts/Release/prepare.sh onlybody 1.2.0 42
-DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro' \
-  Scripts/Release/prepare.sh onlyweights 1.2.0 42
+  Scripts/Release/prepare.sh both 1.2.0 42
 ```
 
-Arguments are the scheme, three-component marketing version and positive integer build number (1–9999). Choose a new build number for each upload. The script requires the exact Xcode in `.xcode-version`, SwiftLint and an installed simulator. It always runs `Scripts/validate.sh full` for both products before archiving the selected app for iPhone. Version overrides apply only to the archive; tracked configuration and bundled seed stores are not rewritten.
+Arguments are the target (`onlybody`, `onlyweights`, or `both`), three-component marketing version and positive integer build number (1–9999). Choose a new build number for each upload. The script requires the exact Xcode in `.xcode-version`, SwiftLint and an installed simulator. It runs `Scripts/validate.sh full` once for both products before archiving the selected app(s) for iPhone using a shared `DerivedData/ReleaseArchive` cache (override with `RELEASE_DERIVED_DATA`). Version overrides apply only to the archive; tracked configuration and bundled seed stores are not rewritten.
 
 If Xcode cannot resolve the simulator by name, use `DESTINATION='platform=iOS Simulator,id=<simulator UUID>'`. Find available destinations with `xcodebuild -showdestinations -project Apps/iOS/Apps.xcodeproj -scheme onlybody`; use the simulator ID, not a physical device ID.
 
@@ -154,7 +143,8 @@ Open the archive in Xcode Organizer to distribute it. This script does not expor
 
 - [Version and build history](CHANGELOG.md)
 - [Marketing copy, artwork templates and localization](Assets/Marketing/README.md)
-- [Catalog and seed generation](Scripts/StoreGenerator/README.md)
+- [Catalog and seed generation](Scripts/StoreGenerator/README.md) (`Scripts/StoreGenerator/regenerate.sh`)
+- [App localization rules and validation](Scripts/Localization/README.md)
 - [YouTube catalogs and review status](Scripts/ExerciseMedia/README.md) · [mandatory review checklist](Scripts/ExerciseMedia/CHECKLIST.md)
 - [Muscle artwork and classification](Scripts/MuscleDiagrams/README.md)
 - [App icons and launch assets](Scripts/AppIcon/README.md)

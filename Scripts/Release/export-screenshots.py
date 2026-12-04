@@ -13,7 +13,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('result', type=Path)
 parser.add_argument('output', type=Path)
 parser.add_argument('--product', choices=['OnlyBody', 'OnlyWeights'], required=True)
-parser.add_argument('--device', choices=['iPhone', 'iPad'], required=True)
+parser.add_argument('--device', choices=['iPhone'], default='iPhone')
 parser.add_argument('--language', default='en', help='Language tag used by the screenshot attachment names')
 args = parser.parse_args()
 if not re.fullmatch(r'[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*', args.language):
@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory(prefix='release-screenshots-') as scratch:
                 raise SystemExit(f'Not PNG: {source}')
             width, height = struct.unpack('>II', data[16:24])
             qa = '-qa-' in label
-            expected = (1320, 2868) if args.device == 'iPhone' else (2064, 2752)
+            expected = (1320, 2868)
             if not qa and (width, height) != expected:
                 raise SystemExit(f'Unexpected store screenshot size: {label}: {width}x{height}')
             folder = args.output / ('QA' if qa else 'Store')

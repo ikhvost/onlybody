@@ -9,7 +9,7 @@ import Testing
 @MainActor
 struct SmartSelectionGeneratorTests {
     private func catalog() throws -> [ExerciseSnapshot] {
-        try BundledExerciseCatalog.load(from: #require(Bundle.main.url(forResource: "default", withExtension: "store")))
+        try TestCatalogCache.exercises()
     }
 
     @Test func repetitionProfilesLeaveFullCatalogIntact() throws {

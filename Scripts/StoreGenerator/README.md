@@ -8,20 +8,28 @@ Muscle tags are qualitative primary/supporting roles, not measured activation. S
 
 ## Regeneration
 
-For OnlyBody, run from the repository root:
+From the repository root, run the helper script (defaults to `all`, or pass `OnlyBody` / `OnlyWeights`):
+
+```sh
+bash Scripts/StoreGenerator/regenerate.sh
+```
+
+It regenerates `ExerciseMuscleCatalog.swift`, `ExerciseDemonstrationCatalog.swift`, and `default.store` using the shared `DerivedData/Validation/StoreGenerator` scratch path, then runs `python3 Scripts/Validation/check-catalogs.py`.
+
+Individual commands when needed:
 
 ```sh
 python3 Scripts/StoreGenerator/generate-muscles.py
 python3 Scripts/ExerciseMedia/generate.py
-swift run --package-path Scripts/StoreGenerator StoreGenerator Apps/iOS/Products/OnlyBody/Resources/SeedStore/default.store Scripts/StoreGenerator/SeedData.json
+swift run --package-path Scripts/StoreGenerator --scratch-path DerivedData/Validation/StoreGenerator StoreGenerator Apps/iOS/Products/OnlyBody/Resources/SeedStore/default.store Scripts/StoreGenerator/SeedData.json
 ```
 
-From the repository root, regenerate OnlyWeights metadata and seed with:
+For OnlyWeights:
 
 ```sh
 python3 Scripts/StoreGenerator/generate-muscles.py --seed Scripts/StoreGenerator/OnlyWeights/SeedData.json --output Apps/iOS/Products/OnlyWeights/Catalog/ExerciseMuscleCatalog.swift
 python3 Scripts/ExerciseMedia/generate.py --seed Scripts/StoreGenerator/OnlyWeights/SeedData.json --catalog Scripts/ExerciseMedia/onlyweights.json --output Apps/iOS/Products/OnlyWeights/Catalog/ExerciseDemonstrationCatalog.swift --allow-missing
-swift run --package-path Scripts/StoreGenerator StoreGenerator Apps/iOS/Products/OnlyWeights/Resources/SeedStore/default.store Scripts/StoreGenerator/OnlyWeights/SeedData.json
+swift run --package-path Scripts/StoreGenerator --scratch-path DerivedData/Validation/StoreGenerator StoreGenerator Apps/iOS/Products/OnlyWeights/Resources/SeedStore/default.store Scripts/StoreGenerator/OnlyWeights/SeedData.json
 python3 Scripts/Validation/check-catalogs.py
 ```
 

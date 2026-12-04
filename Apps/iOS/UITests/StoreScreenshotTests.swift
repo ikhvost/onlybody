@@ -59,10 +59,10 @@ final class StoreScreenshotTests: XCTestCase {
         XCTAssertTrue(discard.waitForExistence(timeout: 10))
         discard.tap()
         XCTAssertTrue(app.buttons["workout.start.\(workout)"].waitForExistence(timeout: 10))
-        tap("tab.log", in: app)
+        tapTab(.log, language: language, in: app)
         XCTAssertTrue(app.buttons["session.row"].firstMatch.waitForExistence(timeout: 10))
         capture("04-training-log", language: language)
-        tap("tab.library", in: app)
+        tapTab(.library, language: language, in: app)
         let search = app.textFields["library.search"]
         XCTAssertTrue(search.waitForExistence(timeout: 10))
         capture("05-exercise-library", language: language)
@@ -77,7 +77,41 @@ final class StoreScreenshotTests: XCTestCase {
         app.swipeUp()
         capture("06-exercise-guide", language: language)
         tap("movement.back", in: app)
-        tap("tab.train", in: app)
+        tapTab(.train, language: language, in: app)
+    }
+
+    private enum StoreTab {
+        case train, log, library
+
+        var identifier: String {
+            switch self {
+            case .train: "tab.train"
+            case .log: "tab.log"
+            case .library: "tab.library"
+            }
+        }
+
+        func title(for language: String) -> String {
+            switch self {
+            case .train:
+                ["en": "Train", "uk": "Тренування", "pl": "Trening", "de": "Training", "fr": "Entraînement"][language] ?? "Train"
+            case .log:
+                ["en": "Log", "uk": "Журнал", "pl": "Dziennik", "de": "Protokoll", "fr": "Journal"][language] ?? "Log"
+            case .library:
+                ["en": "Exercises", "uk": "Вправи", "pl": "Ćwiczenia", "de": "Übungen", "fr": "Exercices"][language] ?? "Exercises"
+            }
+        }
+    }
+
+    private func tapTab(_ tab: StoreTab, language: String, in app: XCUIApplication) {
+        let titled = app.tabBars.buttons[tab.title(for: language)]
+        if titled.waitForExistence(timeout: 5) {
+            titled.tap()
+            return
+        }
+        let fallback = app.tabBars.buttons[tab.identifier]
+        XCTAssertTrue(fallback.waitForExistence(timeout: 5), "Missing tab: \(tab.identifier)")
+        fallback.tap()
     }
 
     private func tap(_ identifier: String, in app: XCUIApplication) {

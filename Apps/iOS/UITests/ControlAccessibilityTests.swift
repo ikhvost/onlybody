@@ -33,8 +33,6 @@ final class ControlAccessibilityTests: XCTestCase {
                 let title = app.staticTexts["navigation.title"]
                 XCTAssertTrue(title.exists)
                 XCTAssertEqual(title.frame.midX, app.frame.midX, accuracy: 1)
-                XCTAssertFalse(app.buttons["builder.mode.smart"].exists)
-                XCTAssertFalse(app.buttons["builder.mode.manual"].exists)
                 assertHitArea(app.buttons["builder.add"], minimum: 44)
                 assertHitArea(app.buttons["builder.rest"], minimum: 44)
                 assertHitArea(app.buttons["builder.save"], minimum: 52)

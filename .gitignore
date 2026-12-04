@@ -17,8 +17,9 @@ DerivedData/
 Apps/iOS/Products/*/Resources/SeedStore/*.store-wal
 Apps/iOS/Products/*/Resources/SeedStore/*.store-shm
 
-# Local video review records and evidence; keep on disk, outside version control.
+# Local review records and evidence; keep on disk, outside version control.
 Scripts/ExerciseMedia/Reviews/
+Scripts/Localization/Reviews/
 
 # Local release artifacts; version and build history lives in CHANGELOG.md.
 /Release/

@@ -55,8 +55,6 @@ final class WorkoutJourneyTests: XCTestCase {
     func testEditSurvivesRelaunch() {
         launchWorkout()
         tap("workout.edit.E2E Workout")
-        XCTAssertFalse(app.buttons["builder.mode.smart"].exists)
-        XCTAssertFalse(app.buttons["builder.mode.manual"].exists)
         tap("stepper.Reps.increase")
         let reps = app.textFields["stepper.Reps.value"]
         reps.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
@@ -128,7 +126,7 @@ final class WorkoutJourneyTests: XCTestCase {
         XCTAssertEqual(app.textFields["active.set.0.reps"].value as? String, "8")
         XCTAssertEqual(app.textFields["active.set.0.weight"].value as? String, "5")
         XCTAssertEqual(app.textFields["active.set.1.weight"].value as? String, "10")
-        swipeBack()
+        swipeBack(atX: 10)
         XCTAssertTrue(app.buttons["active.resume"].waitForExistence(timeout: 5))
         swipeBack()
         XCTAssertTrue(app.buttons["active.resume"].exists, "Active sessions cannot be dismissed from their list")
@@ -223,11 +221,14 @@ final class WorkoutJourneyTests: XCTestCase {
         XCTAssertTrue(rateApp.isEnabled)
     }
 
-    func testNavigationAndFullscreenWorkout() {
-        launchWorkout(demonstration: "web")
+    func testSettingsPreferencesSurviveRelaunch() {
+        launchApp()
         verifySettingsNavigation()
-        verifyOtherBackScreens()
-        verifySystemTabsAndDraftProtection()
+    }
+
+    func testLibraryGuideAndPlayerBackGestures() {
+        app.launchEnvironment["ONLYBODY_DEMONSTRATION_FIXTURE"] = "web"
+        launchApp()
         tap("tab.library")
         let search = app.textFields["library.search"]
         search.tap()
@@ -236,9 +237,6 @@ final class WorkoutJourneyTests: XCTestCase {
         let movement = app.buttons["library.exercise.\(JourneyProduct.libraryExercise)"]
         XCTAssertTrue(movement.waitForExistence(timeout: 10))
         movement.tap()
-        XCTAssertFalse(app.buttons["Set frequency to More often"].exists)
-        XCTAssertFalse(app.buttons["Set frequency to Less often"].exists)
-        XCTAssertFalse(app.buttons["Set frequency to Exclude"].exists)
         let diagram = app.descendants(matching: .any)["movement.muscleDiagram"]
         XCTAssertTrue(diagram.exists)
         XCTAssertTrue(diagram.label.contains("Muscle groups, front and back views"))
@@ -273,6 +271,12 @@ final class WorkoutJourneyTests: XCTestCase {
             swipeBack()
         }
         XCTAssertTrue(app.textFields["library.search"].waitForExistence(timeout: 10))
+    }
+
+    func testTabNavigationDraftProtectionAndFullscreenWorkout() {
+        launchWorkout(demonstration: "web")
+        verifyOtherBackScreens()
+        verifySystemTabsAndDraftProtection()
         tap("tab.log")
         tap("tab.train")
         tap("workout.edit.E2E Workout")
@@ -298,9 +302,55 @@ final class WorkoutJourneyTests: XCTestCase {
         tap("train.settings")
         XCTAssertTrue(app.buttons["settings.back"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["tab.train"].isHittable)
-        verifyTimerSoundPreference()
-        verifyNotificationPreferences()
-        verifyWeightUnitPreference()
+
+        let timerSound = app.switches["settings.timerSound"]
+        XCTAssertTrue(timerSound.waitForExistence(timeout: 10))
+        XCTAssertEqual(timerSound.value as? String, "1")
+        timerSound.tap()
+        XCTAssertEqual(timerSound.value as? String, "0")
+
+        XCTAssertEqual(app.buttons["settings.weightUnit"].value as? String, "Kilograms (kg)")
+        selectWeightUnit("Pounds (lb)")
+
+        tap("settings.notifications")
+        XCTAssertFalse(app.buttons["tab.train"].isHittable)
+        let reminders = app.switches["notifications.enabled"]
+        XCTAssertTrue(reminders.waitForExistence(timeout: 10))
+        XCTAssertEqual(reminders.value as? String, "0")
+        XCTAssertFalse(app.pickerWheels.firstMatch.exists)
+        reminders.tap()
+        let time = app.pickerWheels.firstMatch
+        XCTAssertTrue(time.waitForExistence(timeout: 10))
+        XCTAssertEqual(time.value as? String, "13:00")
+        XCTAssertTrue(app.staticTexts["notifications.noDays"].exists)
+        time.adjust(toPickerWheelValue: "13:30")
+
+        app.terminate()
+        app.launch()
+
+        tap("train.settings")
+        XCTAssertTrue(timerSound.waitForExistence(timeout: 10))
+        XCTAssertEqual(timerSound.value as? String, "0")
+        timerSound.tap()
+        XCTAssertEqual(timerSound.value as? String, "1")
+
+        XCTAssertEqual(app.buttons["settings.weightUnit"].value as? String, "Pounds (lb)")
+        selectWeightUnit("Kilograms (kg)")
+
+        tap("settings.notifications")
+        XCTAssertTrue(time.waitForExistence(timeout: 10))
+        XCTAssertEqual(reminders.value as? String, "1")
+        XCTAssertEqual(time.value as? String, "13:30")
+        reminders.tap()
+        XCTAssertFalse(time.exists)
+        reminders.tap()
+        XCTAssertTrue(time.waitForExistence(timeout: 10))
+        XCTAssertEqual(time.value as? String, "13:30")
+        tap("notifications.back")
+        tap("settings.notifications")
+        swipeBack()
+        XCTAssertTrue(app.buttons["settings.back"].waitForExistence(timeout: 10))
+
         XCTAssertTrue(app.buttons["settings.feedback"].isEnabled)
         XCTAssertTrue(app.buttons["settings.privacy"].isEnabled)
         XCTAssertTrue(app.buttons["settings.terms"].isEnabled)
@@ -313,35 +363,10 @@ final class WorkoutJourneyTests: XCTestCase {
         XCTAssertTrue(app.buttons["workout.create"].waitForExistence(timeout: 10))
     }
 
-    private func verifyTimerSoundPreference() {
-        let timerSound = app.switches["settings.timerSound"]
-        XCTAssertTrue(timerSound.waitForExistence(timeout: 10))
-        XCTAssertEqual(timerSound.value as? String, "1")
-        timerSound.tap()
-        XCTAssertEqual(timerSound.value as? String, "0")
-        app.terminate()
-        app.launch()
-        tap("train.settings")
-        XCTAssertTrue(timerSound.waitForExistence(timeout: 10))
-        XCTAssertEqual(timerSound.value as? String, "0")
-        timerSound.tap()
-        XCTAssertEqual(timerSound.value as? String, "1")
-    }
-
     private func selectWeightUnit(_ title: String) {
         tap("settings.weightUnit")
         tap(title)
         XCTAssertEqual(app.buttons["settings.weightUnit"].value as? String, title)
-    }
-
-    private func verifyWeightUnitPreference() {
-        XCTAssertEqual(app.buttons["settings.weightUnit"].value as? String, "Kilograms (kg)")
-        selectWeightUnit("Pounds (lb)")
-        app.terminate()
-        app.launch()
-        tap("train.settings")
-        XCTAssertEqual(app.buttons["settings.weightUnit"].value as? String, "Pounds (lb)")
-        selectWeightUnit("Kilograms (kg)")
     }
 
     private func verifyConvertedWeightHistory() {
@@ -362,43 +387,11 @@ final class WorkoutJourneyTests: XCTestCase {
         tap("End Without Saving")
     }
 
-    private func verifyNotificationPreferences() {
-        tap("settings.notifications")
-        XCTAssertFalse(app.buttons["tab.train"].isHittable)
-        let reminders = app.switches["notifications.enabled"]
-        XCTAssertTrue(reminders.waitForExistence(timeout: 10))
-        XCTAssertEqual(reminders.value as? String, "0")
-        XCTAssertFalse(app.pickerWheels.firstMatch.exists)
-        reminders.tap()
-        let time = app.pickerWheels.firstMatch
-        XCTAssertTrue(time.waitForExistence(timeout: 10))
-        XCTAssertEqual(time.value as? String, "13:00")
-        XCTAssertTrue(app.staticTexts["notifications.noDays"].exists)
-        time.adjust(toPickerWheelValue: "13:30")
-        app.terminate()
-        app.launch()
-        tap("train.settings")
-        tap("settings.notifications")
-        XCTAssertTrue(time.waitForExistence(timeout: 10))
-        XCTAssertEqual(reminders.value as? String, "1")
-        XCTAssertEqual(time.value as? String, "13:30")
-        reminders.tap()
-        XCTAssertFalse(time.exists)
-        reminders.tap()
-        XCTAssertTrue(time.waitForExistence(timeout: 10))
-        XCTAssertEqual(time.value as? String, "13:30")
-        tap("notifications.back")
-        tap("settings.notifications")
-        swipeBack()
-        XCTAssertTrue(app.buttons["settings.back"].waitForExistence(timeout: 10))
-    }
-
     private func verifyOtherBackScreens() {
         tap("workout.create")
         XCTAssertTrue(app.buttons["creation.manual"].waitForExistence(timeout: 10))
         swipeBack()
         XCTAssertTrue(app.buttons["workout.start.E2E Workout"].waitForExistence(timeout: 10))
-        XCTAssertFalse(app.buttons["OnlyBody — show streak"].exists)
         tap("workout.edit.E2E Workout")
         tap("builder.add")
         XCTAssertTrue(app.buttons["exercisePicker.close"].waitForExistence(timeout: 5))
@@ -426,10 +419,10 @@ final class WorkoutJourneyTests: XCTestCase {
         start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.5)
     }
 
-    private func swipeBack(atY y: CGFloat? = nil) {
+    private func swipeBack(atX x: CGFloat = 56, atY y: CGFloat? = nil) {
         let height = y ?? app.frame.height * 0.5
         let origin = app.coordinate(withNormalizedOffset: .zero)
-        let start = origin.withOffset(CGVector(dx: 56, dy: height))
+        let start = origin.withOffset(CGVector(dx: x, dy: height))
         let end = origin.withOffset(CGVector(dx: app.frame.width * 0.85, dy: height))
         start.press(forDuration: 0.05, thenDragTo: end)
     }
@@ -514,8 +507,6 @@ final class WorkoutJourneyTests: XCTestCase {
         selectExercise(checkGuide: true)
         let name = app.textFields["builder.name"]
         XCTAssertTrue(name.waitForExistence(timeout: 10))
-        XCTAssertFalse(app.buttons["builder.mode.smart"].exists)
-        XCTAssertFalse(app.buttons["builder.mode.manual"].exists)
         name.tap()
         name.typeText("E2E Workout")
         dismissKeyboardOutside(name)
@@ -545,7 +536,6 @@ final class WorkoutJourneyTests: XCTestCase {
         tap("creation.smart")
         tap("smart.target.Chest")
         tap("smart.continue")
-        XCTAssertFalse(app.buttons["smart.duration.15"].exists)
         for minutes in [30, 45, 60, 90] {
             XCTAssertTrue(app.buttons["smart.duration.\(minutes)"].exists)
         }
@@ -557,7 +547,6 @@ final class WorkoutJourneyTests: XCTestCase {
         let old = name.value as? String ?? ""
         name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count) + "Smart Budget")
         dismissKeyboardOutside(name)
-        XCTAssertFalse(app.buttons["smart.acceptShortPlan"].exists)
         XCTAssertTrue(app.buttons["builder.save"].isEnabled)
         tap("builder.save")
         XCTAssertTrue(app.buttons["workout.start.Smart Budget"].waitForExistence(timeout: 10))

@@ -9,7 +9,7 @@ import Testing
 @MainActor
 struct SmartRegionRestrictionsTests {
     @Test func regionExclusionsNeverInventMissingEquipmentToFillTheWorkout() throws {
-        let exercises = try BundledExerciseCatalog.load(from: #require(Bundle.main.url(forResource: "default", withExtension: "store")))
+        let exercises = try TestCatalogCache.exercises()
         let configuration = SmartWorkoutConfiguration(targetMuscleGroups: ["Chest"], excludedRegions: [.knee, .hip])
         let plan = SmartSelectionGenerator().plan(configuration: configuration, from: exercises)
         #expect(plan.movements.allSatisfy { $0.exercise.equipment.allSatisfy { $0 == "None" } })
@@ -20,7 +20,7 @@ struct SmartRegionRestrictionsTests {
 
     @Test func everySmartProfileHasExplicitRegionReview() throws {
         #expect(Set(SmartRegionRestrictions.regionsByExercise.keys) == Set(SmartExerciseProfiles.entries.keys))
-        let exercises = try BundledExerciseCatalog.load(from: #require(Bundle.main.url(forResource: "default", withExtension: "store")))
+        let exercises = try TestCatalogCache.exercises()
         for exercise in exercises where exercise.smartMetadata != nil {
             #expect(SmartRegionRestrictions.regionsByExercise[exercise.name] != nil)
         }
@@ -44,7 +44,7 @@ struct SmartRegionRestrictionsTests {
     }
 
     @Test func allRegionCombinationsRemainStrictDuringGenerationAndLoadOverrides() throws {
-        let exercises = try BundledExerciseCatalog.load(from: #require(Bundle.main.url(forResource: "default", withExtension: "store")))
+        let exercises = try TestCatalogCache.exercises()
         let regions = SmartBodyRegion.allCases
         let generator = SmartSelectionGenerator()
         for mask in 1..<(1 << regions.count) {

@@ -22,7 +22,7 @@ struct SmartRerollEditingTests {
     }
 
     @Test func replacesManualEditsWithoutWritingAndSavesTheChosenDay() async throws {
-        let catalog = try BundledExerciseCatalog.load(from: #require(Bundle.main.url(forResource: "default", withExtension: "store")))
+        let catalog = try TestCatalogCache.exercises()
         let context = context(exercises: catalog)
         let workouts = MockWorkoutRepository()
         let exercises = MockExerciseRepository()

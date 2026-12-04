@@ -28,10 +28,9 @@
         "identifier": "EFA38FAB2FA5365900489D14",
         "name": "onlybodyUITests"
       },
-      "parallelizable": false,
+      "parallelizable": true,
       "skippedTests": [
         "NativeDesignReviewTests",
-        "ReleasePreparationTests",
         "StoreScreenshotTests"
       ]
     }

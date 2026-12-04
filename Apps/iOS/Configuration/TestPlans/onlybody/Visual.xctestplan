@@ -23,7 +23,6 @@
       "parallelizable": false,
       "selectedTests": [
         "NativeDesignReviewTests",
-        "ReleasePreparationTests",
         "StoreScreenshotTests"
       ]
     }

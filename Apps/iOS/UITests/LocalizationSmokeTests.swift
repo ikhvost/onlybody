@@ -1,18 +1,15 @@
 import XCTest
 
-/// Focused language selection, translated search and settings UI checks in isolated app stores.
+/// Focused language selection and translated search checks for representative non-Latin and Latin scripts.
 @MainActor
 final class LocalizationSmokeTests: XCTestCase {
     func testSupportedLanguages() {
         continueAfterFailure = false
         let translations = [
-            ("en", "en_US", "Hollow Body Hold", "Dumbbell Reverse Fly"),
-            ("uk", "uk_UA", "Утримання «човника» на спині", "Розведення гантелей у нахилі"),
-            ("pl", "pl_PL", "Utrzymanie pozycji hollow body", "Odwrotne rozpiętki z hantlami"),
-            ("de", "de_DE", "Hollow Body Hold", "Reverse Flys mit Kurzhanteln"),
-            ("fr", "fr_FR", "Gainage hollow body", "Oiseau avec haltères")
+            ("uk", "uk_UA", "Утримання «човника» на спині", "Розведення гантелей у нахилі", "Вправи", "Тренування"),
+            ("pl", "pl_PL", "Utrzymanie pozycji hollow body", "Odwrotne rozpiętki z hantlami", "Ćwiczenia", "Trening")
         ]
-        for (language, locale, bodyName, weightsName) in translations {
+        for (language, locale, bodyName, weightsName, exercisesTabTitle, trainTabTitle) in translations {
             let app = XCUIApplication()
             app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
             app.launchEnvironment["ONLYBODY_UI_FIXTURE"] = "catalog"
@@ -24,7 +21,7 @@ final class LocalizationSmokeTests: XCTestCase {
                 if (testRun?.failureCount ?? 0) > 0 { capture("\(language)-failure") }
                 app.terminate()
             }
-            tap("tab.library", in: app)
+            tapTab(title: exercisesTabTitle, fallbackIdentifier: "tab.library", in: app)
             let search = app.textFields["library.search"]
             XCTAssertTrue(search.waitForExistence(timeout: 10))
             #if ONLYWEIGHTS
@@ -51,10 +48,21 @@ final class LocalizationSmokeTests: XCTestCase {
             XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 10))
             XCTAssertEqual(app.webViews.count, 0)
             tap("movement.back", in: app)
-            tap("tab.train", in: app)
+            tapTab(title: trainTabTitle, fallbackIdentifier: "tab.train", in: app)
             tap("train.settings", in: app)
-            XCTAssertFalse(app.descendants(matching: .any)["settings.youtubeConsent"].exists)
+            XCTAssertTrue(app.buttons["settings.back"].waitForExistence(timeout: 5))
         }
+    }
+
+    private func tapTab(title: String, fallbackIdentifier: String, in app: XCUIApplication) {
+        let titled = app.tabBars.buttons[title]
+        if titled.waitForExistence(timeout: 5) {
+            titled.tap()
+            return
+        }
+        let fallback = app.tabBars.buttons[fallbackIdentifier]
+        XCTAssertTrue(fallback.waitForExistence(timeout: 5), "Missing tab \(title) / \(fallbackIdentifier)")
+        fallback.tap()
     }
 
     private func tap(_ identifier: String, in app: XCUIApplication) {

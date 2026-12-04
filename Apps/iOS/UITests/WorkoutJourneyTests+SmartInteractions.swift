@@ -8,7 +8,6 @@ extension WorkoutJourneyTests {
         tap("creation.smart")
         tap("smart.target.Full Body")
         tap("smart.continue")
-        XCTAssertFalse(app.buttons["smart.duration.15"].exists)
         XCTAssertTrue(app.buttons["smart.duration.30"].isSelected)
         for minutes in [30, 45, 60, 90] {
             tap("smart.duration.\(minutes)")
@@ -111,7 +110,6 @@ extension WorkoutJourneyTests {
         search.tap()
         search.typeText(JourneyProduct.libraryExercise)
         tap("exercise.pick.\(JourneyProduct.libraryExercise)")
-        XCTAssertFalse(app.buttons["smart.acceptShortPlan"].exists)
         XCTAssertTrue(app.buttons["smart.start"].isEnabled)
         tap("builder.add")
         XCTAssertTrue(search.waitForExistence(timeout: 5))

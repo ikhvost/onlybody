@@ -28,10 +28,9 @@
         "identifier": "F90F9696F0AA53FBAD3A0A73",
         "name": "onlyweightsUITests"
       },
-      "parallelizable": false,
+      "parallelizable": true,
       "skippedTests": [
         "NativeDesignReviewTests",
-        "ReleasePreparationTests",
         "StoreScreenshotTests"
       ]
     }

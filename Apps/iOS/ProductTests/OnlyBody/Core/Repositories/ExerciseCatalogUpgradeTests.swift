@@ -6,8 +6,7 @@ import Testing
 @MainActor
 struct ExerciseCatalogUpgradeTests {
     @Test func expandedCatalogPreservesExistingWorkoutAndHistoryWithoutBulkImport() async throws {
-        let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
-        let catalog = try BundledExerciseCatalog.load(from: seed)
+        let catalog = try TestCatalogCache.exercises()
         let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }

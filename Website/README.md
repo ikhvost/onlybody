@@ -31,7 +31,7 @@ Run each product serially on the same simulator:
 xcodebuild test -project Apps/iOS/Apps.xcodeproj -scheme onlybody \
   -testPlan Visual \
   -only-testing:onlybodyUITests/StoreScreenshotTests/testWebsiteScreenshots \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.4.1' \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
   -parallel-testing-enabled NO \
   -resultBundlePath Release/Website-OnlyBody.xcresult
 # Repeat with scheme onlyweights, target onlyweightsUITests and a different result path.
@@ -51,12 +51,11 @@ bash Website/Scripts/export-muscles.sh
 
 Only referenced screenshots and maps are retained in `dist/assets`.
 
-## Before release
+## Live checks
 
-- Verify public hosting, HTTPS, redirects, headers and support email; publication is not confirmed by this repository.
-- Verify the working Privacy/Terms links in app Settings against the published pages; complete the [YouTube integration review](../Scripts/ExerciseMedia/CHECKLIST.md), including applicable privacy-policy agreement and consent requirements.
-- Match the privacy text and App Store labels to actual hosting, email and YouTube behavior.
-- Confirm the prepared live App Store links and availability copy after publication.
+- After deploying changes, verify public hosting, HTTPS, redirects, `_headers`, support email, and the Privacy/Terms links in app Settings against `onlybody.app`.
+- Complete the [YouTube integration review](../Scripts/ExerciseMedia/CHECKLIST.md), matching privacy text and App Store labels to actual hosting, email, and YouTube behavior.
+- Confirm the live App Store links and availability copy after each update; Search Console indexing is a separate check and has not been configured in this workflow.
 
 ## Page structure
 

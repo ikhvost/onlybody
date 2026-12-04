@@ -43,8 +43,7 @@ struct SmartConfigurationCompatibilityTests {
         #expect(encoded["level"] as? String == level)
         #expect(encoded["legacyLevel"] == nil)
 
-        let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
-        let exercises = try BundledExerciseCatalog.load(from: seed)
+        let exercises = try TestCatalogCache.exercises()
         let generator = SmartSelectionGenerator()
         let expected = generator.plan(configuration: configuration, from: exercises)
         let actual = generator.plan(configuration: legacy, from: exercises)
