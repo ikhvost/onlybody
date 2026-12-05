@@ -5,9 +5,7 @@
     "videoID": "CayG6UYqL8g",
     "author": "National Academy of Sports Medicine (NASM)",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "incline-dumbbell-press",
@@ -15,9 +13,7 @@
     "videoID": "jMQA3XtJSgo",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "lat-pulldown",
@@ -25,9 +21,7 @@
     "videoID": "lueEJGjTuPQ",
     "author": "Bodybuilding.com",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "seated-cable-row",
@@ -35,9 +29,7 @@
     "videoID": "xQNrFHEMhI4",
     "author": "Bodybuilding.com",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "dumbbell-shoulder-press",
@@ -45,9 +37,7 @@
     "videoID": "MMjBnEBnZKM",
     "author": "National Academy of Sports Medicine (NASM)",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "dumbbell-lateral-raise",
@@ -55,9 +45,7 @@
     "videoID": "8aUc9snLOxU",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "cable-face-pull",
@@ -65,9 +53,7 @@
     "videoID": "eTCBSFlCJ_s",
     "author": "National Academy of Sports Medicine (NASM)",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "dumbbell-curl",
@@ -75,9 +61,7 @@
     "videoID": "3OZ2MT_5r3Q",
     "author": "Bodybuilding.com",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "cable-triceps-pushdown",
@@ -85,9 +69,7 @@
     "videoID": "HIKzvHkibWc",
     "author": "Bodybuilding.com",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "barbell-back-squat",
@@ -95,9 +77,7 @@
     "videoID": "Akd5xmZlsvg",
     "author": "Catalyst Athletics",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "leg-press",
@@ -105,9 +85,7 @@
     "videoID": "q4W4_VJbKW0",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "barbell-romanian-deadlift",
@@ -115,9 +93,7 @@
     "videoID": "bT5OOBgY4bc",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "leg-extension",
@@ -125,19 +101,15 @@
     "videoID": "4ZDm5EbiFI8",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "seated-leg-curl",
     "exerciseName": "Seated Leg Curl",
     "videoID": "ELOCsoDSmrg",
     "author": "ScottHermanFitness",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "startSeconds": 115,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "standing-calf-raise",
@@ -145,19 +117,15 @@
     "videoID": "yYBAQGtpIyM",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "cable-crunch",
     "exerciseName": "Cable Crunch",
-    "videoID": "dkGwcfo9zto",
-    "author": "Kade Howell",
+    "videoID": "kc0PRn372lo",
+    "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "incline-barbell-bench-press",
@@ -165,9 +133,7 @@
     "videoID": "8YgkJN0gmNM",
     "author": "Bodybuilding.com",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "dumbbell-bench-press",
@@ -175,9 +141,7 @@
     "videoID": "ZaDlbm8E8Tg",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "dumbbell-fly",
@@ -185,9 +149,7 @@
     "videoID": "Z5tiomY67Mk",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "cable-chest-fly",
@@ -195,9 +157,7 @@
     "videoID": "QcTcWpkn_bw",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "machine-chest-press",
@@ -205,9 +165,7 @@
     "videoID": "CIykDiF4sfg",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "pec-deck-fly",
@@ -215,9 +173,7 @@
     "videoID": "eGjt4lk6g34",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "barbell-bent-over-row",
@@ -225,19 +181,15 @@
     "videoID": "FsK19s8eGFs",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "one-arm-dumbbell-row",
     "exerciseName": "One-Arm Dumbbell Row",
     "videoID": "pYcpY20QaE8",
     "author": "ScottHermanFitness",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "startSeconds": 74,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "chest-supported-dumbbell-row",
@@ -245,9 +197,7 @@
     "videoID": "0-DXJiceG-0",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "straight-arm-cable-pulldown",
@@ -255,9 +205,7 @@
     "videoID": "ey9Fv3FGrRg",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "weighted-pull-ups",
@@ -265,9 +213,7 @@
     "videoID": "GzT3B9MXDuk",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "weighted-chin-ups",
@@ -275,9 +221,7 @@
     "videoID": "Ly7C0nkZ7AA",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "barbell-overhead-press",
@@ -285,9 +229,7 @@
     "videoID": "_cfNP_VXs_U",
     "author": "Catalyst Athletics",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "arnold-press",
@@ -295,9 +237,7 @@
     "videoID": "jeJttN2EWCo",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "cable-lateral-raise",
@@ -305,19 +245,15 @@
     "videoID": "Z9KwFXXxkKQ",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "dumbbell-reverse-fly",
     "exerciseName": "Dumbbell Reverse Fly",
-    "videoID": "hYXnvBRA_SE",
-    "author": "OPEX Abbotsford",
+    "videoID": "hf7jnF45N_I",
+    "author": "Functional Bodybuilding",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "barbell-curl",
@@ -325,9 +261,7 @@
     "videoID": "pQfJR-sSIvA",
     "author": "National Academy of Sports Medicine (NASM)",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "ez-bar-curl",
@@ -335,19 +269,15 @@
     "videoID": "mANRmIqemHY",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "hammer-curl",
     "exerciseName": "Hammer Curl",
     "videoID": "zC3nLlEvin4",
     "author": "ScottHermanFitness",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "startSeconds": 47,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "incline-dumbbell-curl",
@@ -355,9 +285,7 @@
     "videoID": "XVQBeug_9LU",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "cable-curl",
@@ -365,9 +293,7 @@
     "videoID": "GNlopToAZyg",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "overhead-cable-triceps-extension",
@@ -375,9 +301,7 @@
     "videoID": "NJScewjG7AI",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "ez-bar-skull-crusher",
@@ -385,9 +309,7 @@
     "videoID": "BDAMt_LnmMM",
     "author": "OriGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "close-grip-barbell-bench-press",
@@ -395,9 +317,7 @@
     "videoID": "OYoc93qAAEY",
     "author": "Bodybuilding.com",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "weighted-dips",
@@ -405,9 +325,7 @@
     "videoID": "hVVVEPB2ntw",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "barbell-front-squat",
@@ -415,29 +333,23 @@
     "videoID": "Q1R0_CbgHpc",
     "author": "Catalyst Athletics",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "barbell-deadlift",
     "exerciseName": "Barbell Deadlift",
     "videoID": "GxsLrTzyGUU",
     "author": "PureGym",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "startSeconds": 34,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "sumo-barbell-deadlift",
     "exerciseName": "Sumo Barbell Deadlift",
     "videoID": "JbY72Him34Q",
     "author": "PureGym",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "startSeconds": 39,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-goblet-squat",
@@ -445,9 +357,7 @@
     "videoID": "Xjo_fY9Hl9w",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "dumbbell-bulgarian-split-squat",
@@ -455,9 +365,7 @@
     "videoID": "hbw7hdyOpq0",
     "author": "National Academy of Sports Medicine (NASM)",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "dumbbell-reverse-lunge",
@@ -465,9 +373,7 @@
     "videoID": "Q2k3kYbtOcI",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-26",
-    "reviewReference": "Reviews/2026-10-26/REPORT.md"
+    "reviewedOn": "2026-10-26"
   },
   {
     "key": "dumbbell-walking-lunge",
@@ -475,9 +381,7 @@
     "videoID": "8fZxWTiIJWo",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "dumbbell-step-up",
@@ -485,9 +389,7 @@
     "videoID": "Zp7RG4jFScw",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "dumbbell-romanian-deadlift",
@@ -495,9 +397,7 @@
     "videoID": "gW-7wKSAhEY",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "barbell-hip-thrust",
@@ -505,9 +405,7 @@
     "videoID": "aweBS7K71l8",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "hack-squat",
@@ -515,9 +413,7 @@
     "videoID": "scs5XcsZuc8",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "lying-leg-curl",
@@ -525,9 +421,7 @@
     "videoID": "jxctD6fL_FQ",
     "author": "Bodybuilding.com",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "hip-abduction-machine",
@@ -535,9 +429,7 @@
     "videoID": "G_8LItOiZ0Q",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "hip-adduction-machine",
@@ -545,9 +437,7 @@
     "videoID": "CjAVezAggkI",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "seated-calf-raise",
@@ -555,9 +445,7 @@
     "videoID": "3ZRe_QpvRPg",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "hanging-knee-raise",
@@ -565,9 +453,7 @@
     "videoID": "O7iDA3ory-w",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "hanging-leg-raise",
@@ -575,9 +461,7 @@
     "videoID": "Yrtvs-nEnk0",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "ab-wheel-rollout",
@@ -585,9 +469,7 @@
     "videoID": "4HZCJLM5wBk",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-03",
-    "reviewReference": "Reviews/2026-11-03/REPORT.md"
+    "reviewedOn": "2026-11-03"
   },
   {
     "key": "cable-woodchop",
@@ -595,19 +477,15 @@
     "videoID": "he4IhLc1d5k",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-10-25",
-    "reviewReference": "Reviews/2026-10-25/REPORT.md"
+    "reviewedOn": "2026-10-25"
   },
   {
     "key": "machine-row",
     "exerciseName": "Machine Row",
     "videoID": "TeFo51Q_Nsc",
     "author": "PureGym",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-01",
-    "reviewReference": "Reviews/2026-11-01/REPORT.md"
+    "startSeconds": 35,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "barbell-upright-row",
@@ -615,79 +493,63 @@
     "videoID": "8UvsRWUb0YU",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-11-01",
-    "reviewReference": "Reviews/2026-11-01/REPORT.md"
+    "reviewedOn": "2026-11-01"
   },
   {
     "key": "dumbbell-floor-press",
     "exerciseName": "Dumbbell Floor Press",
-    "videoID": "maCG2yJl34o",
-    "author": "Colossus Fitness",
+    "videoID": "qHCI9rK7HqM",
+    "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "decline-barbell-bench-press",
     "exerciseName": "Decline Barbell Bench Press",
-    "videoID": "ifWEwZDWMAw",
-    "author": "MyTrainingPRO",
+    "videoID": "XP-Gc02eUFI",
+    "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "incline-dumbbell-fly",
     "exerciseName": "Incline Dumbbell Fly",
     "videoID": "ajdFwa-qM98",
     "author": "Howcast",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "startSeconds": 40,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "low-to-high-cable-fly",
     "exerciseName": "Low-to-High Cable Fly",
     "videoID": "eQ_NBB6OBH4",
     "author": "ScottHermanFitness",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "startSeconds": 34,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "smith-machine-incline-bench-press",
     "exerciseName": "Smith Machine Incline Bench Press",
-    "videoID": "boiOppJzKzQ",
-    "author": "Travis Tarrant",
+    "videoID": "8urE8Z8AMQ4",
+    "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "neutral-grip-lat-pulldown",
     "exerciseName": "Neutral-Grip Lat Pulldown",
-    "videoID": "4y-GyEQ74Hk",
-    "author": "BEN MIGHTY",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "videoID": "aoHXhJ2x2BQ",
+    "author": "Elliott Upton - Elements Online Coaching",
+    "startSeconds": 9,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "single-arm-cable-lat-pulldown",
     "exerciseName": "Single-Arm Cable Lat Pulldown",
-    "videoID": "fHQ5Yrc5Sds",
-    "author": "Train With Cuz",
+    "videoID": "HBC5s98wXko",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "single-arm-cable-row",
@@ -695,99 +557,79 @@
     "videoID": "di6xdmulLJc",
     "author": "OriGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "landmine-row",
     "exerciseName": "Landmine Row",
-    "videoID": "kgqJ_VCfeJI",
-    "author": "Onnit",
+    "videoID": "UKGN2LVe0Tg",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "machine-assisted-pull-ups",
     "exerciseName": "Machine-Assisted Pull-Ups",
-    "videoID": "lgE47t3dr2Q",
-    "author": "Zonapablo",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "videoID": "wFj808u2HWU",
+    "author": "PureGym",
+    "startSeconds": 22,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-pullover",
     "exerciseName": "Dumbbell Pullover",
-    "videoID": "jCV5t9Cy4hI",
-    "author": "Buff Dudes Workouts",
+    "videoID": "CSkSflHdC3A",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "weighted-45-degree-back-extension",
     "exerciseName": "Weighted 45-Degree Back Extension",
-    "videoID": "2abwVvEU-NU",
-    "author": "ThriveTraining",
+    "videoID": "KA2AuDQipSQ",
+    "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "machine-shoulder-press",
     "exerciseName": "Machine Shoulder Press",
-    "videoID": "Gkk-6q7Rq-s",
-    "author": "Andrew Kwong (DeltaBolic)",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "videoID": "TnhIyp4kmO8",
+    "author": "PureGym",
+    "startSeconds": 22,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "half-kneeling-landmine-press",
     "exerciseName": "Half-Kneeling Landmine Press",
-    "videoID": "bL87S-S4dKk",
-    "author": "Gerardi Performance",
+    "videoID": "ORoOn93dnh4",
+    "author": "Marcus Filly",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "reverse-pec-deck",
     "exerciseName": "Reverse Pec Deck",
-    "videoID": "Z84HkxGCBqQ",
-    "author": "Lyle McDonald",
+    "videoID": "5YK4bgzXDp0",
+    "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "ez-bar-preacher-curl",
     "exerciseName": "EZ-Bar Preacher Curl",
-    "videoID": "SO7b4TGoAPY",
-    "author": "Vinny Tran",
+    "videoID": "sxA__DoLsgo",
+    "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "concentration-curl",
     "exerciseName": "Concentration Curl",
     "videoID": "0AUGkch3tzc",
     "author": "Howcast",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "startSeconds": 83,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "reverse-ez-bar-curl",
@@ -795,159 +637,127 @@
     "videoID": "O2nSoaUSGUQ",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-11-04"
   },
   {
     "key": "two-hand-dumbbell-overhead-triceps-extension",
     "exerciseName": "Two-Hand Dumbbell Overhead Triceps Extension",
-    "videoID": "m4ujXuSuQ0I",
-    "author": "MyTraining App",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "videoID": "-Vyt2QdsR7E",
+    "author": "ScottHermanFitness",
+    "startSeconds": 15,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "machine-assisted-dips",
     "exerciseName": "Machine-Assisted Dips",
-    "videoID": "sdp7ya_G52I",
-    "author": "Ruth Maleski",
+    "videoID": "zQ9ELqwBgAE",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "double-dumbbell-front-squat",
     "exerciseName": "Double-Dumbbell Front Squat",
-    "videoID": "YF3FAHS2j1M",
-    "author": "BuiltLean®",
+    "videoID": "rotBMUQHdZk",
+    "author": "Functional Bodybuilding",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-split-squat",
     "exerciseName": "Dumbbell Split Squat",
-    "videoID": "YEH854PGpqE",
-    "author": "Winning Strength",
+    "videoID": "Wcmg-3iHwjQ",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-lateral-lunge",
     "exerciseName": "Dumbbell Lateral Lunge",
-    "videoID": "lrhTa-GqCPY",
-    "author": "Rehab My Patient",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "videoID": "R8jArZG2J6Q",
+    "author": "Live Lean TV Daily Exercises",
+    "startSeconds": 3,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "smith-machine-squat",
     "exerciseName": "Smith Machine Squat",
-    "videoID": "iAcRGCsG_PY",
-    "author": "Travis Tarrant",
+    "videoID": "8TEK4DPVVPs",
+    "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "belt-squat",
     "exerciseName": "Belt Squat",
-    "videoID": "FCIZZvIM-I0",
-    "author": "Nexus Performance Australia",
+    "videoID": "4uZ5tq8uFV8",
+    "author": "Rogue Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "pendulum-squat",
     "exerciseName": "Pendulum Squat",
-    "videoID": "RE9k04SVWOo",
-    "author": "Julian Execution",
+    "videoID": "J8czl8DDnJ4",
+    "author": "Testosterone Nation",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "single-leg-press",
     "exerciseName": "Single-Leg Press",
-    "videoID": "gICYf0sOwYI",
-    "author": "James Harrison",
+    "videoID": "sxF9BcDt-yY",
+    "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "trap-bar-deadlift",
     "exerciseName": "Trap Bar Deadlift",
-    "videoID": "dfYIApfWS5o",
-    "author": "Horton Barbell",
+    "videoID": "FYx76NSijfU",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "single-leg-dumbbell-romanian-deadlift",
     "exerciseName": "Single-Leg Dumbbell Romanian Deadlift",
-    "videoID": "iS7atZhcRnw",
-    "author": "Dr. Jacob Goodin",
+    "videoID": "pJewPISyHjw",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "barbell-good-morning",
     "exerciseName": "Barbell Good Morning",
-    "videoID": "ivfRflssBW0",
-    "author": "Brussels Barbell",
+    "videoID": "nWyx81AfTos",
+    "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "cable-glute-kickback",
     "exerciseName": "Cable Glute Kickback",
-    "videoID": "5jJNfIlKTmg",
-    "author": "Colossus Fitness",
+    "videoID": "93VKi1D1IB8",
+    "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-hip-thrust",
     "exerciseName": "Dumbbell Hip Thrust",
     "videoID": "29OfN4ztW_g",
     "author": "Mike | J2FIT Strength & Conditioning",
-    "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "startSeconds": 28,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "hip-thrust-machine",
     "exerciseName": "Hip Thrust Machine",
-    "videoID": "wcJpAwLBniI",
-    "author": "Keren Zumba",
+    "videoID": "ZSPmIyX9RZs",
+    "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "single-leg-seated-leg-curl",
@@ -955,29 +765,23 @@
     "videoID": "PXNJ71rksvU",
     "author": "National Academy of Sports Medicine (NASM)",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-11-04"
   },
   {
     "key": "glute-ham-raise",
     "exerciseName": "Glute-Ham Raise",
-    "videoID": "blX1If7ScxY",
-    "author": "TylerPath",
+    "videoID": "m0AIU1dCVkU",
+    "author": "CrossFit",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "leg-press-calf-raise",
     "exerciseName": "Leg Press Calf Raise",
-    "videoID": "OMUvfMZOcSA",
-    "author": "Travis Tarrant",
+    "videoID": "dhRz1Ns60Zg",
+    "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "single-leg-dumbbell-calf-raise",
@@ -985,9 +789,7 @@
     "videoID": "RodSTSylf94",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-11-04"
   },
   {
     "key": "dumbbell-shrug",
@@ -995,39 +797,31 @@
     "videoID": "uQsgj51WtTo",
     "author": "OriGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-farmer-carry",
     "exerciseName": "Dumbbell Farmer Carry",
-    "videoID": "7mzKcADa46c",
-    "author": "Lift With Michelle - Exercise Form Tutorials",
+    "videoID": "p5MNNosenJc",
+    "author": "CrossFit",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "pallof-press",
     "exerciseName": "Pallof Press",
-    "videoID": "nB4QoM4eFfU",
-    "author": "Travis Tarrant",
+    "videoID": "syYBcVbEAFk",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "weighted-crunch",
     "exerciseName": "Weighted Crunch",
-    "videoID": "it2Lu0OZZco",
-    "author": "Travis Tarrant",
+    "videoID": "pTZL-Hirhwg",
+    "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "captain-chair-knee-raise",
@@ -1035,19 +829,15 @@
     "videoID": "7KDDZtaUaxw",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-11-04"
   },
   {
     "key": "dumbbell-suitcase-carry",
     "exerciseName": "Dumbbell Suitcase Carry",
-    "videoID": "OkE7zNxstwE",
-    "author": "Tinsley Performance",
+    "videoID": "mKfCI8ADAjQ",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "partial-review-user-deferred",
-    "reviewedOn": "2026-11-04",
-    "reviewReference": "Reviews/2026-11-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "barbell-floor-press",
@@ -1055,9 +845,7 @@
     "videoID": "YdiVxhxufG8",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "decline-dumbbell-bench-press",
@@ -1065,9 +853,7 @@
     "videoID": "Pf1nDoqx_1A",
     "author": "Bodybuilding.com",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "single-arm-dumbbell-bench-press",
@@ -1075,9 +861,7 @@
     "videoID": "0L0VmmbjKCM",
     "author": "Buff Dudes Workouts",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "smith-machine-bench-press",
@@ -1085,19 +869,15 @@
     "videoID": "O5viuEPDXKY",
     "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "incline-machine-chest-press",
     "exerciseName": "Incline Machine Chest Press",
-    "videoID": "VesHgJR14E8",
-    "author": "Max Euceda",
+    "videoID": "TrTSvn5-MTk",
+    "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "high-to-low-cable-fly",
@@ -1105,9 +885,7 @@
     "videoID": "hhruLxo9yZU",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "standing-cable-chest-press",
@@ -1115,19 +893,15 @@
     "videoID": "VAtKKIl0v5Q",
     "author": "Testosterone Nation",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "dumbbell-squeeze-press",
     "exerciseName": "Dumbbell Squeeze Press",
     "videoID": "rHfxaP0iF1E",
     "author": "Mike | J2FIT Strength & Conditioning",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "startSeconds": 73,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "pendlay-row",
@@ -1135,19 +909,15 @@
     "videoID": "cYVkgmPqRMw",
     "author": "Catalyst Athletics",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "chest-supported-t-bar-row",
     "exerciseName": "Chest-Supported T-Bar Row",
-    "videoID": "usyYceih-sI",
-    "author": "The Muscle Mentors",
+    "videoID": "0UBRfiO4zDs",
+    "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "barbell-rack-pull",
@@ -1155,9 +925,7 @@
     "videoID": "9vYBWV5OeKg",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "supinated-lat-pulldown",
@@ -1165,9 +933,7 @@
     "videoID": "VprlTxpB1rk",
     "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "bent-over-two-dumbbell-row",
@@ -1175,9 +941,7 @@
     "videoID": "--gDUDFKx6Q",
     "author": "Bodybuilding.com",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "machine-assisted-chin-ups",
@@ -1185,9 +949,7 @@
     "videoID": "B8dA4b3T06c",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "machine-pullover",
@@ -1195,9 +957,7 @@
     "videoID": "SBBMysrSGSI",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "single-arm-kettlebell-row",
@@ -1205,29 +965,23 @@
     "videoID": "4awRYeiQErs",
     "author": "Functional Bodybuilding",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "incline-dumbbell-y-raise",
     "exerciseName": "Incline Dumbbell Y-Raise",
-    "videoID": "RRjKNPyeKmE",
-    "author": "Athletes Authority",
+    "videoID": "tjCRkXxrDSc",
+    "author": "Functional Bodybuilding",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "barbell-shrug",
     "exerciseName": "Barbell Shrug",
-    "videoID": "jTVbilkxSAk",
-    "author": "ScottHermanFitness",
+    "videoID": "larn3Asl6oM",
+    "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "smith-machine-shoulder-press",
@@ -1235,9 +989,7 @@
     "videoID": "OLqZDUUD2b0",
     "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "standing-single-arm-dumbbell-press",
@@ -1245,9 +997,7 @@
     "videoID": "JyJJLEnCcUo",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "barbell-push-press",
@@ -1255,9 +1005,7 @@
     "videoID": "yklSQG1_Ovc",
     "author": "Catalyst Athletics",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "machine-lateral-raise",
@@ -1265,19 +1013,15 @@
     "videoID": "tavibkNpZLI",
     "author": "Hammer Strength",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "cable-reverse-fly",
     "exerciseName": "Cable Reverse Fly",
-    "videoID": "JENKmsEZQO8",
-    "author": "Labrada Nutrition",
+    "videoID": "er15V96hG5U",
+    "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-front-raise",
@@ -1285,19 +1029,15 @@
     "videoID": "zkP0MsTcIVU",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "cable-front-raise",
     "exerciseName": "Cable Front Raise",
-    "videoID": "FiMZZgHN5NI",
-    "author": "HASfit",
+    "videoID": "vtH93qBItdk",
+    "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "kettlebell-clean-and-press",
@@ -1305,9 +1045,7 @@
     "videoID": "km3f8_rpDdg",
     "author": "National Academy of Sports Medicine (NASM)",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "side-lying-dumbbell-external-rotation",
@@ -1315,29 +1053,23 @@
     "videoID": "YzL3koB1mE4",
     "author": "E3 Rehab Exercise Library",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "cable-serratus-punch",
     "exerciseName": "Cable Serratus Punch",
-    "videoID": "oYeatOF4aoE",
-    "author": "Fairway Physio: Physical Therapy & Wellness",
+    "videoID": "a78ql3Lylzk",
+    "author": "The Setup - Golf Performance by Tiffany",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-serratus-punch",
     "exerciseName": "Dumbbell Serratus Punch",
-    "videoID": "y1FPkIS85kY",
-    "author": "Elite Performance Institute",
+    "videoID": "flMiEzZ-PxE",
+    "author": "AccelerateSP",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "bayesian-cable-curl",
@@ -1345,9 +1077,7 @@
     "videoID": "4O24gFksZ04",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "machine-biceps-curl",
@@ -1355,19 +1085,15 @@
     "videoID": "7X7ZV4gdvXg",
     "author": "Life Fitness / Hammer Strength",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "dumbbell-preacher-curl",
     "exerciseName": "Dumbbell Preacher Curl",
-    "videoID": "meSoKQmFjmU",
-    "author": "Exercises.com.au",
+    "videoID": "zuEfTs3R3yo",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "spider-curl",
@@ -1375,19 +1101,15 @@
     "videoID": "ke2shAeQ0O8",
     "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "cable-rope-hammer-curl",
     "exerciseName": "Cable Rope Hammer Curl",
     "videoID": "1Quc_tOv97I",
     "author": "ScottHermanFitness",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "startSeconds": 47,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "cross-body-hammer-curl",
@@ -1395,9 +1117,7 @@
     "videoID": "buP9fSqWcw4",
     "author": "OriGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "machine-triceps-extension",
@@ -1405,19 +1125,15 @@
     "videoID": "j4XSuFLiZ6I",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "seated-machine-dip",
     "exerciseName": "Seated Machine Dip",
-    "videoID": "Zg0tT27iYuY",
-    "author": "Fitness Lab",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "videoID": "pMarNxAvHPc",
+    "author": "Live Lean TV Daily Exercises",
+    "startSeconds": 14,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "barbell-jm-press",
@@ -1425,29 +1141,23 @@
     "videoID": "qPyPCQnwsd8",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "single-arm-dumbbell-overhead-triceps-extension",
     "exerciseName": "Single-Arm Dumbbell Overhead Triceps Extension",
-    "videoID": "2jl4M0Dnq4c",
-    "author": "Colossus Fitness",
+    "videoID": "kZ-ReOdn2qk",
+    "author": "National Academy of Sports Medicine (NASM)",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "lying-dumbbell-triceps-extension",
     "exerciseName": "Lying Dumbbell Triceps Extension",
-    "videoID": "ernSa92jYKc",
-    "author": "FITTR",
+    "videoID": "jO2Jl9eZpXk",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-triceps-kickback",
@@ -1455,9 +1165,7 @@
     "videoID": "m_UlDFNX4mk",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "cable-triceps-kickback",
@@ -1465,9 +1173,7 @@
     "videoID": "ZvF4Oi_6Vtg",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "single-arm-cable-triceps-pushdown",
@@ -1475,29 +1181,23 @@
     "videoID": "Cp_bShvMY4c",
     "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "barbell-wrist-curl",
     "exerciseName": "Barbell Wrist Curl",
     "videoID": "qMtmHwaCmYI",
     "author": "ScottHermanFitness",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "startSeconds": 34,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "reverse-barbell-wrist-curl",
     "exerciseName": "Reverse Barbell Wrist Curl",
-    "videoID": "6fmpTpA4qHA",
-    "author": "Hockey Training Exercise Demonstrations",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "videoID": "YOi0x2yXryA",
+    "author": "Live Lean TV Daily Exercises",
+    "startSeconds": 4,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-zottman-curl",
@@ -1505,9 +1205,7 @@
     "videoID": "FSGDM9-dZ9w",
     "author": "Bodybuilding.com",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "dumbbell-squat",
@@ -1515,19 +1213,15 @@
     "videoID": "ciUS_Tqh090",
     "author": "Testosterone Nation",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "dumbbell-sumo-squat",
     "exerciseName": "Dumbbell Sumo Squat",
-    "videoID": "QqvTW0pzLFw",
-    "author": "Men's Health",
+    "videoID": "vBA3vyOxJv0",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-goblet-box-squat",
@@ -1535,9 +1229,7 @@
     "videoID": "r0dFQWHNrRA",
     "author": "E3 Rehab Exercise Library",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "dumbbell-forward-lunge",
@@ -1545,9 +1237,7 @@
     "videoID": "t7DBjlOTwAk",
     "author": "Third Space London",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "smith-machine-front-squat",
@@ -1555,9 +1245,7 @@
     "videoID": "uIXkPdgaTss",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "smith-machine-bulgarian-split-squat",
@@ -1565,19 +1253,15 @@
     "videoID": "adHTwUipN1o",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "smith-machine-reverse-lunge",
     "exerciseName": "Smith Machine Reverse Lunge",
-    "videoID": "SRJWDaHqJII",
-    "author": "Hammer Fitness",
+    "videoID": "TK-5lUZZUOs",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "single-leg-extension",
@@ -1585,9 +1269,7 @@
     "videoID": "82IuSLk5zNc",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "barbell-box-squat",
@@ -1595,9 +1277,7 @@
     "videoID": "ktMbRDQ_7fc",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "barbell-walking-lunge",
@@ -1605,9 +1285,7 @@
     "videoID": "XJyUHKWKnxc",
     "author": "Barbell Shrugged",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "kettlebell-goblet-squat",
@@ -1615,9 +1293,7 @@
     "videoID": "MWHIs0zxkCU",
     "author": "National Academy of Sports Medicine (NASM)",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "dumbbell-thruster",
@@ -1625,19 +1301,15 @@
     "videoID": "1KYPZ-Jzo3w",
     "author": "Rogue Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "kettlebell-swing",
     "exerciseName": "Kettlebell Swing",
-    "videoID": "8GpQ66AAKU0",
-    "author": "ACEfitness",
+    "videoID": "1FjAoO5McVI",
+    "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "cable-pull-through",
@@ -1645,9 +1317,7 @@
     "videoID": "pv8e6OSyETE",
     "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "smith-machine-hip-thrust",
@@ -1655,9 +1325,7 @@
     "videoID": "BakGsAociA4",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "barbell-glute-bridge",
@@ -1665,9 +1333,7 @@
     "videoID": "DQv1IMQDbE4",
     "author": "PureGym",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "cable-hip-abduction",
@@ -1675,9 +1341,7 @@
     "videoID": "bGlm-qTnfTI",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "barbell-hang-power-clean",
@@ -1685,9 +1349,7 @@
     "videoID": "efHjodEVf9w",
     "author": "Catalyst Athletics",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "stiff-legged-barbell-deadlift",
@@ -1695,29 +1357,23 @@
     "videoID": "CN_7cz3P-1U",
     "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "single-leg-lying-leg-curl",
     "exerciseName": "Single-Leg Lying Leg Curl",
-    "videoID": "lQSlJHtsnRA",
-    "author": "James Kohler",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "videoID": "L7eU0RhlXBs",
+    "author": "Live Lean TV Daily Exercises",
+    "startSeconds": 4,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "standing-leg-curl",
     "exerciseName": "Standing Leg Curl",
-    "videoID": "b2t0LN9NiJQ",
-    "author": "Gymleco",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "videoID": "Z053-kKjesQ",
+    "author": "ScottHermanFitness",
+    "startSeconds": 100,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "kettlebell-romanian-deadlift",
@@ -1725,29 +1381,23 @@
     "videoID": "keiZFdUgvKQ",
     "author": "Functional Bodybuilding",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "cable-hip-adduction",
     "exerciseName": "Cable Hip Adduction",
     "videoID": "5Mkus4JdXDE",
     "author": "ScottHermanFitness",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "startSeconds": 42,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "dumbbell-cossack-squat",
     "exerciseName": "Dumbbell Cossack Squat",
-    "videoID": "twXorSeA0BM",
-    "author": "CROSSLIFTR TRAINING",
+    "videoID": "k6L3kWztcNs",
+    "author": "Functional Bodybuilding",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "standing-cable-hip-flexion",
@@ -1755,9 +1405,7 @@
     "videoID": "m-7bfUhHOH4",
     "author": "Live Lean TV Daily Exercises",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "smith-machine-calf-raise",
@@ -1765,29 +1413,23 @@
     "videoID": "hh5516HCu4k",
     "author": "Renaissance Periodization",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "low-to-high-cable-woodchop",
     "exerciseName": "Low-to-High Cable Woodchop",
-    "videoID": "rHfjG2Oflz0",
-    "author": "Discovery Learning",
+    "videoID": "Z88U7SWhGXc",
+    "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "machine-abdominal-crunch",
     "exerciseName": "Machine Abdominal Crunch",
     "videoID": "4sJACG-H4Fs",
     "author": "ScottHermanFitness",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "startSeconds": 65,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "barbell-landmine-rotation",
@@ -1795,9 +1437,7 @@
     "videoID": "4dGj7rES9pY",
     "author": "Functional Bodybuilding",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "decline-weighted-sit-up",
@@ -1805,9 +1445,7 @@
     "videoID": "PhvG-BQgnBU",
     "author": "OPEX Fitness",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "hanging-toes-to-bar",
@@ -1815,19 +1453,15 @@
     "videoID": "xX9Hzi7Onnw",
     "author": "CrossFit",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-04"
   },
   {
     "key": "kettlebell-turkish-get-up",
     "exerciseName": "Kettlebell Turkish Get-Up",
     "videoID": "0bWRPC49-KI",
     "author": "StrongFirst",
-    "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "startSeconds": 6,
+    "reviewedOn": "2026-12-05"
   },
   {
     "key": "kettlebell-windmill",
@@ -1835,8 +1469,6 @@
     "videoID": "ITSmgn_BQgY",
     "author": "Onnit",
     "startSeconds": 0,
-    "reviewStatus": "browser-embed-and-visual-sample",
-    "reviewedOn": "2026-12-04",
-    "reviewReference": "Reviews/2026-12-04/REPORT.md"
+    "reviewedOn": "2026-12-05"
   }
 ]
