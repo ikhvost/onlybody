@@ -57,4 +57,14 @@ struct MuscleDiagramTests {
         viewModel.exercise.primaryMuscle = "Back"
         #expect(viewModel.muscleDiagram.primary == [.back])
     }
+
+    @Test func viewModelDefaultsTechniqueTipsToEmptyAndExposesPassedTips() {
+        let exercise = ExerciseSnapshot(name: "Custom Move", primaryMuscle: "Core", equipment: ["None"])
+        let defaultViewModel = MovementDetailViewModel(exercise: exercise)
+        #expect(defaultViewModel.techniqueTips.isEmpty)
+
+        let tips: [LocalizedStringResource] = [.uiTechnique, .uiEquipment]
+        let populatedViewModel = MovementDetailViewModel(exercise: exercise, techniqueTips: tips)
+        #expect(populatedViewModel.techniqueTips.count == 2)
+    }
 }

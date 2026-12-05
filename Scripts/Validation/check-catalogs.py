@@ -40,6 +40,7 @@ def validate(ROOT):
             for table in ('ZWORKOUT', 'ZWORKOUTITEM', 'ZSESSION', 'ZSESSIONITEM'):
                 assert connection.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0] == 0, product
         print(f'{product}: {len(rows)} bundled exercises match authoring data.')
+    subprocess.run([sys.executable, str(ROOT / 'Scripts/ExerciseTechnique/generate.py'), '--check'], check=True)
 
 
 if __name__ == '__main__':

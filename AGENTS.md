@@ -89,6 +89,7 @@ Repo root is `onlybody`; `Apps/`, `Website/`, `Scripts/`, and `Assets/` are sibl
 
 - Shared schemes `onlybody` and `onlyweights` (Bundle IDs `ikhvost.onlybody` and `ikhvost.onlyweights`). Never create product Git branches or duplicate feature screens.
 - Authoring inputs: `Scripts/StoreGenerator/SeedData.json` + `Scripts/ExerciseMedia/catalog.json` (OnlyBody) and `Scripts/StoreGenerator/OnlyWeights/SeedData.json` + `Scripts/ExerciseMedia/onlyweights.json` (OnlyWeights).
+- Technique cues are authored in `Scripts/ExerciseTechnique/tips.json`; run `python3 Scripts/ExerciseTechnique/generate.py` after adding exercises to regenerate `ExerciseTechniqueCatalog.swift` and the `technique…Tip…` `Localizable.xcstrings` keys.
 - Canonical exercise names are append-only persisted keys in `Scripts/StoreGenerator/CatalogKeys.json` — never rename/remove keys without a compatibility plan; change display wording via `Localizable.xcstrings` and each product's `ExerciseLocalizationCatalog`.
 - Product compilation conditions in shared app sources are permitted only in `App/AppConfiguration.swift` and `Shared/Preview/NativeDesignReviewFixture.swift`.
 - Generate app icons with `bash Scripts/AppIcon/generate.sh OnlyBody` or `OnlyWeights`.

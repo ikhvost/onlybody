@@ -36,6 +36,8 @@ struct MovementDetailView: View {
 
                         MovementDemonstrationView(viewModel: viewModel)
 
+                        MovementTechniqueTipsView(tips: viewModel.techniqueTips)
+
                         Rectangle()
                             .fill(Theme.border)
                             .frame(height: 1)
@@ -109,6 +111,7 @@ struct MovementDetailView: View {
         viewModel: MovementDetailViewModel(
             exercise: exercise,
             demonstration: ExerciseDemonstrationCatalog.demonstration(for: exercise.name),
+            techniqueTips: ExerciseTechniqueCatalog.tips(for: exercise.name),
             allowsVideoLoading: false
         )
     )

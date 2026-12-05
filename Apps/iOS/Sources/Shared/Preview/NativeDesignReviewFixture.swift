@@ -126,7 +126,8 @@ struct NativeDesignReviewFixture {
     @ViewBuilder private func informationScreen(_ index: Int) -> some View {
         switch index {
         case 15: MovementDetailView(viewModel: MovementDetailViewModel(exercise: exercise,
-                demonstration: ExerciseDemonstrationCatalog.demonstration(for: exercise.name), allowsVideoLoading: false))
+                demonstration: ExerciseDemonstrationCatalog.demonstration(for: exercise.name),
+                techniqueTips: ExerciseTechniqueCatalog.tips(for: exercise.name), allowsVideoLoading: false))
         case 16: SettingsView(viewModel: settings, onNotifications: {})
         case 17: NotificationsView(viewModel: notifications)
         case 18: ActiveWorkoutSessionList(viewModel: active,

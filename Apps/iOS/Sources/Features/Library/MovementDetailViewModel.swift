@@ -13,6 +13,8 @@ final class MovementDetailViewModel {
     var playerSessionID: UUID? { preparedSessionID }
 
     let demonstration: ExerciseDemonstration?
+    /// Localized offline technique cues for the exercise; empty for custom movements.
+    let techniqueTips: [LocalizedStringResource]
     let playerDocument: YouTubeEmbedDocument?
     private(set) var demonstrationState: DemonstrationPlaybackState = .idle
     private var preparedSessionID: UUID?
@@ -49,6 +51,7 @@ final class MovementDetailViewModel {
     init(
         exercise: ExerciseSnapshot,
         demonstration: ExerciseDemonstration? = nil,
+        techniqueTips: [LocalizedStringResource] = [],
         bundleIdentifier: String = Bundle.main.bundleIdentifier ?? "",
         allowsVideoLoading: Bool = true,
         localPlayerDocument: YouTubeEmbedDocument? = nil,
@@ -59,6 +62,7 @@ final class MovementDetailViewModel {
         self.locale = locale
         self.exercise = exercise
         self.demonstration = demonstration
+        self.techniqueTips = techniqueTips
         usesLocalPlayer = localPlayerDocument != nil
         playerDocument = localPlayerDocument ?? demonstration.flatMap {
             YouTubeEmbedDocument(demonstration: $0, bundleIdentifier: bundleIdentifier)

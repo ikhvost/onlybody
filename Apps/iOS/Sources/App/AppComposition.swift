@@ -104,6 +104,7 @@ struct AppComposition {
         return MovementDetailViewModel(
             exercise: exercise,
             demonstration: ExerciseDemonstrationCatalog.demonstration(for: exercise.name),
+            techniqueTips: ExerciseTechniqueCatalog.tips(for: exercise.name),
             bundleIdentifier: Bundle.main.bundleIdentifier ?? "",
             allowsVideoLoading: allowsVideoLoading,
             localPlayerDocument: localPlayerDocument,

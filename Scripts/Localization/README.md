@@ -33,7 +33,9 @@ policy pages are not translated by this app localization.
 
 When adding a catalog exercise or equipment label, add a stable resource key,
 all five translations, and its entry in the product `ExerciseLocalizationCatalog`
-(for exercises) or shared `CatalogLocalization` (for equipment labels).
+(for exercises) or shared `CatalogLocalization` (for equipment labels). New catalog
+exercises also require 2–3 technique cues in `Scripts/ExerciseTechnique/tips.json`
+followed by `python3 Scripts/ExerciseTechnique/generate.py`.
 
 - Static validation: `python3 Scripts/Validation/check-localizations.py`
 - Focused tests: `LocalizationTests`, `LibraryViewModelTests`, `ExerciseHistoryViewModelTests`
