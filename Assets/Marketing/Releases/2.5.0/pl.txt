@@ -1,0 +1,4 @@
+• Lokalna kopia zapasowa i przywracanie JSON w Ustawieniach → Dane oraz eksport historii treningów do CSV.
+• Zgrupowane filtry sprzętu w bibliotece i podczas wyboru ćwiczeń dla szybszego wyszukiwania.
+• Ulepszony Smart Selection: lepsza codzienna rotacja, balans i kolejność ćwiczeń.
+• Zaktualizowane filmy z demonstracjami ćwiczeń dla wyraźniejszych wskazówek technicznych.

@@ -1,0 +1,4 @@
+• Local JSON backup and restore in Settings → Data, plus CSV export for your workout history.
+• Grouped equipment filters in the exercise library and workout pickers for quicker browsing.
+• Improved Smart Selection with better daily exercise rotation, muscle balance and ordering.
+• Upgraded exercise demonstration videos across the library for clearer form cues.

@@ -1,0 +1,4 @@
+• Lokales JSON-Backup und Wiederherstellung unter Einstellungen → Daten sowie CSV-Export für deinen Trainingsverlauf.
+• Gruppierte Ausrüstungsfilter in der Bibliothek und Übungsauswahl für schnelleres Finden.
+• Verbesserte Smart Selection mit besserer täglicher Rotation, Übungsbalance und Reihenfolge.
+• Überarbeitete Übungsvideos im gesamten Katalog für klarere Technik-Demonstrationen.

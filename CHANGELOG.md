@@ -3,6 +3,34 @@
 Changes for OnlyBody and OnlyWeights, newest version first. Record the app version,
 build number when assigned and user-facing changes for each update.
 
+## 2.5.0 — Build 9
+
+- Local data backup and export (`Settings → Data`): back up and restore all
+  workouts, training history and preferences as a local JSON file, or export
+  completed workout history to CSV.
+- Grouped equipment filters in Library and exercise pickers for faster
+  browsing.
+- Improved Smart Selection daily rotation, exercise balance and ordering.
+- Upgraded YouTube exercise demonstrations across both catalogs with clearer
+  16:9 form cues.
+- Occasional system App Store review prompt after completed workouts, shown
+  only outside active training.
+- OnlyBody: expanded the bodyweight exercise catalog from 100 to 140 exercises
+  (+40 exercises across shoulders, triceps, biceps, forearms/grip and home
+  back) with muscle diagrams, five-language localizations and video
+  demonstrations.
+
+[App Store release notes in five languages](Assets/Marketing/Releases/2.5.0/README.md)
+include the OnlyBody catalog expansion separately.
+
+### Preparation record
+
+- Version `2.5.0`, build `9`, is assigned to both products in
+  `Apps/iOS/Configuration/App.xcconfig` and verified through archive preparation.
+  Upload and App Review submission are separate steps.
+- Video catalog updates follow `Scripts/ExerciseMedia/CHECKLIST.md`; physical-iPhone
+  playback spot-check remains a manual pre-submission step.
+
 ## 2.4.0 — Build 8
 
 - Redesigned post-workout completion screen with session metrics, personal records,

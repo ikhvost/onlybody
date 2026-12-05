@@ -1,0 +1,4 @@
+• Sauvegarde et restauration locales au format JSON dans Réglages → Données, plus export CSV de votre historique d’entraînement.
+• Filtres d’équipement regroupés dans la bibliothèque et le choix d’exercices pour naviguer plus vite.
+• Smart Selection amélioré : meilleure rotation quotidienne, équilibre et ordre des exercices.
+• Vidéos de démonstration mises à jour dans le catalogue pour des repères techniques plus clairs.

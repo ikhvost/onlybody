@@ -1,0 +1,5 @@
+• Lokales JSON-Backup und Wiederherstellung unter Einstellungen → Daten sowie CSV-Export für deinen Trainingsverlauf.
+• Gruppierte Ausrüstungsfilter in der Bibliothek und Übungsauswahl für schnelleres Finden.
+• Verbesserte Smart Selection mit besserer täglicher Rotation, Übungsbalance und Reihenfolge.
+• Überarbeitete Übungsvideos im gesamten Katalog für klarere Technik-Demonstrationen.
+• OnlyBody: Bodyweight-Katalog von 100 auf 140 Übungen erweitert (+40 Übungen für Schultern, Arme, Griffkraft und Rücken zuhause) mit Muskelkarten, Übersetzungen und Videos.
