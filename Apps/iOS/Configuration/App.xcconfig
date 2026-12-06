@@ -1,9 +1,9 @@
 // Shared application settings for both products.
-MARKETING_VERSION = 2.5.0
+MARKETING_VERSION = 2.6.0
 INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
 DEVELOPMENT_TEAM = X65J587KN3
 SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
-CURRENT_PROJECT_VERSION = 9
+CURRENT_PROJECT_VERSION = 10
 STRING_CATALOG_GENERATE_SYMBOLS = YES
 ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
 INFOPLIST_KEY_UILaunchScreen_Generation = NO

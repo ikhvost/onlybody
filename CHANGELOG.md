@@ -3,6 +3,23 @@
 Changes for OnlyBody and OnlyWeights, newest version first. Record the app version,
 build number when assigned and user-facing changes for each update.
 
+## 2.6.0 — Build 10
+
+- Offline exercise technique cues: concise 2–3 bullet cues on every exercise detail screen (`MovementDetailView`), localized across all five languages without requiring video or network access, alongside refined exercise names and UI localizations.
+- Add and remove exercises during active workouts (`+ Add Exercise` and trailing swipe removal) without modifying the saved workout template.
+- Edit and delete saved sessions in `Log` (sets, reps, weight and duration) with recalculated personal records, progress charts and streaks.
+- Native Swift Charts exercise progress trends and personal record cards in exercise history, reachable from both `Log` and `Library` (`MovementDetailView`).
+- Accessibility improvements across both apps: VoiceOver navigation, focus order and custom actions, Voice Control input labels and actions, Reduced Motion cross-fade back transitions, higher contrast action buttons and Log metadata, Differentiate Without Color Alone indicators and Dark Interface consistency (verified on physical iPhone).
+- Strict numeric input filtering in reps, weight and rest fields.
+
+### Preparation record
+
+- Version `2.6.0`, build `10`, is assigned to both products in
+  `Apps/iOS/Configuration/App.xcconfig` and verified through archive preparation.
+  Upload and App Review submission are separate steps.
+- YouTube player integration and exercise media catalogs are unchanged since `2.5.0`;
+  manual pre-submission playback spot-check remains documented in `Scripts/ExerciseMedia/CHECKLIST.md`.
+
 ## 2.5.0 — Build 9
 
 - Local data backup and export (`Settings → Data`): back up and restore all
