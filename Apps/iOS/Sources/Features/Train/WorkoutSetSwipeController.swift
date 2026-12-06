@@ -44,21 +44,19 @@ final class WorkoutSetSwipeController: UIViewController, UIGestureRecognizerDele
         guard isEnabled, viewIfLoaded?.window != nil else { return false }
         let inside = view.bounds.contains(touch.location(in: view))
         if gestureRecognizer === outsideTap { return isOpen && !inside }
-        guard let host else { return false }
-        let location = touch.location(in: host)
-        let backEdgeDistance = host.effectiveUserInterfaceLayoutDirection == .rightToLeft ? host.bounds.maxX - location.x : location.x
-        return inside && backEdgeDistance > Theme.setBackSwipeStartWidth
+        return inside
     }
 
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         guard gestureRecognizer === pan else { return isOpen }
         let velocity = pan.velocity(in: view)
-        return isEnabled && abs(velocity.x) > abs(velocity.y) * Theme.swipeDirectionRatio && (isOpen || velocity.x > 0)
+        let horizontal = abs(velocity.x) > abs(velocity.y) * Theme.swipeDirectionRatio
+        return isEnabled && horizontal && (isOpen || velocity.x * revealDirection > 0)
     }
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
                            shouldBeRequiredToFailBy otherGestureRecognizer: UIGestureRecognizer) -> Bool {
-        gestureRecognizer === pan && otherGestureRecognizer is UIPanGestureRecognizer
+        gestureRecognizer === pan && otherGestureRecognizer.view is UIScrollView
     }
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
@@ -66,15 +64,17 @@ final class WorkoutSetSwipeController: UIViewController, UIGestureRecognizerDele
         gestureRecognizer === outsideTap
     }
 
+    private var revealDirection: CGFloat { view.effectiveUserInterfaceLayoutDirection == .rightToLeft ? 1 : -1 }
+
     @objc private func close() { onClose() }
 
     @objc private func handlePan() {
-        let translation = pan.translation(in: view).x
+        let distance = pan.translation(in: view).x * revealDirection
         let width = view.bounds.width
         switch pan.state {
-        case .began: onBegan(); onChanged(translation, width)
-        case .changed: onChanged(translation, width)
-        case .ended: onEnded(translation, width)
+        case .began: onBegan(); onChanged(distance, width)
+        case .changed: onChanged(distance, width)
+        case .ended: onEnded(distance, width)
         case .cancelled, .failed: onClose()
         default: break
         }

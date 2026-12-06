@@ -10,8 +10,8 @@ struct SetSwipeActions {
         XCTAssertTrue(row.waitForExistence(timeout: 3))
         for _ in 0..<6 where !row.isHittable { app.swipeUp() }
         XCTAssertTrue(row.isHittable)
-        row.coordinate(withNormalizedOffset: CGVector(dx: 0.12, dy: 0.5))
-            .press(forDuration: 0.05, thenDragTo: row.coordinate(withNormalizedOffset: CGVector(dx: fully ? 0.95 : 0.4, dy: 0.5)))
+        row.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5))
+            .press(forDuration: 0.05, thenDragTo: row.coordinate(withNormalizedOffset: CGVector(dx: fully ? 0.05 : 0.55, dy: 0.5)))
     }
 
     func remove(_ index: Int, fully: Bool = false) {

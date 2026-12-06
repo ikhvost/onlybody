@@ -15,12 +15,12 @@ struct ActiveWorkoutSwipeRow: View {
     var body: some View {
         let isOpen = openedRowID == presentation.id
         let canRemove = viewModel.canRemoveSet(presentation.setID)
-        let offset = max(0, (isOpen ? Theme.setSwipeActionWidth : 0) + translation)
-        ZStack(alignment: .leading) {
-            if canRemove, isOpen || translation > 0 {
+        let reveal = max(0, (isOpen ? Theme.setSwipeActionWidth : 0) + translation)
+        ZStack(alignment: .trailing) {
+            if canRemove, isOpen || reveal > 0 {
                 Button(role: .destructive, action: onRemove) {
                     TrashIcon(color: Theme.bg)
-                        .frame(width: max(Theme.setSwipeActionWidth, offset))
+                        .frame(width: max(Theme.setSwipeActionWidth, reveal))
                         .frame(maxHeight: .infinity)
                         .background(Theme.danger, in: .rect(cornerRadius: Theme.buttonRadius))
                 }
@@ -31,7 +31,7 @@ struct ActiveWorkoutSwipeRow: View {
             ActiveWorkoutSetRow(viewModel: viewModel, setID: presentation.setID, focusedField: focusedField,
                                 onDismissKeyboard: onDismissKeyboard)
                 .background(Theme.bg)
-                .offset(x: offset)
+                .offset(x: -reveal)
         }
         .clipped()
         .accessibilityElement(children: .contain)
@@ -51,6 +51,7 @@ struct ActiveWorkoutSwipeRow: View {
             } onEnded: { distance, width in
                 let finalOffset = (isOpen ? Theme.setSwipeActionWidth : 0) + distance
                 if finalOffset >= width * Theme.setFullSwipeFraction {
+                    translation = 0
                     onRemove()
                 } else {
                     withAnimation(reduceMotion ? nil : Theme.setEditingAnimation) {

@@ -1,10 +1,11 @@
 import SwiftUI
 
-struct ActiveWorkoutReplacementView: View {
+struct ActiveWorkoutExercisePickerView: View {
     @Environment(\.locale) private var locale
     let viewModel: ActiveWorkoutViewModel
     let makeMovement: (ExerciseSnapshot) -> MovementDetailViewModel
-    let itemID: UUID
+    let title: LocalizedStringResource
+    let onSelect: (ExerciseSnapshot) -> Void
     @State private var isReady = false
     @Environment(\.dismiss) private var dismiss
 
@@ -17,10 +18,12 @@ struct ActiveWorkoutReplacementView: View {
                 GhostButton(title: locale.string(.uiRetry)) { Task { await viewModel.loadReplacementExercises() } }
                 GhostButton(title: locale.string(.uiCancel)) { dismiss() }
             } else {
-                ExercisePickerView(viewModel: ExercisePickerViewModel(exercises: viewModel.allExercises, locale: { [locale] in locale }),
-                                   makeMovement: makeMovement, title: .uiWorkoutReplace) { exercise in
-                    viewModel.replaceExercise(itemID, with: exercise)
-                }
+                ExercisePickerView(
+                    viewModel: ExercisePickerViewModel(exercises: viewModel.allExercises, locale: { [locale] in locale }),
+                    makeMovement: makeMovement,
+                    title: title,
+                    onAdd: onSelect
+                )
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity).background(Theme.bg)

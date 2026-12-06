@@ -35,6 +35,7 @@ final class ActiveWorkoutViewModel {
     private var historyLoadFailed = false
     var historyErrorMessage: String? { historyLoadFailed ? preferences.appLanguage.resolvedLocale.string(.uiCouldNotLoadExerciseHistory) : nil }
     private var revealedWeightExercises: Set<UUID> = []
+    private var defaultRestSeconds = 45
 
     let workoutId: UUID
     let restTimer: RestTimer
@@ -180,6 +181,8 @@ final class ActiveWorkoutViewModel {
             }
             workoutName = workout.name
             items = workout.items.sorted { $0.order < $1.order }
+            let savedRests = Set(workout.items.map(\.restSeconds))
+            defaultRestSeconds = workout.restSeconds ?? (savedRests.count == 1 ? savedRests.first ?? 45 : 45)
             var occurrences: [String: Int] = [:]
             for item in items {
                 let name = item.exercise?.name ?? ""
@@ -393,6 +396,47 @@ final class ActiveWorkoutViewModel {
 
     func completedCount(for id: UUID?) -> Int { rows.filter { $0.key.itemID == id && $0.value.isDone }.count }
     func canReplace(_ id: UUID) -> Bool { canEdit && completedCount(for: id) == 0 }
+    var canAddExercise: Bool { hasLoaded && canEdit && !hasInvalidNumbers }
+
+    func canRemoveExercise(_ id: UUID) -> Bool {
+        canEdit && items.count > 1 && items.contains(where: { $0.id == id }) && completedCount(for: id) == 0
+    }
+
+    @discardableResult
+    func addExercise(_ exercise: ExerciseSnapshot) -> WorkoutItemSnapshot? {
+        defer { checkpoint() }
+        endNumberEditing()
+        guard canAddExercise else { return nil }
+        let item = WorkoutItemSnapshot(order: items.count, sets: 3, targetReps: 12,
+                                       restSeconds: defaultRestSeconds, exercise: exercise)
+        previousOccurrence[item.id] = items.filter { $0.exercise?.name == exercise.name }.count
+        items.append(item)
+        if hasStarted, currentItemID == nil { currentItemID = item.id }
+        publishActivity()
+        return item
+    }
+
+    func removeExercise(_ id: UUID) {
+        defer { checkpoint() }
+        endNumberEditing()
+        guard canRemoveExercise(id), !hasInvalidNumbers,
+              let index = items.firstIndex(where: { $0.id == id }) else { return }
+        items.remove(at: index)
+        for position in items.indices { items[position].order = position }
+        rows = rows.filter { $0.key.itemID != id }
+        removedSetOrdinals.removeValue(forKey: id)
+        previousOccurrence.removeValue(forKey: id)
+        revealedWeightExercises.remove(id)
+        if hasStarted && currentItemID == id {
+            let order = Array(items.dropFirst(index)) + Array(items.prefix(index))
+            currentItemID = order.first { completedCount(for: $0.id) < $0.sets }?.id
+        }
+        if viewedItemID == id {
+            viewedItemID = currentItemID ?? items[min(index, items.count - 1)].id
+        }
+        if restOrigin?.itemID == id || allSetsCompleted { cancelRest() }
+        publishActivity()
+    }
 
     func moveExercise(_ id: UUID, to targetID: UUID) {
         defer { checkpoint() }
@@ -620,6 +664,7 @@ final class ActiveWorkoutViewModel {
         guard let activeWorkouts, let startedAt, !isDiscarded, saveState == .idle || saveState == .failed else { return }
         var workout = reviewedWorkout ?? WorkoutSnapshot(id: workoutId)
         workout.name = workoutName
+        workout.restSeconds = defaultRestSeconds
         workout.items = items
         var savedRows = rows
         for (id, var row) in savedRows {
@@ -648,6 +693,8 @@ final class ActiveWorkoutViewModel {
         sessionID = snapshot.sessionID
         workoutName = snapshot.workout.name
         items = snapshot.workout.items
+        let savedRests = Set(snapshot.workout.items.map(\.restSeconds))
+        defaultRestSeconds = snapshot.workout.restSeconds ?? (savedRests.count == 1 ? savedRests.first ?? 45 : 45)
         startedAt = snapshot.startedAt
         finishedAt = snapshot.finishedAt
         currentItemID = snapshot.currentItemID
