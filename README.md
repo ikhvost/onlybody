@@ -56,6 +56,7 @@ Choose validation by the change:
 | Documentation only | Inspect the diff; no app build or tests |
 | Validation script only | Check shell syntax, run workflow and affected validator tests; use real Xcode commands only for unresolved concerns |
 | Local visual change with no behavior, navigation, accessibility semantics or data changes | Build affected product(s), run SwiftLint and inspect the affected screen in a preview or focused simulator capture |
+| UI changes affecting layout, navigation, controls, sheets, gestures or accessibility semantics | Run the required automated suite (`smoke` or focused UI tests), then verify the affected flow with VoiceOver on a physical iPhone (focus order, labels, custom actions and scrolling) |
 | ViewModel, service or repository logic | `quick`; use `smoke` or relevant functional UI journeys for interaction or navigation changes |
 | New exercises within the existing schema and stable catalog keys | Run `Scripts/StoreGenerator/regenerate.sh`, then `quick` (or `quick <product>` for product-only catalog edits); complete the video checklist for added demonstrations |
 | Existing catalog key renames/removals, persistence/schema, product identity/build configuration, broad architecture change or release preparation | `full` |

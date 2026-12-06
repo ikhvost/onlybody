@@ -109,6 +109,7 @@ Choose the smallest meaningful verification scope in `Scripts/validate.sh [quick
 | Docs only | Inspect diff |
 | Validation scripts only | `bash -n`, `test_validators.py`, `test_validation_workflow.py` |
 | Local visual tweak (no behavior/a11y/data change) | `swiftlint lint --strict --no-cache`, `xcodebuild build` for affected product(s), preview/focused capture |
+| UI changes affecting layout, navigation, controls, sheets, gestures, or accessibility semantics | `smoke` or focused UI tests, plus VoiceOver check on a physical iPhone for the affected flow (focus order, labels, custom actions, scrolling) |
 | ViewModel, service, repository, or new exercises (existing schema/keys) | `Scripts/validate.sh quick` (pass product arg if product-only); add `smoke` or focused UI tests for interaction/navigation changes |
 | Catalog key renames/removals, schema, product identity/build config, broad architecture, or release prep | `Scripts/validate.sh full` |
 
