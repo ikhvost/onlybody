@@ -31,7 +31,16 @@ struct AppComposition {
     }
     func log() -> LogViewModel { LogViewModel(sessions: sessions, locale: currentLocale) }
     func sessionDetail(_ session: SessionSnapshot) -> SessionDetailViewModel {
-        SessionDetailViewModel(session: session, preferences: preferences)
+        SessionDetailViewModel(session: session, sessions: sessions, preferences: preferences)
+    }
+    func sessionEditor(_ session: SessionSnapshot) -> SessionEditorViewModel {
+        SessionEditorViewModel(
+            session: session,
+            sessions: sessions,
+            exercises: exercises,
+            preferences: preferences,
+            alwaysShowsWeight: configuration.alwaysShowsWeight
+        )
     }
     func library() -> LibraryViewModel { LibraryViewModel(exercises: exercises, locale: currentLocale) }
     func settings(onDataImported: @escaping @MainActor () async -> Void = {}) -> SettingsViewModel {

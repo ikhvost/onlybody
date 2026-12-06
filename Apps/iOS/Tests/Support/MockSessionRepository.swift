@@ -18,6 +18,7 @@ final class MockSessionRepository: SessionRepository {
         saveContinuation = nil
     }
     var savedSessions: [SessionSnapshot] = []
+    var deletedIDs: [UUID] = []
 
     func allSessions() async throws -> [SessionSnapshot] {
         if shouldThrow {
@@ -34,5 +35,13 @@ final class MockSessionRepository: SessionRepository {
             await withCheckedContinuation { saveContinuation = $0 }
         }
         savedSessions.append(session)
+    }
+
+    func delete(by id: UUID) async throws {
+        if shouldThrow {
+            throw TestError.expectedFailure
+        }
+        deletedIDs.append(id)
+        stubbedSessions.removeAll { $0.id == id }
     }
 }

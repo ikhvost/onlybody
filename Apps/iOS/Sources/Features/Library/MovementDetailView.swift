@@ -5,6 +5,7 @@ struct MovementDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State var viewModel: MovementDetailViewModel
     var backLabel: LocalizedStringResource = .uiBackToLibrary
+    var onHistory: (() -> Void)?
 
     var body: some View {
         ZStack {
@@ -22,6 +23,23 @@ struct MovementDetailView: View {
                     .buttonStyle(.glass).buttonBorderShape(.circle)
                     .accessibilityLabel(Text(backLabel))
                     .accessibilityIdentifier("movement.back")
+                } trailing: {
+                    if let onHistory {
+                        Button(action: onHistory) {
+                            HStack(spacing: Theme.space6) {
+                                LogIcon(color: Theme.accent, size: Theme.type16)
+                                Text(.uiHistory)
+                                    .font(Theme.fontSans(Theme.typeMeta, .semibold))
+                                    .foregroundStyle(Theme.text)
+                            }
+                            .padding(.horizontal, Theme.space12)
+                            .frame(minHeight: Theme.touchSize)
+                            .contentShape(.rect)
+                        }
+                        .buttonStyle(.glass).buttonBorderShape(.capsule)
+                        .accessibilityLabel(Text(.uiShowExerciseHistory))
+                        .accessibilityIdentifier("movement.history")
+                    }
                 }
 
                 ScrollView {

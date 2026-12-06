@@ -2,8 +2,17 @@ import Foundation
 import SwiftUI
 
 struct SessionDetailView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State var viewModel: SessionDetailViewModel
+    var makeEditor: ((SessionSnapshot) -> SessionEditorViewModel)?
+    var makeMovement: ((ExerciseSnapshot) -> MovementDetailViewModel)?
+    var onExerciseHistory: ((String) -> Void)?
+    var onSessionUpdated: ((SessionSnapshot) -> Void)?
+    var onSessionDeleted: (() -> Void)?
+
+    @State private var isShowingEditor = false
+    @State private var showDeletePrompt = false
 
     var body: some View {
         ZStack {
@@ -20,6 +29,20 @@ struct SessionDetailView: View {
                     }
                     .buttonStyle(.glass).buttonBorderShape(.circle)
                     .accessibilityLabel(Text(.uiBackToLog))
+                } trailing: {
+                    if makeEditor != nil {
+                        Button {
+                            isShowingEditor = true
+                        } label: {
+                            EditIcon(color: Theme.text, size: Theme.type20)
+                                .frame(width: Theme.touchSize, height: Theme.touchSize)
+                                .contentShape(.rect)
+                        }
+                        .buttonStyle(.glass).buttonBorderShape(.circle)
+                        .disabled(viewModel.isDeleting)
+                        .accessibilityLabel(Text(.uiDesignEdit))
+                        .accessibilityIdentifier("session.edit")
+                    }
                 }
 
                 ScrollView {
@@ -32,11 +55,11 @@ struct SessionDetailView: View {
                                 Text(Duration.seconds(viewModel.session.durationSeconds).formatted(.time(pattern: .minuteSecond)))
                                     .font(Theme.fontMono(Theme.type24, .medium))
                                     .foregroundStyle(Theme.accent)
+                                    .accessibilityIdentifier("session.duration")
                                 Text(.uiMin)
                                     .font(Theme.fontMono(Theme.typeMeta))
                                     .foregroundStyle(Theme.text2)
                             }
-
                         }
                         .padding(.bottom, Theme.space24)
 
@@ -48,8 +71,22 @@ struct SessionDetailView: View {
                         ForEach(viewModel.items.enumerated(), id: \.element.id) { index, item in
                             SessionItemRow(
                                 item: item,
-                                isLast: index == viewModel.items.count - 1, weightText: viewModel.weightText
+                                isLast: index == viewModel.items.count - 1,
+                                weightText: viewModel.weightText,
+                                onSelectExercise: onExerciseHistory
                             )
+                        }
+
+                        if viewModel.canDelete {
+                            Button(locale.string(.uiDeleteSession), role: .destructive) {
+                                showDeletePrompt = true
+                            }
+                            .font(Theme.fontSans(Theme.type15, .semibold))
+                            .foregroundStyle(Theme.danger)
+                            .frame(minHeight: Theme.touchSize)
+                            .padding(.top, Theme.space20)
+                            .disabled(viewModel.isDeleting)
+                            .accessibilityIdentifier("session.delete")
                         }
                     }
                     .padding(.horizontal, Theme.horizontalPadding)
@@ -61,8 +98,35 @@ struct SessionDetailView: View {
         }
         .background(BackSwipeBridge().allowsHitTesting(false))
         .toolbar(.hidden, for: .navigationBar)
+        .sheet(isPresented: $isShowingEditor) {
+            if let makeEditor {
+                SessionEditorView(viewModel: makeEditor(viewModel.session), makeMovement: makeMovement) { updated in
+                    viewModel.apply(updated)
+                    onSessionUpdated?(updated)
+                }
+            }
+        }
+        .alert(locale.string(.uiDeleteSessionTitle), isPresented: $showDeletePrompt) {
+            Button(locale.string(.uiDeleteSession), role: .destructive) {
+                Task {
+                    if await viewModel.delete() {
+                        if let onSessionDeleted { onSessionDeleted() } else { dismiss() }
+                    }
+                }
+            }
+            Button(locale.string(.uiCancel), role: .cancel) {}
+        } message: {
+            Text(.uiDeleteSessionMessage)
+        }
+        .alert(locale.string(.uiError), isPresented: Binding(
+            get: { viewModel.errorMessage != nil },
+            set: { if !$0 { viewModel.clearError() } }
+        )) {
+            Button(locale.string(.uiOkUppercase)) { viewModel.clearError() }
+        } message: {
+            Text(viewModel.errorMessage ?? "")
+        }
     }
-
 }
 
 #if DEBUG

@@ -4,6 +4,7 @@ struct ExerciseHistoryView: View {
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State var viewModel: ExerciseHistoryViewModel
+    var backLabel: LocalizedStringResource = .uiBackToWorkout
 
     var body: some View {
         ZStack {
@@ -19,7 +20,7 @@ struct ExerciseHistoryView: View {
                         .frame(minHeight: Theme.space44)
                     }
                     .buttonStyle(.glass).buttonBorderShape(.circle)
-                    .accessibilityLabel(Text(.uiBackToWorkout))
+                    .accessibilityLabel(Text(backLabel))
                     .accessibilityIdentifier("exerciseHistory.back")
                 }
                 ScrollView {
@@ -49,6 +50,19 @@ struct ExerciseHistoryView: View {
                                 .font(Theme.fontSans(Theme.typeMeta))
                                 .foregroundStyle(Theme.text2)
                         } else {
+                            ExerciseProgressRecordsView(
+                                summary: viewModel.progress,
+                                formattedWeight: { viewModel.formattedWeight($0, locale: locale) }
+                            )
+
+                            if viewModel.progress.hasTrendChart {
+                                ExerciseProgressChartView(
+                                    summary: viewModel.progress,
+                                    selectedMetric: $viewModel.selectedMetric,
+                                    chartValue: viewModel.chartValue(for:)
+                                )
+                            }
+
                             MonoLabel(text: locale.string(.uiSessions), size: Theme.typeMeta, color: Theme.text2)
                             LazyVStack(spacing: Theme.space14) {
                                 ForEach(viewModel.entries) { entry in
@@ -71,11 +85,17 @@ struct ExerciseHistoryView: View {
 }
 
 #if DEBUG
-#Preview("Exercise history") {
-    let item = SessionItemSnapshot(exerciseName: "Standard Push-Ups", setReps: [12, 10, 8], setWeightsKg: [0, 2.5, 5])
-    let session = SessionSnapshot(date: Date(timeIntervalSince1970: 1_790_000_000), workoutName: "Upper Body", items: [item])
+#Preview("Exercise history — progress") {
+    let item1 = SessionItemSnapshot(exerciseName: "Standard Push-Ups", setReps: [12, 10, 8], setWeightsKg: [0, 2.5, 5])
+    let item2 = SessionItemSnapshot(exerciseName: "Standard Push-Ups", setReps: [12, 12, 10], setWeightsKg: [5, 7.5, 10])
+    let item3 = SessionItemSnapshot(exerciseName: "Standard Push-Ups", setReps: [12, 10, 10], setWeightsKg: [10, 12.5, 15])
+    let sessions = [
+        SessionSnapshot(date: Date(timeIntervalSince1970: 1_788_000_000), workoutName: "Upper Body", items: [item1]),
+        SessionSnapshot(date: Date(timeIntervalSince1970: 1_789_000_000), workoutName: "Upper Body", items: [item2]),
+        SessionSnapshot(date: Date(timeIntervalSince1970: 1_790_000_000), workoutName: "Upper Body", items: [item3]),
+    ]
     ExerciseHistoryView(viewModel: ExerciseHistoryViewModel(
-        exerciseName: item.exerciseName, sessions: PreviewSessionRepository(sessions: [session])
+        exerciseName: item1.exerciseName, sessions: PreviewSessionRepository(sessions: sessions)
     ))
     .preferredColorScheme(.dark)
 }

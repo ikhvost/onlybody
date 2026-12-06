@@ -1,4 +1,6 @@
 #if DEBUG
+import Foundation
+
 struct PreviewSessionRepository: SessionRepository {
     let sessions: [SessionSnapshot]
 
@@ -11,5 +13,7 @@ struct PreviewSessionRepository: SessionRepository {
     }
 
     func save(_ session: SessionSnapshot) async throws {}
+
+    func delete(by id: UUID) async throws {}
 }
 #endif

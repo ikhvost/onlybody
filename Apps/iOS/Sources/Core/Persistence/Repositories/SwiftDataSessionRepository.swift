@@ -51,4 +51,19 @@ final class SwiftDataSessionRepository: SessionRepository {
             throw error
         }
     }
+
+    func delete(by id: UUID) async throws {
+        let workContext = ModelContext(container)
+        workContext.autosaveEnabled = false
+        do {
+            var descriptor = FetchDescriptor<Session>(predicate: #Predicate { $0.id == id })
+            descriptor.fetchLimit = 1
+            guard let model = try workContext.fetch(descriptor).first else { return }
+            workContext.delete(model)
+            try workContext.save()
+        } catch {
+            workContext.rollback()
+            throw error
+        }
+    }
 }

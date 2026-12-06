@@ -93,6 +93,7 @@ enum Theme {
     static let completionBadgeCornerRadius: CGFloat = 8
     static let completionShareCardWidth: CGFloat = 335
     static let completionShareCardHeight: CGFloat = 420
+    static let progressChartHeight: CGFloat = 180
 
     static func fontSans(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
         .system(size: size, weight: weight)

@@ -6,8 +6,8 @@ struct AppTabView: View {
     let composition: AppComposition
     @State private var selectedTab: AppTab = .train
     @State private var trainPath: [TrainRoute] = []
-    @State private var logPath: [UUID] = []
-    @State private var libraryPath: [UUID] = []
+    @State private var logPath: [LogRoute] = []
+    @State private var libraryPath: [LibraryRoute] = []
     @State private var historyRevision = 0
 
     var body: some View {
@@ -28,7 +28,15 @@ struct AppTabView: View {
             .accessibilityIdentifier("tab.train")
 
             Tab(locale.string(.uiDesignLog), systemImage: "clock.arrow.circlepath", value: AppTab.log) {
-                LogRootView(viewModel: composition.log(), path: $logPath, revision: historyRevision, makeDetail: composition.sessionDetail)
+                LogRootView(
+                    viewModel: composition.log(),
+                    path: $logPath,
+                    revision: historyRevision,
+                    makeDetail: composition.sessionDetail,
+                    makeEditor: composition.sessionEditor,
+                    makeMovement: composition.movement,
+                    makeExerciseHistory: composition.exerciseHistory
+                )
                     .font(Theme.fontSans(Theme.typeBody))
                     .toolbar(logPath.isEmpty ? .visible : .hidden, for: .tabBar)
             }

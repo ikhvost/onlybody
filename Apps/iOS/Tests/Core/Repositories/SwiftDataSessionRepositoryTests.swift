@@ -113,4 +113,45 @@ struct SwiftDataSessionRepositoryTests {
         #expect(all[0].durationSeconds == 1800)
 
     }
+
+    @Test
+    func deleteSessionCascadesItemsAndIsIdempotent() async throws {
+        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(
+            for: Session.self,
+            SessionItem.self,
+            configurations: configuration
+        )
+        let repository = SwiftDataSessionRepository(context: container.mainContext)
+
+        let first = SessionSnapshot(
+            date: Date(timeIntervalSince1970: 1_000),
+            durationSeconds: 600,
+            workoutName: "First",
+            items: [SessionItemSnapshot(exerciseName: "Push-Ups", setReps: [10, 10], setWeightsKg: [0, 0])]
+        )
+        let second = SessionSnapshot(
+            date: Date(timeIntervalSince1970: 2_000),
+            durationSeconds: 900,
+            workoutName: "Second",
+            items: [SessionItemSnapshot(exerciseName: "Squats", setReps: [12], setWeightsKg: [20])]
+        )
+
+        try await repository.save(first)
+        try await repository.save(second)
+
+        try await repository.delete(by: first.id)
+        try await repository.delete(by: first.id)
+        try await repository.delete(by: UUID())
+
+        let remaining = try await repository.allSessions()
+        #expect(remaining == [second])
+        let verifyContext = ModelContext(container)
+        #expect(try verifyContext.fetchCount(FetchDescriptor<Session>()) == 1)
+        #expect(try verifyContext.fetchCount(FetchDescriptor<SessionItem>()) == 1)
+
+        try await repository.delete(by: second.id)
+        #expect(try await repository.allSessions().isEmpty)
+        #expect(try verifyContext.fetchCount(FetchDescriptor<SessionItem>()) == 0)
+    }
 }

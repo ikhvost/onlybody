@@ -98,4 +98,47 @@ struct ExerciseHistoryViewModelTests {
         #expect(recorded.weightForSet(at: -1) == nil)
     }
 
+    @Test func progressSummaryAdaptsToWeightedBodyweightAndUnitChanges() async {
+        let repo = MockSessionRepository()
+        let first = SessionSnapshot(
+            date: Date(timeIntervalSince1970: 1_000),
+            workoutName: "Push A",
+            items: [SessionItemSnapshot(exerciseName: "Bench Press", setReps: [8], setWeightsKg: [50])]
+        )
+        let second = SessionSnapshot(
+            date: Date(timeIntervalSince1970: 2_000),
+            workoutName: "Push B",
+            items: [SessionItemSnapshot(exerciseName: "Bench Press", setReps: [10], setWeightsKg: [60])]
+        )
+        repo.stubbedSessions = [first, second]
+        let preferences = WorkoutPreferences()
+        let vm = ExerciseHistoryViewModel(exerciseName: "Bench Press", sessions: repo, preferences: preferences)
+        await vm.load()
+
+        #expect(vm.progress.hasWeightedHistory)
+        #expect(vm.progress.hasTrendChart)
+        #expect(vm.selectedMetric == .maxWeight)
+        #expect(vm.formattedWeight(vm.progress.bestWeightKg) == "60 kg")
+        #expect(vm.chartValue(for: vm.progress.points[1]) == 60)
+
+        preferences.weightUnit = .pounds
+        #expect(vm.formattedWeight(vm.progress.bestWeightKg) == WeightUnit.pounds.formatted(kilograms: 60))
+        #expect(abs(vm.chartValue(for: vm.progress.points[1]) - WeightUnit.pounds.value(fromKilograms: 60)) < 0.001)
+
+        let bwRepo = MockSessionRepository()
+        bwRepo.stubbedSessions = [
+            SessionSnapshot(
+                date: Date(timeIntervalSince1970: 1_000),
+                workoutName: "BW",
+                items: [SessionItemSnapshot(exerciseName: "Push-Ups", setReps: [12, 10], setWeightsKg: [0, 0])]
+            )
+        ]
+        let bwVM = ExerciseHistoryViewModel(exerciseName: "Push-Ups", sessions: bwRepo, preferences: preferences)
+        await bwVM.load()
+        #expect(!bwVM.progress.hasWeightedHistory)
+        #expect(bwVM.selectedMetric == .maxSetReps)
+        #expect(bwVM.progress.bestSetReps == 12)
+        #expect(bwVM.progress.bestTotalReps == 22)
+    }
+
 }

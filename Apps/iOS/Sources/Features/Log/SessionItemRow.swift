@@ -6,13 +6,34 @@ struct SessionItemRow: View {
     let item: SessionItemSnapshot
     let isLast: Bool
     let weightText: (Double?) -> String
+    var onSelectExercise: ((String) -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.space0) {
             HStack(alignment: .top) {
-                Text(CatalogLocalization.exercise(item.exerciseName, locale: locale))
-                    .font(Theme.fontSans(Theme.typeCard, .bold))
-                    .foregroundStyle(Theme.text)
+                if let onSelectExercise, !item.exerciseName.isEmpty {
+                    Button {
+                        onSelectExercise(item.exerciseName)
+                    } label: {
+                        HStack(spacing: Theme.space6) {
+                            Text(CatalogLocalization.exercise(item.exerciseName, locale: locale))
+                                .font(Theme.fontSans(Theme.typeCard, .bold))
+                                .foregroundStyle(Theme.text)
+                                .multilineTextAlignment(.leading)
+
+                            ChevronIcon(color: Theme.text3, size: Theme.type14)
+                        }
+                        .frame(minHeight: Theme.touchSize, alignment: .leading)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(PressableButtonStyle())
+                    .accessibilityHint(Text(.uiShowExerciseHistory))
+                    .accessibilityIdentifier("session.exercise.\(item.order)")
+                } else {
+                    Text(CatalogLocalization.exercise(item.exerciseName, locale: locale))
+                        .font(Theme.fontSans(Theme.typeCard, .bold))
+                        .foregroundStyle(Theme.text)
+                }
 
                 Spacer()
 
