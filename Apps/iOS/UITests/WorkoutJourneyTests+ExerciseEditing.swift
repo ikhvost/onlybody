@@ -60,8 +60,12 @@ extension WorkoutJourneyTests {
         let row = app.buttons["session.row"]
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         row.tap()
-        XCTAssertTrue(app.staticTexts[JourneyProduct.exercise].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts[JourneyProduct.libraryExercise].exists)
+        let firstLoggedExercise = app.buttons["session.exercise.0"]
+        XCTAssertTrue(firstLoggedExercise.waitForExistence(timeout: 10))
+        XCTAssertEqual(firstLoggedExercise.label, JourneyProduct.exercise)
+        let secondLoggedExercise = app.buttons["session.exercise.1"]
+        XCTAssertTrue(secondLoggedExercise.exists)
+        XCTAssertEqual(secondLoggedExercise.label, JourneyProduct.libraryExercise)
 
         tap("Back to log")
         XCTAssertTrue(app.buttons["session.row"].waitForExistence(timeout: 10))
