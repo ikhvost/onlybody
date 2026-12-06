@@ -26,7 +26,7 @@
     {
       "en": "Set hands shoulder-width on a stable elevated surface in a straight plank line",
       "uk": "Поставте долоні на стійке підвищення на ширині плечей, витягнувши тіло в пряму лінію",
-      "pl": "Oprzyj dłonie na stabilnym podwyższeniu na szerokość barków w linii prostej deski",
+      "pl": "Oprzyj dłonie na szerokość barków na stabilnym podwyższeniu i ustaw ciało w prostej desce",
       "de": "Stütze die Hände schulterbreit auf eine stabile Erhöhung und bilde eine gerade Linie",
       "fr": "Posez les mains sur un support stable surélevé, largeur d’épaules, corps bien aligné"
     },
@@ -40,7 +40,7 @@
     {
       "en": "Avoid shrugging shoulders toward ears or arching your lower back as you press up",
       "uk": "Не підтягуйте плечі до вух і не прогинайте поперек під час підйому вгору",
-      "pl": "Nie unoś barków do uszu i nie pozwól, by lędźwia zapadały się podczas wypychania",
+      "pl": "Nie unoś barków do uszu i nie pozwól, by lędźwie zapadały się podczas wypychania",
       "de": "Ziehe die Schultern nicht zu den Ohren und vermeide ein Hohlkreuz beim Hochdrücken",
       "fr": "Évitez de hausser les épaules vers les oreilles ou de cambrer les lombaires à la poussée"
     }
@@ -64,7 +64,7 @@
       "en": "Keep hips extended in line with your torso rather than hinging back over knees",
       "uk": "Тримайте таз випрямленим на лінії тулуба, не відводьте його назад до п’ят",
       "pl": "Utrzymuj biodra wyprostowane w linii tułowia zamiast cofać pośladki nad pięty",
-      "de": "Halte die Hüfte gestreckt in Rumpflinie, statt das Gesäß nach hinten zu schieben",
+      "de": "Halte die Hüfte gestreckt in einer Linie mit dem Rumpf, statt das Gesäß nach hinten zu schieben",
       "fr": "Gardez les hanches alignées avec le buste sans reculer le bassin vers les talons"
     }
   ],
@@ -110,7 +110,7 @@
       "en": "Brace core and glutes hard to prevent lumbar hyperextension from the steep angle",
       "uk": "Сильно напружте прес і сідниці, щоб уникнути надмірного прогину в попереку",
       "pl": "Mocno napnij brzuch i pośladki, by uniknąć przeprostu lędźwi pod dużym kątem",
-      "de": "Spanne Rumpf und Gesäß fest an, um ein Hohlkreuz durch die steile Neigung zu meiden",
+      "de": "Spanne Rumpf und Gesäß fest an, um ein Hohlkreuz durch die steile Neigung zu vermeiden",
       "fr": "Contractez fort abdos et fessiers pour éviter de cambrer le dos sous cet angle"
     }
   ],
@@ -218,7 +218,7 @@
       "en": "Pull your chest to the bar by driving elbows back and squeezing shoulder blades",
       "uk": "Тягніть груди до перекладини, відводячи лікті назад і зводячи лопатки",
       "pl": "Przyciągnij klatkę do drążka, prowadząc łokcie w tył i ściągając łopatki",
-      "de": "Ziehe die Brust zur Stange, führe die Ellbogen zurück und schließe die Schulterblätter",
+      "de": "Ziehe die Brust zur Stange, führe die Ellbogen zurück und ziehe die Schulterblätter zusammen",
       "fr": "Tirez la poitrine vers la barre en reculant les coudes et en resserrant les omoplates"
     },
     {
@@ -256,8 +256,8 @@
     {
       "en": "Step off an elevated surface to start with chin over the bar and shoulders packed",
       "uk": "Підніміться з підставки у верхнє положення: підборіддя над перекладиною, плечі опущені",
-      "pl": "Wejdź z podwyższenia do góry, tak by zacząć z brodą nad drążkiem i napiętymi łopatkami",
-      "de": "Steige über eine Erhöhung hoch, bis das Kinn über der Stange und die Schultern tief sind",
+      "pl": "Wejdź z podwyższenia do góry, tak by zacząć z brodą nad drążkiem i opuszczonymi łopatkami",
+      "de": "Steige über eine Erhöhung hoch, bis dein Kinn über der Stange ist und die Schultern tief sind",
       "fr": "Montez à l’aide d’un support pour démarrer menton au-dessus de la barre, épaules basses"
     },
     {
@@ -271,7 +271,7 @@
       "en": "Do not drop rapidly through the bottom half or let shoulders shrug up into your neck",
       "uk": "Не провалюйтеся швидко в нижній частині й не підтягуйте плечі до вух наприкінці",
       "pl": "Nie opadaj gwałtownie w dolnej fazie i nie unoś barków do uszu pod koniec ruchu",
-      "de": "Rutsche in der unteren Hälfte nicht durch und ziehe die Schultern am Ende nicht hoch",
+      "de": "Lass dich in der unteren Hälfte nicht schnell absacken und ziehe die Schultern am Ende nicht hoch",
       "fr": "Ne chutez pas sur le bas de la descente et ne laissez pas les épaules remonter"
     }
   ],
@@ -340,7 +340,7 @@
       "en": "Avoid bending both arms evenly or swinging laterally as you shift to the target side",
       "uk": "Не згинайте обидві руки однаково й не розгойдуйтеся вбік під час зміщення до робочої руки",
       "pl": "Nie uginaj obu rąk równomiernie i nie bujaj ciałem na boki przy przejściu do ręki",
-      "de": "Beuge nicht beide Arme gleich stark und schwinge beim Seitenwechsel nicht zur Seite weg",
+      "de": "Beuge nicht beide Arme gleich stark und schwinge beim Verlagern zur Arbeitsseite nicht weg",
       "fr": "Évitez de fléchir les deux bras de façon égale ou de vous balancer de côté au transfert"
     }
   ],
@@ -385,7 +385,7 @@
     {
       "en": "Keep your core tight so your lower back does not arch as your head nears the floor",
       "uk": "Тримайте прес напруженим, щоб поперек не прогинався в нижній точці руху",
-      "pl": "Napinaj brzuch, aby lędźwia nie wyginały się nadmiernie, gdy głowa zbliża się do podłogi",
+      "pl": "Napinaj brzuch, aby lędźwie nie wyginały się nadmiernie, gdy głowa zbliża się do podłogi",
       "de": "Halte den Rumpf fest, damit du unten nahe am Boden nicht ins Hohlkreuz kippst",
       "fr": "Gardez les abdos serrés pour éviter de cambrer le dos à l’approche du sol"
     }
@@ -399,7 +399,7 @@
       "fr": "Montez en équilibre contre le mur, mains largeur d’épaules et doigts bien écartés"
     },
     {
-      "en": "Lower head forward of your hands with elbows tucked until lightly touching the floor",
+      "en": "Lower your head forward of your hands, elbows tucked, to lightly tap the floor",
       "uk": "Опускайтеся, подаючи голову вперед від долонь і тримаючи лікті ближче, до легкого торкання підлоги",
       "pl": "Opuszczaj głowę lekko przed dłonie, trzymając łokcie wąsko, aż do lekkiego dotknięcia podłoża",
       "de": "Senke den Kopf mit engen Ellbogen leicht vor die Hände bis zur sanften Bodenberührung",
@@ -408,7 +408,7 @@
     {
       "en": "Brace abs and glutes to avoid a banana-back arch and never drop hard onto your head",
       "uk": "Напружуйте прес і сідниці, щоб не прогинатися в попереку, і не падайте різко на голову",
-      "pl": "Napnij brzuch i pośladki przeciw przeprostowi pleców i nigdy nie opadaj ciężko na głowę",
+      "pl": "Napnij brzuch i pośladki, by uniknąć przeprostu pleców, i nigdy nie opadaj ciężko na głowę",
       "de": "Spanne Bauch und Gesäß gegen ein Hohlkreuz an und pralle niemals hart auf den Kopf",
       "fr": "Gainez abdos et fessiers contre la cambrure et ne tombez jamais lourdement sur la tête"
     }
@@ -418,13 +418,13 @@
       "en": "Grip parallel dip bars firmly, lock shoulders down, and rest toes lightly on a support",
       "uk": "Міцно візьміться за бруси, опустіть плечі вниз і злегка обіпріться носками на підставку",
       "pl": "Chwyć mocno poręcze, opuść barki w dół i oprzyj czubki stóp lekko na podwyższeniu",
-      "de": "Greife die Barren fest, drücke die Schultern tief und stütze die Zehen leicht auf einer Box ab",
+      "de": "Greife die Holme fest, drücke die Schultern tief und stütze die Zehen leicht auf einer Erhöhung ab",
       "fr": "Saisissez fermement les barres, épaules basses, pointes de pied posées en léger appui"
     },
     {
       "en": "Lower until upper arms near parallel, letting legs assist only as much as needed",
       "uk": "Опускайтеся до паралелі плечей із підлогою, дозуючи допомогу ніг лише за потреби",
-      "pl": "Opuszczaj się do równoległego ułożenia ramion, pomagając nogami tylko tyle, ile trzeba",
+      "pl": "Opuszczaj się, aż ramiona będą równoległe do podłoża, pomagając nogami tylko w razie potrzeby",
       "de": "Senke dich ab, bis die Oberarme fast waagerecht sind, und hilf mit den Beinen nur dosiert mit",
       "fr": "Descendez jusqu’à avoir les bras presque parallèles au sol en limitant l’aide des jambes"
     },
@@ -511,20 +511,20 @@
       "uk": "Поставте передпліччя під плечі, витягніть ноги на ширині стегон",
       "pl": "Ustaw przedramiona pod barkami i wyprostuj nogi na szerokość bioder",
       "de": "Stütze die Unterarme unter den Schultern ab und strecke die Beine",
-      "fr": "Placez les avant-bras sous les épaules et tendez les jambes, pieds écartés"
+      "fr": "Placez les avant-bras sous les épaules et tendez les jambes, pieds largeur de hanches"
     },
     {
-      "en": "Brace your core and squeeze glutes to hold a straight line head to heels",
+      "en": "Brace your core and squeeze glutes to hold a straight line from head to heels",
       "uk": "Напружте прес і сідниці, утримуючи тіло в прямій лінії від голови до п’ят",
       "pl": "Napnij brzuch i pośladki, utrzymując ciało w jednej linii od głowy do pięt",
       "de": "Spanne Bauch und Gesäß fest an und halte den Körper in einer geraden Linie",
       "fr": "Contractez abdos et fessiers pour aligner le corps de la tête aux talons"
     },
     {
-      "en": "Push the floor away to keep hips from sagging or piking upward",
+      "en": "Push the floor away with your forearms and keep hips from sagging or piking up",
       "uk": "Відштовхуйтеся від підлоги, щоб таз не провисав і не піднімався вгору",
       "pl": "Odpychaj się od podłogi, nie pozwalając biodrom opadać ani unosić się",
-      "de": "Drücke dich aktiv vom Boden ab, ohne die Hüfte durchhängen oder heben zu lassen",
+      "de": "Drücke dich aktiv vom Boden ab, damit die Hüfte weder durchhängt noch nach oben steigt",
       "fr": "Repoussez le sol pour éviter que les hanches ne s’affaissent ou ne montent"
     }
   ],
@@ -555,14 +555,14 @@
     {
       "en": "Lie on your back with knees bent, thighs vertical, and arms by your sides",
       "uk": "Ляжте на спину, підніміть зігнуті в колінах ноги вертикально вгору, руки вздовж тулуба",
-      "pl": "Połóż się na plecach, ugnij kolana i ułóż ręce swobodnie wzdłuż tułowia",
+      "pl": "Połóż się na plecach, unieś ugięte nogi z udami pionowo i ułóż ręce wzdłuż tułowia",
       "de": "Lege dich auf den Rücken, beuge die Knie und lege die Arme seitlich ab",
       "fr": "Allongez-vous sur le dos, genoux fléchis et bras le long du corps"
     },
     {
       "en": "Curl your pelvis off the floor by drawing knees smoothly toward your chest",
       "uk": "Підкручуйте таз угору, плавно підтягуючи коліна до грудей",
-      "pl": "Zawiń miednicę w górę, płynnie przyciągając kolana w stronę klatki piersiowej",
+      "pl": "Podwiń miednicę w górę, płynnie przyciągając kolana w stronę klatki piersiowej",
       "de": "Rolle das Becken vom Boden ab und ziehe die Knie kontrolliert zur Brust",
       "fr": "Enroulez le bassin hors du sol en ramenant les genoux vers la poitrine"
     },
@@ -631,7 +631,7 @@
     {
       "en": "Sit hips back and down with a tall chest until thighs reach parallel",
       "uk": "Сідайте, відводячи таз назад, з рівною спиною до паралелі стегон із підлогою",
-      "pl": "Zejdź biodrami w dół z wyprostowaną klatką, aż uda osiągną poziom",
+      "pl": "Zejdź biodrami w dół z uniesioną klatką, aż uda osiągną poziom",
       "de": "Gehe mit aufrechter Brust tief in die Hocke, bis die Oberschenkel waagerecht sind",
       "fr": "Descendez les hanches, buste droit, jusqu’à amener les cuisses à l’horizontale"
     },
@@ -678,7 +678,7 @@
       "en": "Step one foot back softly, drop the back knee, and drive up through front heel",
       "uk": "Відступіть однією ногою назад, опустіть заднє коліно до підлоги й виштовхніться передньою п’ятою",
       "pl": "Zrób płynny krok w tył, ugnij oba kolana i wróć, pchając z przedniej pięty",
-      "de": "Mache einen Schritt zurück, senke das hintere Knie ab und drücke vorn hoch",
+      "de": "Mache einen Schritt zurück, senke das hintere Knie ab und drücke dich über die vordere Ferse hoch",
       "fr": "Reculez un pied en douceur, fléchissez les genoux et poussez sur le talon avant"
     },
     {
@@ -694,7 +694,7 @@
       "en": "Plant your whole working foot flat on a sturdy elevated surface ahead",
       "uk": "Поставте всю стопу робочої ноги на стійке підвищення перед собою",
       "pl": "Postaw całą stopę nogi pracującej pewnie na stabilnym podwyższeniu",
-      "de": "Setze den ganzen Arbeitsfuß flach und stabil auf die Erhöhung vor dir",
+      "de": "Setze den vorderen Fuß ganz und flach auf die stabile Erhöhung vor dir",
       "fr": "Posez tout le pied d’appui bien à plat sur un support stable et surélevé"
     },
     {
@@ -740,7 +740,7 @@
       "en": "Hold a stable support lightly, shift onto one leg, and extend the other forward",
       "uk": "Злегка візьміться за опору, перенесіть вагу на одну ногу, іншу витягніть уперед",
       "pl": "Chwyć lekko stabilną podporę, stań na jednej nodze, a drugą wyciągnij w przód",
-      "de": "Greife leicht eine stabile Stütze, hebe ein Bein gestreckt nach vorn an",
+      "de": "Halte dich leicht an einer stabilen Stütze fest und strecke ein Bein nach vorn aus",
       "fr": "Tenez légèrement un appui stable et tendez une jambe devant vous"
     },
     {
@@ -793,7 +793,7 @@
       "en": "Reach arms ahead for balance and sit straight down until hamstring meets calf",
       "uk": "Витягніть руки вперед для рівноваги й повільно опускайтеся в глибокий присід",
       "pl": "Wyciągnij ręce w przód dla równowagi i zejdź płynnie do pełnego przysiadu",
-      "de": "Führe die Arme für Balance nach vorn und senke dich tief kontrolliert ab",
+      "de": "Führe die Arme für Balance nach vorn und senke dich kontrolliert tief ab",
       "fr": "Tendez les bras devant pour l’équilibre et descendez jusqu’en flexion complète"
     },
     {
@@ -891,7 +891,7 @@
     {
       "en": "Prevent your hips from twisting sideways or over-arching through your spine",
       "uk": "Не допускайте перекосу таза вбік і надмірного прогину в попереку",
-      "pl": "Nie pozwól biodrom skręcać się na boki ani przeprostowywać kręgosłupa",
+      "pl": "Nie pozwól biodrom skręcać się na boki i nie przeprostowuj kręgosłupa",
       "de": "Lasse die Hüfte nicht seitlich abkippen und überstrecke die Lendenwirbelsäule nicht",
       "fr": "Évitez de vriller le bassin sur le côté ou de cambrer le dos en haut du mouvement"
     }
@@ -923,7 +923,7 @@
     {
       "en": "Start in a glute bridge with hips high and weight resting on your heels",
       "uk": "Займіть положення сідничного містка, високо піднявши таз з опорою на п’яти",
-      "pl": "Wejdź do pozycji mostu biodrowego, unosząc biodra wysoko i opierając się na piętach",
+      "pl": "Wejdź do pozycji mostka biodrowego, unosząc biodra wysoko i opierając się na piętach",
       "de": "Starte in einer hohen Glute Bridge und verlagere das Gewicht auf die Fersen",
       "fr": "Partez en pont fessier, hanches hautes et appui sur les talons"
     },
@@ -999,7 +999,7 @@
     {
       "en": "Push straight up onto your toes, pause briefly at the top, and lower with control",
       "uk": "Підніміться на носки, зробіть коротку паузу вгорі та плавно опустіться",
-      "pl": "Wspnij się wysoko na palce, zatrzymaj ruch na górze i opuść pięty z kontrolą",
+      "pl": "Wespnij się wysoko na palce, zatrzymaj ruch na górze i opuść pięty z kontrolą",
       "de": "Drücke dich hoch auf die Zehenspitzen, halte kurz oben und senke kontrolliert ab",
       "fr": "Montez haut sur la pointe des pieds, marquez une pause puis redescendez doucement"
     },
@@ -1060,7 +1060,7 @@
   "Jumping Jacks": [
     {
       "en": "Stand upright with feet together, arms by your sides, and knees slightly soft",
-      "uk": "Станьте рівно, стопи разом, руки вздовж тіла, коліна трохи м’які",
+      "uk": "Станьте рівно, стопи разом, руки вздовж тіла, коліна злегка зігнуті",
       "pl": "Stań prosto ze stopami razem, rękami wzdłuż ciała i lekko ugiętymi kolanami",
       "de": "Stehe aufrecht, Füße geschlossen, Arme seitlich und Knie minimal gebeugt",
       "fr": "Tenez-vous droit, pieds joints, bras le long du corps et genoux souples"
@@ -1243,7 +1243,7 @@
   ],
   "Bicycle Crunches": [
     {
-      "en": "Lie on your back with fingertips lightly behind your ears and shins parallel to floor",
+      "en": "Lie on your back, fingertips lightly behind your ears, shins parallel to the floor",
       "uk": "Ляжте на спину, торкніться пальцями скронь, гомілки паралельно підлозі",
       "pl": "Połóż się na plecach, dłonie lekko przy skroniach, golenie równolegle do podłogi",
       "de": "Lege dich auf den Rücken, Fingerspitzen leicht an die Schläfen, Unterschenkel angehoben",
@@ -1299,7 +1299,7 @@
       "en": "Curl your pelvis upward to bring your knees toward your chest, then lower slowly",
       "uk": "Підкрутіть таз угору, підтягуючи коліна до грудей, і плавно опустіть ноги",
       "pl": "Podwiń miednicę w górę, unosząc kolana w stronę klatki, i powoli je opuść",
-      "de": "Rolle das Becken nach oben ein, ziehe die Knie zur Brust und senke kontrolliert",
+      "de": "Rolle das Becken nach oben ein, ziehe die Knie zur Brust und senke die Beine kontrolliert ab",
       "fr": "Enroulez le bassin vers le haut pour monter les genoux puis redescendez lentement"
     },
     {
@@ -1372,7 +1372,7 @@
       "fr": "Descendez en squat hanches en arrière puis sautez vers le haut avec explosivité"
     },
     {
-      "en": "Land quietly on mid-foot with soft knees and keep your knees aligned over toes",
+      "en": "Land softly on the balls of your feet with bent knees tracking over your toes",
       "uk": "Приземляйтеся тихо й м’яко в напівприсід, спрямовуючи коліна за носками",
       "pl": "Ląduj cicho i miękko na ugiętych kolanach, prowadząc je w linii ze stopami",
       "de": "Lande leise mit weichen Knien und halte die Beinachse stabil über den Zehen",
@@ -1510,7 +1510,7 @@
       "fr": "Descendez la poitrine vers le sol avec les coudes légèrement orientés en arrière"
     },
     {
-      "en": "Brace your hips so they do not sag and keep elbows from flaring wide",
+      "en": "Brace your core so hips do not sag and keep elbows from flaring to 90 degrees",
       "uk": "Тримайте таз на лінії з плечима і не розводьте лікті надто широко",
       "pl": "Napnij pośladki, by biodra nie opadały, i nie rozchylaj łokci na boki",
       "de": "Spanne den Rumpf an, damit die Hüfte nicht durchhängt und die Ellbogen nicht seitlich ausweichen",
@@ -1606,7 +1606,7 @@
       "uk": "Плавно опускайтеся до повного вису без розгойдування і підтягування плечей",
       "pl": "Opuszczaj się płynnie do pełnego zwisu bez bujania ciałem i unoszenia barków",
       "de": "Lass dich kontrolliert herab, ohne Schwung zu holen oder die Schultern hochzuziehen",
-      "fr": "Redescendez avec contrôle bras tendus sans balancer ni hausser les épaules"
+      "fr": "Redescendez avec contrôle bras tendus sans vous balancer ni hausser les épaules"
     }
   ],
   "Bent-Knee Inverted Rows": [
@@ -1674,7 +1674,7 @@
       "en": "Stay rigid from head to heels instead of jerking your hips upward",
       "uk": "Зберігайте пряму лінію від голови до п’ят без ривків тазом угору",
       "pl": "Utrzymuj proste ciało od głowy do pięt i nie szarp biodrami w górę",
-      "de": "Bleibe von Kopf bis Ferse gestreckt und reiß nicht aus der Hüfte mit",
+      "de": "Bleibe von Kopf bis Ferse gestreckt und reiße die Hüfte nicht schwungvoll hoch",
       "fr": "Gardez le corps gainé des pieds à la tête sans donner d’à-coup avec les hanches"
     }
   ],
@@ -1740,7 +1740,7 @@
       "fr": "Descendez bas buste droit en laissant les genoux avancer dans l’axe des orteils"
     },
     {
-      "en": "Keep knees aligned over toes without letting your torso lean far forward",
+      "en": "Keep your heels pressed into the wedge and stop your knees from caving inward",
       "uk": "Не зводьте коліна всередину і не завалюйте корпус уперед",
       "pl": "Pilnuj, by kolana nie uciekały do środka, i nie pochylaj mocno tułowia",
       "de": "Lass die Knie nicht nach innen kippen und vermeide starkes Vorlehnen",
@@ -1763,10 +1763,10 @@
       "fr": "Faites un grand pas devant, descendez le genou arrière puis poussez vers l’avant"
     },
     {
-      "en": "Step wide enough for balance and avoid tapping your back knee hard",
+      "en": "Step hip-width for balance and avoid slamming your back knee into the floor",
       "uk": "Не ставте стопи в одну лінію і не вдаряйте заднім коліном об підлогу",
       "pl": "Stawiaj stopy na szerokość bioder i nie uderzaj tylnym kolanem o podłogę",
-      "de": "Tritt nicht auf einer Linie vor und schlage das hintere Knie nicht auf",
+      "de": "Tritt nicht auf einer Linie vor und lass das hintere Knie nicht hart auf den Boden aufschlagen",
       "fr": "Ne croisez pas les appuis sur une ligne et ne cognez pas le genou au sol"
     }
   ],
@@ -1848,7 +1848,7 @@
       "fr": "Tenez en équilibre sur une jambe, l’autre pliée derrière, bras tendus devant"
     },
     {
-      "en": "Lower with control until your back shin nears the floor, then drive up",
+      "en": "Lower with control until your back knee nears the floor, then drive up",
       "uk": "Плавно присідайте, поки коліно задньої ноги майже не торкнеться підлоги, і вставайте",
       "pl": "Zejdź w dół pod kontrolą, aż tylne kolano muśnie podłogę, i wstań",
       "de": "Beuge das Standbein kontrolliert, bis das hintere Knie den Boden fast berührt, und drücke dich hoch",
@@ -1858,7 +1858,7 @@
       "en": "Stay controlled at the bottom instead of slamming your back knee down",
       "uk": "Не падайте різко вниз і не вдаряйте заднім коліном об підлогу",
       "pl": "Nie opadaj bezwładnie w dół i nie uderzaj tylnym kolanem o podłoże",
-      "de": "Lass dich unten nicht fallen und schlage das hintere Knie nicht auf den Boden",
+      "de": "Lass dich unten nicht fallen und das hintere Knie nicht hart auf dem Boden aufschlagen",
       "fr": "Contrôlez la descente sans laisser le genou arrière heurter le sol"
     }
   ],
@@ -1903,7 +1903,7 @@
     {
       "en": "Tuck your chin and brace your ribs so your lower back does not arch",
       "uk": "Опустіть підборіддя, зафіксуйте ребра й не прогинайте поперек угорі",
-      "pl": "Trzymaj brodę przy klatce, ściągnij żebra w dół i nie wyginaj dolnych pleców w górnej pozycji",
+      "pl": "Trzymaj brodę przy klatce, ściągnij żebra w dół i nie wyginaj odcinka lędźwiowego na górze",
       "de": "Ziehe das Kinn zur Brust, halte die Rippen unten und vermeide ein Hohlkreuz oben",
       "fr": "Gardez le menton rentré et les côtes basses pour ne pas cambrer les lombaires"
     }
@@ -1974,7 +1974,7 @@
       "uk": "Тримайте таз випрямленим в одній лінії з корпусом і не згинайтеся в кульшових суглобах",
       "pl": "Utrzymuj biodra wyprostowane w jednej linii z tułowiem — nie łam się w pasie",
       "de": "Halte die Hüfte gestreckt in einer Linie mit dem Oberkörper, statt im Becken abzuknicken",
-      "fr": "Gardez les hanches alignées avec le buste sans casser le mouvement au niveau de la taille"
+      "fr": "Gardez les hanches alignées avec le buste sans fléchir au niveau de la taille"
     }
   ],
   "Suspension Hamstring Curls": [
@@ -2032,7 +2032,7 @@
       "fr": "Placez l’avant d’un pied sur le bord d’une marche et tenez légèrement un appui stable"
     },
     {
-      "en": "Lower the heel into a full stretch, then drive onto your toes and pause at top",
+      "en": "Lower your heel into a full stretch, then press onto your toes and pause at the top",
       "uk": "Опустіть п’яту вниз до глибокого розтягування, потім підніміться на носок із паузою вгорі",
       "pl": "Opuść piętę w dół do pełnego rozciągnięcia, a następnie wejdź wysoko na palce z pauzą",
       "de": "Senke die Ferse tief in die Dehnung ab, drücke dich hoch auf die Zehen und pausiere oben",
@@ -2078,7 +2078,7 @@
       "fr": "Allongez-vous sur le dos, genoux fléchis, pieds au sol et doigts posés derrière les oreilles"
     },
     {
-      "en": "Exhale and curl your ribcage toward your pelvis, lifting shoulder blades clear",
+      "en": "Exhale and curl your ribs toward your pelvis, lifting shoulder blades off the floor",
       "uk": "На видиху скручуйте грудну клітку до таза, відриваючи лопатки від підлоги",
       "pl": "Z wydechem skieruj żebra w stronę miednicy, odrywając łopatki od podłogi",
       "de": "Atme aus und rolle den Brustkorb Richtung Becken ein, bis die Schulterblätter abheben",
@@ -2098,12 +2098,12 @@
       "uk": "Ляжте рівно, зведіть прямі ноги разом, покладіть долоні вздовж тіла або під таз",
       "pl": "Połóż się płasko z wyprostowanymi nogami, a dłonie oprzyj wzdłuż ciała lub pod pośladkami",
       "de": "Lege dich flach hin, halte die Beine gestreckt zusammen und lege die Hände neben oder unter die Hüfte",
-      "fr": "Allongez-vous à plat, jambes tendues et serrées, mains au sol près ou sous le bassin"
+      "fr": "Allongez-vous à plat, jambes tendues et serrées, mains au sol près du bassin ou dessous"
     },
     {
       "en": "Press your lower back down, raise straight legs to vertical, then lower slowly",
       "uk": "Притисніть поперек до підлоги, підніміть прямі ноги до вертикалі й повільно опустіть",
-      "pl": "Dociśnij lędźwia do podłogi, unieś proste nogi do pionu i powoli je opuszczaj",
+      "pl": "Dociśnij lędźwie do podłogi, unieś proste nogi do pionu i powoli je opuszczaj",
       "de": "Drücke den unteren Rücken auf den Boden, hebe die gestreckten Beine senkrecht hoch und senke sie langsam ab",
       "fr": "Plaquez les lombaires au sol, montez les jambes tendues à la verticale puis redescendez lentement"
     },
@@ -2147,7 +2147,7 @@
       "fr": "Placez-vous en gainage latéral sur l’avant-bras, coude sous l’épaule et pieds superposés"
     },
     {
-      "en": "Tap your bottom hip lightly toward the floor, then drive it up with obliques",
+      "en": "Lower your bottom hip gently toward the floor, then drive it up with your obliques",
       "uk": "Плавно опустіть таз майже до підлоги й потужно підніміть угору зусиллям косих м’язів",
       "pl": "Opuść dolne biodro tuż nad podłogę, a następnie unieś je wysoko pracą skośnych mięśni brzucha",
       "de": "Senke die untere Hüfte knapp über den Boden ab und drücke sie aus der Taille wieder hoch",
@@ -2218,7 +2218,7 @@
     {
       "en": "Plant one palm where its elbow was, press to high plank, then lower back down",
       "uk": "Поставте долоню на місце ліктя, витисніться у високу планку, потім опустіться назад",
-      "pl": "Ustaw dłoń w miejscu łokcia, wyjdź do wysokiego podporu i wróć kontrolowanie na przedramiona",
+      "pl": "Ustaw dłoń w miejscu łokcia, wyjdź do wysokiego podporu i wróć pod kontrolą na przedramiona",
       "de": "Setze eine Hand genau dort auf, wo der Ellbogen war, drücke dich hoch und kehre zurück",
       "fr": "Posez une main à la place du coude, poussez en planche haute puis redescendez avec contrôle"
     },
@@ -2234,7 +2234,7 @@
     {
       "en": "Lie supine, press lower back down, and lift shoulders and legs into a shallow arc",
       "uk": "Ляжте на спину, притисніть поперек до підлоги, підніміть лопатки й прямі ноги в неглибоку дугу",
-      "pl": "Połóż się na plecach, dociśnij lędźwia do podłogi i unieś łopatki oraz nogi w kształt łódki",
+      "pl": "Połóż się na plecach, dociśnij lędźwie do podłogi i unieś łopatki oraz nogi w kształt łódki",
       "de": "Drücke in Rückenlage den unteren Rücken in den Boden und hebe Schultern und Beine zur Hollow-Form",
       "fr": "Allongez-vous sur le dos, plaquez les lombaires au sol et décollez épaules et jambes en banane"
     },
@@ -2243,12 +2243,12 @@
       "uk": "Плавно перекочуйтесь уперед і назад єдиним жорстким блоком без згинання в тазу й колінах",
       "pl": "Kołysz się płynnie przód–tył jako jedna sztywna całość, nie zmieniając kąta w biodrach",
       "de": "Schaukle als feste Einheit fließend vor und zurück, ohne Hüfte oder Knie anzuwinkeln",
-      "fr": "Balancez d’avant en arrière d’un seul bloc rigide sans fléchir les hanches ni les genoux"
+      "fr": "Balancez-vous d’avant en arrière d’un seul bloc rigide sans fléchir les hanches ni les genoux"
     },
     {
       "en": "Raise your legs higher or bring arms forward if your lower back lifts",
       "uk": "Якщо поперек відривається від підлоги, підніміть ноги вище або виведіть руки вперед",
-      "pl": "Jeśli lędźwia odrywają się od maty, unieś nogi nieco wyżej lub przenieś ręce do przodu",
+      "pl": "Jeśli lędźwie odrywają się od maty, unieś nogi nieco wyżej lub przenieś ręce do przodu",
       "de": "Hebt der untere Rücken ab, führe die Beine etwas höher oder strecke die Arme nach vorn",
       "fr": "Si le bas du dos décolle du sol, montez un peu les jambes ou ramenez les bras vers l’avant"
     }
@@ -2294,7 +2294,7 @@
     {
       "en": "Stop before your lower back arches; never let your belly sag toward the floor",
       "uk": "Зупиняйте рух до появи прогину в попереку — не провалюйте живіт униз",
-      "pl": "Zatrzymaj ruch, zanim wygniesz lędźwia — nie pozwól, by brzuch zapadł się w dół",
+      "pl": "Zatrzymaj ruch, zanim wygniesz lędźwie — nie pozwól, by brzuch zapadł się w dół",
       "de": "Stoppe die Vorwärtsbewegung, bevor ein Hohlkreuz entsteht und der Bauch durchhängt",
       "fr": "Arrêtez l’extension avant que le bas du dos ne se creuse ou que le ventre ne s’affaisse"
     }
@@ -2317,7 +2317,7 @@
     {
       "en": "Keep core braced and arms straight, then walk back down under control",
       "uk": "Тримайте корпус жорстким, а руки прямими й спускайтеся вниз кроками без падіння",
-      "pl": "Trzymaj napięty tułów oraz wyprostowane łokcie i schodź kontrolowanie w dół",
+      "pl": "Trzymaj napięty tułów oraz wyprostowane łokcie i schodź pod kontrolą w dół",
       "de": "Halte den Rumpf fest und die Arme gestreckt; steige kontrolliert ab, statt herunterzufallen",
       "fr": "Gardez le tronc gainé et les bras tendus, puis redescendez en marchant sans vous laisser tomber"
     }
@@ -2325,10 +2325,10 @@
   "Dive Bomber Push-Ups": [
     {
       "en": "Set up in a wide-stance pike with hips high and hands shoulder-width apart",
-      "uk": "Станьте у високий кутик із ногами ширше за плечі, тазом угорі та долонями на ширині плечей",
-      "pl": "Ustaw się w wysokim skłonie pike ze stopami szerzej niż biodra i dłońmi na szerokość barków",
+      "uk": "Станьте в перевернуту літеру V: стопи ширше за плечі, таз високо, долоні на ширині плечей",
+      "pl": "Ustaw się w wysokiej pozycji odwróconego V ze stopami szerzej niż biodra i dłońmi na szerokość barków",
       "de": "Starte im Pike mit breitem Stand, hoher Hüfte und schulterbreit platzierten Händen",
-      "fr": "Placez-vous en piqué, pieds écartés, hanches hautes et mains à largeur d’épaules"
+      "fr": "Placez-vous en V inversé, pieds écartés, hanches hautes et mains largeur d’épaules"
     },
     {
       "en": "Sweep your chest low between hands into an arch, then reverse back up",
@@ -2339,7 +2339,7 @@
     },
     {
       "en": "Keep elbows near your ribs and avoid dropping your hips during the sweep",
-      "uk": "Тримайте лікті ближче до корпуса й не кидайте таз різко на підлогу під час проходження",
+      "uk": "Тримайте лікті ближче до корпусу й не кидайте таз різко на підлогу під час проходження",
       "pl": "Prowadź łokcie blisko tułowia i nie opuszczaj bioder bezwładnie na dół",
       "de": "Führe die Ellbogen nah am Körper und lasse das Becken beim Durchtauchen nicht fallen",
       "fr": "Gardez les coudes près du buste sans laisser tomber brutalement les hanches dans le passage"
@@ -2362,7 +2362,7 @@
     },
     {
       "en": "Do not drift backward as you press up; keep elbows tucked and core hollow",
-      "uk": "Не відхиляйтесь назад під час жиму, тримайте лікті вздовж корпуса й підкручений таз",
+      "uk": "Не відхиляйтеся назад під час віджимання, тримайте лікті вздовж корпусу й підкручуйте таз",
       "pl": "Nie cofaj barków podczas wypychania — trzymaj łokcie blisko ciała i napięty brzuch",
       "de": "Weiche beim Hochdrücken nicht nach hinten aus, sondern halte Vorlage und Körperspannung",
       "fr": "Ne reculez pas les épaules à la poussée et gardez les coudes rentrés avec le tronc gainé"
@@ -2378,10 +2378,10 @@
     },
     {
       "en": "Shift forward with your chin past your thumbs, then press back into the pike",
-      "uk": "Подайте корпус уперед підборіддям за великі пальці й відтисніться назад у високий кутик",
+      "uk": "Подайте корпус уперед підборіддям за великі пальці й відтисніться назад, високо піднявши таз",
       "pl": "Przenieś brodę w przód przed kciuki i wypchnij ciało z powrotem w górę do pozycji pike",
       "de": "Schiebe die Schultern nach vorn Richtung Hände und drücke dich kraftvoll zurück in den Pike",
-      "fr": "Avancez le menton devant les pouces puis repoussez puissamment pour revenir en piqué"
+      "fr": "Avancez le menton devant les pouces puis repoussez fort pour revenir en V inversé"
     },
     {
       "en": "Keep forearms parallel and elbows shoulder-width; do not let elbows flare wide",
@@ -2394,10 +2394,10 @@
   "Pike Shoulder Taps": [
     {
       "en": "Set up in a pike with hands shoulder-width, hips high, and weight forward",
-      "uk": "Займіть позицію кутика: долоні на ширині плечей, таз високо, вага над руками",
+      "uk": "Станьте в перевернуту літеру V: долоні на ширині плечей, таз високо, вага над руками",
       "pl": "Ustaw się w pozycji pike z dłońmi na szerokość barków, wysokimi biodrami i ciężarem na rękach",
       "de": "Gehe in den Pike, Hände schulterbreit, Hüfte hoch und Gewicht bewusst über den Handflächen",
-      "fr": "Placez-vous en piqué, mains à largeur d’épaules, hanches hautes et poids sur les paumes"
+      "fr": "Placez-vous en V inversé, mains largeur d’épaules, hanches hautes et poids sur les paumes"
     },
     {
       "en": "Push firmly through the base hand, tap the opposite shoulder, and alternate",
@@ -2411,7 +2411,7 @@
       "uk": "Тримайте опорну руку прямою й зводьте до мінімуму перекоси таза між дотиками",
       "pl": "Utrzymuj rękę podporową wyprostowaną i ogranicz kołysanie bioder na boki",
       "de": "Halte den Stützarm gestreckt und minimiere jedes Ausweichen der Hüfte zur Seite",
-      "fr": "Gardez le bras d’appui bien tendu en limitant au maximum le déhanchement entre chaque touche"
+      "fr": "Gardez le bras d’appui bien tendu en limitant au maximum le déhanchement entre les contacts"
     }
   ],
   "Wall Handstand Shoulder Taps": [
@@ -2434,7 +2434,7 @@
       "uk": "Напружте кор і сідниці, щоб таз не розгойдувався з боку в бік",
       "pl": "Napnij brzuch i pośladki, aby biodra nie uciekały na boki",
       "de": "Spanne Rumpf und Gesäß fest an, damit die Hüfte nicht zur Seite ausbricht",
-      "fr": "Gainez le tronc et les fessiers pour éviter que les hanches ne pivotent"
+      "fr": "Gainez le tronc et les fessiers pour éviter que les hanches ne se balancent sur les côtés"
     }
   ],
   "Wall Handstand Hold": [
@@ -2469,7 +2469,7 @@
       "fr": "Saisissez les anneaux en pronation et inclinez-vous bras tendus en arrière"
     },
     {
-      "en": "Pull the rings toward your ears while rotating thumbs back and elbows high",
+      "en": "Pull the rings toward your ears, keeping elbows high and rotating thumbs back",
       "uk": "Тягніть кільця до вух, піднімаючи лікті вгору й розвертаючи великі пальці назад",
       "pl": "Przyciągaj kółka do uszu, unosząc łokcie wysoko i kierując kciuki w tył",
       "de": "Ziehe die Ringe zu den Ohren, Ellbogen hoch und Daumen nach hinten gedreht",
@@ -2524,7 +2524,7 @@
     {
       "en": "Stop before your lower back arches off the wall or your shoulders shrug",
       "uk": "Зупиняйтеся до того, як поперек відірветься від стіни або піднімуться плечі",
-      "pl": "Zatrzymaj ruch, zanim lędźwia oderwą się od ściany lub barki uniosą do uszu",
+      "pl": "Zatrzymaj ruch, zanim lędźwie oderwą się od ściany lub barki uniosą do uszu",
       "de": "Stoppe, bevor sich dein unterer Rücken löst oder die Schultern hochziehen",
       "fr": "Arrêtez le mouvement avant que le bas du dos ne décolle ou que les épaules montent"
     }
@@ -2546,7 +2546,7 @@
     },
     {
       "en": "Keep your chest open and do not let your shoulders roll forward",
-      "uk": "Тримайте груди розкритими й не загортайте плечі вперед",
+      "uk": "Тримайте груди розкритими й не завертайте плечі вперед",
       "pl": "Trzymaj klatkę otwartą i nie zawijaj barków do przodu",
       "de": "Halte die Brust geöffnet und lasse die Schultern nicht nach vorn fallen",
       "fr": "Gardez la poitrine ouverte sans laisser les épaules s’enrouler vers l’avant"
@@ -2556,7 +2556,7 @@
     {
       "en": "Start in a forearm plank with elbows directly under shoulders and palms flat",
       "uk": "Станьте в планку на передпліччях, лікті чітко під плечима, долоні на підлозі",
-      "pl": "Ustaw się w desce na przedramionach z łokciami pod barkami i płaskimi dłońmi",
+      "pl": "Ustaw się w desce na przedramionach z łokciami pod barkami i dłońmi płasko na podłodze",
       "de": "Starte im Unterarmstütz, Ellbogen unter den Schultern, Handflächen flach",
       "fr": "Placez-vous en planche sur les avant-bras, coudes sous les épaules"
     },
@@ -2632,13 +2632,13 @@
     {
       "en": "Keep your back close to the bench and lower until upper arms near parallel",
       "uk": "Опускайтеся вздовж краю опори, згинаючи лікті назад до паралелі плечей із підлогою",
-      "pl": "Opuszczaj tułów blisko ławki, aż ramiona osiągną poziom równoległy do podłoża",
+      "pl": "Opuszczaj tułów blisko ławki, aż ramiona będą równoległe do podłoża",
       "de": "Senke den Körper nah an der Bank ab, bis die Oberarme etwa waagerecht sind",
       "fr": "Descendez le dos près du banc jusqu’à ce que les bras soient presque parallèles"
     },
     {
       "en": "Stop before your shoulders roll forward or your hips drift away from the edge",
-      "uk": "Не відводьте таз далеко від опори й не вивертайте плечі вперед",
+      "uk": "Не відводьте таз далеко від опори й не завалюйте плечі вперед",
       "pl": "Nie oddalaj bioder od ławki i nie pozwól, by barki uciekały w przód",
       "de": "Drifte mit der Hüfte nicht von der Kante weg und ziehe die Schultern nicht nach vorn",
       "fr": "Ne laissez pas les hanches s’éloigner du banc ni les épaules partir en avant"
@@ -2680,11 +2680,11 @@
       "uk": "Контрольовано опускайтеся, поки плечі не будуть нижче від рівня ліктів, і витисніться",
       "pl": "Opuszczaj się pod kontrolą, aż barki zejdą poniżej łokci, po czym wyciśnij w górę",
       "de": "Senke dich kontrolliert ab, bis die Schultern unter den Ellbogen sind, und drücke dich hoch",
-      "fr": "Descendez avec contrôle sous la parallèle des coudes, puis poussez jusqu’au bout"
+      "fr": "Descendez avec contrôle jusqu’à passer les épaules sous les coudes, puis tendez les bras"
     },
     {
       "en": "Keep the rings tight to your sides so they do not drift outward",
-      "uk": "Притискайте кільця до корпуса й не давайте їм роз’їжджатися вбоки",
+      "uk": "Притискайте кільця до корпусу й не давайте їм роз’їжджатися вбоки",
       "pl": "Trzymaj kółka blisko ciała, aby nie rozjeżdżały się na boki",
       "de": "Halte die Ringe eng am Körper, damit sie nicht nach außen wegdriften",
       "fr": "Gardez les anneaux collés aux flancs pour éviter qu’ils ne partent sur les côtés"
@@ -2733,7 +2733,7 @@
       "uk": "Не згинайтеся в кульшових суглобах і не тягніть плечі до вух",
       "pl": "Nie łam się w biodrach i nie podciągaj barków w stronę uszu",
       "de": "Knicke nicht in der Hüfte ein und ziehe die Schultern nicht zu den Ohren",
-      "fr": "Ne cassez pas les hanches et ne haussez pas les épaules vers les oreilles"
+      "fr": "Ne pliez pas les hanches et ne haussez pas les épaules vers les oreilles"
     }
   ],
   "Towel Biceps Curls": [
@@ -2747,7 +2747,7 @@
     {
       "en": "Curl up against controlled leg resistance while keeping elbows pinned at sides",
       "uk": "Згинайте руки, долаючи помірний опір ноги, з ліктями біля ребер",
-      "pl": "Uginaj ramiona przeciwko kontrolowanemu oporowi nogi, trzymając łokcie przy bokach",
+      "pl": "Uginaj ramiona, pokonując kontrolowany opór nogi i trzymając łokcie przy bokach",
       "de": "Beuge die Arme gegen den dosierten Widerstand des Beins, Ellbogen eng am Körper",
       "fr": "Fléchissez les bras contre la résistance dosée de la jambe, coudes collés au corps"
     },
@@ -2830,7 +2830,7 @@
   ],
   "Negative Chin-Ups": [
     {
-      "en": "Step up from an elevated surface to start with your chin above the bar underhand",
+      "en": "Take an underhand grip and use a box to start with your chin above the bar",
       "uk": "Підніміться з опори у верхню точку зворотним хватом із підборіддям над перекладиною",
       "pl": "Wejdź z podwyższenia i ustaw brodę nad drążkiem, trzymając go podchwytem",
       "de": "Steige über eine Erhöhung hoch, bis dein Kinn im Untergriff über der Stange ist",
@@ -2847,7 +2847,7 @@
       "en": "Resist dropping fast through the bottom range or shrugging shoulders to ears",
       "uk": "Не провалюйтеся швидко наприкінці спуску й не піднімайте плечі до вух",
       "pl": "Nie opadaj gwałtownie w dolnej fazie i nie podciągaj barków do uszu",
-      "de": "Falle im letzten Abschnitt nicht schnell durch und ziehe die Schultern nicht hoch",
+      "de": "Lass dich im unteren Abschnitt nicht schnell absacken und ziehe die Schultern nicht hoch",
       "fr": "Ne lâchez pas la fin de la descente et ne montez pas les épaules aux oreilles"
     }
   ],
@@ -2863,7 +2863,7 @@
       "en": "Extend your arms behind your torso under control, then curl back upright",
       "uk": "Підконтрольно випряміть руки за тулубом, а потім зігніть їх, повертаючись угору",
       "pl": "Wyprostuj ramiona za tułowiem pod kontrolą, po czym ugnij je, wracając w górę",
-      "de": "Strecke die Arme kontrolliert hinter dem Körper aus und curle dich wieder hoch",
+      "de": "Strecke die Arme kontrolliert hinter dem Körper aus und ziehe dich über den Bizeps wieder hoch",
       "fr": "Tendez les bras derrière le buste avec contrôle puis fléchissez pour remonter"
     },
     {
@@ -2886,7 +2886,7 @@
       "en": "Pull your shoulder blades down and keep elbows tightly bent to hold your height",
       "uk": "Опустіть лопатки, міцно зафіксуйте лікті й утримуйте висоту",
       "pl": "Opuść łopatki, mocno zepnij ramiona i utrzymuj stałą wysokość",
-      "de": "Ziehe die Schulterblätter tief und halte die Armbeugung aktiv auf Höhe",
+      "de": "Ziehe die Schulterblätter tief und halte deine Höhe mit eng gebeugten Armen",
       "fr": "Abaissez les omoplates et verrouillez la flexion des bras pour tenir la hauteur"
     },
     {
@@ -2961,7 +2961,7 @@
     {
       "en": "Keep your grip high on the towels and avoid swinging your legs",
       "uk": "Візьміться високо за рушники й не розгойдуйте ноги",
-      "pl": "Trzymaj ręczniki wysoko i nie kołysz nogami w trakcie zwisu",
+      "pl": "Chwyć ręczniki wysoko i nie kołysz nogami w trakcie zwisu",
       "de": "Greife hoch an den Handtüchern und vermeide jedes Pendeln der Beine",
       "fr": "Gardez une prise haute sur les serviettes sans balancer les jambes"
     }
@@ -2978,7 +2978,7 @@
       "en": "Pull your chest up by driving your elbows down beside your ribs",
       "uk": "Тягніться грудьми вгору, ведучи лікті вниз уздовж ребер",
       "pl": "Przyciągnij klatkę w górę, prowadząc łokcie w dół wzdłuż tułowia",
-      "de": "Ziehe die Brust hoch, indem du die Ellbogen eng an den Rippen abwärtsführst",
+      "de": "Ziehe die Brust hoch, indem du die Ellbogen eng an den Rippen nach unten führst",
       "fr": "Montez la poitrine en tirant les coudes vers le bas le long des côtes"
     },
     {
@@ -3038,7 +3038,7 @@
   "Wrist Push-Ups": [
     {
       "en": "Start on your knees or toes with the backs of your hands flat on the floor",
-      "uk": "Встаньте в упор з колін або стоп, поклавши тильний бік кистей на підлогу",
+      "uk": "Станьте в упор з колін або стоп, поклавши тильний бік кистей на підлогу",
       "pl": "Ustaw się na kolanach lub stopach z grzbietami dłoni płasko na podłodze",
       "de": "Starte auf Knien oder Zehen mit flach aufliegenden Handrücken am Boden",
       "fr": "Partez sur les genoux ou les pieds, dos des mains bien à plat au sol"
@@ -3054,7 +3054,7 @@
       "en": "Keep elbows tracking gently back and stop immediately if wrist pain feels sharp",
       "uk": "Ведіть лікті злегка назад і негайно зупиніться, якщо відчуєте різкий біль у зап’ястях",
       "pl": "Prowadź łokcie lekko w tył i przerwij natychmiast przy ostrym bólu nadgarstków",
-      "de": "Führe die Ellbogen leicht nach hinten und brich bei stechendem Handgelenkschmerz sofort ab",
+      "de": "Führe die Ellbogen leicht nach hinten und brich bei stechendem Handgelenksschmerz sofort ab",
       "fr": "Gardez les coudes légèrement vers l’arrière et arrêtez dès qu’une douleur vive apparaît au poignet"
     }
   ],
@@ -3114,7 +3114,7 @@
     },
     {
       "en": "Sweep your arms wide in slow arcs behind your back without touching down",
-      "uk": "Повільно переводьте руки по дузі за спину, не торкаючись підлоги",
+      "uk": "Повільно переводьте руки дугою за спину, не торкаючись підлоги",
       "pl": "Zataczaj ramionami szerokie łuki za plecy bez dotykania podłogi",
       "de": "Führe die Arme langsam im großen Bogen hinter den Rücken, ohne abzulegen",
       "fr": "Décrivez un grand arc lent avec les bras vers le bas du dos sans toucher le sol"
@@ -3122,7 +3122,7 @@
     {
       "en": "Keep your torso still and avoid arching your lower back to gain height",
       "uk": "Тримайте корпус нерухомим і не прогинайтеся в попереку",
-      "pl": "Utrzymuj tułów nieruchomo i nie wyginaj dolnych pleców dla większego zakresu",
+      "pl": "Utrzymuj tułów nieruchomo i nie wyginaj lędźwi dla większego zakresu",
       "de": "Halte den Rumpf ruhig und ziehe nicht aus dem unteren Rücken hoch",
       "fr": "Gardez le buste stable sans cambrer les lombaires pour gagner de la hauteur"
     }
@@ -3215,8 +3215,8 @@
       "en": "Keep your body straight like a plank and avoid leaning back with bent hips",
       "uk": "Тримайте тіло в рівній лінії, не згинаючись у кульшових суглобах",
       "pl": "Utrzymuj ciało w jednej linii bez załamywania bioder",
-      "de": "Halte den Körper gestreckt wie ein Brett, ohne die Hüfte einzuknicken",
-      "fr": "Gardez le corps bien aligné sans casser au niveau des hanches"
+      "de": "Halte den Körper gestreckt wie ein Brett, ohne in der Hüfte einzuknicken",
+      "fr": "Gardez le corps bien aligné sans fléchir au niveau des hanches"
     }
   ],
   "Barbell Bench Press": [
@@ -3238,7 +3238,7 @@
       "en": "Keep your glutes planted on the bench and avoid flaring elbows out wide",
       "uk": "Не відривайте таз від лави й не розводьте лікті перпендикулярно корпусу",
       "pl": "Trzymaj pośladki przyklejone do ławki i nie odstawiaj łokci zbyt szeroko",
-      "de": "Lass das Gesäß auf der Bank und stelle die Ellbogen nicht zu weit aus",
+      "de": "Lass das Gesäß auf der Bank und spreize die Ellbogen nicht zu weit ab",
       "fr": "Gardez les fessiers collés au banc et évitez d’écarter excessivement les coudes"
     }
   ],
@@ -3352,8 +3352,8 @@
     {
       "en": "Lead with your elbows and avoid shrugging your traps or swinging your hips",
       "uk": "Ведіть рух ліктями, не підтягуйте трапеції й не розгойдуйте таз",
-      "pl": "Prowadź ruch łokciami bez podciągania kapturów i bujania biodrami",
-      "de": "Führe über die Ellbogen und vermeide Schwung aus der Hüfte oder Schulterzucken",
+      "pl": "Prowadź ruch łokciami bez unoszenia barków i bujania biodrami",
+      "de": "Führe über die Ellbogen, hole keinen Schwung aus der Hüfte und ziehe die Schultern nicht hoch",
       "fr": "Guidez par les coudes sans hausser les trapèzes ni donner d’élan des hanches"
     }
   ],
@@ -3362,7 +3362,7 @@
       "en": "Set the pulley at face height and grip the rope with thumbs pointing toward you",
       "uk": "Виставте блок на рівні обличчя й візьміться за канат великими пальцями до себе",
       "pl": "Ustaw bloczek na wysokości twarzy i chwyć linę kciukami skierowanymi do siebie",
-      "de": "Stelle die Rolle auf Gesichtshöhe ein und greife das Seil mit Daumen zu dir",
+      "de": "Stelle die Rolle auf Gesichtshöhe ein und greife das Seil, Daumen zeigen zu dir",
       "fr": "Réglez la poulie à hauteur du visage et saisissez la corde pouces vers vous"
     },
     {
@@ -3405,7 +3405,7 @@
   ],
   "Cable Triceps Pushdown": [
     {
-      "en": "Grip the high-pulley attachment, tuck elbows to your sides, lean slightly forward",
+      "en": "Grip the high-pulley attachment, tuck elbows to your sides, and lean slightly forward",
       "uk": "Візьміть руків’я верхнього блока, притисніть лікті до боків і злегка нахиліться",
       "pl": "Chwyć uchwyt wyciągu górnego, przyciśnij łokcie do boków i lekko się pochyl",
       "de": "Greife den hohen Kabelgriff, halte die Ellbogen eng und lehne dich leicht vor",
@@ -3422,13 +3422,13 @@
       "en": "Do not let your elbows flare out or your shoulders roll forward",
       "uk": "Не розводьте лікті в сторони й не сутульте плечі",
       "pl": "Nie odrywaj łokci od tułowia i nie zaokrąglaj barków do przodu",
-      "de": "Lass die Ellbogen nicht nach außen wandern und ziehe die Schultern nicht hoch",
+      "de": "Lass die Ellbogen nicht nach außen wandern und die Schultern nicht nach vorn fallen",
       "fr": "Évitez d’écarter les coudes ou d’enrouler les épaules vers l’avant"
     }
   ],
   "Barbell Back Squat": [
     {
-      "en": "Set the bar across your upper traps, brace your core, unrack with feet shoulder-width",
+      "en": "Set the bar on your upper traps, brace your core, and unrack with feet shoulder-width",
       "uk": "Покладіть штангу на верх трапецій, напружте прес і поставте стопи на ширині плечей",
       "pl": "Ułóż sztangę na górnej części pleców, napnij brzuch i stań na szerokość barków",
       "de": "Lege die Hantel auf den oberen Trapez, spanne den Rumpf an und stehe schulterbreit",
@@ -3453,7 +3453,7 @@
     {
       "en": "Set your feet shoulder-width on the sled and press your lower back into the pad",
       "uk": "Поставте стопи на платформу на ширині плечей і щільно притисніть поперек до спинки",
-      "pl": "Ustaw stopy na platformie na szerokość barków i dociśnij lędźwia do oparcia",
+      "pl": "Ustaw stopy na platformie na szerokość barków i dociśnij lędźwie do oparcia",
       "de": "Platziere die Füße schulterbreit auf der Platte und drücke das Gesäß fest ins Polster",
       "fr": "Placez les pieds largeur d’épaules sur le plateau et plaquez le bas du dos au dossier"
     },
@@ -3492,7 +3492,7 @@
       "uk": "Не округлюйте поперек і не перетворюйте тягу на присідання",
       "pl": "Zatrzymaj ruch przed zaokrągleniem lędźwi i nie uginaj nadmiernie kolan",
       "de": "Beende die Abwärtsbewegung vor dem Einrunden des Rückens und gehe nicht in die Hocke",
-      "fr": "Arrêtez la descente avant d’arrondir le dos et ne fléchissez pas comme au squat"
+      "fr": "Arrêtez la descente avant d’arrondir le dos et ne pliez pas les genoux comme au squat"
     }
   ],
   "Leg Extension": [
@@ -3570,7 +3570,7 @@
       "uk": "Станьте на коліна перед верхнім блоком і утримуйте канат біля скронь",
       "pl": "Uklęknij przed wyciągiem górnym i trzymaj końce liny tuż przy skroniach",
       "de": "Knie vor dem hohen Kabelzug und halte das Seil seitlich neben den Schläfen",
-      "fr": "À genoux face à la poulie haute, maintenez la corde de chaque côté des tempes"
+      "fr": "À genoux face à la poulie haute, maintenez la corde près de vos tempes"
     },
     {
       "en": "Round your spine to curl your ribs toward your pelvis, exhaling as you crunch",
@@ -3589,7 +3589,7 @@
   ],
   "Incline Barbell Bench Press": [
     {
-      "en": "Plant your feet flat, retract your shoulder blades, grip slightly wider than shoulders",
+      "en": "Plant your feet flat, retract shoulder blades, and grip slightly wider than shoulders",
       "uk": "Упріться стопами в підлогу, зведіть лопатки й візьміть гриф ширше за плечі",
       "pl": "Oprzyj stopy pewnie na podłodze, ściągnij łopatki i chwyć gryf szerzej niż barki",
       "de": "Stelle die Füße fest auf, ziehe die Schulterblätter zusammen und greife etwas weiter als schulterbreit",
@@ -3612,7 +3612,7 @@
   ],
   "Dumbbell Bench Press": [
     {
-      "en": "Lie on the flat bench with feet planted, shoulder blades tucked, dumbbells over chest",
+      "en": "Lie on a flat bench with feet planted, shoulder blades tucked, and dumbbells over chest",
       "uk": "Ляжте на горизонтальну лаву, упріться стопами, зведіть лопатки й виведіть гантелі над грудьми",
       "pl": "Połóż się na ławce płaskiej, oprzyj stopy na ziemi, ściągnij łopatki i unieś hantle",
       "de": "Lege dich flach auf die Bank, stelle die Füße fest auf und fixiere die Schulterblätter",
@@ -3629,7 +3629,7 @@
       "en": "Avoid flaring your elbows straight out or clanging the dumbbells together at the top",
       "uk": "Не розводьте лікті в одну лінію з плечима й не стукайте гантелями вгорі",
       "pl": "Nie prowadź łokci prostopadle do tułowia i nie uderzaj hantlami na górze ruchu",
-      "de": "Stelle die Ellbogen nicht auf Schulterhöhe aus und schlage die Hanteln oben nicht zusammen",
+      "de": "Spreize die Ellbogen nicht auf Schulterhöhe ab und schlage die Hanteln oben nicht zusammen",
       "fr": "N’écartez pas les coudes dans l’axe des épaules et ne cognez pas les haltères en haut"
     }
   ],
@@ -3865,11 +3865,11 @@
   ],
   "Barbell Overhead Press": [
     {
-      "en": "Set hands just outside shoulders, rest bar on upper chest, forearms vertical",
+      "en": "Grip just outside shoulders, rest bar on your upper chest, and keep forearms vertical",
       "uk": "Візьміть штангу трохи ширше за плечі, покладіть на верх грудей і тримайте передпліччя вертикально",
       "pl": "Chwyć sztangę nieco szerzej niż barki, oprzyj na górze klatki i ustaw przedramiona pionowo",
       "de": "Greife die Stange etwas weiter als schulterbreit, lege sie oben auf der Brust ab, Unterarme senkrecht",
-      "fr": "Saisissez la barre un peu plus large que les épaules, posez-la en haut du torse, avant-bras droits"
+      "fr": "Saisissez la barre un peu plus large que les épaules, posez-la en haut du torse, avant-bras verticaux"
     },
     {
       "en": "Brace your glutes and core, move your head back slightly, and press straight up",
@@ -3943,7 +3943,7 @@
     {
       "en": "Arc both arms out wide to shoulder level, squeezing upper back at the top",
       "uk": "Розводьте руки дугою в сторони до рівня плечей, зводячи лопатки у верхній точці",
-      "pl": "Rozłóż ramiona łukiem na boki do linii barków, spinając łopatki na górze",
+      "pl": "Rozłóż ramiona łukiem na boki do linii barków, ściągając łopatki na górze",
       "de": "Führe die Arme im Bogen weit zur Seite und ziehe die Schulterblätter oben zusammen",
       "fr": "Ouvrez les bras en arc sur les côtés et serrez les omoplates en haut du geste"
     },
@@ -3980,7 +3980,7 @@
   ],
   "EZ-Bar Curl": [
     {
-      "en": "Grip the angled inner bends of the EZ-bar so wrists sit comfortably supinated",
+      "en": "Grip the angled inner bends of the EZ-bar so wrists sit naturally semi-supinated",
       "uk": "Візьміть EZ-гриф за внутрішні вигини, щоб зап’ястя залишалися в зручному положенні",
       "pl": "Chwyć gryf łamany na skośnych odcinkach, by odciążyć nadgarstki",
       "de": "Greife die SZ-Stange an den inneren Schrägen für eine natürliche Handgelenkslage",
@@ -4066,13 +4066,13 @@
       "en": "Control the return down without letting the weight stack touch at the bottom",
       "uk": "Контролюйте опускання, не даючи плиткам лягати на стек у нижній точці",
       "pl": "Kontroluj opuszczanie, nie dopuszczając do opadnięcia stosu na samym dole",
-      "de": "Führe das Gewicht kontrolliert zurück, ohne dass der Gewichtsschlitten aufsetzt",
+      "de": "Führe das Gewicht kontrolliert zurück, ohne dass der Gewichtsblock aufsetzt",
       "fr": "Freinez la descente sans laisser les plaques claquer en bas du mouvement"
     }
   ],
   "Overhead Cable Triceps Extension": [
     {
-      "en": "Face away from the pulley with rope behind head, staggered stance, elbows high",
+      "en": "Face away from the pulley in a split stance, rope behind your head and elbows high",
       "uk": "Станьте спиною до блока, виставивши одну ногу вперед, візьміть канат за головою й підніміть лікті",
       "pl": "Stań tyłem do wyciągu w wykroku, trzymając linę za głową z łokciami wysoko",
       "de": "Stehe im Ausfallschritt vom Kabel weg, Seil hinter dem Kopf, Ellbogen hoch",
@@ -4144,7 +4144,7 @@
       "en": "Secure the belt snugly on your hips, press up to locked arms, and cross ankles",
       "uk": "Зафіксуйте пояс з обтяженням на стегнах, вийдіть на прямі руки над брусами",
       "pl": "Zapnij pas z obciążeniem na biodrach i wyjdź w górę na wyprostowanych ramionach",
-      "de": "Lege den Dipgürtel fest auf der Hüfte an und stütze dich mit gestreckten Armen hoch",
+      "de": "Lege den Dip-Gürtel fest auf der Hüfte an und drücke dich in den gestreckten Stütz",
       "fr": "Fixez la ceinture lestée sur les hanches et hissez-vous bras tendus sur les barres"
     },
     {
@@ -4194,8 +4194,8 @@
       "fr": "Placez les pieds largeur de hanches, barre au-dessus du milieu du pied, mains à l’extérieur des jambes"
     },
     {
-      "en": "Pull slack out, flatten your back, and drive the floor away keeping bar on legs",
-      "uk": "Виберіть люфт грифа, випряміть спину й виштовхуйте підлогу, ведучи штангу по ногах",
+      "en": "Pull the slack out, flatten your back, and push the floor away, bar close to legs",
+      "uk": "Виберіть люфт грифа, випряміть спину й відштовхуйте підлогу ногами, ведучи штангу вздовж ніг",
       "pl": "Napnij plecy przed oderwaniem, wybierz luz i prowadź sztangę blisko nóg",
       "de": "Baue Vorspannung auf, halte den Rücken gerade und ziehe die Stange eng am Körper",
       "fr": "Mettez le dos en tension, gardez-le plat et poussez le sol barre contre les jambes"
@@ -4214,11 +4214,11 @@
       "uk": "Поставте ноги широко, розверніть стопи назовні, тримайте гомілки вертикально й візьміться між колінами",
       "pl": "Stań szeroko ze stopami na zewnątrz, golenie pionowo, chwyć gryf między kolanami",
       "de": "Wähle einen breiten Stand mit ausgedrehten Füßen und greife zwischen den Knien",
-      "fr": "Prenez un écart large pointes ouvertes, tibias droits, prise à l’intérieur des genoux"
+      "fr": "Prenez un écart large pointes ouvertes, tibias verticaux, prise à l’intérieur des genoux"
     },
     {
       "en": "Push knees out over toes, wedge hips close to the bar, and drive upright",
-      "uk": "Розводьте коліна в лінію стоп, підводьте таз ближче до грифа й тягніть вгору",
+      "uk": "Розводьте коліна в напрямку носків, підводьте таз ближче до грифа та випрямляйтеся",
       "pl": "Rozpychaj kolana w stronę palców, zbliż biodra do sztangi i wyjdź w górę",
       "de": "Drücke die Knie nach außen, schiebe die Hüfte nah an die Stange und hebe aufrecht",
       "fr": "Ouvrez les genoux dans l’axe des pieds, rapprochez les hanches et poussez droit"
@@ -4240,7 +4240,7 @@
       "fr": "Tenez un haltère à la verticale contre la poitrine, coudes pointés vers le bas"
     },
     {
-      "en": "Squat deep between your knees with torso upright and weight balanced mid-foot",
+      "en": "Squat deep between your knees, torso upright, with weight balanced over midfoot",
       "uk": "Присідайте глибоко між колін із рівним тулубом і опорою на всю стопу",
       "pl": "Zejdź głęboko między kolana z wyprostowanym tułowiem na całych stopach",
       "de": "Geh tief zwischen die Knie, halte den Rumpf aufrecht und belaste den ganzen Fuß",
@@ -4356,7 +4356,7 @@
     },
     {
       "en": "Push hips straight back while sliding the dumbbells down close to your shins",
-      "uk": "Відводьте таз назад, опускаючи гантелі вздовж ніг до відчутного розтягу задньої поверхні стегна",
+      "uk": "Відводьте таз назад, опускаючи гантелі вздовж ніг до відчутного розтягування задньої поверхні стегна",
       "pl": "Cofaj biodra w tył, prowadząc hantle blisko nóg aż do wyraźnego rozciągnięcia dwugłowych",
       "de": "Schiebe die Hüfte nach hinten und führe die Kurzhanteln eng an den Beinen entlang abwärts",
       "fr": "Poussez les hanches vers l’arrière en faisant glisser les haltères le long des jambes"
@@ -4421,7 +4421,7 @@
       "uk": "Ляжте на живіт так, щоб коліна виступали за край лави, а валик був над п’ятами",
       "pl": "Połóż się na brzuchu z kolanami tuż za krawędzią ławki i wałkiem nad piętami",
       "de": "Lege dich bäuchlings so hin, dass die Knie knapp über die Bank ragen und das Polster über den Fersen liegt",
-      "fr": "Allongez-vous face contre le banc, genoux juste hors du bord et boudin au-dessus des talons"
+      "fr": "Allongez-vous face contre le banc, genoux juste au-delà du bord et boudin au-dessus des talons"
     },
     {
       "en": "Curl your heels toward your glutes in a smooth arc, then lower under control",
@@ -4457,7 +4457,7 @@
       "en": "Avoid rounding your spine or bouncing the weight stack between repetitions",
       "uk": "Не округлюйте спину й не кидайте вагу на обмежувач між повтореннями",
       "pl": "Nie zaokrąglaj pleców i nie odbijaj ciężaru od stosu między powtórzeniami",
-      "de": "Runde den Rücken nicht ein und lasse den Gewichtsschlitten zwischen den Wiederholungen nicht aufschlagen",
+      "de": "Runde den Rücken nicht ein und lasse den Gewichtsblock zwischen den Wiederholungen nicht aufschlagen",
       "fr": "N’arrondissez pas le dos et ne faites pas rebondir les plaques entre les répétitions"
     }
   ],
@@ -4471,7 +4471,7 @@
     },
     {
       "en": "Squeeze your thighs together smoothly, then let the pads open to a mild stretch",
-      "uk": "Зводьте стегна плавним зусиллям, а потім контрольовано розводьте до комфортного розтягу",
+      "uk": "Зводьте стегна плавним зусиллям, а потім контрольовано розводьте до комфортного розтягування",
       "pl": "Złącz uda płynnym ruchem, a następnie wróć powoli do komfortowego rozciągnięcia",
       "de": "Führe die Oberschenkel gleichmäßig zusammen und öffne sie langsam bis in eine leichte Dehnung",
       "fr": "Rapprochez les cuisses de façon fluide puis laissez les coussins s’ouvrir jusqu’à un léger étirement"
@@ -4494,7 +4494,7 @@
     },
     {
       "en": "Lower heels into a deep stretch, then press up onto your toes and squeeze",
-      "uk": "Опустіть п’яти до глибокого розтягу, а потім потужно підніміться на носки",
+      "uk": "Опустіть п’яти до глибокого розтягування, а потім потужно підніміться на носки",
       "pl": "Opuść pięty do głębokiego rozciągnięcia, po czym wypchnij się wysoko na palce",
       "de": "Senke die Fersen in eine tiefe Dehnung ab und drücke dich dann kraftvoll auf die Zehenspitzen hoch",
       "fr": "Descendez les talons pour étirer les mollets puis poussez haut sur la pointe des pieds"
@@ -4527,7 +4527,7 @@
       "uk": "Гасіть розгойдування корпусу внизу й не закидайте ноги ривком",
       "pl": "Wygaszaj bujanie tułowia na dole zamiast szarpać nogami z rozpędu",
       "de": "Unterbinde jedes Pendeln am unteren Punkt und reiße die Knie nicht mit Schwung hoch",
-      "fr": "Stabilisez le corps entre chaque répétition sans prendre d’élan avec le buste"
+      "fr": "Stabilisez le corps entre les répétitions sans prendre d’élan avec le buste"
     }
   ],
   "Hanging Leg Raise": [
@@ -4563,14 +4563,14 @@
     },
     {
       "en": "Rotate your torso and pivot your back foot as you pull diagonally across your body",
-      "uk": "Обертайте корпус і злегка розвертайте дальню стопу, тягнучи руків’я по діагоналі",
+      "uk": "Обертайте корпус і злегка розвертайте дальню стопу, тягнучи руків’я навскіс",
       "pl": "Skręcaj tułów i obracaj tylną stopę, ciągnąc uchwyt płynnym ruchem po skosie",
       "de": "Rotiere den Oberkörper aus dem Rumpf und drehe den hinteren Fuß mit, während du diagonal ziehst",
       "fr": "Pivotez le buste et le pied arrière en tirant la poignée en diagonale devant vous"
     },
     {
       "en": "Drive the rotation from your core rather than pulling only with bent arms",
-      "uk": "Виконуйте поворот зусиллям м’язів кора, а не згинанням рук",
+      "uk": "Виконуйте поворот зусиллям м’язів кору, а не згинанням рук",
       "pl": "Generuj ruch z mięśni brzucha i rotacji tułowia zamiast ciągnąć samymi rękami",
       "de": "Lasse die Bewegung aus der Körpermitte kommen, statt nur mit den Armen zu ziehen",
       "fr": "Initiez la rotation depuis la sangle abdominale plutôt qu’en tirant avec les bras"
@@ -4594,7 +4594,7 @@
     {
       "en": "Keep your chest on the pad and avoid shrugging your shoulders toward your ears",
       "uk": "Не відривайте груди від подушки й не підтягуйте плечі до вух",
-      "pl": "Nie odrywaj klatki od oparcia i nie unoś barków w stronę uszu podczas ciągu",
+      "pl": "Nie odrywaj klatki od oparcia i nie unoś barków w stronę uszu podczas przyciągania",
       "de": "Löse die Brust nicht vom Polster und ziehe die Schultern während des Zugs nicht zu den Ohren",
       "fr": "Gardez la poitrine collée au coussin et évitez de hausser les épaules vers les oreilles"
     }
@@ -4617,7 +4617,7 @@
     {
       "en": "Stop around chest level if your shoulders pinch and avoid leaning back to swing it",
       "uk": "Не підіймайте гриф занадто високо у разі дискомфорту в плечах і не відхиляйте корпус назад",
-      "pl": "Zatrzymaj ruch na wysokości klatki, jeśli czujesz ścisk w barkach, i nie odchylaj tułowia",
+      "pl": "Zatrzymaj ruch na wysokości klatki, jeśli czujesz dyskomfort w barkach, i nie odchylaj tułowia",
       "de": "Stoppe auf Brusthöhe, falls die Schultern zwicken, und reiße das Gewicht nicht mit dem Rücken hoch",
       "fr": "Arrêtez à hauteur de poitrine en cas de gêne aux épaules et ne cambrez pas pour tirer"
     }
@@ -4670,7 +4670,7 @@
   ],
   "Incline Dumbbell Fly": [
     {
-      "en": "Set the bench to a low incline and hold dumbbells over your upper chest, palms facing",
+      "en": "Set a low incline bench and hold dumbbells over your upper chest, palms facing in",
       "uk": "Нахиліть спинку лави під помірним кутом і тримайте гантелі над верхом грудей долонями всередину",
       "pl": "Ustaw oparcie ławki na lekki skos i unieś hantle nad górę klatki dłońmi do siebie",
       "de": "Stelle die Bank auf eine leichte Schräge ein und halte die Kurzhanteln mit zueinander zeigenden Handflächen",
@@ -4678,7 +4678,7 @@
     },
     {
       "en": "Open your arms wide in a soft arc until you feel a stretch across your upper chest",
-      "uk": "Розводьте руки широкою дугою зі злегка зігнутими ліктями до приємного розтягу грудей",
+      "uk": "Розводьте руки широкою дугою зі злегка зігнутими ліктями до приємного розтягування грудей",
       "pl": "Rozłóż ramiona szerokim łukiem na lekko ugiętych łokciach aż do rozciągnięcia klatki",
       "de": "Öffne die Arme in einem weiten Bogen mit leicht gebeugten Ellbogen bis in eine spürbare Brustdehnung",
       "fr": "Ouvrez les bras en grand arc coudes légèrement fléchis jusqu’à sentir l’étirement des pectoraux"
@@ -4693,7 +4693,7 @@
   ],
   "Low-to-High Cable Fly": [
     {
-      "en": "Set pulleys low, step forward into a staggered stance, arms angled slightly back",
+      "en": "Set pulleys low and step into a staggered stance with arms angled slightly back",
       "uk": "Встановіть блоки внизу, зробіть крок уперед однією ногою для стійкості й відведіть руки трохи назад",
       "pl": "Ustaw bloczki nisko, wyjdź krokiem w przód i przyjmij stabilną pozycję z rękami lekko z tyłu",
       "de": "Stelle die Kabelzüge ganz nach unten, mache einen Ausfallschritt nach vorn und halte die Arme leicht hinten",
@@ -4724,7 +4724,7 @@
     },
     {
       "en": "Unrack with a slight wrist twist, lower under control, then press straight up",
-      "uk": "Зніміть гриф поворотом кистей, плавно опустіть його до грудей і витисніть угору",
+      "uk": "Зніміть гриф легким поворотом зап’ясть, плавно опустіть його до грудей і витисніть угору",
       "pl": "Odblokuj sztangę obrotem nadgarstków, opuść ją powoli do klatki i wypchnij w górę",
       "de": "Hake die Stange aus, senke sie kontrolliert bis zur oberen Brust ab und drücke sie kräftig nach oben",
       "fr": "Décrochez la barre, descendez-la sous contrôle jusqu’à la poitrine puis poussez vers le haut"
@@ -4733,7 +4733,7 @@
       "en": "Keep your shoulder blades tucked into the bench instead of flaring elbows out wide",
       "uk": "Притисніть лопатки до спинки лави й не розводьте лікті надто широко в сторони",
       "pl": "Dociskaj łopatki do oparcia i nie prowadź łokci zbyt szeroko na boki",
-      "de": "Halte die Schulterblätter fest auf der Bank und stelle die Ellbogen nicht komplett seitlich ab",
+      "de": "Halte die Schulterblätter fest auf der Bank und spreize die Ellbogen nicht ganz zur Seite ab",
       "fr": "Gardez les omoplates serrées contre le banc sans écarter excessivement les coudes"
     }
   ],
@@ -4800,7 +4800,7 @@
     },
     {
       "en": "Resist torso rotation on the return and stop your shoulder from rounding forward",
-      "uk": "Стримуйте скручування корпуса на зворотному русі й не завалюйте плече вперед",
+      "uk": "Стримуйте скручування корпусу на зворотному русі й не завалюйте плече вперед",
       "pl": "Kontroluj powrót ciężaru bez skręcania tułowia i nie puszczaj barku do przodu",
       "de": "Verdrehe den Oberkörper beim Zurückführen nicht und lass die Schulter nicht nach vorn fallen",
       "fr": "Résistez à la rotation du buste au retour et ne laissez pas l’épaule partir en avant"
@@ -4808,11 +4808,11 @@
   ],
   "Landmine Row": [
     {
-      "en": "Straddle the bar or stand beside it, hinge hips back with a flat back, grab the sleeve",
-      "uk": "Станьте над грифом або збоку, відведіть таз назад із рівною спиною й візьміться біля втулки",
-      "pl": "Stań okrakiem nad gryfem lub obok niego, pochyl tułów z prostymi plecami i chwyć przy tulei",
-      "de": "Stelle dich über oder neben die Stange, beuge die Hüfte mit geradem Rücken und greife das Ende",
-      "fr": "Enjambez la barre ou placez-vous à côté, penchez le buste dos plat et saisissez l’extrémité"
+      "en": "Stand beside the bar, hinge hips back with a flat back, and grip the sleeve",
+      "uk": "Станьте збоку від грифа, відведіть таз назад із рівною спиною й візьміться біля втулки",
+      "pl": "Stań obok gryfu, pochyl tułów z prostymi plecami i chwyć końcówkę przy tulei",
+      "de": "Stelle dich neben die Stange, beuge die Hüfte mit geradem Rücken und greife das Ende",
+      "fr": "Placez-vous à côté de la barre, penchez le buste dos plat et saisissez l’extrémité"
     },
     {
       "en": "Drive your elbow back toward your hip until plates near your torso, then lower",
@@ -4825,7 +4825,7 @@
       "en": "Keep your spine neutral and avoid jerking upright with your lower back",
       "uk": "Утримуйте спину нейтральною й не підривайте корпус угору ривком",
       "pl": "Utrzymuj neutralny kręgosłup i nie podrywaj tułowia do góry w trakcie przyciągania",
-      "de": "Halte die Wirbelsäule neutral und reiße den Oberkörper beim Ziehen nicht auf",
+      "de": "Halte die Wirbelsäule neutral und richte den Oberkörper beim Ziehen nicht ruckartig auf",
       "fr": "Gardez le dos neutre et évitez de redresser le buste par à-coups pendant le tirage"
     }
   ],
@@ -4839,7 +4839,7 @@
     },
     {
       "en": "Pull your chest toward the bar by driving your elbows down and back",
-      "uk": "Тягніться грудьми вгору, ведучи лікті вниз і назад до корпуса",
+      "uk": "Тягніться грудьми вгору, ведучи лікті вниз і назад до корпусу",
       "pl": "Przyciągnij klatkę do drążka, prowadząc łokcie mocno w dół i w tył",
       "de": "Ziehe die Brust zur Stange, indem du die Ellbogen kraftvoll nach unten ziehst",
       "fr": "Tirez la poitrine vers la barre en ramenant les coudes vers le bas et l’arrière"
@@ -4878,7 +4878,7 @@
   "Weighted 45-Degree Back Extension": [
     {
       "en": "Set the pad just below your hip crease and hug a weight plate tight to your chest",
-      "uk": "Налаштуйте валик нижче згину стегна й притисніть диск до грудей",
+      "uk": "Налаштуйте валик нижче від згину стегна й притисніть диск до грудей",
       "pl": "Ustaw poduszkę tuż poniżej zgięcia bioder i przyciśnij talerz do klatki piersiowej",
       "de": "Stelle das Polster knapp unter die Hüftbeuge und halte eine Scheibe fest vor der Brust",
       "fr": "Réglez le coussin juste sous le pli de hanche et serrez un disque contre votre poitrine"
@@ -4964,7 +4964,7 @@
       "uk": "Не підтягуйте плечі до вух і не кидайте вагу різко у вихідне положення",
       "pl": "Nie unoś barków ku uszom i nie puszczaj stosu gwałtownie między powtórzeniami",
       "de": "Ziehe die Schultern nicht zu den Ohren und lasse die Gewichte nicht aufschlagen",
-      "fr": "Ne haussez pas les épaules et contrôlez le retour sans laisser claquer la pile"
+      "fr": "Ne haussez pas les épaules et contrôlez le retour sans laisser claquer les plaques"
     }
   ],
   "EZ-Bar Preacher Curl": [
@@ -5016,7 +5016,7 @@
   "Reverse EZ-Bar Curl": [
     {
       "en": "Stand tall and grip the EZ-bar overhand with your wrists straight and elbows at your sides",
-      "uk": "Станьте рівно, візьміть EZ-гриф прямим хватом із рівними кистями й притисніть лікті до боків",
+      "uk": "Станьте рівно, візьміть EZ-гриф прямим хватом із рівними зап’ястями й притисніть лікті до боків",
       "pl": "Stań prosto, chwyć gryf łamany nachwytem z prostymi nadgarstkami i łokciami przy boku",
       "de": "Stehe aufrecht, greife die SZ-Stange im Obergriff mit geraden Handgelenken und engen Ellbogen",
       "fr": "Tenez-vous droit, barre EZ en pronation, poignets neutres et coudes près du corps"
@@ -5030,7 +5030,7 @@
     },
     {
       "en": "Avoid cocking your wrists back or leaning backward to lift the weight",
-      "uk": "Не заламуйте кисті назад і не відхиляйтеся корпусом для ривка",
+      "uk": "Не заламуйте зап’ястя назад і не відхиляйтеся корпусом для ривка",
       "pl": "Nie zadzieraj nadgarstków w tył i nie odchylaj tułowia, by pomóc sobie podnieść ciężar",
       "de": "Knicke die Handgelenke nicht ab und lehne dich nicht zurück, um Schwung zu holen",
       "fr": "Évitez de casser les poignets en arrière ou de pencher le buste pour tricher"
@@ -5070,7 +5070,7 @@
     {
       "en": "Lower until your upper arms reach parallel, keeping your elbows angled back",
       "uk": "Опускайтеся, доки верхня частина рук не стане паралельною підлозі, відводячи лікті назад",
-      "pl": "Schodź w dół do poziomu równoległych ramion, prowadząc łokcie blisko ciała w tył",
+      "pl": "Schodź w dół, aż ramiona będą równoległe do podłoża, prowadząc łokcie blisko ciała w tył",
       "de": "Senke dich ab, bis die Oberarme waagerecht sind, wobei die Ellbogen nach hinten zeigen",
       "fr": "Descendez jusqu’à avoir les bras parallèles au sol en gardant les coudes vers l’arrière"
     },
@@ -5093,7 +5093,7 @@
     {
       "en": "Sit straight down between your heels with a tall chest and knees tracking over toes",
       "uk": "Опускайтеся в присід між п’ятами з рівною спиною, ведучи коліна в напрямку носків",
-      "pl": "Zejdź biodrami między pięty z wyprostowaną klatką, prowadząc kolana w linii palców",
+      "pl": "Zejdź biodrami między pięty z uniesioną klatką, prowadząc kolana w linii palców",
       "de": "Setze dich aufrecht zwischen die Fersen, die Knie folgen sauber der Fußspitzenrichtung",
       "fr": "Descendez buste droit entre les talons en alignant les genoux dans l’axe des orteils"
     },
@@ -5144,7 +5144,7 @@
       "fr": "Reculez les hanches vers la jambe fléchie tout en gardant l’autre jambe bien tendue"
     },
     {
-      "en": "Keep your stepped heel planted flat instead of letting your knee drift past your toes",
+      "en": "Keep your stepping heel planted flat and stop your working knee from caving inward",
       "uk": "Не відривайте п’яту робочої стопи й не дозволяйте коліну виходити далеко за носок",
       "pl": "Dociskaj całą piętę nogi wykrocznej do podłogi i kontroluj ustawienie kolana",
       "de": "Halte die Ferse flach am Boden, statt das Knie weit über die Zehen zu schieben",
@@ -5177,7 +5177,7 @@
   "Belt Squat": [
     {
       "en": "Cinch the belt snug over your hips, clip in, and stand centered on the platform",
-      "uk": "Щільно зафіксуйте пояс на тазових кістках, пристебніть карабін і станьте по центру платформи",
+      "uk": "Щільно зафіксуйте пояс на тазових кістках, пристебніть карабін і станьте посередині платформи",
       "pl": "Załóż pas ciasno na biodra, przypnij obciążenie i stań stabilnie na środku podestu",
       "de": "Lege den Gürtel eng auf die Hüfte, hänge das Gewicht ein und stehe mittig auf der Plattform",
       "fr": "Ajustez la ceinture bien serrée sur les hanches, accrochez la charge et centrez vos pieds"
@@ -5215,7 +5215,7 @@
     {
       "en": "Keep your lower back pressed to the backrest and avoid bouncing out of the bottom",
       "uk": "Притискайте поперек до спинки й не відбивайтеся різко з нижньої точки",
-      "pl": "Trzymaj lędźwia przyklejone do oparcia i nie odbijaj się z samego dołu",
+      "pl": "Trzymaj lędźwie przyklejone do oparcia i nie odbijaj się z samego dołu",
       "de": "Halte den unteren Rücken am Polster und federe unten nicht unkontrolliert ab",
       "fr": "Gardez le bas du dos collé au dossier sans rebondir en bas du mouvement"
     }
@@ -5223,7 +5223,7 @@
   "Single-Leg Press": [
     {
       "en": "Place one foot centered on the sled and brace your non-working leg safely off to the side",
-      "uk": "Поставте робочу стопу по центру платформи, а вільну ногу безпечно поставте збоку",
+      "uk": "Поставте робочу стопу посередині платформи, а вільну ногу безпечно розташуйте збоку",
       "pl": "Ustaw jedną stopę na środku platformy, a drugą nogę oprzyj bezpiecznie z boku",
       "de": "Stelle einen Fuß mittig auf die Platte und setze das freie Bein sicher seitlich ab",
       "fr": "Placez un pied au centre du plateau et posez la jambe libre en sécurité sur le côté"
@@ -5246,7 +5246,7 @@
   "Trap Bar Deadlift": [
     {
       "en": "Stand centered inside the trap bar, hinge at your hips, and grip the handles tightly",
-      "uk": "Станьте по центру всередині трап-грифа, відведіть таз назад і щільно візьміться за ручки",
+      "uk": "Станьте посередині трап-грифа, відведіть таз назад і щільно візьміться за ручки",
       "pl": "Stań na środku wewnątrz gryfu, cofnij biodra i mocno chwyć boczne uchwyty",
       "de": "Stelle dich mittig in die Trap Bar, schiebe die Hüfte zurück und greife fest zu",
       "fr": "Placez-vous au centre de la barre hexagonale, reculez les hanches et saisissez les poignées"
@@ -5277,14 +5277,14 @@
     {
       "en": "Hinge your hips back as your free leg extends behind you, keeping hips level",
       "uk": "Відводьте таз назад і витягуйте вільну ногу позаду, тримаючи стегна на одному рівні",
-      "pl": "Cofnij biodro, unosząc wolną nogę prosto w tył przy równolegle ustawionej miednicy",
+      "pl": "Cofnij biodro, unosząc wolną nogę prosto w tył z miednicą równolegle do podłogi",
       "de": "Schiebe die Hüfte zurück, während das freie Bein gerade nach hinten steigt, Becken bleibt parallel",
       "fr": "Poussez les hanches en arrière en tendant la jambe libre derrière vous, bassin parallèle au sol"
     },
     {
       "en": "Avoid twisting your pelvis open or letting the weights drift away from your shin",
       "uk": "Не розвертайте таз убік і не відводьте гантелі далеко від гомілки",
-      "pl": "Nie skręcaj bioder na bok i prowadź ciężar blisko piszczela",
+      "pl": "Nie skręcaj bioder na bok i prowadź ciężar blisko piszczeli",
       "de": "Drehe die Hüfte nicht zur Seite auf und führe die Gewichte nicht weg vom Schienbein",
       "fr": "Évitez d’ouvrir la hanche sur le côté et gardez les charges près du tibia"
     }
@@ -5295,7 +5295,7 @@
       "uk": "Покладіть штангу на верхню частину спини та трохи зігніть коліна",
       "pl": "Ułóż sztangę nisko na górze pleców jak do przysiadu i lekko ugnij kolana",
       "de": "Lege die Langhantel tief auf den oberen Rücken und beuge die Knie leicht an",
-      "fr": "Posez la barre sur le haut du dos comme en squat bas et fléchissez légèrement les genoux"
+      "fr": "Posez la barre sur le haut du dos comme en squat barre basse et fléchissez légèrement les genoux"
     },
     {
       "en": "Push your hips straight back until your torso nears parallel and hamstrings stretch",
@@ -5392,16 +5392,16 @@
     {
       "en": "Curl the ankle pad smoothly under the seat by squeezing your hamstring",
       "uk": "Плавно тягніть нижній валик під сидіння, напружуючи задню поверхню стегна",
-      "pl": "Płynnie uginaj nogę pod siedzisko, napinając mięśnie dwugłowe uda",
+      "pl": "Płynnie uginaj nogę pod siedzisko, napinając tył uda",
       "de": "Beuge das Bein kontrolliert unter den Sitz und spanne die Beinrückseite an",
       "fr": "Fléchissez la jambe sous le siège en contractant l’arrière de la cuisse"
     },
     {
       "en": "Keep your hips planted against the seat and avoid using momentum",
-      "uk": "Не відривайте таз від сидіння і не допомагайте собі ривками корпуса",
+      "uk": "Не відривайте таз від сидіння і не допомагайте собі ривками корпусу",
       "pl": "Nie odrywaj bioder od siedziska i nie szarp ciężaru przy zgięciu",
       "de": "Halte das Gesäß fest am Sitz und arbeite ohne Schwung aus dem Oberkörper",
-      "fr": "Gardez les hanches plaquées au dossier et évitez tout élan au départ"
+      "fr": "Gardez les hanches plaquées au siège et évitez tout élan au départ"
     }
   ],
   "Glute-Ham Raise": [
@@ -5417,7 +5417,7 @@
       "uk": "Опускайтеся з рівним тулубом і піднімайтеся вгору згинанням колін",
       "pl": "Opuszczaj tułów w jednej linii, a potem wróć w górę siłą mięśni dwugłowych",
       "de": "Senke den Rumpf gerade ab und ziehe dich über die Beinbeuger wieder hoch",
-      "fr": "Descendez buste droit puis remontez en fléchissant les genoux avec les ischios"
+      "fr": "Descendez buste droit puis remontez en fléchissant les genoux avec les ischio-jambiers"
     },
     {
       "en": "Keep your glutes and core braced so your hips do not pike or sag",
@@ -5460,8 +5460,8 @@
     },
     {
       "en": "Drop your heel below the step, then rise onto your toes and pause briefly",
-      "uk": "Опустіть п’яту нижче краю підставки, підніміться на носок і затримайтеся",
-      "pl": "Opuść piętę poniżej krawędzi, wspnij się wysoko na palce i przytrzymaj",
+      "uk": "Опустіть п’яту нижче від краю підставки, підніміться на носок і затримайтеся",
+      "pl": "Opuść piętę poniżej krawędzi, wespnij się wysoko na palce i przytrzymaj",
       "de": "Senke die Ferse unter die Kante ab, drücke dich hoch auf die Zehen und pausiere",
       "fr": "Descendez le talon sous le step puis montez haut sur la pointe avec une courte pause"
     },
@@ -5514,7 +5514,7 @@
     {
       "en": "Keep the dumbbells from hitting your thighs or rounding your shoulders forward",
       "uk": "Не давайте гантелям битися об стегна й не завалюйте плечі вперед",
-      "pl": "Nie pozwól, by hantle obijały uda ani ciągnęły barków do przodu",
+      "pl": "Nie pozwól, by hantle obijały uda i ciągnęły barki do przodu",
       "de": "Lass die Hanteln nicht gegen die Oberschenkel schlagen und runde die Schultern nicht",
       "fr": "Empêchez les haltères de taper les cuisses ou d’enrouler vos épaules vers l’avant"
     }
@@ -5538,7 +5538,7 @@
       "en": "Keep your hips and shoulders square forward instead of leaning toward the cable",
       "uk": "Утримуйте таз і плечі спрямованими вперед і не нахиляйтеся до блока",
       "pl": "Trzymaj biodra i barki skierowane na wprost i nie przechylaj się w stronę wyciągu",
-      "de": "Halte Hüfte und Schultern parallel nach vorn und lehne dich nicht zum Kabelzug",
+      "de": "Halte Hüfte und Schultern gerade nach vorn ausgerichtet und lehne dich nicht zum Kabelzug",
       "fr": "Gardez hanches et épaules bien de face sans vous pencher vers la poulie"
     }
   ],
@@ -5553,23 +5553,23 @@
     {
       "en": "Exhale and curl your ribs toward your pelvis, lifting only your shoulder blades",
       "uk": "На видиху скручуйте ребра до таза, відриваючи від підлоги лише лопатки",
-      "pl": "Na wydechu zwijaj żebra w stronę miednicy, odrywając od podłoża same łopatki",
+      "pl": "Na wydechu ściągaj żebra w stronę miednicy, odrywając od podłoża same łopatki",
       "de": "Atme aus und rolle die Rippen zum Becken ein, hebe dabei nur die Schulterblätter",
       "fr": "Expirez en enroulant les côtes vers le bassin pour décoller seulement les omoplates"
     },
     {
-      "en": "Keep your lower back pressed to the floor and avoid pulling on your neck",
+      "en": "Keep your lower back pressed to the floor and avoid straining your neck forward",
       "uk": "Притискайте поперек до підлоги й не тягніть голову вперед напруженням шиї",
       "pl": "Dociskaj odcinek lędźwiowy do podłoża i nie ciągnij szyją do góry",
       "de": "Drücke den unteren Rücken auf den Boden und ziehe nicht mit dem Nacken nach vorn",
-      "fr": "Gardez le bas du dos plaqué au sol et évitez de tirer sur la nuque"
+      "fr": "Gardez le bas du dos plaqué au sol et évitez de tendre la nuque vers l’avant"
     }
   ],
   "Captain Chair Knee Raise": [
     {
       "en": "Rest your forearms on the pads, grip the handles, and press your back flat",
       "uk": "Упріться передпліччями в підлокітники, візьміться за ручки й притисніть спину",
-      "pl": "Oprzyj przedramiona na podkładkach, chwyć uchwyty i dociśnij plecy do oparcia",
+      "pl": "Oprzyj przedramiona na podłokietnikach, chwyć uchwyty i dociśnij plecy do oparcia",
       "de": "Stütze die Unterarme auf die Polster, greife die Griffe und lehne den Rücken fest an",
       "fr": "Appuyez les avant-bras sur les coussins, saisissez les poignées et plaquez le dos"
     },
@@ -5585,7 +5585,7 @@
       "uk": "Опускайте ноги підконтрольно, не розгойдуючись і не провалюючись у плечах",
       "pl": "Opuszczaj nogi pod kontrolą, nie bujając ciałem i nie zapadając się w barkach",
       "de": "Senke die Beine kontrolliert ab, ohne zu schwingen oder in den Schultern einzusinken",
-      "fr": "Redescendez les jambes avec contrôle sans vous balancer ni tasser les épaules"
+      "fr": "Redescendez les jambes avec contrôle sans vous balancer ni vous affaisser dans les épaules"
     }
   ],
   "Dumbbell Suitcase Carry": [
@@ -5599,7 +5599,7 @@
     {
       "en": "Walk with steady steps and brace your core to keep both shoulders level",
       "uk": "Ідіть рівним кроком, напружуючи кор, щоб тримати плечі на одному рівні",
-      "pl": "Idź równym krokiem i napinaj korpus, aby oba barki pozostały na jednym poziomie",
+      "pl": "Idź równym krokiem i napinaj brzuch, aby oba barki pozostały na jednym poziomie",
       "de": "Gehe gleichmäßig vorwärts und halte beide Schultern durch Rumpfspannung waagerecht",
       "fr": "Marchez d’un pas régulier en gainant le tronc pour garder les épaules à niveau"
     },
@@ -5628,9 +5628,9 @@
     },
     {
       "en": "Pause on the floor without bouncing your elbows or flaring them out wide",
-      "uk": "Зробіть коротку паузу внизу без відбиву ліктями й не розводьте їх надто широко",
+      "uk": "Зробіть коротку паузу внизу без відскоку ліктями й не розводьте їх надто широко",
       "pl": "Zrób krótką pauzę na podłodze bez odbijania łokci i nie rozkładaj ich na boki",
-      "de": "Pausiere kurz unten ohne Abprallen und stelle die Ellbogen nicht zu weit nach außen",
+      "de": "Pausiere kurz unten ohne Abprallen und drücke die Ellbogen nicht zu weit nach außen",
       "fr": "Marquez une pause sans rebondir sur les coudes ni trop les ouvrir vers l’extérieur"
     }
   ],
@@ -5651,7 +5651,7 @@
     },
     {
       "en": "Press up in a controlled arc without clashing the dumbbells or lifting hips",
-      "uk": "Тисніть угору контрольованою дугою, не вдаряючи гантелі й не відриваючи таз",
+      "uk": "Тисніть угору контрольованою дугою, не стукаючи гантелями й не відриваючи таз",
       "pl": "Wyciskaj kontrolowanym łukiem bez zderzania hantli i odrywania bioder od ławki",
       "de": "Drücke in kontrolliertem Bogen hoch, ohne die Hanteln zusammenzuschlagen",
       "fr": "Développez en arc maîtrisé sans entrechoquer les haltères ni décoller les hanches"
@@ -5736,7 +5736,7 @@
     },
     {
       "en": "Sweep your hands down and across in front of your lower abdomen with soft elbows",
-      "uk": "Зводьте руки по дузі вниз перед нижньою частиною живота, тримаючи лікті злегка зігнутими",
+      "uk": "Зводьте руки дугою вниз перед нижньою частиною живота, тримаючи лікті злегка зігнутими",
       "pl": "Prowadź dłonie łukiem w dół i do środka na wysokość dołu brzucha z lekko ugiętymi łokciami",
       "de": "Führe die Hände mit leicht gebeugten Ellbogen bogenförmig nach unten vor den Unterbauch",
       "fr": "Ramenez les mains en arc vers le bas devant le bas-ventre, coudes légèrement fléchis"
@@ -5760,7 +5760,7 @@
     {
       "en": "Press forward and slightly inward along a natural path while bracing your core",
       "uk": "Тисніть уперед і трохи всередину природною траєкторією, тримаючи кор напруженим",
-      "pl": "Wypychaj uchwyty do przodu i lekko do środka przy mocno napiętym korpusie",
+      "pl": "Wypychaj uchwyty do przodu i lekko do środka przy mocno napiętym brzuchu",
       "de": "Drücke bei angespanntem Rumpf gerade nach vorn und leicht zur Mitte zusammen",
       "fr": "Poussez vers l’avant et légèrement vers l’intérieur tout en gardant le tronc gainé"
     },
@@ -5812,7 +5812,7 @@
     },
     {
       "en": "Keep your torso angle fixed and back flat; avoid jerking upward with your hips",
-      "uk": "Тримайте спину рівною під незмінним кутом і не робіть ривок тазом угору",
+      "uk": "Тримайте спину рівною під незмінним кутом і не робіть ривка тазом угору",
       "pl": "Utrzymuj stały kąt tułowia i proste plecy zamiast szarpać biodrami w górę",
       "de": "Halte den Rumpfwinkel stabil und den Rücken gerade, statt aus der Hüfte zu reißen",
       "fr": "Gardez le dos plat et l’angle du buste fixe sans donner d’à-coup avec les hanches"
@@ -5836,7 +5836,7 @@
     {
       "en": "Keep your ribs pressed to the pad without lifting your chest to finish the pull",
       "uk": "Не відривайте груди від опори, щоб не допомагати собі розгинанням спини",
-      "pl": "Nie odrywaj klatki od oparcia, aby nie skracać pracy mięśni grzbietu",
+      "pl": "Nie odrywaj klatki od oparcia, aby nie pomagać sobie wyprostem pleców",
       "de": "Löse die Brust nicht vom Polster, um den Zug nicht mit Schwung abzufälschen",
       "fr": "Ne décollez pas la poitrine du coussin pour éviter de tricher avec le dos"
     }
@@ -5881,7 +5881,7 @@
     },
     {
       "en": "Avoid leaning far back or shrugging your shoulders up as the bar returns",
-      "uk": "Не відхиляйте тулуб занадто назад і не тягніть плечі до вух при поверненні",
+      "uk": "Не відхиляйте тулуб занадто назад і не тягніть плечі до вух під час повернення",
       "pl": "Nie odchylaj tułowia mocno w tył i nie unoś barków przy powrocie drążka",
       "de": "Lehne dich nicht zu weit zurück und ziehe die Schultern oben nicht hoch",
       "fr": "Évitez de trop pencher le buste en arrière ou de hausser les épaules en haut"
@@ -5893,11 +5893,11 @@
       "uk": "Нахиліть тулуб приблизно під кутом сорок п’ять градусів, гантелі під плечима",
       "pl": "Pochyl tułów pod kątem około czterdziestu pięciu stopni, hantle pod barkami",
       "de": "Beuge dich aus der Hüfte etwa fünfundvierzig Grad vor, Hanteln unter den Schultern",
-      "fr": "Penchez le buste à quarante-cinq degrés, haltères suspendus sous les épaules"
+      "fr": "Penchez le buste à 45 degrés, haltères suspendus sous les épaules"
     },
     {
       "en": "Arc both dumbbells back toward your hips while keeping elbows close to your sides",
-      "uk": "Тягніть обидві гантелі по дузі до таза, тримаючи лікті близько до тулуба",
+      "uk": "Тягніть обидві гантелі дугою до таза, тримаючи лікті близько до тулуба",
       "pl": "Prowadź oba hantle łukiem w stronę bioder, trzymając łokcie blisko tułowia",
       "de": "Ziehe beide Hanteln bogenförmig zur Hüfte und halte die Ellbogen eng am Körper",
       "fr": "Tirez les deux haltères en arc vers les hanches, coudes proches du corps"
@@ -5927,7 +5927,7 @@
     },
     {
       "en": "Keep your ribs tucked and avoid bouncing off the bottom of the counterweight",
-      "uk": "Тримайте ребра зібраними й не робіть відскок у нижній точці руху",
+      "uk": "Тримайте ребра зібраними й не відскакуйте в нижній точці руху",
       "pl": "Trzymaj żebra ściągnięte i nie odbijaj się w dolnym punkcie na platformie",
       "de": "Halte die Rippen unten und nutze keinen Schwung aus dem tiefsten Punkt",
       "fr": "Gardez les côtes rentrées et ne rebondissez pas en bas du mouvement"
@@ -5968,7 +5968,7 @@
       "en": "Pull the kettlebell toward your hip crease while keeping your shoulder packed",
       "uk": "Тягніть гирю до складки стегна, не піднімаючи робоче плече до вуха",
       "pl": "Przyciągaj kettlebell w stronę biodra, trzymając bark stabilnie w dole",
-      "de": "Ziehe die Kettlebell zur Hüftfalte und halte die Schulter aktiv nach unten",
+      "de": "Ziehe die Kettlebell zur Hüftfalte und halte die Schulter aktiv tief",
       "fr": "Tirez le kettlebell vers le pli de la hanche en gardant l’épaule abaissée"
     },
     {
@@ -6090,7 +6090,7 @@
       "en": "Keep your torso upright on the dip instead of pitching forward or re-bending knees",
       "uk": "Не завалюйте тулуб уперед під час підсіду й не підсідайте повторно під гриф",
       "pl": "Nie pochylaj tułowia przy zejściu i nie uginaj ponownie kolan pod sztangą",
-      "de": "Kippe beim Dip nicht nach vorn und fange die Hantel nicht mit gebeugten Knien auf",
+      "de": "Kippe beim Anbeugen der Knie nicht nach vorn und fange die Hantel nicht mit gebeugten Knien auf",
       "fr": "Restez droit à l’impulsion sans basculer en avant ni fléchir à nouveau sous la barre"
     }
   ],
@@ -6098,14 +6098,14 @@
     {
       "en": "Adjust the seat so your shoulders align with the pivot and rest forearms on the pads",
       "uk": "Налаштуйте сидіння так, щоб плечі збігалися з віссю, й покладіть передпліччя на подушки",
-      "pl": "Ustaw siedzisko tak, by barki pokrywały się z osią, i oprzyj przedramiona na padach",
-      "de": "Stelle den Sitz auf Gelenkhöhe deiner Schultern ein und lege die Unterarme auf",
+      "pl": "Ustaw siedzisko tak, by barki pokrywały się z osią, i oprzyj przedramiona na poduszkach",
+      "de": "Stelle den Sitz so ein, dass die Schultern auf Höhe der Drehachse liegen, und lege die Unterarme auf",
       "fr": "Réglez le siège pour aligner les épaules sur l’axe et posez les avant-bras"
     },
     {
       "en": "Push outward through your elbows until your upper arms reach shoulder height",
       "uk": "Тисніть ліктями в подушки й піднімайте руки в сторони до рівня плечей",
-      "pl": "Odpychaj pady łokciami na boki, unosząc ramiona do wysokości barków",
+      "pl": "Odpychaj poduszki łokciami na boki, unosząc ramiona do wysokości barków",
       "de": "Drücke die Polster über die Ellbogen seitlich hoch bis auf Schulterhöhe",
       "fr": "Poussez vers l’extérieur avec les coudes jusqu’à hauteur des épaules"
     },
@@ -6152,7 +6152,7 @@
       "en": "Raise the dumbbells forward with soft elbows to shoulder height, then lower slowly",
       "uk": "Піднімайте гантелі вперед на трохи зігнутих руках до рівня плечей і плавно опускайте",
       "pl": "Unoś hantle przed siebie na lekko ugiętych rękach do linii barków i opuszczaj powoli",
-      "de": "Hebe die Hanteln mit leicht gebeugten Armen bis auf Schulterhöhe und senke langsam",
+      "de": "Hebe die Hanteln mit leicht gebeugten Armen bis auf Schulterhöhe und senke sie langsam ab",
       "fr": "Montez les haltères devant vous, coudes souples, jusqu’aux épaules puis redescendez lentement"
     },
     {
@@ -6165,15 +6165,15 @@
   ],
   "Cable Front Raise": [
     {
-      "en": "Set the pulley low, stand facing away with the cable between your legs",
-      "uk": "Опустіть блок у нижнє положення та станьте спиною до нього, трос між ногами",
-      "pl": "Ustaw bloczek nisko i stań tyłem do wyciągu z linką między nogami",
-      "de": "Stelle den Kabelzug tief ein und stehe mit dem Rücken dazu, Seil zwischen den Beinen",
-      "fr": "Réglez la poulie en bas et placez-vous dos à elle, câble entre les jambes"
+      "en": "Set the pulley low, face away with the cable between your legs, and grip the handle",
+      "uk": "Опустіть блок у нижнє положення, станьте спиною до нього з тросом між ногами й візьміть руків’я",
+      "pl": "Ustaw bloczek nisko, stań tyłem do wyciągu z linką między nogami i chwyć uchwyt",
+      "de": "Stelle den Kabelzug tief ein, stehe mit dem Rücken dazu, Seil zwischen den Beinen, und greife den Griff",
+      "fr": "Réglez la poulie en bas, placez-vous dos à elle, câble entre les jambes, et saisissez la poignée"
     },
     {
       "en": "Raise your arm forward in a smooth arc to shoulder height against steady tension",
-      "uk": "Плавно піднімайте руків’я вперед по дузі до рівня плечей під постійним натягом",
+      "uk": "Плавно піднімайте руків’я вперед дугою до рівня плечей під постійним натягом",
       "pl": "Unieś ramię płynnym łukiem przed siebie do wysokości barków przy stałym napięciu",
       "de": "Führe den Arm gleichmäßig nach vorn bis auf Schulterhöhe unter ständiger Spannung",
       "fr": "Levez le bras vers l’avant jusqu’à hauteur d’épaule sous tension continue"
@@ -6190,7 +6190,7 @@
     {
       "en": "Hike the kettlebell between your thighs with a flat back and loose wrist grip",
       "uk": "Заведіть гирю між стегон із рівною спиною та вільним хватом у зап’ясті",
-      "pl": "Zacznij od zamachu kettlebell między udami z prostymi plecami i luźnym chwytem",
+      "pl": "Zacznij od zamachu odważnikiem między udami z prostymi plecami i luźnym chwytem",
       "de": "Schwinge die Kettlebell mit geradem Rücken und lockerem Griff zwischen die Beine",
       "fr": "Lancez le kettlebell entre les cuisses avec le dos plat et le poignet souple"
     },
@@ -6202,7 +6202,7 @@
       "fr": "Propulsez les hanches pour amener le kettlebell à l’épaule sans choc puis développez"
     },
     {
-      "en": "Tame the arc around your forearm so the bell does not bang your wrist or forearm",
+      "en": "Rotate your hand around the bell so it lands softly without banging your forearm",
       "uk": "Проводьте кисть навколо гирі впритул до тіла, щоб гиря не била по передпліччю",
       "pl": "Prowadź dłoń blisko ciała wokół odważnika, by nie uderzał w przedramię",
       "de": "Führe die Hand nah am Körper um die Kettlebell, damit sie nicht auf den Unterarm schlägt",
@@ -6267,7 +6267,7 @@
       "en": "Keep elbows straight and push the dumbbells higher by protracting shoulder blades",
       "uk": "Не згинаючи ліктів, виштовхніть гантелі вище, розводячи лопатки від хребта",
       "pl": "Przy prostych łokciach wypchnij hantle wyżej, oddalając łopatki od kręgosłupa",
-      "de": "Schiebe die Hanteln bei gestreckten Armen höher, indem sich die Schulterblätter lösen",
+      "de": "Schiebe die Hanteln bei gestreckten Armen höher, indem du die Schulterblätter von der Bank löst",
       "fr": "Bras tendus, poussez les haltères plus haut en écartant les omoplates du banc"
     },
     {
@@ -6283,11 +6283,11 @@
       "en": "Face away from a low pulley, grip the handle, and step forward into a split stance",
       "uk": "Станьте спиною до нижнього блока, візьміть руків’я й перейдіть у крокову стійку",
       "pl": "Stań tyłem do dolnego wyciągu, chwyć uchwyt i zrób krok w przód w wykroku",
-      "de": "Stelle dich mit dem Rücken zum tiefen Kabelzug und geh einen Schritt in den Ausfallschritt",
+      "de": "Stelle dich mit dem Rücken zum tiefen Kabelzug und tritt nach vorn in einen Ausfallschritt",
       "fr": "Dos à la poulie basse, saisissez la poignée et avancez d’un pas en fente"
     },
     {
-      "en": "Keep your upper arm pinned behind your torso and curl forward with a squeezed bicep",
+      "en": "Keep your upper arm pinned behind your torso and curl forward, squeezing the biceps",
       "uk": "Утримуйте плече відведеним за корпус і згинайте руку, напружуючи біцепс",
       "pl": "Trzymaj ramię cofnięte za tułów i uginaj łokieć, mocno spinając biceps",
       "de": "Halte den Oberarm hinter dem Oberkörper und beuge den Arm mit angespanntem Bizeps",
@@ -6310,7 +6310,7 @@
       "fr": "Réglez le siège pour aligner vos coudes sur l’axe de rotation du pupitre"
     },
     {
-      "en": "Grip the handles supine, brace your chest, and curl smoothly toward your shoulders",
+      "en": "Grip the handles underhand, brace your chest, and curl smoothly toward your shoulders",
       "uk": "Візьміться за руків’я зворотним хватом і плавно згинайте руки до плечей",
       "pl": "Chwyć uchwyty podchwytem, oprzyj klatkę i płynnie uginaj ramiona do barków",
       "de": "Greife die Griffe im Untergriff und beuge die Arme kontrolliert zu den Schultern",
@@ -6357,7 +6357,7 @@
     },
     {
       "en": "Keep your upper arms vertical and curl the dumbbells up while squeezing hard at the top",
-      "uk": "Утримуйте плечі нерухомо вертикально й згинайте руки, сильно стискаючи біцепс угорі",
+      "uk": "Утримуйте верхню частину рук вертикально й згинайте лікті, сильно стискаючи біцепс угорі",
       "pl": "Utrzymuj ramiona nieruchomo w pionie i uginaj łokcie z mocnym spięciem w górze",
       "de": "Halte die Oberarme senkrecht und curle die Kurzhanteln mit klarer Spitzenkontraktion",
       "fr": "Gardez les bras fixes à la verticale et fléchissez les coudes en contractant fort en haut"
@@ -6372,7 +6372,7 @@
   ],
   "Cable Rope Hammer Curl": [
     {
-      "en": "Attach a rope to a low pulley, grip with neutral palms facing in, and brace your core",
+      "en": "Attach a rope to a low pulley, take a neutral palms-in grip, and brace your core",
       "uk": "Прикріпіть канат до нижнього блока, візьміться нейтральним хватом і напружте кор",
       "pl": "Przymocuj linę do dolnego wyciągu, złap chwytem neutralnym i ustabilizuj tułów",
       "de": "Befestige das Tau am tiefen Kabelzug, greife im Hammergriff und spanne den Rumpf an",
@@ -6403,7 +6403,7 @@
     },
     {
       "en": "Curl one dumbbell diagonally across your chest toward the opposite shoulder, thumb up",
-      "uk": "По черзі піднімайте гантель по діагоналі до протилежного плеча великим пальцем угору",
+      "uk": "По черзі піднімайте гантель навскіс до протилежного плеча великим пальцем угору",
       "pl": "Uginaj ramię po skosie w stronę przeciwnego barku, kierując kciuk w górę",
       "de": "Führe eine Kurzhantel diagonal vor der Brust zur gegenüberliegenden Schulter hoch",
       "fr": "Montez un haltère en diagonale devant le buste vers l’épaule opposée, pouce vers le haut"
@@ -6412,7 +6412,7 @@
       "en": "Keep your torso square and avoid twisting your trunk or flaring the working elbow",
       "uk": "Не розвертайте тулуб слідом за рукою й не відводьте робочий лікоть далеко вбік",
       "pl": "Nie skręcaj tułowia podczas ruchu i nie odstawiaj łokcia daleko na bok",
-      "de": "Verdrehe den Oberkörper nicht und lass den arbeitenden Ellbogen nicht auswandern",
+      "de": "Verdrehe den Oberkörper nicht und lass den Ellbogen nicht nach außen wandern",
       "fr": "Gardez le buste face à l’avant sans pivoter le tronc ni écarter le coude"
     }
   ],
@@ -6426,7 +6426,7 @@
     },
     {
       "en": "Keep your upper arms anchored on the rest and press through your hands to full lockout",
-      "uk": "Утримуйте плечі на подушці та розгинайте руки до впевненого скорочення трицепсів",
+      "uk": "Утримуйте верхню частину рук на подушці та розгинайте лікті до повного скорочення трицепсів",
       "pl": "Trzymaj ramiona dociśnięte do poduszki i prostuj ręce aż do pełnego napięcia tricepsów",
       "de": "Halte die Oberarme fest auf der Auflage und strecke die Arme kontrolliert durch",
       "fr": "Maintenez les bras sur l’appui et poussez avec les mains jusqu’à l’extension complète"
@@ -6467,7 +6467,7 @@
       "en": "Lie on a flat bench, grip shoulder-width, and hold the bar over your upper chest",
       "uk": "Ляжте на горизонтальну лаву, візьміть штангу на ширині плечей над верхньою частиною грудей",
       "pl": "Połóż się na ławce poziomej i chwyć sztangę na szerokość barków nad górą klatki",
-      "de": "Lege dich flach auf die Bank und greife die Langhantel schulterbreit über dem Halsansatz",
+      "de": "Lege dich flach auf die Bank, greife die Langhantel schulterbreit und halte sie über der oberen Brust",
       "fr": "Allongez-vous sur un banc plat, saisissez la barre largeur d’épaules au-dessus du haut du torse"
     },
     {
@@ -6488,7 +6488,7 @@
   "Single-Arm Dumbbell Overhead Triceps Extension": [
     {
       "en": "Hold a dumbbell overhead with a braced core and keep your upper arm close to your ear",
-      "uk": "Підніміть гантель над головою, напружте кор і тримайте плече близько до вуха",
+      "uk": "Підніміть гантель над головою, напружте кор і тримайте верхню частину руки близько до вуха",
       "pl": "Unieś hantel nad głowę, napnij brzuch i trzymaj ramię blisko ucha",
       "de": "Halte eine Kurzhantel über Kopf mit festem Rumpf und dem Oberarm nah am Ohr",
       "fr": "Tenez un haltère au-dessus de la tête, tronc gainé et bras proche de l’oreille"
@@ -6525,7 +6525,7 @@
     },
     {
       "en": "Do not let your elbows splay wide or drop your upper arms toward your chest",
-      "uk": "Не розводьте лікті в сторони й не опускайте плечі вниз до грудей",
+      "uk": "Не розводьте лікті в сторони й не опускайте верхню частину рук до грудей",
       "pl": "Nie rozchylaj łokci na boki i nie opuszczaj ramion w stronę klatki piersiowej",
       "de": "Lass die Ellbogen nicht nach außen kippen und führe die Oberarme nicht Richtung Brust",
       "fr": "Ne laissez pas les coudes s’écarter ni les bras descendre vers la poitrine"
@@ -6604,7 +6604,7 @@
     {
       "en": "Kneel or sit by a flat bench, resting forearms palms-up with wrists just past the edge",
       "uk": "Сядьте чи станьте на коліна біля лави, поклавши передпліччя долонями вгору, а зап’ястя — за край",
-      "pl": "Klęknij lub usiądź przy ławce, oprzyj przedramiona podchwytem z nadgarstkami za krawędzią",
+      "pl": "Uklęknij lub usiądź przy ławce, oprzyj przedramiona dłońmi w górę z nadgarstkami za krawędzią",
       "de": "Knie oder sitze an der Bank, Unterarme im Untergriff abgelegt, Handgelenke über der Kante",
       "fr": "À genoux ou assis au banc, posez les avant-bras paumes vers le haut, poignets dans le vide"
     },
@@ -6627,7 +6627,7 @@
     {
       "en": "Rest your forearms palms-down on a flat bench with wrists hanging freely over the edge",
       "uk": "Покладіть передпліччя на лаву долонями вниз, вивівши зап’ястя за край опори",
-      "pl": "Oprzyj przedramiona na ławce płaskiej nachwytem tak, by nadgarstki zwisały za krawędzią",
+      "pl": "Oprzyj przedramiona na ławce płaskiej dłońmi w dół tak, by nadgarstki zwisały za krawędzią",
       "de": "Lege die Unterarme im Obergriff auf der Flachbank ab, Handgelenke frei über der Kante",
       "fr": "Posez les avant-bras paumes vers le bas sur le banc plat, poignets au-delà du bord"
     },
@@ -6656,7 +6656,7 @@
     },
     {
       "en": "At the top, rotate palms to face down and lower slowly in a pronated grip",
-      "uk": "У верхній точці розверніть кисті долонями вниз і повільно опускайте гантелі хватом зверху",
+      "uk": "У верхній точці розверніть кисті долонями вниз і повільно опускайте гантелі прямим хватом",
       "pl": "U góry obróć dłonie do nachwytu i opuszczaj ciężar powoli pod kontrolą",
       "de": "Drehe oben die Handflächen nach unten und senke die Hanteln langsam im Obergriff ab",
       "fr": "En haut, tournez les paumes vers le bas et descendez lentement en pronation"
@@ -6697,7 +6697,7 @@
       "en": "Take a wide stance, toes turned out, holding one dumbbell vertically between your legs",
       "uk": "Поставте ноги широко, розверніть носки назовні й тримайте одну гантель вертикально між ніг",
       "pl": "Stań szeroko ze stopami na zewnątrz i trzymaj jeden hantel pionowo między nogami",
-      "de": "Stehe breit mit ausgedrehten Zehenspitzen und halte eine Kurzhantel senkrecht vor dir",
+      "de": "Stehe breit mit ausgedrehten Zehenspitzen und halte eine Kurzhantel senkrecht zwischen den Beinen",
       "fr": "Écartez largement les pieds, pointes ouvertes, et tenez un haltère vertical entre les jambes"
     },
     {
@@ -6726,8 +6726,8 @@
     {
       "en": "Sit back under control to lightly tap the bench, stay tight, and drive back up",
       "uk": "Підконтрольно відводьте таз назад до легкого дотику лави, зберігайте напругу й вставайте",
-      "pl": "Usiądź kontrolowanie do lekkiego dotknięcia ławki bez rozluźniania i wstań z całej stopy",
-      "de": "Setze dich kontrolliert zurück bis zu kurzem Bankkontakt unter Spannung und drück hoch",
+      "pl": "Usiądź pod kontrolą do lekkiego dotknięcia ławki bez rozluźniania i wstań z całych stóp",
+      "de": "Setze dich kontrolliert zurück, tippe die Bank unter Spannung kurz an und drücke dich hoch",
       "fr": "Reculez les hanches avec contrôle jusqu’à effleurer le banc sans relâcher, puis poussez"
     },
     {
@@ -6757,17 +6757,17 @@
       "en": "Avoid slamming the back knee into the floor or letting the front knee cave inward",
       "uk": "Не вдаряйте заднім коліном об підлогу й не завалюйте переднє коліно всередину",
       "pl": "Nie uderzaj tylnym kolanem o podłogę i nie pozwól przedniemu uciekać do środka",
-      "de": "Schlage das hintere Knie nicht auf den Boden und lass das vordere nicht nach innen kippen",
+      "de": "Lass das hintere Knie nicht hart auf den Boden schlagen und das vordere nicht nach innen kippen",
       "fr": "Ne claquez pas le genou arrière au sol et gardez le genou avant bien dans l’axe"
     }
   ],
   "Smith Machine Front Squat": [
     {
-      "en": "Rest the bar across your front delts, elbows high, feet slightly forward",
+      "en": "Rest the bar across your front delts with elbows high and feet slightly forward",
       "uk": "Покладіть гриф на передні дельти, лікті вгору, стопи злегка вперед",
-      "pl": "Oprzyj gryf na przednich barkach, łokcie wysoko, stopy lekko z przodu",
+      "pl": "Oprzyj gryf na przedniej części barków, łokcie wysoko, stopy lekko z przodu",
       "de": "Lege die Stange auf den vorderen Schultern ab, halte die Ellbogen hoch und stelle die Füße leicht vor",
-      "fr": "Posez la barre sur les deltoïdes avant, coudes hauts, pieds un peu devant"
+      "fr": "Posez la barre sur les deltoïdes antérieurs, coudes hauts, pieds légèrement devant"
     },
     {
       "en": "Sit straight down between your knees while keeping your torso upright",
@@ -6795,7 +6795,7 @@
     {
       "en": "Lower straight down until your front thigh is parallel, then drive through mid-foot",
       "uk": "Опускайтеся до паралелі переднього стегна з підлогою і витискайтеся серединою стопи",
-      "pl": "Zejdź w dół do poziomu przedniego uda i wypchnij się ze środka stopy",
+      "pl": "Zejdź w dół, aż przednie udo osiągnie poziom, i wypchnij się ze środka stopy",
       "de": "Senke dich senkrecht ab, bis der vordere Oberschenkel waagerecht ist, und drücke dich hoch",
       "fr": "Descendez à la verticale jusqu’à la parallèle, puis poussez du milieu du pied"
     },
@@ -6859,7 +6859,7 @@
       "uk": "Станьте трохи ширше перед боксом, щільно зафіксувавши штангу на спині",
       "pl": "Stań szerzej przed skrzynią i mocno osadź sztangę na górze pleców",
       "de": "Nimm einen breiteren Stand vor der Box ein und lege die Stange fest auf den oberen Rücken",
-      "fr": "Placez-vous pieds larges devant la box, barre bien calée sur le haut du dos"
+      "fr": "Placez-vous pieds bien écartés devant la box, barre bien calée sur le haut du dos"
     },
     {
       "en": "Push your hips back to sit lightly on the box, pause briefly, then drive up",
@@ -6871,9 +6871,9 @@
     {
       "en": "Do not bounce off the box or relax your lower back while seated",
       "uk": "Не відскакуйте від бокса і не розслабляйте поперек під час паузи",
-      "pl": "Nie odbijaj się od skrzyni i nie puszczaj napięcia w dolnych plecach",
+      "pl": "Nie odbijaj się od skrzyni i nie puszczaj napięcia w odcinku lędźwiowym",
       "de": "Federe nicht von der Box ab und verliere im Sitzen nicht die Spannung im unteren Rücken",
-      "fr": "Ne rebondissez pas sur la box et ne relâchez pas le bas du dos assis"
+      "fr": "Ne rebondissez pas sur la box et ne relâchez pas le bas du dos en position assise"
     }
   ],
   "Barbell Walking Lunge": [
@@ -6888,8 +6888,8 @@
       "en": "Take controlled forward steps, keeping your front shin near vertical and chest tall",
       "uk": "Крокуйте вперед підконтрольно, тримаючи передню гомілку майже вертикально, а груди — піднятими",
       "pl": "Stawiaj kontrolowane kroki w przód z niemal pionową golenią i prostym tułowiem",
-      "de": "Schreite kontrolliert nach vorn, halte das vordere Schienbein aufrecht und die Brust stolz",
-      "fr": "Avancez par pas maîtrisés, tibia avant presque vertical et buste fier"
+      "de": "Schreite kontrolliert nach vorn, halte das vordere Schienbein fast senkrecht und die Brust aufrecht",
+      "fr": "Avancez par pas maîtrisés, tibia avant presque vertical et buste droit"
     },
     {
       "en": "Avoid stepping on a tightrope or letting the bar rock side to side",
@@ -6911,7 +6911,7 @@
       "en": "Drop your hips between your knees with elbows brushing inside your thighs",
       "uk": "Опускайте таз між колін, спрямовуючи лікті вздовж внутрішньої частини стегон",
       "pl": "Zejdź biodrami między kolana, prowadząc łokcie po wewnętrznej stronie ud",
-      "de": "Senke die Hüfte tief zwischen die Knie ab und führe die Ellbogen an den Innenschenkeln vorbei",
+      "de": "Senke die Hüfte tief zwischen die Knie ab und führe die Ellbogen an den Oberschenkelinnenseiten vorbei",
       "fr": "Descendez les hanches entre les genoux, coudes à l’intérieur des cuisses"
     },
     {
@@ -6933,9 +6933,9 @@
     {
       "en": "Squat to full depth, then drive hard through your legs to press overhead in one motion",
       "uk": "Виконайте глибокий присід і одним рухом витисніть гантелі вгору силою ніг",
-      "pl": "Zrób głęboki przysiad i jednym płynnym ruchem wyciśnij hantle z siły nóg",
+      "pl": "Zrób głęboki przysiad i jednym płynnym ruchem wyciśnij hantle siłą nóg",
       "de": "Beuge tief und drücke die Hanteln aus der Beinstreckung nahtlos über Kopf",
-      "fr": "Descendez en squat complet puis enchaînez la poussée au-dessus de la tête"
+      "fr": "Descendez en squat complet puis poussez fort dans les jambes pour développer d’un seul mouvement"
     },
     {
       "en": "Do not press with your arms early or overarch your lower back overhead",
@@ -6958,7 +6958,7 @@
       "uk": "Різко випряміть таз у вертикальну планку, виводячи гирю до рівня грудей",
       "pl": "Dynamicznie wyprostuj biodra do pionu, pozwalając odważnikowi unieść się przed klatkę",
       "de": "Strecke die Hüfte explosiv in den aufrechten Stand und schwinge die Kettlebell auf Brusthöhe",
-      "fr": "Claquez les hanches pour vous redresser et laisser la charge monter à la poitrine"
+      "fr": "Propulsez les hanches vers l’avant pour vous redresser et laisser monter la charge à la poitrine"
     },
     {
       "en": "Avoid squatting the movement or lifting the kettlebell with your arms",
@@ -6984,7 +6984,7 @@
       "fr": "Poussez les hanches en arrière genoux souples, puis ramenez-les en contractant les fessiers"
     },
     {
-      "en": "Keep your arms long as straps—do not pull the rope with your shoulders or round your back",
+      "en": "Keep arms straight like straps; do not pull with your shoulders or round your back",
       "uk": "Тримайте руки прямими, не тягніть канат плечима й не округлюйте спину",
       "pl": "Trzymaj ręce wyprostowane jak liny i nie garb pleców podczas skłonu",
       "de": "Lass die Arme lang, ziehe nicht aus den Schultern und runde den Rücken nicht ein",
@@ -6996,7 +6996,7 @@
       "en": "Rest your lower shoulder blades on the bench with the padded bar across your hip crease",
       "uk": "Опріться нижнім краєм лопаток об лаву, розташувавши гриф із подушкою в згині стегон",
       "pl": "Oprzyj dół łopatek o ławkę i ułóż gryf z gąbką w zgięciu bioder",
-      "de": "Stütze die unteren Schulterblätter auf der Bank ab und lege die gepolsterte Stange in die Hüftbeuge",
+      "de": "Stütze den unteren Rand der Schulterblätter auf der Bank ab und lege die gepolsterte Stange in die Hüftbeuge",
       "fr": "Appuyez le bas des omoplates sur le banc, barre protégée dans le pli des hanches"
     },
     {
@@ -7047,7 +7047,7 @@
     },
     {
       "en": "Sweep your working leg out to the side cleanly while keeping toes pointed straight ahead",
-      "uk": "Відводьте робочу ногу вбік по дузі, спрямовуючи носок прямо вперед",
+      "uk": "Відводьте робочу ногу вбік дугою, спрямовуючи носок прямо вперед",
       "pl": "Odwódź nogę czysto w bok, utrzymując palce stopy skierowane prosto przed siebie",
       "de": "Spreize das Arbeitsbein sauber zur Seite ab und richte die Zehenspitzen gerade nach vorn",
       "fr": "Écartez la jambe latéralement avec contrôle en gardant les orteils droits devant"
@@ -7064,14 +7064,14 @@
     {
       "en": "Use a hook grip just outside your thighs and hinge the bar just above your knees",
       "uk": "Візьміться хватом «у замок» ширше за стегна й опустіть гриф трохи вище від колін",
-      "pl": "Złap sztangę chwytem zamkowym poza udami i zejdź z nią tuż nad kolana",
+      "pl": "Złap sztangę chwytem zamkowym nieco szerzej niż uda i zejdź z nią tuż nad kolana",
       "de": "Fasse die Stange im Hook Grip schulterbreit und senke sie bis knapp über die Knie ab",
-      "fr": "Saisissez la barre en hook grip hors des cuisses et descendez juste au-dessus des genoux"
+      "fr": "Saisissez la barre en prise crochet à l’extérieur des cuisses et descendez juste au-dessus des genoux"
     },
     {
       "en": "Extend hips, knees, and ankles explosively, shrug hard, and catch in a quarter squat",
       "uk": "Вибухово розігніть ноги й таз, підтягніть плечі та прийміть штангу в напівприсід",
-      "pl": "Dynamicznie wyprostuj biodra i nogi, szarpnij barkami i złap sztangę w ćwierćprzysiadzie",
+      "pl": "Dynamicznie wyprostuj biodra i nogi, mocno unieś barki i złap sztangę w ćwierćprzysiadzie",
       "de": "Strecke Hüfte und Beine explosiv, ziehe die Schultern hoch und fange die Stange im Viertel-Squat",
       "fr": "Dépliez hanches et jambes de façon explosive, haussez les épaules et recevez en quart de squat"
     },
@@ -7086,10 +7086,10 @@
   "Stiff-Legged Barbell Deadlift": [
     {
       "en": "Stand hip-width apart, grip outside your legs, and keep knees nearly straight",
-      "uk": "Станьте на ширині таза, хват трохи ширше ніг, коліна майже прямі",
+      "uk": "Станьте на ширині таза, хват трохи ширше від ніг, коліна майже прямі",
       "pl": "Stań na szerokość bioder, chwyć gryf tuż przy nogach z niemal prostymi kolanami",
       "de": "Stehe hüftbreit, greife knapp außerhalb der Beine und halte die Knie fast vollständig gestreckt",
-      "fr": "Placez les pieds largeur de hanches, saisissez la barre hors des jambes, genoux presque tendus"
+      "fr": "Placez les pieds largeur de hanches, saisissez la barre à l’extérieur des jambes, genoux presque tendus"
     },
     {
       "en": "Hinge forward with a flat back, lowering the bar straight down close to your shins",
@@ -7101,7 +7101,7 @@
     {
       "en": "Never round your lower back to chase extra depth below mid-shin",
       "uk": "Не округлюйте поперек, намагаючись опустити штангу занадто низько",
-      "pl": "Nie zaokrąglaj dolnych pleców, by na siłę sięgać niżej niż połowa piszczeli",
+      "pl": "Nie zaokrąglaj lędźwi, by na siłę sięgać niżej niż połowa piszczeli",
       "de": "Runde den unteren Rücken niemals ein, um mehr Tiefe unterhalb der Schienbeinmitte zu erzwingen",
       "fr": "N’arrondissez jamais le bas du dos pour chercher plus d’amplitude"
     }
@@ -7111,7 +7111,7 @@
       "en": "Lie face down with knees just off the bench edge and pad resting above one heel",
       "uk": "Ляжте на живіт так, щоб коліна виступали за край лави, валик над п’ятою",
       "pl": "Połóż się na brzuchu z kolanami za krawędzią ławki i wałkiem nad jedną piętą",
-      "de": "Lege dich bäuchlings auf die Bank, Knie knapp über die Kante, Polster über einer Ferse",
+      "de": "Lege dich bäuchlings auf die Bank, Knie knapp über der Kante, Polster über einer Ferse",
       "fr": "Allongez-vous sur le ventre, genoux hors du banc et boudin au-dessus d’un talon"
     },
     {
@@ -7134,7 +7134,7 @@
       "en": "Brace your torso against the front pad with your working knee aligned to the pivot",
       "uk": "Опріться корпусом об передню подушку й сумістіть робоче коліно з віссю",
       "pl": "Oprzyj tułów o przednią poduszkę i ustaw pracujące kolano w osi maszyny",
-      "de": "Stütze den Oberkörper am Frontpolster ab und richte das Arbeitsknie auf die Drehachse aus",
+      "de": "Stütze den Oberkörper am Frontpolster ab und richte das Knie des Arbeitsbeins auf die Drehachse aus",
       "fr": "Appuyez le buste sur le coussin avant et alignez le genou actif avec l’axe"
     },
     {
@@ -7164,8 +7164,8 @@
       "en": "Push your hips straight back until hamstrings feel tight, then snap upright",
       "uk": "Відводьте таз назад до розтягування задньої поверхні стегна, потім випряміться",
       "pl": "Wypychaj biodra w tył do wyraźnego napięcia dwugłowych, potem wróć do pionu",
-      "de": "Schiebe die Hüfte gerade nach hinten, bis die Rückseite zieht, und richte dich dann auf",
-      "fr": "Reculez les hanches jusqu’à sentir l’étirement des ischios, puis redressez-vous"
+      "de": "Schiebe die Hüfte gerade nach hinten, bis die Beinrückseite zieht, und richte dich dann auf",
+      "fr": "Reculez les hanches jusqu’à sentir l’étirement des ischio-jambiers, puis redressez-vous"
     },
     {
       "en": "Keep the bell gliding close to your legs instead of letting it drift forward",
@@ -7207,7 +7207,7 @@
       "fr": "Prenez un écart très large pointes ouvertes et tenez un haltère devant la poitrine"
     },
     {
-      "en": "Shift your weight onto one bent leg while straightening the other with heel planted",
+      "en": "Shift your weight onto one bent leg while straightening the other with toes up",
       "uk": "Перенесіть вагу на одну зігнуту ногу, випрямляючи іншу, п’ята опорної притиснута",
       "pl": "Przenieś ciężar na jedną ugiętą nogę, drugą wyprostuj z piętą dociśniętą do podłoża",
       "de": "Verlagere das Gewicht auf ein gebeugtes Bein, strecke das andere und halte die Ferse am Boden",
@@ -7277,7 +7277,7 @@
     },
     {
       "en": "Pull diagonally up across your torso while pivoting your back foot and rotating",
-      "uk": "Тягніть по діагоналі вгору через корпус, повертаючи задню стопу та розвертаючи тулуб",
+      "uk": "Тягніть навскіс угору через корпус, повертаючи задню стопу та розвертаючи тулуб",
       "pl": "Pociągnij po przekątnej w górę przez tułów, obracając tylną stopę i klatkę",
       "de": "Ziehe diagonal nach oben am Körper vorbei und drehe den hinteren Fuß aktiv mit",
       "fr": "Tirez en diagonale vers le haut en pivotant le pied arrière et le buste"
@@ -7293,7 +7293,7 @@
   "Machine Abdominal Crunch": [
     {
       "en": "Adjust the seat so the pad rests on upper chest and grip the handles lightly",
-      "uk": "Налаштуйте сидіння так, щоб валик опирався на верх грудей, і легко візьміть руків’я",
+      "uk": "Налаштуйте сидіння так, щоб валик прилягав до верху грудей, і легко візьміть руків’я",
       "pl": "Ustaw siedzisko tak, by poduszka leżała na górze klatki, i chwyć lekko uchwyty",
       "de": "Stelle den Sitz so ein, dass das Polster oben auf der Brust liegt, und greife locker",
       "fr": "Réglez le siège pour placer le coussin sur le haut du torse et saisissez les poignées"
@@ -7301,7 +7301,7 @@
     {
       "en": "Exhale and curl your ribs toward your pelvis by flexing the spine smoothly",
       "uk": "На видиху плавно скручуйте ребра до таза, напружуючи м’язи преса",
-      "pl": "Z wydechem płynnie zwiń żebra w stronę miednicy, zginając kręgosłup mięśniami brzucha",
+      "pl": "Z wydechem płynnie ściągnij żebra w stronę miednicy, zginając kręgosłup mięśniami brzucha",
       "de": "Atme aus und rolle die Rippen kontrolliert Richtung Becken ein",
       "fr": "Expirez en enroulant les côtes vers le bassin avec une flexion fluide du buste"
     },
@@ -7332,7 +7332,7 @@
       "en": "Keep your torso braced and avoid letting the lower back arch or twist",
       "uk": "Тримайте кор напруженим і не допускайте прогину чи скручування в попереку",
       "pl": "Utrzymuj napięty brzuch i nie pogłębiaj wygięcia ani skrętu w lędźwiach",
-      "de": "Halte den Rumpf fest unter Spannung, ohne im unteren Rücken einzuknicken",
+      "de": "Halte den Rumpf fest unter Spannung, ohne im unteren Rücken ins Hohlkreuz zu fallen oder mitzudrehen",
       "fr": "Gardez le buste gainé et évitez de cambrer ou de tordre le bas du dos"
     }
   ],
@@ -7345,7 +7345,7 @@
       "fr": "Calez bien les pieds sous les boudins et plaquez un disque contre votre poitrine"
     },
     {
-      "en": "Lower back with a slightly rounded spine under control, then sit up smoothly",
+      "en": "Lower yourself back slowly with a slightly rounded spine, then sit up smoothly",
       "uk": "Плавно опускайтеся з легко округленою спиною, а потім піднімайтеся без ривка",
       "pl": "Opuszczaj tułów pod kontrolą z lekko zaokrąglonymi plecami, potem unieś się płynnie",
       "de": "Senke den Oberkörper kontrolliert mit leicht rundem Rücken ab und richte dich auf",
@@ -7363,7 +7363,7 @@
     {
       "en": "Grip the bar shoulder-width, engage your lats, and start in a hollow hang",
       "uk": "Візьміться за перекладину на ширині плечей, увімкніть найширші й натягніть корпус",
-      "pl": "Chwyć drążek na szerokość barków, napnij najszersze i ustaw tułów w pozycji hollow",
+      "pl": "Chwyć drążek na szerokość barków, napnij mięśnie grzbietu i ustaw ciało w pozycji kołyski",
       "de": "Greife die Klimmzugstange schulterbreit, aktiviere den Lat und starte im Hollow Hang",
       "fr": "Saisissez la barre largeur d’épaules, engagez les dorsaux en suspension gainée"
     },
@@ -7388,12 +7388,12 @@
       "uk": "Витисніть гирю вгору з прямим зап’ястям і зігніть коліно з того ж боку",
       "pl": "Wyciśnij kettlebell pionowo z prostym nadgarstkiem i zegnij kolano po tej samej stronie",
       "de": "Drücke die Kettlebell senkrecht hoch, Handgelenk gerade, gleiches Bein angewinkelt",
-      "fr": "Poussez le kettlebell à la verticale, poignet droit, jambe du même côté fléchie"
+      "fr": "Poussez le kettlebell à la verticale, poignet neutre, jambe du même côté fléchie"
     },
     {
       "en": "Keep your eyes on the bell through elbow, tall-sit, bridge, lunge, and stand",
-      "uk": "Не зводьте погляд із гирі на всіх етапах: лікоть, сід, міст, випад і стійка",
-      "pl": "Patrz na odważnik na każdym etapie: podpór, siad, mostek, wykrok i pełne wyprostowanie",
+      "uk": "Не зводьте погляду з гирі на всіх етапах: лікоть, сід, міст, випад і стійка",
+      "pl": "Patrz na odważnik na każdym etapie: podpór na łokciu, siad, mostek, wykrok i stanie",
       "de": "Halte den Blick auf der Kettlebell über Ellbogenstütz, Sitzen, Brücke, Ausfallschritt, Stand",
       "fr": "Gardez les yeux sur la charge à chaque phase : coude, assise, pont, fente, debout"
     },
@@ -7410,20 +7410,20 @@
       "en": "Lock the kettlebell overhead and turn both feet roughly 45 degrees away from it",
       "uk": "Зафіксуйте гирю над головою і розверніть обидві стопи приблизно на 45 градусів від неї",
       "pl": "Zablokuj kettlebell nad głową i skieruj obie stopy pod kątem około 45 stopni od niego",
-      "de": "Streck die Kettlebell über Kopf aus und drehe beide Füße etwa 45 Grad von ihr weg",
+      "de": "Halte die Kettlebell mit gestrecktem Arm über Kopf und drehe beide Füße etwa 45 Grad von ihr weg",
       "fr": "Verrouillez le kettlebell au-dessus de la tête et orientez les pieds à 45 degrés à l’opposé"
     },
     {
       "en": "Push hips toward the loaded side as your free hand slides down the front leg",
       "uk": "Відводьте таз у бік гирі, ковзаючи вільною рукою вниз уздовж передньої ноги",
       "pl": "Wypychaj biodra w stronę obciążonej ręki, sunąc wolną dłonią w dół po przedniej nodze",
-      "de": "Schiebe die Hüfte zur beladenen Seite, während die freie Hand am vorderen Bein hinabgleitet",
+      "de": "Schiebe die Hüfte zur belasteten Seite, während die freie Hand am vorderen Bein hinabgleitet",
       "fr": "Poussez les hanches côté lesté en glissant la main libre le long de la jambe avant"
     },
     {
       "en": "Keep eyes on the bell and weight on your back heel without rounding your spine",
       "uk": "Дивіться на гирю й тримайте вагу на задній п’яті, не округлюючи спину",
-      "pl": "Patrz na odważnik i obciążaj tylną piętę, zamiast zaokrąglać kręgosłup",
+      "pl": "Patrz na odważnik i obciążaj tylną piętę, nie zaokrąglając kręgosłupa",
       "de": "Halte den Blick auf der Kettlebell und das Gewicht auf der hinteren Ferse ohne Rundrücken",
       "fr": "Gardez les yeux sur la charge et le poids sur le talon arrière sans arrondir le dos"
     }

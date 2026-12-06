@@ -48,7 +48,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Додати сет"
+            "value": "Додати підхід"
           }
         },
         "pl": {
@@ -83,7 +83,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Видалити останній сет"
+            "value": "Видалити останній підхід"
           }
         },
         "pl": {
@@ -1617,7 +1617,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One reminder on your scheduled training days, even if you've already trained. Uses your device's local time."
+            "value": "One reminder on your scheduled training days, even if you’ve already trained. Uses your device’s local time."
           }
         },
         "uk": {
@@ -8139,7 +8139,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyciskanie na maszynie"
+            "value": "Wyciskanie na klatkę na maszynie"
           }
         },
         "de": {
@@ -8151,7 +8151,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Développé à la machine"
+            "value": "Développé poitrine à la machine"
           }
         }
       }
@@ -9848,7 +9848,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "М’язи кора"
+            "value": "М’язи кору"
           }
         },
         "pl": {
@@ -10589,7 +10589,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maszyna do wyciskania"
+            "value": "Maszyna do wyciskania na klatkę"
           }
         },
         "de": {
@@ -10601,7 +10601,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Machine de développé"
+            "value": "Machine de développé poitrine"
           }
         }
       }
@@ -11219,7 +11219,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platforma do ćwiczeń"
+            "value": "Platforma step"
           }
         },
         "de": {
@@ -12362,31 +12362,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exercises are picked daily from your targets. Switch to “I choose” to build manually."
+            "value": "Exercises are picked daily from your targets. Create a manual workout to choose exercises yourself."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вправи щодня підбираються за цільовими м’язами. Перейдіть до «Обираю самостійно», щоб скласти тренування вручну."
+            "value": "Вправи щодня підбираються за цільовими м’язами. Створіть власне тренування, щоб обирати вправи самостійно."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ćwiczenia są dobierane codziennie do grup docelowych. Wybierz „Wybieram samodzielnie”, aby ułożyć trening ręcznie."
+            "value": "Ćwiczenia są dobierane codziennie do wybranych grup mięśni. Utwórz własny trening, aby wybierać je ręcznie."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Übungen werden täglich anhand deiner Zielmuskeln gewählt. Wechsle zu „Selbst wählen“, um dein Training selbst zusammenzustellen."
+            "value": "Übungen werden täglich anhand deiner Zielmuskeln gewählt. Erstelle ein eigenes Training, um Übungen selbst auszuwählen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les exercices sont choisis chaque jour selon vos muscles ciblés. Passez à « Je choisis » pour composer la séance."
+            "value": "Les exercices sont choisis chaque jour selon vos muscles ciblés. Créez un entraînement manuel pour les choisir vous-même."
           }
         }
       }
@@ -12397,31 +12397,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exercises are picked daily from your targets (%@). Switch to “I choose” to build manually."
+            "value": "Exercises are picked daily from your targets (%@). Create a manual workout to choose exercises yourself."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вправи щодня підбираються за цільовими м’язами (%@). Перейдіть до «Обираю самостійно», щоб скласти тренування вручну."
+            "value": "Вправи щодня підбираються за цільовими м’язами (%@). Створіть власне тренування, щоб обирати вправи самостійно."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ćwiczenia są dobierane codziennie do grup docelowych (%@). Wybierz „Wybieram samodzielnie”, aby ułożyć trening ręcznie."
+            "value": "Ćwiczenia są dobierane codziennie do wybranych grup mięśni (%@). Utwórz własny trening, aby wybierać je ręcznie."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Übungen werden täglich anhand deiner Zielmuskeln (%@) gewählt. Wechsle zu „Selbst wählen“, um dein Training selbst zusammenzustellen."
+            "value": "Übungen werden täglich anhand deiner Zielmuskeln (%@) gewählt. Erstelle ein eigenes Training, um Übungen selbst auszuwählen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les exercices sont choisis chaque jour selon vos muscles ciblés (%@). Passez à « Je choisis » pour composer la séance."
+            "value": "Les exercices sont choisis chaque jour selon vos muscles ciblés (%@). Créez un entraînement manuel pour les choisir vous-même."
           }
         }
       }
@@ -13051,7 +13051,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Certaines données sont indisponibles. Les muscles concernés ne sont pas comptés."
+            "value": "Certaines données d’exercice sont indisponibles. Les groupes musculaires concernés ne sont pas inclus."
           }
         }
       }
@@ -13249,19 +13249,19 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brak ukończonych serii. Trening nie został zapisany."
+            "value": "Brak ukończonych serii. Trening nie został zapisany w dzienniku."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keine abgeschlossenen Sätze. Das Training wurde nicht gespeichert."
+            "value": "Keine abgeschlossenen Sätze. Das Training wurde nicht im Protokoll gespeichert."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune série terminée. Cet entraînement n’a pas été enregistré."
+            "value": "Aucune série terminée. Cet entraînement n’a pas été enregistré dans le journal."
           }
         }
       }
@@ -13622,7 +13622,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сьогоднішнє заняття"
+            "value": "Сьогоднішнє тренування"
           }
         },
         "en": {
@@ -13832,7 +13832,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Заміна доступна без виконаних підходів"
+            "value": "Можна замінити лише до першого виконаного підходу"
           }
         },
         "en": {
@@ -13844,19 +13844,19 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zamiana przed wykonaniem serii"
+            "value": "Zamiana możliwa tylko przed ukończeniem pierwszej serii"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ersetzen vor dem ersten erledigten Satz"
+            "value": "Ersetzen nur vor dem ersten erledigten Satz möglich"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remplacement avant toute série terminée"
+            "value": "Remplacement possible uniquement avant la première série terminée"
           }
         }
       }
@@ -13867,7 +13867,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Усі підходи виконано. Перевір результати й заверши заняття."
+            "value": "Усі підходи виконано. Перевірте результати й завершіть тренування."
           }
         },
         "en": {
@@ -13891,7 +13891,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toutes les séries sont terminées. Vérifiez puis terminez."
+            "value": "Toutes les séries sont terminées. Vérifiez vos résultats puis terminez."
           }
         }
       }
@@ -13902,7 +13902,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зміни лише для цього заняття"
+            "value": "Зміни лише для цього тренування"
           }
         },
         "en": {
@@ -13937,7 +13937,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перегляд · заняття ще не розпочато"
+            "value": "Перегляд · тренування ще не розпочато"
           }
         },
         "en": {
@@ -14019,7 +14019,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oznacz jako ukończone"
+            "value": "Oznacz jako ukończoną"
           }
         },
         "de": {
@@ -14042,7 +14042,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зняти галочку"
+            "value": "Зняти позначку"
           }
         },
         "en": {
@@ -14118,7 +14118,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Оцінка враховує повтори (по 3 с) і відпочинок після кожного підходу. Смарт-підбір обмежує програму цим часом."
+            "value": "Оцінка враховує повторення (по 3 с) і відпочинок після кожного підходу. Автопідбір укладає тренування в цей час."
           }
         },
         "pl": {
@@ -14538,7 +14538,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Captain's Chair"
+            "value": "Captain’s Chair"
           }
         },
         "fr": {
@@ -14602,7 +14602,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Glute-Ham-Entwickler"
+            "value": "Glute-Ham-Developer"
           }
         },
         "en": {
@@ -15011,7 +15011,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Віджимання на кільцях"
+            "value": "Віджимання від кілець"
           }
         }
       }
@@ -15396,7 +15396,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Бічні зашагування на підвищення"
+            "value": "Бічні заходження на підвищення"
           }
         }
       }
@@ -15501,7 +15501,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зворотні нордичні згинання: відхилення назад стоячи на колінах"
+            "value": "Зворотні нордичні нахили з колін"
           }
         }
       }
@@ -15600,7 +15600,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jednonóż uginanie nogi w ślizgu"
+            "value": "Uginanie nogi w ślizgu jednonóż"
           }
         },
         "uk": {
@@ -16072,7 +16072,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umgekehrter Unterarmstütz"
+            "value": "Reverse Plank"
           }
         },
         "en": {
@@ -16271,7 +16271,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Жим на похилій лаві в Сміті"
+            "value": "Жим на похилій лаві у тренажері Сміта"
           }
         }
       }
@@ -16621,7 +16621,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зворотна «метелик» на задні дельти"
+            "value": "Зворотний «метелик» на задні дельти"
           }
         }
       }
@@ -16825,7 +16825,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przysiady przednie z dwiema hantlami"
+            "value": "Przysiady przednie z dwoma hantlami"
           }
         },
         "uk": {
@@ -16936,7 +16936,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Присідання в Сміті"
+            "value": "Присідання у тренажері Сміта"
           }
         }
       }
@@ -17087,7 +17087,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einbeiniges rumänisches Kreuzheben mit Kurzhantel"
+            "value": "Einbeiniges rumänisches Kreuzheben mit Kurzhanteln"
           }
         },
         "en": {
@@ -17099,13 +17099,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soulevé de terre roumain sur une jambe avec haltère"
+            "value": "Soulevé de terre roumain sur une jambe aux haltères"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rumuński martwy ciąg jednonóż z hantlem"
+            "value": "Martwy ciąg rumuński jednonóż z hantlami"
           }
         },
         "uk": {
@@ -17437,7 +17437,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Farmer's Walk mit Kurzhanteln"
+            "value": "Farmer’s Walk mit Kurzhanteln"
           }
         },
         "en": {
@@ -17496,7 +17496,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Жим Палоффа на блоці"
+            "value": "Жим Паллофа на блоці"
           }
         }
       }
@@ -17682,7 +17682,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Скільки маєш часу?"
+            "value": "Скільки у вас часу?"
           }
         },
         "en": {
@@ -17752,7 +17752,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Твої умови"
+            "value": "Ваші параметри"
           }
         },
         "en": {
@@ -17857,31 +17857,31 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Без підтвердження — лише вправи без обладнання. Відміть те, що маєш."
+            "value": "За замовчуванням — лише вправи без обладнання. Позначте те, що маєте."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Without confirmation, only equipment-free exercises. Select what you have."
+            "value": "By default, only equipment-free exercises are included. Select what you have."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bez potwierdzenia tylko ćwiczenia bez sprzętu. Zaznacz dostępny sprzęt."
+            "value": "Domyślnie tylko ćwiczenia bez sprzętu. Zaznacz dostępny sprzęt."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ohne Bestätigung nur Übungen ohne Geräte. Wähle verfügbare Geräte."
+            "value": "Standardmäßig nur Übungen ohne Geräte. Wähle aus, was du hast."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sans confirmation, exercices sans équipement uniquement. Sélectionnez le matériel disponible."
+            "value": "Par défaut, exercices sans matériel uniquement. Sélectionnez ce que vous avez."
           }
         }
       }
@@ -17962,7 +17962,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ділянки, які не навантажувати"
+            "value": "Ділянки без навантаження"
           }
         },
         "en": {
@@ -17974,7 +17974,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obszary, których nie obciążać"
+            "value": "Obszary bez obciążenia"
           }
         },
         "de": {
@@ -17997,7 +17997,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вибери всі ділянки, навантаження на які хочеш виключити з цього тренування. Повторний тап знімає вибір."
+            "value": "Оберіть усі ділянки, навантаження на які хочете виключити з цього тренування. Повторне натискання знімає вибір."
           }
         },
         "en": {
@@ -18417,7 +18417,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Стоячі вправи"
+            "value": "Вправи стоячи"
           }
         },
         "en": {
@@ -18452,7 +18452,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ці фільтри виключають рухи за твоїм вибором. Вони не визначають, чи підходять інші вправи за наявності травми."
+            "value": "Ці фільтри виключають рухи за вашим вибором. Вони не визначають, чи безпечні інші вправи за наявності травми."
           }
         },
         "en": {
@@ -18522,7 +18522,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вільно редагуй вправи на сьогодні. Зміни збережуться після «Зберегти» або «Почати». Наступного дня Smart використає параметри підбору."
+            "value": "Вільно редагуйте вправи на сьогодні. Зміни збережуться після натискання «Зберегти» або «Почати». Наступного дня Smart підбере вправи за вашими параметрами."
           }
         },
         "en": {
@@ -18592,7 +18592,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "на кожний бік"
+            "value": "на кожен бік"
           }
         },
         "en": {
@@ -18703,7 +18703,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Попередні виключення залишаються чинними. Натисни на чип, щоб прибрати його."
+            "value": "Попередні обмеження залишаються чинними. Натисніть на позначку, щоб прибрати її."
           }
         },
         "pl": {
@@ -18983,7 +18983,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вибери один набір або до трьох окремих груп м’язів."
+            "value": "Оберіть один набір або до трьох окремих груп м’язів."
           }
         },
         "pl": {
@@ -19018,7 +19018,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Щоб продовжити, вибери один набір або до трьох окремих груп м’язів."
+            "value": "Щоб продовжити, оберіть один набір або до трьох окремих груп м’язів."
           }
         },
         "pl": {
@@ -19053,7 +19053,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Видалити сет %lld"
+            "value": "Видалити підхід %lld"
           }
         },
         "pl": {
@@ -19765,7 +19765,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jednorącz wyciskanie hantla na ławce płaskiej"
+            "value": "Wyciskanie hantla jednorącz na ławce płaskiej"
           }
         },
         "uk": {
@@ -19806,7 +19806,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Жим на горизонтальній лаві в Сміті"
+            "value": "Жим на горизонтальній лаві у тренажері Сміта"
           }
         }
       }
@@ -20331,7 +20331,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Жим на плечі в Сміті"
+            "value": "Жим на плечі у тренажері Сміта"
           }
         }
       }
@@ -20599,7 +20599,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rotation externe de l’épaule allongé sur le côté"
+            "value": "Rotation externe de l’épaule à l’haltère allongé sur le côté"
           }
         },
         "pl": {
@@ -20716,7 +20716,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Байєсівське згинання рук на блоці"
+            "value": "Згинання рук на блоці за спиною"
           }
         }
       }
@@ -20821,7 +20821,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Павуче згинання рук із гантелями"
+            "value": "Павукові згинання рук із гантелями"
           }
         }
       }
@@ -21019,7 +21019,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Extension triceps unilatérale au-dessus de la tête"
+            "value": "Extension triceps unilatérale au-dessus de la tête à l’haltère"
           }
         },
         "pl": {
@@ -21054,7 +21054,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Barre au front aux haltères"
+            "value": "Extensions triceps couché aux haltères"
           }
         },
         "pl": {
@@ -21451,7 +21451,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Фронтальні присідання в Сміті"
+            "value": "Фронтальні присідання у тренажері Сміта"
           }
         }
       }
@@ -21486,7 +21486,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Болгарські спліт-присідання в Сміті"
+            "value": "Болгарські спліт-присідання у тренажері Сміта"
           }
         }
       }
@@ -21515,13 +21515,13 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wykroki w tył na suwnicy Smitha"
+            "value": "Zakroki na suwnicy Smitha"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зворотні випади в Сміті"
+            "value": "Випади назад у тренажері Сміта"
           }
         }
       }
@@ -21766,7 +21766,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тяга канату між ніг на нижньому блоці"
+            "value": "Тяга каната між ніг на нижньому блоці"
           }
         }
       }
@@ -21801,7 +21801,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Піднімання таза в Сміті"
+            "value": "Піднімання таза у тренажері Сміта"
           }
         }
       }
@@ -21917,7 +21917,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kreuzheben mit gestreckten Beinen"
+            "value": "Kreuzheben mit gestreckten Beinen und Langhantel"
           }
         },
         "en": {
@@ -22186,7 +22186,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Піднімання на носки в Сміті"
+            "value": "Підйоми на носки у тренажері Сміта"
           }
         }
       }
@@ -22291,7 +22291,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ротація корпуса із закріпленим грифом"
+            "value": "Ротація корпусу із закріпленим грифом"
           }
         }
       }
@@ -22991,7 +22991,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тоннаж"
+            "value": "Об’єм"
           }
         }
       }
@@ -23236,7 +23236,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ходьба руками по стіні"
+            "value": "Вихід по стіні у стійку на руках"
           }
         }
       }
@@ -23364,7 +23364,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tapes d'épaule en piqué"
+            "value": "Touches d’épaules en position pike"
           }
         },
         "pl": {
@@ -23399,19 +23399,19 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tapes d'épaule en équilibre au mur"
+            "value": "Touches d’épaules en équilibre au mur"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dotykanie barków w staniu przy ścianie"
+            "value": "Dotykanie barków w staniu na rękach przy ścianie"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Торкання плечей у стійці біля стіни"
+            "value": "Торкання плечей у стійці на руках біля стіни"
           }
         }
       }
@@ -23796,7 +23796,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Віджимання на кільцях"
+            "value": "Віджимання в упорі на кільцях"
           }
         }
       }
@@ -24496,7 +24496,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тяга найширших лежачи на животі"
+            "value": "Тяга ліктів назад лежачи на животі"
           }
         }
       }
@@ -24653,7 +24653,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Експортувати бекап"
+            "value": "Експортувати резервну копію"
           }
         },
         "pl": {
@@ -24688,7 +24688,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Імпортувати бекап"
+            "value": "Імпортувати резервну копію"
           }
         },
         "pl": {
@@ -24741,7 +24741,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exporter l'historique"
+            "value": "Exporter l’historique"
           }
         }
       }
@@ -24828,7 +24828,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поточні тренування, історію та налаштування буде замінено бекапом від %1$@ (тренувань: %2$lld, сесій: %3$lld)."
+            "value": "Поточні тренування, історію та налаштування буде замінено резервною копією від %1$@ (тренувань: %2$lld, сесій: %3$lld)."
           }
         },
         "pl": {
@@ -24840,7 +24840,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine aktuellen Workouts, dein Verlauf und deine Einstellungen werden durch das Backup vom %1$@ (%2$lld Workouts, %3$lld Einheiten) ersetzt."
+            "value": "Deine aktuellen Trainings, dein Verlauf und deine Einstellungen werden durch das Backup vom %1$@ (%2$lld Trainings, %3$lld Einheiten) ersetzt."
           }
         },
         "fr": {
@@ -24863,7 +24863,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Бекап імпортовано"
+            "value": "Резервну копію імпортовано"
           }
         },
         "pl": {
@@ -24910,7 +24910,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld Workouts und %2$lld Einheiten wiederhergestellt."
+            "value": "%1$lld Trainings und %2$lld Einheiten wiederhergestellt."
           }
         },
         "fr": {
@@ -24945,13 +24945,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Im Verlauf sind noch keine abgeschlossenen Workouts vorhanden."
+            "value": "Im Verlauf sind noch keine abgeschlossenen Trainings vorhanden."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun entraînement terminé n'est encore enregistré dans l'historique."
+            "value": "Aucun entraînement terminé n’est encore enregistré dans l’historique."
           }
         }
       }
@@ -24968,7 +24968,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вибраний файл не є коректним бекапом."
+            "value": "Вибраний файл не є коректною резервною копією."
           }
         },
         "pl": {
@@ -24986,7 +24986,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le fichier sélectionné n'est pas une sauvegarde valide."
+            "value": "Le fichier sélectionné n’est pas une sauvegarde valide."
           }
         }
       }
@@ -25003,7 +25003,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вибраний файл бекапу занадто великий."
+            "value": "Вибраний файл резервної копії занадто великий."
           }
         },
         "pl": {
@@ -25038,7 +25038,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Цей бекап створено в непідтримуваній версії."
+            "value": "Цю резервну копію створено в непідтримуваній версії."
           }
         },
         "pl": {
@@ -25073,7 +25073,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Цей бекап належить до %@. Відкрийте його в тій програмі."
+            "value": "Ця резервна копія належить до %@. Відкрийте її в тому застосунку."
           }
         },
         "pl": {
@@ -25108,7 +25108,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не вдалося експортувати бекап. Спробуйте ще раз."
+            "value": "Не вдалося експортувати резервну копію. Спробуйте ще раз."
           }
         },
         "pl": {
@@ -25126,7 +25126,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible d'exporter la sauvegarde. Veuillez réessayer."
+            "value": "Impossible d’exporter la sauvegarde. Veuillez réessayer."
           }
         }
       }
@@ -25161,7 +25161,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible d'exporter l'historique. Veuillez réessayer."
+            "value": "Impossible d’exporter l’historique. Veuillez réessayer."
           }
         }
       }
@@ -25178,7 +25178,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не вдалося прочитати вибраний файл бекапу."
+            "value": "Не вдалося прочитати вибраний файл резервної копії."
           }
         },
         "pl": {
@@ -25213,7 +25213,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не вдалося імпортувати бекап. Ваші наявні дані залишилися без змін."
+            "value": "Не вдалося імпортувати резервну копію. Ваші наявні дані залишилися без змін."
           }
         },
         "pl": {
@@ -25231,7 +25231,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible d'importer la sauvegarde. Vos données existantes n'ont pas été modifiées."
+            "value": "Impossible d’importer la sauvegarde. Vos données existantes n’ont pas été modifiées."
           }
         }
       }
@@ -25359,7 +25359,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oprzyj dłonie na stabilnym podwyższeniu na szerokość barków w linii prostej deski"
+            "value": "Oprzyj dłonie na szerokość barków na stabilnym podwyższeniu i ustaw ciało w prostej desce"
           }
         },
         "de": {
@@ -25429,7 +25429,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie unoś barków do uszu i nie pozwól, by lędźwia zapadały się podczas wypychania"
+            "value": "Nie unoś barków do uszu i nie pozwól, by lędźwie zapadały się podczas wypychania"
           }
         },
         "de": {
@@ -25540,7 +25540,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Halte die Hüfte gestreckt in Rumpflinie, statt das Gesäß nach hinten zu schieben"
+            "value": "Halte die Hüfte gestreckt in einer Linie mit dem Rumpf, statt das Gesäß nach hinten zu schieben"
           }
         },
         "fr": {
@@ -25750,7 +25750,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spanne Rumpf und Gesäß fest an, um ein Hohlkreuz durch die steile Neigung zu meiden"
+            "value": "Spanne Rumpf und Gesäß fest an, um ein Hohlkreuz durch die steile Neigung zu vermeiden"
           }
         },
         "fr": {
@@ -26240,7 +26240,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ziehe die Brust zur Stange, führe die Ellbogen zurück und schließe die Schulterblätter"
+            "value": "Ziehe die Brust zur Stange, führe die Ellbogen zurück und ziehe die Schulterblätter zusammen"
           }
         },
         "fr": {
@@ -26409,13 +26409,13 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wejdź z podwyższenia do góry, tak by zacząć z brodą nad drążkiem i napiętymi łopatkami"
+            "value": "Wejdź z podwyższenia do góry, tak by zacząć z brodą nad drążkiem i opuszczonymi łopatkami"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Steige über eine Erhöhung hoch, bis das Kinn über der Stange und die Schultern tief sind"
+            "value": "Steige über eine Erhöhung hoch, bis dein Kinn über der Stange ist und die Schultern tief sind"
           }
         },
         "fr": {
@@ -26485,7 +26485,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rutsche in der unteren Hälfte nicht durch und ziehe die Schultern am Ende nicht hoch"
+            "value": "Lass dich in der unteren Hälfte nicht schnell absacken und ziehe die Schultern am Ende nicht hoch"
           }
         },
         "fr": {
@@ -26800,7 +26800,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beuge nicht beide Arme gleich stark und schwinge beim Seitenwechsel nicht zur Seite weg"
+            "value": "Beuge nicht beide Arme gleich stark und schwinge beim Verlagern zur Arbeitsseite nicht weg"
           }
         },
         "fr": {
@@ -27004,7 +27004,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Napinaj brzuch, aby lędźwia nie wyginały się nadmiernie, gdy głowa zbliża się do podłogi"
+            "value": "Napinaj brzuch, aby lędźwie nie wyginały się nadmiernie, gdy głowa zbliża się do podłogi"
           }
         },
         "de": {
@@ -27062,7 +27062,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lower head forward of your hands with elbows tucked until lightly touching the floor"
+            "value": "Lower your head forward of your hands, elbows tucked, to lightly tap the floor"
           }
         },
         "uk": {
@@ -27109,7 +27109,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Napnij brzuch i pośladki przeciw przeprostowi pleców i nigdy nie opadaj ciężko na głowę"
+            "value": "Napnij brzuch i pośladki, by uniknąć przeprostu pleców, i nigdy nie opadaj ciężko na głowę"
           }
         },
         "de": {
@@ -27150,7 +27150,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Greife die Barren fest, drücke die Schultern tief und stütze die Zehen leicht auf einer Box ab"
+            "value": "Greife die Holme fest, drücke die Schultern tief und stütze die Zehen leicht auf einer Erhöhung ab"
           }
         },
         "fr": {
@@ -27179,7 +27179,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opuszczaj się do równoległego ułożenia ramion, pomagając nogami tylko tyle, ile trzeba"
+            "value": "Opuszczaj się, aż ramiona będą równoległe do podłoża, pomagając nogami tylko w razie potrzeby"
           }
         },
         "de": {
@@ -27576,7 +27576,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placez les avant-bras sous les épaules et tendez les jambes, pieds écartés"
+            "value": "Placez les avant-bras sous les épaules et tendez les jambes, pieds largeur de hanches"
           }
         }
       }
@@ -27587,7 +27587,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brace your core and squeeze glutes to hold a straight line head to heels"
+            "value": "Brace your core and squeeze glutes to hold a straight line from head to heels"
           }
         },
         "uk": {
@@ -27622,7 +27622,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Push the floor away to keep hips from sagging or piking upward"
+            "value": "Push the floor away with your forearms and keep hips from sagging or piking up"
           }
         },
         "uk": {
@@ -27640,7 +27640,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drücke dich aktiv vom Boden ab, ohne die Hüfte durchhängen oder heben zu lassen"
+            "value": "Drücke dich aktiv vom Boden ab, damit die Hüfte weder durchhängt noch nach oben steigt"
           }
         },
         "fr": {
@@ -27774,7 +27774,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Połóż się na plecach, ugnij kolana i ułóż ręce swobodnie wzdłuż tułowia"
+            "value": "Połóż się na plecach, unieś ugięte nogi z udami pionowo i ułóż ręce wzdłuż tułowia"
           }
         },
         "de": {
@@ -27809,7 +27809,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zawiń miednicę w górę, płynnie przyciągając kolana w stronę klatki piersiowej"
+            "value": "Podwiń miednicę w górę, płynnie przyciągając kolana w stronę klatki piersiowej"
           }
         },
         "de": {
@@ -28124,7 +28124,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zejdź biodrami w dół z wyprostowaną klatką, aż uda osiągną poziom"
+            "value": "Zejdź biodrami w dół z uniesioną klatką, aż uda osiągną poziom"
           }
         },
         "de": {
@@ -28340,7 +28340,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mache einen Schritt zurück, senke das hintere Knie ab und drücke vorn hoch"
+            "value": "Mache einen Schritt zurück, senke das hintere Knie ab und drücke dich über die vordere Ferse hoch"
           }
         },
         "fr": {
@@ -28410,7 +28410,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setze den ganzen Arbeitsfuß flach und stabil auf die Erhöhung vor dir"
+            "value": "Setze den vorderen Fuß ganz und flach auf die stabile Erhöhung vor dir"
           }
         },
         "fr": {
@@ -28620,7 +28620,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Greife leicht eine stabile Stütze, hebe ein Bein gestreckt nach vorn an"
+            "value": "Halte dich leicht an einer stabilen Stütze fest und strecke ein Bein nach vorn aus"
           }
         },
         "fr": {
@@ -28865,7 +28865,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Führe die Arme für Balance nach vorn und senke dich tief kontrolliert ab"
+            "value": "Führe die Arme für Balance nach vorn und senke dich kontrolliert tief ab"
           }
         },
         "fr": {
@@ -29314,7 +29314,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie pozwól biodrom skręcać się na boki ani przeprostowywać kręgosłupa"
+            "value": "Nie pozwól biodrom skręcać się na boki i nie przeprostowuj kręgosłupa"
           }
         },
         "de": {
@@ -29454,7 +29454,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wejdź do pozycji mostu biodrowego, unosząc biodra wysoko i opierając się na piętach"
+            "value": "Wejdź do pozycji mostka biodrowego, unosząc biodra wysoko i opierając się na piętach"
           }
         },
         "de": {
@@ -29804,7 +29804,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wspnij się wysoko na palce, zatrzymaj ruch na górze i opuść pięty z kontrolą"
+            "value": "Wespnij się wysoko na palce, zatrzymaj ruch na górze i opuść pięty z kontrolą"
           }
         },
         "de": {
@@ -30078,7 +30078,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Станьте рівно, стопи разом, руки вздовж тіла, коліна трохи м’які"
+            "value": "Станьте рівно, стопи разом, руки вздовж тіла, коліна злегка зігнуті"
           }
         },
         "pl": {
@@ -30912,7 +30912,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lie on your back with fingertips lightly behind your ears and shins parallel to floor"
+            "value": "Lie on your back, fingertips lightly behind your ears, shins parallel to the floor"
           }
         },
         "uk": {
@@ -31175,7 +31175,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rolle das Becken nach oben ein, ziehe die Knie zur Brust und senke kontrolliert"
+            "value": "Rolle das Becken nach oben ein, ziehe die Knie zur Brust und senke die Beine kontrolliert ab"
           }
         },
         "fr": {
@@ -31507,7 +31507,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Land quietly on mid-foot with soft knees and keep your knees aligned over toes"
+            "value": "Land softly on the balls of your feet with bent knees tracking over your toes"
           }
         },
         "uk": {
@@ -32137,7 +32137,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brace your hips so they do not sag and keep elbows from flaring wide"
+            "value": "Brace your core so hips do not sag and keep elbows from flaring to 90 degrees"
           }
         },
         "uk": {
@@ -32581,7 +32581,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redescendez avec contrôle bras tendus sans balancer ni hausser les épaules"
+            "value": "Redescendez avec contrôle bras tendus sans vous balancer ni hausser les épaules"
           }
         }
       }
@@ -32890,7 +32890,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bleibe von Kopf bis Ferse gestreckt und reiß nicht aus der Hüfte mit"
+            "value": "Bleibe von Kopf bis Ferse gestreckt und reiße die Hüfte nicht schwungvoll hoch"
           }
         },
         "fr": {
@@ -33187,7 +33187,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep knees aligned over toes without letting your torso lean far forward"
+            "value": "Keep your heels pressed into the wedge and stop your knees from caving inward"
           }
         },
         "uk": {
@@ -33292,7 +33292,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Step wide enough for balance and avoid tapping your back knee hard"
+            "value": "Step hip-width for balance and avoid slamming your back knee into the floor"
           }
         },
         "uk": {
@@ -33310,7 +33310,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tritt nicht auf einer Linie vor und schlage das hintere Knie nicht auf"
+            "value": "Tritt nicht auf einer Linie vor und lass das hintere Knie nicht hart auf den Boden aufschlagen"
           }
         },
         "fr": {
@@ -33677,7 +33677,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lower with control until your back shin nears the floor, then drive up"
+            "value": "Lower with control until your back knee nears the floor, then drive up"
           }
         },
         "uk": {
@@ -33730,7 +33730,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lass dich unten nicht fallen und schlage das hintere Knie nicht auf den Boden"
+            "value": "Lass dich unten nicht fallen und das hintere Knie nicht hart auf dem Boden aufschlagen"
           }
         },
         "fr": {
@@ -33934,7 +33934,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trzymaj brodę przy klatce, ściągnij żebra w dół i nie wyginaj dolnych pleców w górnej pozycji"
+            "value": "Trzymaj brodę przy klatce, ściągnij żebra w dół i nie wyginaj odcinka lędźwiowego na górze"
           }
         },
         "de": {
@@ -34261,7 +34261,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gardez les hanches alignées avec le buste sans casser le mouvement au niveau de la taille"
+            "value": "Gardez les hanches alignées avec le buste sans fléchir au niveau de la taille"
           }
         }
       }
@@ -34517,7 +34517,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lower the heel into a full stretch, then drive onto your toes and pause at top"
+            "value": "Lower your heel into a full stretch, then press onto your toes and pause at the top"
           }
         },
         "uk": {
@@ -34727,7 +34727,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exhale and curl your ribcage toward your pelvis, lifting shoulder blades clear"
+            "value": "Exhale and curl your ribs toward your pelvis, lifting shoulder blades off the floor"
           }
         },
         "uk": {
@@ -34821,7 +34821,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allongez-vous à plat, jambes tendues et serrées, mains au sol près ou sous le bassin"
+            "value": "Allongez-vous à plat, jambes tendues et serrées, mains au sol près du bassin ou dessous"
           }
         }
       }
@@ -34844,7 +34844,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dociśnij lędźwia do podłogi, unieś proste nogi do pionu i powoli je opuszczaj"
+            "value": "Dociśnij lędźwie do podłogi, unieś proste nogi do pionu i powoli je opuszczaj"
           }
         },
         "de": {
@@ -35042,7 +35042,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap your bottom hip lightly toward the floor, then drive it up with obliques"
+            "value": "Lower your bottom hip gently toward the floor, then drive it up with your obliques"
           }
         },
         "uk": {
@@ -35369,7 +35369,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ustaw dłoń w miejscu łokcia, wyjdź do wysokiego podporu i wróć kontrolowanie na przedramiona"
+            "value": "Ustaw dłoń w miejscu łokcia, wyjdź do wysokiego podporu i wróć pod kontrolą na przedramiona"
           }
         },
         "de": {
@@ -35439,7 +35439,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Połóż się na plecach, dociśnij lędźwia do podłogi i unieś łopatki oraz nogi w kształt łódki"
+            "value": "Połóż się na plecach, dociśnij lędźwie do podłogi i unieś łopatki oraz nogi w kształt łódki"
           }
         },
         "de": {
@@ -35486,7 +35486,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Balancez d’avant en arrière d’un seul bloc rigide sans fléchir les hanches ni les genoux"
+            "value": "Balancez-vous d’avant en arrière d’un seul bloc rigide sans fléchir les hanches ni les genoux"
           }
         }
       }
@@ -35509,7 +35509,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jeśli lędźwia odrywają się od maty, unieś nogi nieco wyżej lub przenieś ręce do przodu"
+            "value": "Jeśli lędźwie odrywają się od maty, unieś nogi nieco wyżej lub przenieś ręce do przodu"
           }
         },
         "de": {
@@ -35719,7 +35719,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zatrzymaj ruch, zanim wygniesz lędźwia — nie pozwól, by brzuch zapadł się w dół"
+            "value": "Zatrzymaj ruch, zanim wygniesz lędźwie — nie pozwól, by brzuch zapadł się w dół"
           }
         },
         "de": {
@@ -35824,7 +35824,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trzymaj napięty tułów oraz wyprostowane łokcie i schodź kontrolowanie w dół"
+            "value": "Trzymaj napięty tułów oraz wyprostowane łokcie i schodź pod kontrolą w dół"
           }
         },
         "de": {
@@ -35853,13 +35853,13 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Станьте у високий кутик із ногами ширше за плечі, тазом угорі та долонями на ширині плечей"
+            "value": "Станьте в перевернуту літеру V: стопи ширше за плечі, таз високо, долоні на ширині плечей"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ustaw się w wysokim skłonie pike ze stopami szerzej niż biodra i dłońmi na szerokość barków"
+            "value": "Ustaw się w wysokiej pozycji odwróconego V ze stopami szerzej niż biodra i dłońmi na szerokość barków"
           }
         },
         "de": {
@@ -35871,7 +35871,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placez-vous en piqué, pieds écartés, hanches hautes et mains à largeur d’épaules"
+            "value": "Placez-vous en V inversé, pieds écartés, hanches hautes et mains largeur d’épaules"
           }
         }
       }
@@ -35923,7 +35923,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тримайте лікті ближче до корпуса й не кидайте таз різко на підлогу під час проходження"
+            "value": "Тримайте лікті ближче до корпусу й не кидайте таз різко на підлогу під час проходження"
           }
         },
         "pl": {
@@ -36028,7 +36028,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не відхиляйтесь назад під час жиму, тримайте лікті вздовж корпуса й підкручений таз"
+            "value": "Не відхиляйтеся назад під час віджимання, тримайте лікті вздовж корпусу й підкручуйте таз"
           }
         },
         "pl": {
@@ -36098,7 +36098,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Подайте корпус уперед підборіддям за великі пальці й відтисніться назад у високий кутик"
+            "value": "Подайте корпус уперед підборіддям за великі пальці й відтисніться назад, високо піднявши таз"
           }
         },
         "pl": {
@@ -36116,7 +36116,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avancez le menton devant les pouces puis repoussez puissamment pour revenir en piqué"
+            "value": "Avancez le menton devant les pouces puis repoussez fort pour revenir en V inversé"
           }
         }
       }
@@ -36168,7 +36168,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Займіть позицію кутика: долоні на ширині плечей, таз високо, вага над руками"
+            "value": "Станьте в перевернуту літеру V: долоні на ширині плечей, таз високо, вага над руками"
           }
         },
         "pl": {
@@ -36186,7 +36186,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placez-vous en piqué, mains à largeur d’épaules, hanches hautes et poids sur les paumes"
+            "value": "Placez-vous en V inversé, mains largeur d’épaules, hanches hautes et poids sur les paumes"
           }
         }
       }
@@ -36256,7 +36256,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gardez le bras d’appui bien tendu en limitant au maximum le déhanchement entre chaque touche"
+            "value": "Gardez le bras d’appui bien tendu en limitant au maximum le déhanchement entre les contacts"
           }
         }
       }
@@ -36361,7 +36361,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gainez le tronc et les fessiers pour éviter que les hanches ne pivotent"
+            "value": "Gainez le tronc et les fessiers pour éviter que les hanches ne se balancent sur les côtés"
           }
         }
       }
@@ -36512,7 +36512,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pull the rings toward your ears while rotating thumbs back and elbows high"
+            "value": "Pull the rings toward your ears, keeping elbows high and rotating thumbs back"
           }
         },
         "uk": {
@@ -36769,7 +36769,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zatrzymaj ruch, zanim lędźwia oderwą się od ściany lub barki uniosą do uszu"
+            "value": "Zatrzymaj ruch, zanim lędźwie oderwą się od ściany lub barki uniosą do uszu"
           }
         },
         "de": {
@@ -36868,7 +36868,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тримайте груди розкритими й не загортайте плечі вперед"
+            "value": "Тримайте груди розкритими й не завертайте плечі вперед"
           }
         },
         "pl": {
@@ -36909,7 +36909,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ustaw się w desce na przedramionach z łokciami pod barkami i płaskimi dłońmi"
+            "value": "Ustaw się w desce na przedramionach z łokciami pod barkami i dłońmi płasko na podłodze"
           }
         },
         "de": {
@@ -37259,7 +37259,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opuszczaj tułów blisko ławki, aż ramiona osiągną poziom równoległy do podłoża"
+            "value": "Opuszczaj tułów blisko ławki, aż ramiona będą równoległe do podłoża"
           }
         },
         "de": {
@@ -37288,7 +37288,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не відводьте таз далеко від опори й не вивертайте плечі вперед"
+            "value": "Не відводьте таз далеко від опори й не завалюйте плечі вперед"
           }
         },
         "pl": {
@@ -37481,7 +37481,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descendez avec contrôle sous la parallèle des coudes, puis poussez jusqu’au bout"
+            "value": "Descendez avec contrôle jusqu’à passer les épaules sous les coudes, puis tendez les bras"
           }
         }
       }
@@ -37498,7 +37498,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Притискайте кільця до корпуса й не давайте їм роз’їжджатися вбоки"
+            "value": "Притискайте кільця до корпусу й не давайте їм роз’їжджатися вбоки"
           }
         },
         "pl": {
@@ -37726,7 +37726,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ne cassez pas les hanches et ne haussez pas les épaules vers les oreilles"
+            "value": "Ne pliez pas les hanches et ne haussez pas les épaules vers les oreilles"
           }
         }
       }
@@ -37784,7 +37784,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uginaj ramiona przeciwko kontrolowanemu oporowi nogi, trzymając łokcie przy bokach"
+            "value": "Uginaj ramiona, pokonując kontrolowany opór nogi i trzymając łokcie przy bokach"
           }
         },
         "de": {
@@ -38157,7 +38157,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Step up from an elevated surface to start with your chin above the bar underhand"
+            "value": "Take an underhand grip and use a box to start with your chin above the bar"
           }
         },
         "uk": {
@@ -38245,7 +38245,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Falle im letzten Abschnitt nicht schnell durch und ziehe die Schultern nicht hoch"
+            "value": "Lass dich im unteren Abschnitt nicht schnell absacken und ziehe die Schultern nicht hoch"
           }
         },
         "fr": {
@@ -38315,7 +38315,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Strecke die Arme kontrolliert hinter dem Körper aus und curle dich wieder hoch"
+            "value": "Strecke die Arme kontrolliert hinter dem Körper aus und ziehe dich über den Bizeps wieder hoch"
           }
         },
         "fr": {
@@ -38420,7 +38420,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ziehe die Schulterblätter tief und halte die Armbeugung aktiv auf Höhe"
+            "value": "Ziehe die Schulterblätter tief und halte deine Höhe mit eng gebeugten Armen"
           }
         },
         "fr": {
@@ -38764,7 +38764,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trzymaj ręczniki wysoko i nie kołysz nogami w trakcie zwisu"
+            "value": "Chwyć ręczniki wysoko i nie kołysz nogami w trakcie zwisu"
           }
         },
         "de": {
@@ -38840,7 +38840,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ziehe die Brust hoch, indem du die Ellbogen eng an den Rippen abwärtsführst"
+            "value": "Ziehe die Brust hoch, indem du die Ellbogen eng an den Rippen nach unten führst"
           }
         },
         "fr": {
@@ -39108,7 +39108,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Встаньте в упор з колін або стоп, поклавши тильний бік кистей на підлогу"
+            "value": "Станьте в упор з колін або стоп, поклавши тильний бік кистей на підлогу"
           }
         },
         "pl": {
@@ -39190,7 +39190,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Führe die Ellbogen leicht nach hinten und brich bei stechendem Handgelenkschmerz sofort ab"
+            "value": "Führe die Ellbogen leicht nach hinten und brich bei stechendem Handgelenksschmerz sofort ab"
           }
         },
         "fr": {
@@ -39458,7 +39458,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Повільно переводьте руки по дузі за спину, не торкаючись підлоги"
+            "value": "Повільно переводьте руки дугою за спину, не торкаючись підлоги"
           }
         },
         "pl": {
@@ -39499,7 +39499,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utrzymuj tułów nieruchomo i nie wyginaj dolnych pleców dla większego zakresu"
+            "value": "Utrzymuj tułów nieruchomo i nie wyginaj lędźwi dla większego zakresu"
           }
         },
         "de": {
@@ -39925,13 +39925,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Halte den Körper gestreckt wie ein Brett, ohne die Hüfte einzuknicken"
+            "value": "Halte den Körper gestreckt wie ein Brett, ohne in der Hüfte einzuknicken"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gardez le corps bien aligné sans casser au niveau des hanches"
+            "value": "Gardez le corps bien aligné sans fléchir au niveau des hanches"
           }
         }
       }
@@ -40030,7 +40030,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lass das Gesäß auf der Bank und stelle die Ellbogen nicht zu weit aus"
+            "value": "Lass das Gesäß auf der Bank und spreize die Ellbogen nicht zu weit ab"
           }
         },
         "fr": {
@@ -40549,13 +40549,13 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prowadź ruch łokciami bez podciągania kapturów i bujania biodrami"
+            "value": "Prowadź ruch łokciami bez unoszenia barków i bujania biodrami"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Führe über die Ellbogen und vermeide Schwung aus der Hüfte oder Schulterzucken"
+            "value": "Führe über die Ellbogen, hole keinen Schwung aus der Hüfte und ziehe die Schultern nicht hoch"
           }
         },
         "fr": {
@@ -40590,7 +40590,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stelle die Rolle auf Gesichtshöhe ein und greife das Seil mit Daumen zu dir"
+            "value": "Stelle die Rolle auf Gesichtshöhe ein und greife das Seil, Daumen zeigen zu dir"
           }
         },
         "fr": {
@@ -40782,7 +40782,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grip the high-pulley attachment, tuck elbows to your sides, lean slightly forward"
+            "value": "Grip the high-pulley attachment, tuck elbows to your sides, and lean slightly forward"
           }
         },
         "uk": {
@@ -40870,7 +40870,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lass die Ellbogen nicht nach außen wandern und ziehe die Schultern nicht hoch"
+            "value": "Lass die Ellbogen nicht nach außen wandern und die Schultern nicht nach vorn fallen"
           }
         },
         "fr": {
@@ -40887,7 +40887,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the bar across your upper traps, brace your core, unrack with feet shoulder-width"
+            "value": "Set the bar on your upper traps, brace your core, and unrack with feet shoulder-width"
           }
         },
         "uk": {
@@ -41004,7 +41004,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ustaw stopy na platformie na szerokość barków i dociśnij lędźwia do oparcia"
+            "value": "Ustaw stopy na platformie na szerokość barków i dociśnij lędźwie do oparcia"
           }
         },
         "de": {
@@ -41191,7 +41191,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arrêtez la descente avant d’arrondir le dos et ne fléchissez pas comme au squat"
+            "value": "Arrêtez la descente avant d’arrondir le dos et ne pliez pas les genoux comme au squat"
           }
         }
       }
@@ -41541,7 +41541,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "À genoux face à la poulie haute, maintenez la corde de chaque côté des tempes"
+            "value": "À genoux face à la poulie haute, maintenez la corde près de vos tempes"
           }
         }
       }
@@ -41622,7 +41622,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plant your feet flat, retract your shoulder blades, grip slightly wider than shoulders"
+            "value": "Plant your feet flat, retract shoulder blades, and grip slightly wider than shoulders"
           }
         },
         "uk": {
@@ -41727,7 +41727,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lie on the flat bench with feet planted, shoulder blades tucked, dumbbells over chest"
+            "value": "Lie on a flat bench with feet planted, shoulder blades tucked, and dumbbells over chest"
           }
         },
         "uk": {
@@ -41815,7 +41815,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stelle die Ellbogen nicht auf Schulterhöhe aus und schlage die Hanteln oben nicht zusammen"
+            "value": "Spreize die Ellbogen nicht auf Schulterhöhe ab und schlage die Hanteln oben nicht zusammen"
           }
         },
         "fr": {
@@ -42882,7 +42882,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set hands just outside shoulders, rest bar on upper chest, forearms vertical"
+            "value": "Grip just outside shoulders, rest bar on your upper chest, and keep forearms vertical"
           }
         },
         "uk": {
@@ -42906,7 +42906,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisissez la barre un peu plus large que les épaules, posez-la en haut du torse, avant-bras droits"
+            "value": "Saisissez la barre un peu plus large que les épaules, posez-la en haut du torse, avant-bras verticaux"
           }
         }
       }
@@ -43244,7 +43244,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rozłóż ramiona łukiem na boki do linii barków, spinając łopatki na górze"
+            "value": "Rozłóż ramiona łukiem na boki do linii barków, ściągając łopatki na górze"
           }
         },
         "de": {
@@ -43407,7 +43407,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grip the angled inner bends of the EZ-bar so wrists sit comfortably supinated"
+            "value": "Grip the angled inner bends of the EZ-bar so wrists sit naturally semi-supinated"
           }
         },
         "uk": {
@@ -43810,7 +43810,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Führe das Gewicht kontrolliert zurück, ohne dass der Gewichtsschlitten aufsetzt"
+            "value": "Führe das Gewicht kontrolliert zurück, ohne dass der Gewichtsblock aufsetzt"
           }
         },
         "fr": {
@@ -43827,7 +43827,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Face away from the pulley with rope behind head, staggered stance, elbows high"
+            "value": "Face away from the pulley in a split stance, rope behind your head and elbows high"
           }
         },
         "uk": {
@@ -44160,7 +44160,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lege den Dipgürtel fest auf der Hüfte an und stütze dich mit gestreckten Armen hoch"
+            "value": "Lege den Dip-Gürtel fest auf der Hüfte an und drücke dich in den gestreckten Stütz"
           }
         },
         "fr": {
@@ -44387,13 +44387,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pull slack out, flatten your back, and drive the floor away keeping bar on legs"
+            "value": "Pull the slack out, flatten your back, and push the floor away, bar close to legs"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Виберіть люфт грифа, випряміть спину й виштовхуйте підлогу, ведучи штангу по ногах"
+            "value": "Виберіть люфт грифа, випряміть спину й відштовхуйте підлогу ногами, ведучи штангу вздовж ніг"
           }
         },
         "pl": {
@@ -44481,7 +44481,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prenez un écart large pointes ouvertes, tibias droits, prise à l’intérieur des genoux"
+            "value": "Prenez un écart large pointes ouvertes, tibias verticaux, prise à l’intérieur des genoux"
           }
         }
       }
@@ -44498,7 +44498,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Розводьте коліна в лінію стоп, підводьте таз ближче до грифа й тягніть вгору"
+            "value": "Розводьте коліна в напрямку носків, підводьте таз ближче до грифа та випрямляйтеся"
           }
         },
         "pl": {
@@ -44597,7 +44597,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Squat deep between your knees with torso upright and weight balanced mid-foot"
+            "value": "Squat deep between your knees, torso upright, with weight balanced over midfoot"
           }
         },
         "uk": {
@@ -45128,7 +45128,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Відводьте таз назад, опускаючи гантелі вздовж ніг до відчутного розтягу задньої поверхні стегна"
+            "value": "Відводьте таз назад, опускаючи гантелі вздовж ніг до відчутного розтягування задньої поверхні стегна"
           }
         },
         "pl": {
@@ -45426,7 +45426,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allongez-vous face contre le banc, genoux juste hors du bord et boudin au-dessus des talons"
+            "value": "Allongez-vous face contre le banc, genoux juste au-delà du bord et boudin au-dessus des talons"
           }
         }
       }
@@ -45595,7 +45595,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Runde den Rücken nicht ein und lasse den Gewichtsschlitten zwischen den Wiederholungen nicht aufschlagen"
+            "value": "Runde den Rücken nicht ein und lasse den Gewichtsblock zwischen den Wiederholungen nicht aufschlagen"
           }
         },
         "fr": {
@@ -45653,7 +45653,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зводьте стегна плавним зусиллям, а потім контрольовано розводьте до комфортного розтягу"
+            "value": "Зводьте стегна плавним зусиллям, а потім контрольовано розводьте до комфортного розтягування"
           }
         },
         "pl": {
@@ -45758,7 +45758,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Опустіть п’яти до глибокого розтягу, а потім потужно підніміться на носки"
+            "value": "Опустіть п’яти до глибокого розтягування, а потім потужно підніміться на носки"
           }
         },
         "pl": {
@@ -45916,7 +45916,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stabilisez le corps entre chaque répétition sans prendre d’élan avec le buste"
+            "value": "Stabilisez le corps entre les répétitions sans prendre d’élan avec le buste"
           }
         }
       }
@@ -46073,7 +46073,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обертайте корпус і злегка розвертайте дальню стопу, тягнучи руків’я по діагоналі"
+            "value": "Обертайте корпус і злегка розвертайте дальню стопу, тягнучи руків’я навскіс"
           }
         },
         "pl": {
@@ -46108,7 +46108,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Виконуйте поворот зусиллям м’язів кора, а не згинанням рук"
+            "value": "Виконуйте поворот зусиллям м’язів кору, а не згинанням рук"
           }
         },
         "pl": {
@@ -46219,7 +46219,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie odrywaj klatki od oparcia i nie unoś barków w stronę uszu podczas ciągu"
+            "value": "Nie odrywaj klatki od oparcia i nie unoś barków w stronę uszu podczas przyciągania"
           }
         },
         "de": {
@@ -46324,7 +46324,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zatrzymaj ruch na wysokości klatki, jeśli czujesz ścisk w barkach, i nie odchylaj tułowia"
+            "value": "Zatrzymaj ruch na wysokości klatki, jeśli czujesz dyskomfort w barkach, i nie odchylaj tułowia"
           }
         },
         "de": {
@@ -46557,7 +46557,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the bench to a low incline and hold dumbbells over your upper chest, palms facing"
+            "value": "Set a low incline bench and hold dumbbells over your upper chest, palms facing in"
           }
         },
         "uk": {
@@ -46598,7 +46598,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Розводьте руки широкою дугою зі злегка зігнутими ліктями до приємного розтягу грудей"
+            "value": "Розводьте руки широкою дугою зі злегка зігнутими ліктями до приємного розтягування грудей"
           }
         },
         "pl": {
@@ -46662,7 +46662,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set pulleys low, step forward into a staggered stance, arms angled slightly back"
+            "value": "Set pulleys low and step into a staggered stance with arms angled slightly back"
           }
         },
         "uk": {
@@ -46808,7 +46808,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зніміть гриф поворотом кистей, плавно опустіть його до грудей і витисніть угору"
+            "value": "Зніміть гриф легким поворотом зап’ясть, плавно опустіть його до грудей і витисніть угору"
           }
         },
         "pl": {
@@ -46855,7 +46855,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Halte die Schulterblätter fest auf der Bank und stelle die Ellbogen nicht komplett seitlich ab"
+            "value": "Halte die Schulterblätter fest auf der Bank und spreize die Ellbogen nicht ganz zur Seite ab"
           }
         },
         "fr": {
@@ -47158,7 +47158,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Стримуйте скручування корпуса на зворотному русі й не завалюйте плече вперед"
+            "value": "Стримуйте скручування корпусу на зворотному русі й не завалюйте плече вперед"
           }
         },
         "pl": {
@@ -47187,31 +47187,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Straddle the bar or stand beside it, hinge hips back with a flat back, grab the sleeve"
+            "value": "Stand beside the bar, hinge hips back with a flat back, and grip the sleeve"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Станьте над грифом або збоку, відведіть таз назад із рівною спиною й візьміться біля втулки"
+            "value": "Станьте збоку від грифа, відведіть таз назад із рівною спиною й візьміться біля втулки"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stań okrakiem nad gryfem lub obok niego, pochyl tułów z prostymi plecami i chwyć przy tulei"
+            "value": "Stań obok gryfu, pochyl tułów z prostymi plecami i chwyć końcówkę przy tulei"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stelle dich über oder neben die Stange, beuge die Hüfte mit geradem Rücken und greife das Ende"
+            "value": "Stelle dich neben die Stange, beuge die Hüfte mit geradem Rücken und greife das Ende"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enjambez la barre ou placez-vous à côté, penchez le buste dos plat et saisissez l’extrémité"
+            "value": "Placez-vous à côté de la barre, penchez le buste dos plat et saisissez l’extrémité"
           }
         }
       }
@@ -47275,7 +47275,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Halte die Wirbelsäule neutral und reiße den Oberkörper beim Ziehen nicht auf"
+            "value": "Halte die Wirbelsäule neutral und richte den Oberkörper beim Ziehen nicht ruckartig auf"
           }
         },
         "fr": {
@@ -47333,7 +47333,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тягніться грудьми вгору, ведучи лікті вниз і назад до корпуса"
+            "value": "Тягніться грудьми вгору, ведучи лікті вниз і назад до корпусу"
           }
         },
         "pl": {
@@ -47508,7 +47508,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Налаштуйте валик нижче згину стегна й притисніть диск до грудей"
+            "value": "Налаштуйте валик нижче від згину стегна й притисніть диск до грудей"
           }
         },
         "pl": {
@@ -47911,7 +47911,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ne haussez pas les épaules et contrôlez le retour sans laisser claquer la pile"
+            "value": "Ne haussez pas les épaules et contrôlez le retour sans laisser claquer les plaques"
           }
         }
       }
@@ -48138,7 +48138,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Станьте рівно, візьміть EZ-гриф прямим хватом із рівними кистями й притисніть лікті до боків"
+            "value": "Станьте рівно, візьміть EZ-гриф прямим хватом із рівними зап’ястями й притисніть лікті до боків"
           }
         },
         "pl": {
@@ -48208,7 +48208,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не заламуйте кисті назад і не відхиляйтеся корпусом для ривка"
+            "value": "Не заламуйте зап’ястя назад і не відхиляйтеся корпусом для ривка"
           }
         },
         "pl": {
@@ -48389,7 +48389,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schodź w dół do poziomu równoległych ramion, prowadząc łokcie blisko ciała w tył"
+            "value": "Schodź w dół, aż ramiona będą równoległe do podłoża, prowadząc łokcie blisko ciała w tył"
           }
         },
         "de": {
@@ -48494,7 +48494,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zejdź biodrami między pięty z wyprostowaną klatką, prowadząc kolana w linii palców"
+            "value": "Zejdź biodrami między pięty z uniesioną klatką, prowadząc kolana w linii palców"
           }
         },
         "de": {
@@ -48727,7 +48727,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep your stepped heel planted flat instead of letting your knee drift past your toes"
+            "value": "Keep your stepping heel planted flat and stop your working knee from caving inward"
           }
         },
         "uk": {
@@ -48873,7 +48873,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Щільно зафіксуйте пояс на тазових кістках, пристебніть карабін і станьте по центру платформи"
+            "value": "Щільно зафіксуйте пояс на тазових кістках, пристебніть карабін і станьте посередині платформи"
           }
         },
         "pl": {
@@ -49054,7 +49054,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trzymaj lędźwia przyklejone do oparcia i nie odbijaj się z samego dołu"
+            "value": "Trzymaj lędźwie przyklejone do oparcia i nie odbijaj się z samego dołu"
           }
         },
         "de": {
@@ -49083,7 +49083,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поставте робочу стопу по центру платформи, а вільну ногу безпечно поставте збоку"
+            "value": "Поставте робочу стопу посередині платформи, а вільну ногу безпечно розташуйте збоку"
           }
         },
         "pl": {
@@ -49188,7 +49188,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Станьте по центру всередині трап-грифа, відведіть таз назад і щільно візьміться за ручки"
+            "value": "Станьте посередині трап-грифа, відведіть таз назад і щільно візьміться за ручки"
           }
         },
         "pl": {
@@ -49334,7 +49334,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cofnij biodro, unosząc wolną nogę prosto w tył przy równolegle ustawionej miednicy"
+            "value": "Cofnij biodro, unosząc wolną nogę prosto w tył z miednicą równolegle do podłogi"
           }
         },
         "de": {
@@ -49369,7 +49369,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie skręcaj bioder na bok i prowadź ciężar blisko piszczela"
+            "value": "Nie skręcaj bioder na bok i prowadź ciężar blisko piszczeli"
           }
         },
         "de": {
@@ -49416,7 +49416,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posez la barre sur le haut du dos comme en squat bas et fléchissez légèrement les genoux"
+            "value": "Posez la barre sur le haut du dos comme en squat barre basse et fléchissez légèrement les genoux"
           }
         }
       }
@@ -49859,7 +49859,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Płynnie uginaj nogę pod siedzisko, napinając mięśnie dwugłowe uda"
+            "value": "Płynnie uginaj nogę pod siedzisko, napinając tył uda"
           }
         },
         "de": {
@@ -49888,7 +49888,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не відривайте таз від сидіння і не допомагайте собі ривками корпуса"
+            "value": "Не відривайте таз від сидіння і не допомагайте собі ривками корпусу"
           }
         },
         "pl": {
@@ -49906,7 +49906,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gardez les hanches plaquées au dossier et évitez tout élan au départ"
+            "value": "Gardez les hanches plaquées au siège et évitez tout élan au départ"
           }
         }
       }
@@ -49976,7 +49976,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descendez buste droit puis remontez en fléchissant les genoux avec les ischios"
+            "value": "Descendez buste droit puis remontez en fléchissant les genoux avec les ischio-jambiers"
           }
         }
       }
@@ -50168,13 +50168,13 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Опустіть п’яту нижче краю підставки, підніміться на носок і затримайтеся"
+            "value": "Опустіть п’яту нижче від краю підставки, підніміться на носок і затримайтеся"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opuść piętę poniżej krawędzi, wspnij się wysoko na palce i przytrzymaj"
+            "value": "Opuść piętę poniżej krawędzi, wespnij się wysoko na palce i przytrzymaj"
           }
         },
         "de": {
@@ -50419,7 +50419,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie pozwól, by hantle obijały uda ani ciągnęły barków do przodu"
+            "value": "Nie pozwól, by hantle obijały uda i ciągnęły barki do przodu"
           }
         },
         "de": {
@@ -50530,7 +50530,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Halte Hüfte und Schultern parallel nach vorn und lehne dich nicht zum Kabelzug"
+            "value": "Halte Hüfte und Schultern gerade nach vorn ausgerichtet und lehne dich nicht zum Kabelzug"
           }
         },
         "fr": {
@@ -50594,7 +50594,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na wydechu zwijaj żebra w stronę miednicy, odrywając od podłoża same łopatki"
+            "value": "Na wydechu ściągaj żebra w stronę miednicy, odrywając od podłoża same łopatki"
           }
         },
         "de": {
@@ -50617,7 +50617,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep your lower back pressed to the floor and avoid pulling on your neck"
+            "value": "Keep your lower back pressed to the floor and avoid straining your neck forward"
           }
         },
         "uk": {
@@ -50641,7 +50641,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gardez le bas du dos plaqué au sol et évitez de tirer sur la nuque"
+            "value": "Gardez le bas du dos plaqué au sol et évitez de tendre la nuque vers l’avant"
           }
         }
       }
@@ -50664,7 +50664,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oprzyj przedramiona na podkładkach, chwyć uchwyty i dociśnij plecy do oparcia"
+            "value": "Oprzyj przedramiona na podłokietnikach, chwyć uchwyty i dociśnij plecy do oparcia"
           }
         },
         "de": {
@@ -50746,7 +50746,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redescendez les jambes avec contrôle sans vous balancer ni tasser les épaules"
+            "value": "Redescendez les jambes avec contrôle sans vous balancer ni vous affaisser dans les épaules"
           }
         }
       }
@@ -50804,7 +50804,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Idź równym krokiem i napinaj korpus, aby oba barki pozostały na jednym poziomie"
+            "value": "Idź równym krokiem i napinaj brzuch, aby oba barki pozostały na jednym poziomie"
           }
         },
         "de": {
@@ -50938,7 +50938,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зробіть коротку паузу внизу без відбиву ліктями й не розводьте їх надто широко"
+            "value": "Зробіть коротку паузу внизу без відскоку ліктями й не розводьте їх надто широко"
           }
         },
         "pl": {
@@ -50950,7 +50950,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausiere kurz unten ohne Abprallen und stelle die Ellbogen nicht zu weit nach außen"
+            "value": "Pausiere kurz unten ohne Abprallen und drücke die Ellbogen nicht zu weit nach außen"
           }
         },
         "fr": {
@@ -51043,7 +51043,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тисніть угору контрольованою дугою, не вдаряючи гантелі й не відриваючи таз"
+            "value": "Тисніть угору контрольованою дугою, не стукаючи гантелями й не відриваючи таз"
           }
         },
         "pl": {
@@ -51428,7 +51428,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Зводьте руки по дузі вниз перед нижньою частиною живота, тримаючи лікті злегка зігнутими"
+            "value": "Зводьте руки дугою вниз перед нижньою частиною живота, тримаючи лікті злегка зігнутими"
           }
         },
         "pl": {
@@ -51539,7 +51539,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wypychaj uchwyty do przodu i lekko do środka przy mocno napiętym korpusie"
+            "value": "Wypychaj uchwyty do przodu i lekko do środka przy mocno napiętym brzuchu"
           }
         },
         "de": {
@@ -51778,7 +51778,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тримайте спину рівною під незмінним кутом і не робіть ривок тазом угору"
+            "value": "Тримайте спину рівною під незмінним кутом і не робіть ривка тазом угору"
           }
         },
         "pl": {
@@ -51889,7 +51889,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie odrywaj klatki od oparcia, aby nie skracać pracy mięśni grzbietu"
+            "value": "Nie odrywaj klatki od oparcia, aby nie pomagać sobie wyprostem pleców"
           }
         },
         "de": {
@@ -52093,7 +52093,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не відхиляйте тулуб занадто назад і не тягніть плечі до вух при поверненні"
+            "value": "Не відхиляйте тулуб занадто назад і не тягніть плечі до вух під час повернення"
           }
         },
         "pl": {
@@ -52146,7 +52146,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Penchez le buste à quarante-cinq degrés, haltères suspendus sous les épaules"
+            "value": "Penchez le buste à 45 degrés, haltères suspendus sous les épaules"
           }
         }
       }
@@ -52163,7 +52163,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тягніть обидві гантелі по дузі до таза, тримаючи лікті близько до тулуба"
+            "value": "Тягніть обидві гантелі дугою до таза, тримаючи лікті близько до тулуба"
           }
         },
         "pl": {
@@ -52303,7 +52303,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тримайте ребра зібраними й не робіть відскок у нижній точці руху"
+            "value": "Тримайте ребра зібраними й не відскакуйте в нижній точці руху"
           }
         },
         "pl": {
@@ -52490,7 +52490,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ziehe die Kettlebell zur Hüftfalte und halte die Schulter aktiv nach unten"
+            "value": "Ziehe die Kettlebell zur Hüftfalte und halte die Schulter aktiv tief"
           }
         },
         "fr": {
@@ -53050,7 +53050,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kippe beim Dip nicht nach vorn und fange die Hantel nicht mit gebeugten Knien auf"
+            "value": "Kippe beim Anbeugen der Knie nicht nach vorn und fange die Hantel nicht mit gebeugten Knien auf"
           }
         },
         "fr": {
@@ -53079,13 +53079,13 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ustaw siedzisko tak, by barki pokrywały się z osią, i oprzyj przedramiona na padach"
+            "value": "Ustaw siedzisko tak, by barki pokrywały się z osią, i oprzyj przedramiona na poduszkach"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stelle den Sitz auf Gelenkhöhe deiner Schultern ein und lege die Unterarme auf"
+            "value": "Stelle den Sitz so ein, dass die Schultern auf Höhe der Drehachse liegen, und lege die Unterarme auf"
           }
         },
         "fr": {
@@ -53114,7 +53114,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odpychaj pady łokciami na boki, unosząc ramiona do wysokości barków"
+            "value": "Odpychaj poduszki łokciami na boki, unosząc ramiona do wysokości barków"
           }
         },
         "de": {
@@ -53330,7 +53330,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hebe die Hanteln mit leicht gebeugten Armen bis auf Schulterhöhe und senke langsam"
+            "value": "Hebe die Hanteln mit leicht gebeugten Armen bis auf Schulterhöhe und senke sie langsam ab"
           }
         },
         "fr": {
@@ -53382,31 +53382,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set the pulley low, stand facing away with the cable between your legs"
+            "value": "Set the pulley low, face away with the cable between your legs, and grip the handle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Опустіть блок у нижнє положення та станьте спиною до нього, трос між ногами"
+            "value": "Опустіть блок у нижнє положення, станьте спиною до нього з тросом між ногами й візьміть руків’я"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ustaw bloczek nisko i stań tyłem do wyciągu z linką między nogami"
+            "value": "Ustaw bloczek nisko, stań tyłem do wyciągu z linką między nogami i chwyć uchwyt"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stelle den Kabelzug tief ein und stehe mit dem Rücken dazu, Seil zwischen den Beinen"
+            "value": "Stelle den Kabelzug tief ein, stehe mit dem Rücken dazu, Seil zwischen den Beinen, und greife den Griff"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réglez la poulie en bas et placez-vous dos à elle, câble entre les jambes"
+            "value": "Réglez la poulie en bas, placez-vous dos à elle, câble entre les jambes, et saisissez la poignée"
           }
         }
       }
@@ -53423,7 +53423,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Плавно піднімайте руків’я вперед по дузі до рівня плечей під постійним натягом"
+            "value": "Плавно піднімайте руків’я вперед дугою до рівня плечей під постійним натягом"
           }
         },
         "pl": {
@@ -53499,7 +53499,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zacznij od zamachu kettlebell między udami z prostymi plecami i luźnym chwytem"
+            "value": "Zacznij od zamachu odważnikiem między udami z prostymi plecami i luźnym chwytem"
           }
         },
         "de": {
@@ -53557,7 +53557,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tame the arc around your forearm so the bell does not bang your wrist or forearm"
+            "value": "Rotate your hand around the bell so it lands softly without banging your forearm"
           }
         },
         "uk": {
@@ -53855,7 +53855,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schiebe die Hanteln bei gestreckten Armen höher, indem sich die Schulterblätter lösen"
+            "value": "Schiebe die Hanteln bei gestreckten Armen höher, indem du die Schulterblätter von der Bank löst"
           }
         },
         "fr": {
@@ -53925,7 +53925,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stelle dich mit dem Rücken zum tiefen Kabelzug und geh einen Schritt in den Ausfallschritt"
+            "value": "Stelle dich mit dem Rücken zum tiefen Kabelzug und tritt nach vorn in einen Ausfallschritt"
           }
         },
         "fr": {
@@ -53942,7 +53942,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep your upper arm pinned behind your torso and curl forward with a squeezed bicep"
+            "value": "Keep your upper arm pinned behind your torso and curl forward, squeezing the biceps"
           }
         },
         "uk": {
@@ -54047,7 +54047,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grip the handles supine, brace your chest, and curl smoothly toward your shoulders"
+            "value": "Grip the handles underhand, brace your chest, and curl smoothly toward your shoulders"
           }
         },
         "uk": {
@@ -54263,7 +54263,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Утримуйте плечі нерухомо вертикально й згинайте руки, сильно стискаючи біцепс угорі"
+            "value": "Утримуйте верхню частину рук вертикально й згинайте лікті, сильно стискаючи біцепс угорі"
           }
         },
         "pl": {
@@ -54327,7 +54327,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Attach a rope to a low pulley, grip with neutral palms facing in, and brace your core"
+            "value": "Attach a rope to a low pulley, take a neutral palms-in grip, and brace your core"
           }
         },
         "uk": {
@@ -54473,7 +54473,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "По черзі піднімайте гантель по діагоналі до протилежного плеча великим пальцем угору"
+            "value": "По черзі піднімайте гантель навскіс до протилежного плеча великим пальцем угору"
           }
         },
         "pl": {
@@ -54520,7 +54520,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verdrehe den Oberkörper nicht und lass den arbeitenden Ellbogen nicht auswandern"
+            "value": "Verdrehe den Oberkörper nicht und lass den Ellbogen nicht nach außen wandern"
           }
         },
         "fr": {
@@ -54578,7 +54578,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Утримуйте плечі на подушці та розгинайте руки до впевненого скорочення трицепсів"
+            "value": "Утримуйте верхню частину рук на подушці та розгинайте лікті до повного скорочення трицепсів"
           }
         },
         "pl": {
@@ -54765,7 +54765,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lege dich flach auf die Bank und greife die Langhantel schulterbreit über dem Halsansatz"
+            "value": "Lege dich flach auf die Bank, greife die Langhantel schulterbreit und halte sie über der oberen Brust"
           }
         },
         "fr": {
@@ -54858,7 +54858,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Підніміть гантель над головою, напружте кор і тримайте плече близько до вуха"
+            "value": "Підніміть гантель над головою, напружте кор і тримайте верхню частину руки близько до вуха"
           }
         },
         "pl": {
@@ -55033,7 +55033,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не розводьте лікті в сторони й не опускайте плечі вниз до грудей"
+            "value": "Не розводьте лікті в сторони й не опускайте верхню частину рук до грудей"
           }
         },
         "pl": {
@@ -55389,7 +55389,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klęknij lub usiądź przy ławce, oprzyj przedramiona podchwytem z nadgarstkami za krawędzią"
+            "value": "Uklęknij lub usiądź przy ławce, oprzyj przedramiona dłońmi w górę z nadgarstkami za krawędzią"
           }
         },
         "de": {
@@ -55494,7 +55494,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oprzyj przedramiona na ławce płaskiej nachwytem tak, by nadgarstki zwisały za krawędzią"
+            "value": "Oprzyj przedramiona na ławce płaskiej dłońmi w dół tak, by nadgarstki zwisały za krawędzią"
           }
         },
         "de": {
@@ -55628,7 +55628,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "У верхній точці розверніть кисті долонями вниз і повільно опускайте гантелі хватом зверху"
+            "value": "У верхній точці розверніть кисті долонями вниз і повільно опускайте гантелі прямим хватом"
           }
         },
         "pl": {
@@ -55815,7 +55815,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stehe breit mit ausgedrehten Zehenspitzen und halte eine Kurzhantel senkrecht vor dir"
+            "value": "Stehe breit mit ausgedrehten Zehenspitzen und halte eine Kurzhantel senkrecht zwischen den Beinen"
           }
         },
         "fr": {
@@ -55949,13 +55949,13 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usiądź kontrolowanie do lekkiego dotknięcia ławki bez rozluźniania i wstań z całej stopy"
+            "value": "Usiądź pod kontrolą do lekkiego dotknięcia ławki bez rozluźniania i wstań z całych stóp"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setze dich kontrolliert zurück bis zu kurzem Bankkontakt unter Spannung und drück hoch"
+            "value": "Setze dich kontrolliert zurück, tippe die Bank unter Spannung kurz an und drücke dich hoch"
           }
         },
         "fr": {
@@ -56095,7 +56095,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schlage das hintere Knie nicht auf den Boden und lass das vordere nicht nach innen kippen"
+            "value": "Lass das hintere Knie nicht hart auf den Boden schlagen und das vordere nicht nach innen kippen"
           }
         },
         "fr": {
@@ -56112,7 +56112,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rest the bar across your front delts, elbows high, feet slightly forward"
+            "value": "Rest the bar across your front delts with elbows high and feet slightly forward"
           }
         },
         "uk": {
@@ -56124,7 +56124,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oprzyj gryf na przednich barkach, łokcie wysoko, stopy lekko z przodu"
+            "value": "Oprzyj gryf na przedniej części barków, łokcie wysoko, stopy lekko z przodu"
           }
         },
         "de": {
@@ -56136,7 +56136,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posez la barre sur les deltoïdes avant, coudes hauts, pieds un peu devant"
+            "value": "Posez la barre sur les deltoïdes antérieurs, coudes hauts, pieds légèrement devant"
           }
         }
       }
@@ -56264,7 +56264,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zejdź w dół do poziomu przedniego uda i wypchnij się ze środka stopy"
+            "value": "Zejdź w dół, aż przednie udo osiągnie poziom, i wypchnij się ze środka stopy"
           }
         },
         "de": {
@@ -56556,7 +56556,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placez-vous pieds larges devant la box, barre bien calée sur le haut du dos"
+            "value": "Placez-vous pieds bien écartés devant la box, barre bien calée sur le haut du dos"
           }
         }
       }
@@ -56614,7 +56614,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie odbijaj się od skrzyni i nie puszczaj napięcia w dolnych plecach"
+            "value": "Nie odbijaj się od skrzyni i nie puszczaj napięcia w odcinku lędźwiowym"
           }
         },
         "de": {
@@ -56626,7 +56626,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ne rebondissez pas sur la box et ne relâchez pas le bas du dos assis"
+            "value": "Ne rebondissez pas sur la box et ne relâchez pas le bas du dos en position assise"
           }
         }
       }
@@ -56690,13 +56690,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schreite kontrolliert nach vorn, halte das vordere Schienbein aufrecht und die Brust stolz"
+            "value": "Schreite kontrolliert nach vorn, halte das vordere Schienbein fast senkrecht und die Brust aufrecht"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avancez par pas maîtrisés, tibia avant presque vertical et buste fier"
+            "value": "Avancez par pas maîtrisés, tibia avant presque vertical et buste droit"
           }
         }
       }
@@ -56795,7 +56795,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Senke die Hüfte tief zwischen die Knie ab und führe die Ellbogen an den Innenschenkeln vorbei"
+            "value": "Senke die Hüfte tief zwischen die Knie ab und führe die Ellbogen an den Oberschenkelinnenseiten vorbei"
           }
         },
         "fr": {
@@ -56894,7 +56894,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zrób głęboki przysiad i jednym płynnym ruchem wyciśnij hantle z siły nóg"
+            "value": "Zrób głęboki przysiad i jednym płynnym ruchem wyciśnij hantle siłą nóg"
           }
         },
         "de": {
@@ -56906,7 +56906,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descendez en squat complet puis enchaînez la poussée au-dessus de la tête"
+            "value": "Descendez en squat complet puis poussez fort dans les jambes pour développer d’un seul mouvement"
           }
         }
       }
@@ -57011,7 +57011,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claquez les hanches pour vous redresser et laisser la charge monter à la poitrine"
+            "value": "Propulsez les hanches vers l’avant pour vous redresser et laisser monter la charge à la poitrine"
           }
         }
       }
@@ -57127,7 +57127,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep your arms long as straps—do not pull the rope with your shoulders or round your back"
+            "value": "Keep arms straight like straps; do not pull with your shoulders or round your back"
           }
         },
         "uk": {
@@ -57180,7 +57180,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stütze die unteren Schulterblätter auf der Bank ab und lege die gepolsterte Stange in die Hüftbeuge"
+            "value": "Stütze den unteren Rand der Schulterblätter auf der Bank ab und lege die gepolsterte Stange in die Hüftbeuge"
           }
         },
         "fr": {
@@ -57413,7 +57413,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Відводьте робочу ногу вбік по дузі, спрямовуючи носок прямо вперед"
+            "value": "Відводьте робочу ногу вбік дугою, спрямовуючи носок прямо вперед"
           }
         },
         "pl": {
@@ -57489,7 +57489,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Złap sztangę chwytem zamkowym poza udami i zejdź z nią tuż nad kolana"
+            "value": "Złap sztangę chwytem zamkowym nieco szerzej niż uda i zejdź z nią tuż nad kolana"
           }
         },
         "de": {
@@ -57501,7 +57501,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisissez la barre en hook grip hors des cuisses et descendez juste au-dessus des genoux"
+            "value": "Saisissez la barre en prise crochet à l’extérieur des cuisses et descendez juste au-dessus des genoux"
           }
         }
       }
@@ -57524,7 +57524,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dynamicznie wyprostuj biodra i nogi, szarpnij barkami i złap sztangę w ćwierćprzysiadzie"
+            "value": "Dynamicznie wyprostuj biodra i nogi, mocno unieś barki i złap sztangę w ćwierćprzysiadzie"
           }
         },
         "de": {
@@ -57588,7 +57588,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Станьте на ширині таза, хват трохи ширше ніг, коліна майже прямі"
+            "value": "Станьте на ширині таза, хват трохи ширше від ніг, коліна майже прямі"
           }
         },
         "pl": {
@@ -57606,7 +57606,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Placez les pieds largeur de hanches, saisissez la barre hors des jambes, genoux presque tendus"
+            "value": "Placez les pieds largeur de hanches, saisissez la barre à l’extérieur des jambes, genoux presque tendus"
           }
         }
       }
@@ -57664,7 +57664,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie zaokrąglaj dolnych pleców, by na siłę sięgać niżej niż połowa piszczeli"
+            "value": "Nie zaokrąglaj lędźwi, by na siłę sięgać niżej niż połowa piszczeli"
           }
         },
         "de": {
@@ -57705,7 +57705,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lege dich bäuchlings auf die Bank, Knie knapp über die Kante, Polster über einer Ferse"
+            "value": "Lege dich bäuchlings auf die Bank, Knie knapp über der Kante, Polster über einer Ferse"
           }
         },
         "fr": {
@@ -57810,7 +57810,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stütze den Oberkörper am Frontpolster ab und richte das Arbeitsknie auf die Drehachse aus"
+            "value": "Stütze den Oberkörper am Frontpolster ab und richte das Knie des Arbeitsbeins auf die Drehachse aus"
           }
         },
         "fr": {
@@ -57950,13 +57950,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schiebe die Hüfte gerade nach hinten, bis die Rückseite zieht, und richte dich dann auf"
+            "value": "Schiebe die Hüfte gerade nach hinten, bis die Beinrückseite zieht, und richte dich dann auf"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reculez les hanches jusqu’à sentir l’étirement des ischios, puis redressez-vous"
+            "value": "Reculez les hanches jusqu’à sentir l’étirement des ischio-jambiers, puis redressez-vous"
           }
         }
       }
@@ -58142,7 +58142,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shift your weight onto one bent leg while straightening the other with heel planted"
+            "value": "Shift your weight onto one bent leg while straightening the other with toes up"
           }
         },
         "uk": {
@@ -58463,7 +58463,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тягніть по діагоналі вгору через корпус, повертаючи задню стопу та розвертаючи тулуб"
+            "value": "Тягніть навскіс угору через корпус, повертаючи задню стопу та розвертаючи тулуб"
           }
         },
         "pl": {
@@ -58533,7 +58533,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Налаштуйте сидіння так, щоб валик опирався на верх грудей, і легко візьміть руків’я"
+            "value": "Налаштуйте сидіння так, щоб валик прилягав до верху грудей, і легко візьміть руків’я"
           }
         },
         "pl": {
@@ -58574,7 +58574,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Z wydechem płynnie zwiń żebra w stronę miednicy, zginając kręgosłup mięśniami brzucha"
+            "value": "Z wydechem płynnie ściągnij żebra w stronę miednicy, zginając kręgosłup mięśniami brzucha"
           }
         },
         "de": {
@@ -58720,7 +58720,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Halte den Rumpf fest unter Spannung, ohne im unteren Rücken einzuknicken"
+            "value": "Halte den Rumpf fest unter Spannung, ohne im unteren Rücken ins Hohlkreuz zu fallen oder mitzudrehen"
           }
         },
         "fr": {
@@ -58772,7 +58772,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lower back with a slightly rounded spine under control, then sit up smoothly"
+            "value": "Lower yourself back slowly with a slightly rounded spine, then sit up smoothly"
           }
         },
         "uk": {
@@ -58854,7 +58854,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chwyć drążek na szerokość barków, napnij najszersze i ustaw tułów w pozycji hollow"
+            "value": "Chwyć drążek na szerokość barków, napnij mięśnie grzbietu i ustaw ciało w pozycji kołyski"
           }
         },
         "de": {
@@ -58971,7 +58971,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poussez le kettlebell à la verticale, poignet droit, jambe du même côté fléchie"
+            "value": "Poussez le kettlebell à la verticale, poignet neutre, jambe du même côté fléchie"
           }
         }
       }
@@ -58988,13 +58988,13 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не зводьте погляд із гирі на всіх етапах: лікоть, сід, міст, випад і стійка"
+            "value": "Не зводьте погляду з гирі на всіх етапах: лікоть, сід, міст, випад і стійка"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Patrz na odważnik na każdym etapie: podpór, siad, mostek, wykrok i pełne wyprostowanie"
+            "value": "Patrz na odważnik na każdym etapie: podpór na łokciu, siad, mostek, wykrok i stanie"
           }
         },
         "de": {
@@ -59070,7 +59070,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Streck die Kettlebell über Kopf aus und drehe beide Füße etwa 45 Grad von ihr weg"
+            "value": "Halte die Kettlebell mit gestrecktem Arm über Kopf und drehe beide Füße etwa 45 Grad von ihr weg"
           }
         },
         "fr": {
@@ -59105,7 +59105,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schiebe die Hüfte zur beladenen Seite, während die freie Hand am vorderen Bein hinabgleitet"
+            "value": "Schiebe die Hüfte zur belasteten Seite, während die freie Hand am vorderen Bein hinabgleitet"
           }
         },
         "fr": {
@@ -59134,7 +59134,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Patrz na odważnik i obciążaj tylną piętę, zamiast zaokrąglać kręgosłup"
+            "value": "Patrz na odważnik i obciążaj tylną piętę, nie zaokrąglając kręgosłupa"
           }
         },
         "de": {
