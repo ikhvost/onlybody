@@ -14,8 +14,7 @@ struct SessionEditorDurationField: View {
                 .font(Theme.fontSans(Theme.type12))
                 .foregroundStyle(Theme.text3)
 
-            TextField(title, text: $text)
-                .keyboardType(.numberPad)
+            NumericTextField(title: title, text: $text)
                 .focused(focusedField, equals: field)
                 .font(Theme.fontMono(Theme.typeCard))
                 .multilineTextAlignment(.center)

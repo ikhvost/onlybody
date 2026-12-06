@@ -15,7 +15,7 @@ struct SessionEditorSetRow: View {
                 .foregroundStyle(Theme.text2)
                 .frame(width: Theme.touchSize)
 
-            TextField(locale.string(.uiReps), text: Binding(
+            NumericTextField(title: locale.string(.uiReps), text: Binding(
                 get: { set.repsText },
                 set: { viewModel.updateReps($0, itemID: item.id, setID: set.id) }
             ))
@@ -25,23 +25,26 @@ struct SessionEditorSetRow: View {
                 RoundedRectangle(cornerRadius: Theme.buttonRadius)
                     .stroke(viewModel.isRepsValid(set) ? Theme.border2 : Theme.danger)
             }
-            .keyboardType(.numberPad)
             .focused(focusedField, equals: .reps(set.id))
             .accessibilityLabel("\(locale.string(.uiReps)) \(setIndex + 1)")
             .accessibilityIdentifier("sessionEditor.reps.\(item.order).\(setIndex)")
 
             if item.showsWeight {
-                TextField(viewModel.weightUnitSymbol, text: Binding(
-                    get: { set.weightText },
-                    set: { viewModel.updateWeight($0, itemID: item.id, setID: set.id) }
-                ))
+                NumericTextField(
+                    title: viewModel.weightUnitSymbol,
+                    text: Binding(
+                        get: { set.weightText },
+                        set: { viewModel.updateWeight($0, itemID: item.id, setID: set.id) }
+                    ),
+                    isDecimal: true,
+                    numberLocale: viewModel.numberLocale
+                )
                 .frame(maxWidth: .infinity, minHeight: Theme.stepSize)
                 .background(Theme.surface2, in: .rect(cornerRadius: Theme.buttonRadius))
                 .overlay {
                     RoundedRectangle(cornerRadius: Theme.buttonRadius)
                         .stroke(viewModel.isWeightValid(set, showsWeight: item.showsWeight) ? Theme.border2 : Theme.danger)
                 }
-                .keyboardType(.decimalPad)
                 .focused(focusedField, equals: .weight(set.id))
                 .accessibilityLabel("\(viewModel.weightUnitSymbol) \(setIndex + 1)")
                 .accessibilityIdentifier("sessionEditor.weight.\(item.order).\(setIndex)")

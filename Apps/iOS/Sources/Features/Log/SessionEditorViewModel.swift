@@ -9,7 +9,7 @@ final class SessionEditorViewModel {
     private let sessions: any SessionRepository
     private let exercises: (any ExerciseRepository)?
     private let preferences: WorkoutPreferences
-    private let numberLocale: Locale
+    let numberLocale: Locale
     private let parser = WorkoutNumberParser()
     private let originalComparableItems: [SessionItemSnapshot]
 

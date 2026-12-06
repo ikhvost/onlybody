@@ -28,9 +28,13 @@ struct WorkoutNumberInput: View {
                 .disabled(!canDecrease || hasError).buttonStyle(PressableButtonStyle(animates: false))
                 .accessibilityLabel(Text(.uiDecrease(title)))
                 .accessibilityIdentifier("stepper.\(identifier).decrease")
-                TextField(title, text: Binding(get: { text }, set: { if focused { text = $0 } }),
-                          prompt: Text(title).foregroundStyle(Theme.text3))
-                    .keyboardType(isDecimal ? .decimalPad : .numberPad).focused($focused)
+                NumericTextField(
+                    title: title,
+                    text: Binding(get: { text }, set: { if focused { text = $0 } }),
+                    isDecimal: isDecimal,
+                    prompt: Text(title).foregroundStyle(Theme.text3)
+                )
+                    .focused($focused)
                     .onSubmit { if !hasError { dismissKeyboard() } }
                     .font(Theme.fontMono(Theme.typeNumber, .medium)).multilineTextAlignment(.center)
                     .frame(minHeight: Theme.stepSize)

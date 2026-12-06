@@ -102,17 +102,19 @@ Repo root is `onlybody`; `Apps/`, `Website/`, `Scripts/`, and `Assets/` are sibl
 
 ## Testing & Linting
 
-Choose the smallest meaningful verification scope in `Scripts/validate.sh [quick|smoke|full] [onlybody|onlyweights]` (sequentially on `DerivedData/Validation`; `PARALLEL_WORKERS` defaults to `1` because simulator clones can fail with `RequestDenied` under Xcode 27.1, and can be raised opt-in for `smoke`/`full` UI tests):
+Optimize for fast iteration without sacrificing release quality: run the smallest targeted check during day-to-day work, and reserve multi-product / full E2E sweeps for broad changes or release prep (`Scripts/Release/prepare.sh` always enforces `Scripts/validate.sh full`).
 
 | Change | Verification |
 | --- | --- |
 | Docs only | Inspect diff |
 | Validation scripts only | `bash -n`, `test_validators.py`, `test_validation_workflow.py` |
-| Local visual tweak (no behavior/a11y/data change) | `swiftlint lint --strict --no-cache`, `xcodebuild build` for affected product(s), preview/focused capture |
-| UI changes affecting layout, navigation, controls, sheets, gestures, or accessibility semantics | `smoke` or focused UI tests, plus VoiceOver check on a physical iPhone for the affected flow (focus order, labels, custom actions, scrolling) |
-| ViewModel, service, repository, or new exercises (existing schema/keys) | `Scripts/validate.sh quick` (pass product arg if product-only); add `smoke` or focused UI tests for interaction/navigation changes |
+| Local visual tweak (no behavior/a11y/data change) | `swiftlint lint --strict --no-cache`, incremental `xcodebuild build` on one simulator (`id=<SIM_ID>`) for one affected product |
+| Focused ViewModel, service, or component fix | `swiftlint lint --strict --no-cache` + targeted unit test suite (`-only-testing:<product>Tests/<Suite>`) on **one** product (`onlybody`, or `onlyweights` for weight-specific logic); avoid re-running all unit tests across both products |
+| UI changes affecting layout, navigation, controls, sheets, gestures, or accessibility | `swiftlint lint --strict --no-cache` + 1–2 focused UI tests (`-only-testing:`) on **one** affected product (skip duplicating shared-UI E2E tests across both schemes during iteration); run physical-iPhone VoiceOver checks before release or when explicitly requested |
+| New exercises (existing schema/keys), shared persistence/repositories, or multi-module feature completion | `Scripts/validate.sh quick` (pass `[onlybody|onlyweights]` if product-only) |
 | Catalog key renames/removals, schema, product identity/build config, broad architecture, or release prep | `Scripts/validate.sh full` |
 
+- **Speed rules:** Reuse `DerivedData/Validation` and `-parallel-testing-enabled NO` (`PARALLEL_WORKERS` defaults to `1` because simulator clones can fail with `RequestDenied` under Xcode 27.1). Target a specific simulator `id=<SIM_ID>` rather than `generic/platform=iOS Simulator` for fast `arm64`-only incremental builds. Don't re-run unit tests after pure View tweaks if they already passed. Only build and install onto a physical iPhone when the user explicitly asks (or for required pre-release physical-device checks like YouTube/VoiceOver).
 - **Frameworks:** Swift Testing (`@Test`, `#expect`) in `Tests/` & `ProductTests/`; XCTest + XCUIAutomation only in `UITests/`.
 - Unit-test services directly and ViewModels via `Apps/iOS/Tests/Support/` mocks (`shouldThrow`, `ManualWorkoutTimeSource`, `TestCatalogCache`). Integration-test repositories with in-memory `ModelContainer`.
 - Maintain the five E2E journeys for both schemes in `WorkoutJourneyTests` using UUID-isolated stores (`ONLYBODY_UI_STORE`). Use the `Visual` test plan only for requested captures (`-only-testing`).

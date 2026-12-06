@@ -80,6 +80,47 @@ extension WorkoutJourneyTests {
         XCTAssertTrue(app.staticTexts["session.weight.0.0"].label.contains("25.5 kg"))
     }
 
+    func testNumericFieldsFilterNonNumericInput() {
+        launchWorkout()
+        tap("workout.edit.E2E Workout")
+        let movement = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "builder.movement.")).firstMatch
+        tap(movement.identifier)
+        let editorReps = app.textFields["stepper.Reps.value"]
+        XCTAssertTrue(editorReps.waitForExistence(timeout: 5))
+        editorReps.tap()
+        expectEmpty(editorReps)
+        editorReps.typeText("abc")
+        expectEmpty(editorReps)
+        editorReps.typeText("12abc3")
+        XCTAssertEqual(editorReps.value as? String, "123")
+        dismissNumberKeyboard(at: "number.Reps.title")
+        tap("builder.movement.done")
+        tap("builder.save")
+
+        tap("workout.overview.E2E Workout")
+        tap("active.exercise.0")
+        let activeReps = app.textFields["active.set.0.reps"]
+        XCTAssertTrue(activeReps.waitForExistence(timeout: 5))
+        activeReps.tap()
+        expectEmpty(activeReps)
+        activeReps.typeText("abc")
+        expectEmpty(activeReps)
+        activeReps.typeText("9xyz")
+        XCTAssertEqual(activeReps.value as? String, "9")
+        dismissNumberKeyboard(at: "active.elapsed")
+
+        if app.buttons["active.addWeight"].exists { tap("active.addWeight") }
+        let weight = app.textFields["active.set.0.weight"]
+        XCTAssertTrue(weight.waitForExistence(timeout: 5))
+        weight.tap()
+        expectEmpty(weight)
+        weight.typeText("kg25.5abc")
+        XCTAssertEqual(weight.value as? String, "25.5")
+        weight.typeText(".99")
+        XCTAssertEqual(weight.value as? String, "25.59")
+        dismissNumberKeyboard(at: "active.elapsed")
+    }
+
     /// Shared with the daily Smart editor check: no typing and erased typing both restore the original.
     func verifyRepetitionReplacement(_ field: XCUIElement) {
         let original = field.value as? String

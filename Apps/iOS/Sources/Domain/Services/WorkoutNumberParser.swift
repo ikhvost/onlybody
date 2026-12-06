@@ -18,4 +18,30 @@ nonisolated struct WorkoutNumberParser {
               let value = Double(normalized), value.isFinite, value >= 0, value <= Double(Int32.max) else { return nil }
         return value
     }
+
+    /// Keeps only ASCII digits from editable integer input.
+    func filterInteger(_ text: String) -> String {
+        text.filter { $0.isASCII && $0.isNumber }
+    }
+
+    /// Keeps ASCII digits, at most one decimal separator normalized to `locale`, and up to two fractional digits.
+    func filterDecimal(_ text: String, locale: Locale = .current) -> String {
+        let separator = locale.decimalSeparator ?? "."
+        var result = ""
+        var hasSeparator = false
+        var fractionalDigits = 0
+        for character in text {
+            if character.isASCII && character.isNumber {
+                if hasSeparator {
+                    guard fractionalDigits < 2 else { continue }
+                    fractionalDigits += 1
+                }
+                result.append(character)
+            } else if !hasSeparator && (character == "." || character == "," || String(character) == separator) {
+                hasSeparator = true
+                result.append(separator)
+            }
+        }
+        return result
+    }
 }

@@ -25,4 +25,34 @@ struct WorkoutNumberParserTests {
             #expect(parser.weight(text, locale: Locale(identifier: "en_US")) == nil)
         }
     }
+
+    @Test func filtersIntegerInputToAsciiDigitsOnly() {
+        #expect(parser.filterInteger("") == "")
+        #expect(parser.filterInteger("120") == "120")
+        #expect(parser.filterInteger("abc") == "")
+        #expect(parser.filterInteger("12 reps") == "12")
+        #expect(parser.filterInteger("-5") == "5")
+        #expect(parser.filterInteger("12.5") == "125")
+        #expect(parser.filterInteger("١٢3💪") == "3")
+    }
+
+    @Test func filtersDecimalInputWithSingleLocalizedSeparatorAndTwoFractionDigits() {
+        let enUS = Locale(identifier: "en_US")
+        let ukUA = Locale(identifier: "uk_UA")
+
+        #expect(parser.filterDecimal("", locale: enUS) == "")
+        #expect(parser.filterDecimal("45", locale: enUS) == "45")
+        #expect(parser.filterDecimal("25.", locale: enUS) == "25.")
+        #expect(parser.filterDecimal(".5", locale: enUS) == ".5")
+        #expect(parser.filterDecimal("25.5", locale: enUS) == "25.5")
+        #expect(parser.filterDecimal("25.559", locale: enUS) == "25.55")
+        #expect(parser.filterDecimal("25..5", locale: enUS) == "25.5")
+        #expect(parser.filterDecimal("60.5 kg", locale: enUS) == "60.5")
+        #expect(parser.filterDecimal("abc", locale: enUS) == "")
+        #expect(parser.filterDecimal("25,5", locale: enUS) == "25.5")
+
+        #expect(parser.filterDecimal("25.5", locale: ukUA) == "25,5")
+        #expect(parser.filterDecimal("25,559", locale: ukUA) == "25,55")
+        #expect(parser.filterDecimal("25,,5", locale: ukUA) == "25,5")
+    }
 }

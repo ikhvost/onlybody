@@ -53,7 +53,8 @@ final class LogSessionEditingTests: XCTestCase {
         tapButton("session.edit")
         replaceText(in: "sessionEditor.minutes", with: "5")
         replaceText(in: "sessionEditor.seconds", with: "10")
-        replaceText(in: "sessionEditor.reps.0.0", with: "15")
+        replaceText(in: "sessionEditor.reps.0.0", with: "15abc")
+        XCTAssertEqual(app.textFields["sessionEditor.reps.0.0"].value as? String, "15")
         tapButton("sessionEditor.save")
 
         let updatedDuration = app.staticTexts["session.duration"]
