@@ -20,7 +20,7 @@ struct MovementMuscleDiagramView: View {
                     MuscleDiagramLegendItem(title: locale.string(.uiPrimary), color: Theme.accent)
                 }
                 if !viewModel.muscleDiagram.secondary.isEmpty {
-                    MuscleDiagramLegendItem(title: locale.string(.uiSecondary), color: Theme.muscleDiagramSecondary)
+                    MuscleDiagramLegendItem(title: locale.string(.uiSecondary), color: Theme.muscleDiagramSecondary, isSecondary: true)
                 }
             }
 

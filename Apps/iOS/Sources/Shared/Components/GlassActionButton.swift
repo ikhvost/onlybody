@@ -11,12 +11,12 @@ struct GlassActionButton: View {
         Button(action: action) {
             Text(title)
                 .font(Theme.fontSans(Theme.typeBody, .bold))
-                .foregroundStyle(Theme.accentDark)
+                .foregroundStyle(disabled ? Theme.text3 : Theme.accentDark)
                 .frame(maxWidth: .infinity, minHeight: minimumHeight)
+                .padding(.horizontal, Theme.cardInset)
+                .background(disabled ? Theme.surface2 : Theme.accent, in: .capsule)
         }
-        .buttonStyle(.glassProminent)
-        .buttonBorderShape(.capsule)
-        .tint(Theme.accent)
+        .buttonStyle(PressableButtonStyle())
         .disabled(disabled)
     }
 }

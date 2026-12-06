@@ -70,20 +70,18 @@ struct SessionBuilderView: View {
                 .scrollIndicators(.hidden)
                 .modifier(ExerciseReorderAutoScroll(location: $dragLocation))
                 .scrollDismissesKeyboard(.interactively)
-                .safeAreaInset(edge: .bottom, spacing: Theme.space0) {
-                    HStack(spacing: Theme.space12) {
-                        if onStart != nil {
-                            GhostButton(title: locale.string(.uiSave)) { handleSave(start: false) }
-                                .disabled(!viewModel.canSave).accessibilityIdentifier("builder.save")
-                            PrimaryButton(title: locale.string(.uiDesignStart), action: { handleSave(start: true) },
-                                          disabled: !viewModel.canSave).accessibilityIdentifier("smart.start")
-                        } else {
-                            GlassActionButton(title: viewModel.isSaving ? locale.string(.uiDesignSaving) : locale.string(.uiSave),
-                                              action: { handleSave(start: false) }, disabled: !viewModel.canSave)
-                                .accessibilityIdentifier("builder.save")
-                        }
-                    }.padding(Theme.cardInset)
-                }
+                HStack(spacing: Theme.space12) {
+                    if onStart != nil {
+                        GhostButton(title: locale.string(.uiSave)) { handleSave(start: false) }
+                            .disabled(!viewModel.canSave).accessibilityIdentifier("builder.save")
+                        PrimaryButton(title: locale.string(.uiDesignStart), action: { handleSave(start: true) },
+                                      disabled: !viewModel.canSave).accessibilityIdentifier("smart.start")
+                    } else {
+                        GlassActionButton(title: viewModel.isSaving ? locale.string(.uiDesignSaving) : locale.string(.uiSave),
+                                          action: { handleSave(start: false) }, disabled: !viewModel.canSave)
+                            .accessibilityIdentifier("builder.save")
+                    }
+                }.padding(Theme.cardInset).background(Theme.bg)
             }
         }
         .disabled(viewModel.isRerolling)

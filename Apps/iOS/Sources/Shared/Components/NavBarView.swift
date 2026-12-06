@@ -30,6 +30,8 @@ struct NavBarView<Leading: View, Trailing: View>: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilitySortPriority(1)
                     .accessibilityIdentifier("navigation.title")
             } else {
                 Spacer(minLength: Theme.space0)

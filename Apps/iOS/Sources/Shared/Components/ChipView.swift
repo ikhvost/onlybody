@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ChipView: View {
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     let label: String
     let isActive: Bool
     let isSmall: Bool
@@ -32,18 +33,25 @@ struct ChipView: View {
 
     var body: some View {
         Button(action: action) {
-            Text(label)
-                .font(Theme.fontSans(size, .semibold))
-                .foregroundStyle(isActive ? Theme.accent : Theme.text2)
-                .padding(.horizontal, horizontalPadding)
-                .padding(.vertical, verticalPadding)
-                .frame(minWidth: Theme.touchSize, minHeight: Theme.touchSize)
-                .background(isActive ? Theme.accentDim : Theme.surface2)
-                .overlay {
-                    RoundedRectangle(cornerRadius: cornerRadius)
-                        .stroke(isActive ? Theme.accent : Theme.border2, lineWidth: 1)
+            HStack(spacing: Theme.space6) {
+                if isActive && differentiateWithoutColor {
+                    CheckIcon(color: Theme.accent, size: Theme.type12)
+                        .accessibilityHidden(true)
                 }
-                .clipShape(.rect(cornerRadius: cornerRadius))
+                Text(label)
+                    .font(Theme.fontSans(size, .semibold))
+                    .foregroundStyle(isActive ? Theme.accent : Theme.text2)
+            }
+            .padding(.horizontal, horizontalPadding)
+            .padding(.vertical, verticalPadding)
+            .frame(minWidth: Theme.touchSize, minHeight: Theme.touchSize)
+            .background(isActive ? Theme.accentDim : Theme.surface2)
+            .overlay {
+                RoundedRectangle(cornerRadius: cornerRadius)
+                    .stroke(isActive ? Theme.accent : Theme.border2,
+                            lineWidth: isActive && differentiateWithoutColor ? Theme.space2 : Theme.dividerThickness)
+            }
+            .clipShape(.rect(cornerRadius: cornerRadius))
         }
         .accessibilityAddTraits(isActive ? .isSelected : [])
         .buttonStyle(PressableButtonStyle(animates: false))

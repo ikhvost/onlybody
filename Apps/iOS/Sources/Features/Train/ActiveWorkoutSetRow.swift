@@ -12,6 +12,7 @@ struct ActiveWorkoutSetRow: View {
             Text(setID.index + 1, format: .number)
                 .font(Theme.fontMono(Theme.typeMeta)).foregroundStyle(Theme.text2)
                 .frame(width: Theme.touchSize)
+                .accessibilityHidden(true)
             TextField(locale.string(.uiReps), text: Binding(
                 get: { viewModel.repsText(for: setID) }, set: { text in
                     guard focusedField.wrappedValue == .reps(setID) else { return }
@@ -44,11 +45,14 @@ struct ActiveWorkoutSetRow: View {
                 onDismissKeyboard()
                 viewModel.toggleSet(setID)
             } label: {
-                CheckIcon(color: viewModel.row(setID).isDone ? Theme.accentDark : Theme.text3)
-                    .frame(width: Theme.stepSize, height: Theme.stepSize)
-                    .background(viewModel.row(setID).isDone ? Theme.accent : Theme.surface2,
-                                in: .circle)
-                    .overlay { Circle().stroke(Theme.border2) }
+                ZStack {
+                    if viewModel.row(setID).isDone {
+                        CheckIcon(color: Theme.accentDark)
+                    }
+                }
+                .frame(width: Theme.stepSize, height: Theme.stepSize)
+                .background(viewModel.row(setID).isDone ? Theme.accent : Theme.surface2, in: .circle)
+                .overlay { Circle().stroke(viewModel.row(setID).isDone ? Theme.accent : Theme.border2) }
             }
             .accessibilityLabel(locale.string(viewModel.row(setID).isDone ? .uiWorkoutUncheckSet : .uiWorkoutCheckSet)
                                 + " \(setID.index + 1)")

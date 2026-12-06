@@ -19,6 +19,7 @@ struct DemonstrationPlaceholderView: View {
                     .foregroundStyle(Theme.accent)
                     .frame(minHeight: Theme.space44)
                     .accessibilityLabel(Text(.uiRetryLoadingDemonstration))
+                    .accessibilityInputLabels([locale.string(.uiRetry), locale.string(.uiRetryLoadingDemonstration)])
                     .accessibilityIdentifier("demonstration.retry")
             } else if state == .loading || state == .idle {
                 ProgressView()

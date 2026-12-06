@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WorkoutMuscleSummaryView: View {
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     @Environment(\.locale) private var locale
     let summary: WorkoutMuscleSummary
     var identifier = "overview.muscles"
@@ -21,8 +22,15 @@ struct WorkoutMuscleSummaryView: View {
             .accessibilityIdentifier(identifier + ".diagram")
             if summary.diagram.hasHighlightedRegions {
                 VStack(alignment: .leading, spacing: Theme.space8) {
-                    MuscleDiagramLegendItem(title: locale.string(.uiMuscleHigherVolume), color: Theme.accent)
-                    MuscleDiagramLegendItem(title: locale.string(.uiMuscleLowerVolume), color: Theme.muscleDiagramSecondary)
+                    MuscleDiagramLegendItem(
+                        title: legendTitle(prefix: locale.string(.uiMuscleHigherVolume), muscles: summary.higherVolume),
+                        color: Theme.accent
+                    )
+                    MuscleDiagramLegendItem(
+                        title: legendTitle(prefix: locale.string(.uiMuscleLowerVolume), muscles: summary.lowerVolume),
+                        color: Theme.muscleDiagramSecondary,
+                        isSecondary: true
+                    )
                 }
             } else {
                 Text(summary.totalSets == 0 ? .uiMuscleAddExercises : .uiNoMuscleGroupsSpecified)
@@ -55,5 +63,11 @@ struct WorkoutMuscleSummaryView: View {
             parts.append(locale.string(.uiNoMuscleGroupsSpecified))
         }
         return parts.joined(separator: ". ")
+    }
+
+    private func legendTitle(prefix: String, muscles: [String]) -> String {
+        guard differentiateWithoutColor, !muscles.isEmpty else { return prefix }
+        let names = muscles.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: ", ")
+        return "\(prefix): \(names)"
     }
 }

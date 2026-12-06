@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LogView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     let viewModel: LogViewModel
     let showSessionDetail: (UUID) -> Void
@@ -47,7 +48,7 @@ struct LogView: View {
                 .transition(.opacity)
             }
         }
-        .animation(.easeInOut(duration: 0.25), value: contentState)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: contentState)
         .task { await viewModel.load() }
     }
 

@@ -24,7 +24,7 @@ struct BuilderTargetPicker: View {
         }
         .safeAreaInset(edge: .bottom) {
             GlassActionButton(title: locale.string(.uiDone), action: { dismiss() }, disabled: viewModel.targetMuscleGroups.isEmpty)
-                .padding(Theme.cardInset)
+                .padding(Theme.cardInset).background(Theme.bg)
         }
         .foregroundStyle(Theme.text).background(Theme.bg).preferredColorScheme(.dark)
     }

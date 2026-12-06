@@ -22,9 +22,10 @@ struct ExerciseFilterSheet: View {
             VStack(alignment: .leading, spacing: Theme.sectionGap) {
                 HStack {
                     Text(.uiDesignFilters).font(Theme.fontSans(Theme.typeHeading, .bold))
+                        .accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button { dismiss() } label: { CloseIcon().frame(width: Theme.touchSize, height: Theme.touchSize) }
-                        .buttonStyle(.glass).buttonBorderShape(.circle).accessibilityLabel(Text(.uiCancel))
+                        .buttonStyle(.glass).buttonBorderShape(.circle).accessibilityLabel(Text(.uiClose))
                         .accessibilityIdentifier("filters.close")
                 }
                 Text(.uiPrimaryMuscles).font(Theme.fontSans(Theme.typeCard, .semibold))

@@ -1,11 +1,13 @@
 import SwiftUI
 
 struct ActiveWorkoutContentView: View {
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @Environment(\.locale) private var locale
     let viewModel: ActiveWorkoutViewModel
     let onGuide: () -> Void
     let onHistory: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AccessibilityFocusState private var isTitleFocused: Bool
     @FocusState private var focusedField: WorkoutSetField?
     @State private var scrollPosition = ScrollPosition(idType: String.self)
     @State private var editedItemID: UUID?
@@ -32,6 +34,8 @@ struct ActiveWorkoutContentView: View {
                         .font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
                     Text(CatalogLocalization.exercise(viewModel.currentExerciseName, locale: locale))
                         .font(Theme.fontSans(Theme.typeExercise, .bold))
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($isTitleFocused)
                     Text(viewModel.currentTargetReps > 0 ? locale.string(.uiTargetReps(viewModel.currentTargetReps))
                          : locale.string(.uiMaxHold))
                         .font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
@@ -51,6 +55,7 @@ struct ActiveWorkoutContentView: View {
                         Text(.uiReps).frame(maxWidth: .infinity)
                         if viewModel.showsWeight { Text(viewModel.weightUnitSymbol).frame(maxWidth: .infinity) }
                         CheckIcon().frame(width: Theme.stepSize)
+                            .accessibilityHidden(true)
                     }.font(Theme.fontSans(Theme.type13)).foregroundStyle(Theme.text2)
                     ForEach(viewModel.setPresentations) { presentation in
                         ActiveWorkoutSwipeRow(viewModel: viewModel, presentation: presentation,
@@ -109,6 +114,11 @@ struct ActiveWorkoutContentView: View {
             editedItemID = nil
             openedRowID = nil
             scrollPosition = ScrollPosition(idType: String.self)
+        }
+        .task(id: viewModel.viewedItemID) {
+            guard voiceOverEnabled else { return }
+            try? await Task.sleep(for: .milliseconds(350))
+            isTitleFocused = true
         }
     }
 

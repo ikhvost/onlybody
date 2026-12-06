@@ -17,9 +17,10 @@ struct BuilderMovementEditor: View {
                     VStack(alignment: .leading, spacing: Theme.space16) {
                         HStack(alignment: .top) {
                             Text(movement.exercise.displayName(locale: locale)).font(Theme.fontSans(Theme.typeExercise, .bold))
+                                .accessibilityAddTraits(.isHeader)
                             Spacer(minLength: Theme.space8)
                             Button { dismiss() } label: { CloseIcon().frame(width: Theme.touchSize, height: Theme.touchSize) }
-                                .buttonStyle(.glass).buttonBorderShape(.circle).accessibilityLabel(Text(.uiCancel))
+                                .buttonStyle(.glass).buttonBorderShape(.circle).accessibilityLabel(Text(.uiClose))
                                 .accessibilityIdentifier("builder.movement.cancel")
                         }
                         Button(locale.string(.uiOpenExerciseGuide)) {
@@ -44,7 +45,7 @@ struct BuilderMovementEditor: View {
                     onCommit()
                     dismiss()
                 }, disabled: viewModel.hasInvalidNumbers)
-                    .accessibilityIdentifier("builder.movement.done").padding(Theme.cardInset)
+                    .accessibilityIdentifier("builder.movement.done").padding(Theme.cardInset).background(Theme.bg)
             }
             .alert(locale.string(.uiDesignRemoveQuestion), isPresented: $confirmRemoval) {
                 Button(locale.string(.uiDesignRemoveExercise), role: .destructive) { onCommit(); viewModel.removeMovement(movementID); dismiss() }

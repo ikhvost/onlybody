@@ -17,14 +17,10 @@ struct LogRow: View {
                     .foregroundStyle(Theme.text)
                     .fixedSize(horizontal: false, vertical: true)
 
-                HStack(spacing: Theme.space6) {
-                    Text(viewModel.weekdayText(for: session))
-                    Text("·")
-                    Text(viewModel.durationText(for: session))
-                }
-                .font(Theme.fontMono(Theme.typeMeta))
-                .foregroundStyle(Theme.text2)
-                .fixedSize(horizontal: false, vertical: true)
+                Text("\(viewModel.weekdayText(for: session)) · \(viewModel.durationText(for: session))")
+                    .font(Theme.fontMono(Theme.typeMeta))
+                    .foregroundStyle(Theme.text2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Spacer()

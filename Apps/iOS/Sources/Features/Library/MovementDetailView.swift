@@ -1,8 +1,10 @@
 import SwiftUI
 
 struct MovementDetailView: View {
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
+    @AccessibilityFocusState private var isTitleFocused: Bool
     @State var viewModel: MovementDetailViewModel
     var backLabel: LocalizedStringResource = .uiBackToLibrary
     var onHistory: (() -> Void)?
@@ -49,6 +51,8 @@ struct MovementDetailView: View {
                                 .font(Theme.fontSans(Theme.typeHeading, .bold))
                                 .tracking(-0.8)
                                 .foregroundStyle(Theme.text)
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityFocused($isTitleFocused)
 
                         }
 
@@ -115,6 +119,11 @@ struct MovementDetailView: View {
         }
         .background(BackSwipeBridge().allowsHitTesting(false))
         .toolbar(.hidden, for: .navigationBar)
+        .task {
+            guard voiceOverEnabled else { return }
+            try? await Task.sleep(for: .milliseconds(350))
+            isTitleFocused = true
+        }
     }
 }
 

@@ -2,6 +2,7 @@ import SwiftUI
 import WidgetKit
 
 struct ActiveWorkoutRootView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     let composition: AppComposition
     let viewModel: ActiveWorkoutViewModel
@@ -30,6 +31,10 @@ struct ActiveWorkoutRootView: View {
             }
         }
         .font(Theme.fontSans(Theme.typeBody))
+        .transaction { transaction in
+            if reduceMotion { transaction.animation = nil; transaction.disablesAnimations = true }
+        }
+        .preferredColorScheme(.dark)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { viewModel.synchronizeRest() } else { viewModel.suspend() }
         }

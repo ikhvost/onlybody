@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WorkoutRow: View {
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     @Environment(\.locale) private var locale
     let workout: WorkoutSnapshot
     let isToday: Bool
@@ -13,6 +14,9 @@ struct WorkoutRow: View {
             Button(action: onOverviewTap) {
                 HStack(spacing: Theme.space12) {
                     VStack(alignment: .leading, spacing: Theme.space8) {
+                        if isToday && differentiateWithoutColor {
+                            MonoLabel(text: locale.string(.uiToday), size: Theme.type12, color: Theme.accent, tracking: 0.6)
+                        }
                         if workout.mode == WorkoutMode.smart.rawValue {
                             Text(.smartSmart).font(Theme.fontMono(Theme.typeMeta, .semibold)).foregroundStyle(Theme.accent)
                         }
@@ -35,14 +39,20 @@ struct WorkoutRow: View {
             HStack(spacing: Theme.space12) {
                 GhostButton(title: locale.string(.uiDesignEdit), action: onEditTap)
                     .accessibilityLabel(Text(.uiEditWorkout(workout.name)))
+                    .accessibilityInputLabels([locale.string(.uiDesignEdit), locale.string(.uiEditWorkout(workout.name))])
                     .accessibilityIdentifier("workout.edit.\(workout.name)")
                 PrimaryButton(title: locale.string(.uiDesignStart), action: onStartTap,
                               disabled: workout.items.isEmpty && workout.mode != WorkoutMode.smart.rawValue)
                     .accessibilityLabel(Text(.uiStartWorkout(workout.name)))
+                    .accessibilityInputLabels([locale.string(.uiDesignStart), locale.string(.uiStartWorkout(workout.name))])
                     .accessibilityIdentifier("workout.start.\(workout.name)")
             }
         }
         .padding(Theme.cardInset).background(Theme.surface, in: .rect(cornerRadius: Theme.cornerRadius))
-        .overlay { RoundedRectangle(cornerRadius: Theme.cornerRadius).stroke(isToday ? Theme.accent : Theme.border2) }
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.cornerRadius)
+                .stroke(isToday ? Theme.accent : Theme.border2,
+                        lineWidth: isToday && differentiateWithoutColor ? Theme.space2 : Theme.dividerThickness)
+        }
     }
 }

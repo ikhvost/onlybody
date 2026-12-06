@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct CompletionExerciseCard: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     let item: WorkoutCompletionExerciseItem
     let weightUnit: WeightUnit
@@ -46,6 +47,7 @@ struct CompletionExerciseCard: View {
 
                     ChevronIcon(color: Theme.text2, size: Theme.type16)
                         .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                        .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: isExpanded)
                         .accessibilityHidden(true)
                 }
                 .padding(Theme.cardInset)
@@ -53,6 +55,7 @@ struct CompletionExerciseCard: View {
                 .contentShape(.rect)
             }
             .buttonStyle(PressableButtonStyle(animates: false))
+            .accessibilityValue(locale.string(isExpanded ? .uiExpanded : .uiCollapsed))
             .accessibilityIdentifier("completion.exercise.\(item.order)")
 
             if isExpanded {

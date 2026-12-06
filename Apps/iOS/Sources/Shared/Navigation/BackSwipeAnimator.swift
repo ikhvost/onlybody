@@ -14,12 +14,23 @@ final class BackSwipeAnimator: NSObject, UIViewControllerAnimatedTransitioning {
             return
         }
         let container = transitionContext.containerView
+        let reduceMotion = UIAccessibility.isReduceMotionEnabled
         let direction: CGFloat = container.effectiveUserInterfaceLayoutDirection == .rightToLeft ? -1 : 1
         let width = container.bounds.width * direction
         to.frame = transitionContext.finalFrame(for: destination)
         container.insertSubview(to, belowSubview: from)
-        let parallax = UIAccessibility.isReduceMotionEnabled ? 0 : Theme.backSwipeParallax
-        to.transform = CGAffineTransform(translationX: -width * parallax, y: 0)
+        if reduceMotion {
+            to.transform = .identity
+            from.transform = .identity
+            UIView.animate(withDuration: transitionDuration(using: transitionContext), delay: 0, options: .curveLinear) {
+                from.alpha = 0
+            } completion: { _ in
+                from.alpha = 1
+                transitionContext.completeTransition(!transitionContext.transitionWasCancelled)
+            }
+            return
+        }
+        to.transform = CGAffineTransform(translationX: -width * Theme.backSwipeParallax, y: 0)
         UIView.animate(withDuration: transitionDuration(using: transitionContext), delay: 0, options: .curveLinear) {
             from.transform = CGAffineTransform(translationX: width, y: 0)
             to.transform = .identity

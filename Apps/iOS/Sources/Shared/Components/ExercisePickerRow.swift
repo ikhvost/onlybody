@@ -25,6 +25,7 @@ struct ExercisePickerRow: View {
                     .background(Theme.accentDim, in: .circle)
             }
             .accessibilityLabel(locale.string(.uiAdd) + " " + exercise.displayName(locale: locale))
+            .accessibilityInputLabels([locale.string(.uiAdd) + " " + exercise.displayName(locale: locale), locale.string(.uiAdd)])
             .accessibilityIdentifier("exercise.pick.\(exercise.name)")
         }
         .padding(.horizontal, Theme.horizontalPadding).padding(.vertical, Theme.space8)

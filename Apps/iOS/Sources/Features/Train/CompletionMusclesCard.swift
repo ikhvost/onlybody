@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct CompletionMusclesCard: View {
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     @Environment(\.locale) private var locale
     let summary: WorkoutCompletionSummary
 
@@ -24,6 +25,22 @@ struct CompletionMusclesCard: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(diagramDescription)
                     .accessibilityIdentifier("completion.muscles.diagram")
+
+                VStack(alignment: .leading, spacing: Theme.space8) {
+                    if !summary.muscleSummary.higherVolume.isEmpty {
+                        MuscleDiagramLegendItem(
+                            title: legendTitle(prefix: locale.string(.uiMuscleHigherVolume), muscles: summary.muscleSummary.higherVolume),
+                            color: Theme.accent
+                        )
+                    }
+                    if !summary.muscleSummary.lowerVolume.isEmpty {
+                        MuscleDiagramLegendItem(
+                            title: legendTitle(prefix: locale.string(.uiMuscleLowerVolume), muscles: summary.muscleSummary.lowerVolume),
+                            color: Theme.muscleDiagramSecondary,
+                            isSecondary: true
+                        )
+                    }
+                }
             }
             .padding(Theme.cardInset)
             .frame(maxWidth: Theme.muscleDiagramMaximumWidth)
@@ -47,5 +64,11 @@ struct CompletionMusclesCard: View {
                 + summary.muscleSummary.lowerVolume.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: ", "))
         }
         return parts.joined(separator: ". ")
+    }
+
+    private func legendTitle(prefix: String, muscles: [String]) -> String {
+        guard differentiateWithoutColor, !muscles.isEmpty else { return prefix }
+        let names = muscles.map { CatalogLocalization.label($0, locale: locale) }.joined(separator: ", ")
+        return "\(prefix): \(names)"
     }
 }

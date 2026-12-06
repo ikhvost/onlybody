@@ -55,7 +55,7 @@ struct ExerciseCatalogControls: View {
         .onDisappear { searchFocus.wrappedValue = false }
         .sheet(isPresented: $showingFilters) {
             ExerciseFilterSheet(muscle: $muscle, equipment: $equipment, equipmentOptions: equipmentOptions)
-                .presentationDetents([.large]).presentationDragIndicator(.visible)
+                .presentationDetents([.large]).presentationDragIndicator(.hidden)
         }
     }
 }

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LogActivityView: View {
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     @Environment(\.locale) private var locale
     let viewModel: LogViewModel
 
@@ -31,10 +32,18 @@ struct LogActivityView: View {
                     ForEach(0..<7, id: \.self) { row in
                         HStack(spacing: Theme.space3) {
                             ForEach(0..<20, id: \.self) { col in
-                                Rectangle()
-                                    .fill(viewModel.heatmap[row][col] ? Theme.accent : Theme.surface2)
-                                    .frame(height: Theme.activityCellHeight)
-                                    .clipShape(.rect(cornerRadius: Theme.activityCellCornerRadius))
+                                let isActiveDay = viewModel.heatmap[row][col]
+                                Group {
+                                    if differentiateWithoutColor && !isActiveDay {
+                                        RoundedRectangle(cornerRadius: Theme.activityCellCornerRadius)
+                                            .strokeBorder(Theme.border2, lineWidth: Theme.dividerThickness)
+                                    } else {
+                                        Rectangle()
+                                            .fill(isActiveDay ? Theme.accent : Theme.surface2)
+                                            .clipShape(.rect(cornerRadius: Theme.activityCellCornerRadius))
+                                    }
+                                }
+                                .frame(height: Theme.activityCellHeight)
                             }
                         }
                     }

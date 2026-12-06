@@ -1,8 +1,10 @@
 import SwiftUI
 
 struct ExerciseHistoryView: View {
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
+    @AccessibilityFocusState private var isTitleFocused: Bool
     @State var viewModel: ExerciseHistoryViewModel
     var backLabel: LocalizedStringResource = .uiBackToWorkout
 
@@ -29,6 +31,7 @@ struct ExerciseHistoryView: View {
                             .font(Theme.fontSans(Theme.type28, .heavy))
                             .foregroundStyle(Theme.text)
                             .accessibilityAddTraits(.isHeader)
+                            .accessibilityFocused($isTitleFocused)
                             .accessibilityIdentifier("exerciseHistory.name")
 
                         if viewModel.isLoading {
@@ -80,7 +83,15 @@ struct ExerciseHistoryView: View {
         }
         .background(BackSwipeBridge().allowsHitTesting(false))
         .toolbar(.hidden, for: .navigationBar)
-        .task { await viewModel.load() }
+        .task {
+            if voiceOverEnabled {
+                Task {
+                    try? await Task.sleep(for: .milliseconds(350))
+                    isTitleFocused = true
+                }
+            }
+            await viewModel.load()
+        }
     }
 }
 

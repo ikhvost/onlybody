@@ -127,9 +127,14 @@ final class WorkoutJourneyTests: XCTestCase {
         XCTAssertEqual(app.textFields["active.set.0.weight"].value as? String, "5")
         XCTAssertEqual(app.textFields["active.set.1.weight"].value as? String, "10")
         swipeBack(atX: 10)
-        XCTAssertTrue(app.buttons["active.resume"].waitForExistence(timeout: 5))
-        swipeBack()
-        XCTAssertTrue(app.buttons["active.resume"].exists, "Active sessions cannot be dismissed from their list")
+        let resume = app.buttons["active.resume"]
+        XCTAssertTrue(resume.waitForExistence(timeout: 5))
+        let muscles = app.buttons["active.muscles"]
+        XCTAssertTrue(muscles.waitForExistence(timeout: 5))
+        // The screen midpoint sits next to the Add Exercise button on tall screens.
+        // Swipe across the non-interactive header between Resume and Muscles involved.
+        swipeBack(atY: (resume.frame.maxY + muscles.frame.minY) / 2)
+        XCTAssertTrue(resume.exists, "Active sessions cannot be dismissed from their list")
         tap("active.resume")
         tap("active.history")
         XCTAssertEqual(app.staticTexts["exerciseHistory.name"].label, JourneyProduct.exercise)

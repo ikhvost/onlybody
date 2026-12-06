@@ -22,7 +22,7 @@ struct BuilderMovementCard: View {
             if committed { viewModel.applySmartTimeBudget() } else if let original { viewModel.restoreMovement(original) }
         }, content: {
             BuilderMovementEditor(viewModel: viewModel, movementID: movement.id, makeMovement: makeMovement, onCommit: { committed = true })
-                .presentationDetents([.large]).presentationDragIndicator(.visible)
+                .presentationDetents([.large]).presentationDragIndicator(.hidden)
         })
         .sheet(isPresented: $showingReplacement) {
             ExercisePickerView(viewModel: ExercisePickerViewModel(exercises: viewModel.allExercises, locale: { [locale] in locale }),

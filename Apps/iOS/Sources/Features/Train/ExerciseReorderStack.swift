@@ -18,6 +18,7 @@ struct ExerciseReorderStack<Item: Identifiable, Content: View>: View where Item.
                 ZStack {
                     content(item, ExerciseReorderHandle(
                         position: index + 1,
+                        totalCount: items.count,
                         onLift: { if isEnabled { drag.lift(item.id) } },
                         onDrag: { start, location in
                             guard isEnabled else { return }
@@ -26,7 +27,8 @@ struct ExerciseReorderStack<Item: Identifiable, Content: View>: View where Item.
                         },
                         onEnd: finish,
                         onCancel: cancel,
-                        onAdjust: { adjust(item.id, direction: $0) }
+                        onMoveUp: { move(item.id, offset: -1) },
+                        onMoveDown: { move(item.id, offset: 1) }
                     ))
                     .overlay {
                         RoundedRectangle(cornerRadius: Theme.cornerRadius)
@@ -53,16 +55,11 @@ struct ExerciseReorderStack<Item: Identifiable, Content: View>: View where Item.
         .onDisappear(perform: cancel)
     }
 
-    private func adjust(_ id: UUID, direction: AccessibilityAdjustmentDirection) {
+    private func move(_ id: UUID, offset: Int) {
         guard isEnabled, let index = items.firstIndex(where: { $0.id == id }) else { return }
-        switch direction {
-        case .increment:
-            if index + 1 < items.count { onMove(id, items[index + 1].id) }
-        case .decrement:
-            if index > 0 { onMove(id, items[index - 1].id) }
-        @unknown default:
-            break
-        }
+        let target = index + offset
+        guard items.indices.contains(target) else { return }
+        onMove(id, items[target].id)
     }
 
     private func finish() {

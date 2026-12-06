@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct TrainView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     let viewModel: TrainViewModel
     let showSettings: () -> Void
@@ -79,7 +80,7 @@ struct TrainView: View {
                         .transition(.opacity)
                     }
                 }
-                .animation(.easeInOut(duration: 0.25), value: contentState)
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: contentState)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }

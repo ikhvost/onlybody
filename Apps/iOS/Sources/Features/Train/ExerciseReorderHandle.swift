@@ -1,12 +1,15 @@
 import SwiftUI
 
 struct ExerciseReorderHandle: View {
+    @Environment(\.locale) private var locale
     let position: Int
+    var totalCount: Int = 1
     let onLift: () -> Void
     let onDrag: (CGPoint, CGPoint) -> Void
     let onEnd: () -> Void
     let onCancel: () -> Void
-    let onAdjust: (AccessibilityAdjustmentDirection) -> Void
+    let onMoveUp: () -> Void
+    let onMoveDown: () -> Void
     @GestureState private var isTouching = false
 
     var body: some View {
@@ -16,7 +19,14 @@ struct ExerciseReorderHandle: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(.uiWorkoutReorder))
             .accessibilityValue(Text(position, format: .number))
-            .accessibilityAdjustableAction(onAdjust)
+            .accessibilityActions {
+                if position > 1 {
+                    Button(locale.string(.uiMoveUp), action: onMoveUp)
+                }
+                if position < totalCount {
+                    Button(locale.string(.uiMoveDown), action: onMoveDown)
+                }
+            }
             .gesture(
                 LongPressGesture(minimumDuration: Theme.exerciseLiftDelay)
                     .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))

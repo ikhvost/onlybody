@@ -17,7 +17,10 @@ struct LogList: View {
                 .buttonStyle(PressableButtonStyle())
                 .padding(.horizontal, Theme.horizontalPadding)
                 .padding(.vertical, Theme.space4)
-                .accessibilityLabel("\(session.workoutName), \(viewModel.weekdayText(for: session))")
+                .accessibilityLabel(
+                    "\(session.workoutName), \(viewModel.dayText(for: session)) \(section.label), "
+                        + "\(viewModel.weekdayText(for: session)), \(viewModel.durationText(for: session))"
+                )
                 .accessibilityIdentifier("session.row")
             }
         }

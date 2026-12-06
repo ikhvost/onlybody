@@ -40,11 +40,11 @@ struct SmartSelectionView: View {
                             if viewModel.stage == .setup {
                                 GlassActionButton(title: locale.string(.smartNext), action: { viewModel.showConditions() },
                                                   disabled: !viewModel.hasValidTargets || viewModel.isBusy)
-                                    .accessibilityIdentifier("smart.continue").padding(Theme.cardInset)
+                                    .accessibilityIdentifier("smart.continue").padding(Theme.cardInset).background(Theme.bg)
                             } else {
                                 GlassActionButton(title: locale.string(.smartPreview), action: { Task { await viewModel.preview() } },
                                                   disabled: viewModel.isBusy)
-                                    .accessibilityIdentifier("smart.preview").padding(Theme.cardInset)
+                                    .accessibilityIdentifier("smart.preview").padding(Theme.cardInset).background(Theme.bg)
                             }
                         }
                 }

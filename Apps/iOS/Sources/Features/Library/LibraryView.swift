@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LibraryView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Bindable var viewModel: LibraryViewModel
     @FocusState private var isSearchFocused: Bool
@@ -82,7 +83,7 @@ struct LibraryView: View {
                         .transition(.opacity)
                     }
                 }
-                .animation(.easeInOut(duration: 0.25), value: contentState)
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: contentState)
             }
         }
         .task {
