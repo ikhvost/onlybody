@@ -33,16 +33,19 @@ struct CompletionShareCardView: View {
                     .foregroundStyle(Theme.accent)
             }
 
+            let isHoldOnly = summary.totalReps == 0 && summary.totalHoldSeconds > 0
             HStack(spacing: Theme.space8) {
                 CompletionShareStatPill(
                     label: locale.string(.uiSets),
                     value: "\(summary.completedSets)/\(max(summary.plannedSets, summary.completedSets))"
                 )
                 CompletionShareStatPill(
-                    label: locale.string(.uiReps),
-                    value: summary.totalReps.formatted(.number.locale(locale))
+                    label: locale.string(isHoldOnly ? .uiHold : .uiReps),
+                    value: isHoldOnly
+                        ? locale.string(.uiSecondsCount(summary.totalHoldSeconds))
+                        : summary.totalReps.formatted(.number.locale(locale))
                 )
-                if summary.hasWeightedSets {
+                if summary.hasWeightedSets && summary.totalVolumeKg > 0 {
                     CompletionShareStatPill(
                         label: locale.string(.uiCompletionVolume),
                         value: weightUnit.formatted(kilograms: summary.totalVolumeKg, locale: locale)

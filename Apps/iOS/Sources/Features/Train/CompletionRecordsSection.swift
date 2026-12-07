@@ -29,17 +29,17 @@ struct CompletionRecordsSection: View {
                                         .foregroundStyle(Theme.text)
                                         .multilineTextAlignment(.leading)
 
-                                    Text(kindTitle(for: record.kind))
+                                    Text(kindTitle(for: record))
                                         .font(Theme.fontSans(Theme.type13))
                                         .foregroundStyle(Theme.text2)
                                 }
                                 Spacer(minLength: Theme.space8)
                                 VStack(alignment: .trailing, spacing: Theme.space2) {
-                                    Text(formattedValue(record.value, isWeighted: record.isWeighted))
+                                    Text(formattedValue(record))
                                         .font(Theme.fontMono(Theme.typeMeta, .bold))
                                         .foregroundStyle(Theme.accent)
                                     if let previous = record.previousValue {
-                                        Text(formattedDelta(current: record.value, previous: previous, isWeighted: record.isWeighted))
+                                        Text(formattedDelta(for: record, previous: previous))
                                             .font(Theme.fontMono(Theme.type12))
                                             .foregroundStyle(Theme.text2)
                                     }
@@ -63,28 +63,31 @@ struct CompletionRecordsSection: View {
         }
     }
 
-    private func kindTitle(for kind: WorkoutCompletionRecordKind) -> String {
-        switch kind {
+    private func kindTitle(for record: WorkoutCompletionRecord) -> String {
+        switch record.kind {
         case .maxWeight: locale.string(.uiCompletionRecordMaxWeight)
-        case .maxSetReps: locale.string(.uiCompletionRecordBestSet)
-        case .exerciseVolume: locale.string(.uiCompletionRecordBestVolume)
+        case .maxSetReps: locale.string(record.isTimed ? .uiCompletionRecordBestHold : .uiCompletionRecordBestSet)
+        case .exerciseVolume:
+            locale.string(record.isTimed && !record.isWeighted ? .uiCompletionRecordBestHoldTotal : .uiCompletionRecordBestVolume)
         }
     }
 
-    private func formattedValue(_ value: Double, isWeighted: Bool) -> String {
-        if isWeighted {
-            return weightUnit.formatted(kilograms: value, locale: locale)
+    private func formattedValue(_ record: WorkoutCompletionRecord) -> String {
+        if record.isWeighted {
+            return weightUnit.formatted(kilograms: record.value, locale: locale)
         }
-        return locale.string(.uiRepsCount(Int(value.rounded())))
+        let amount = Int(record.value.rounded())
+        return locale.string(record.isTimed ? .uiSecondsCount(amount) : .uiRepsCount(amount))
     }
 
-    private func formattedDelta(current: Double, previous: Double, isWeighted: Bool) -> String {
-        let diff = current - previous
-        if isWeighted {
+    private func formattedDelta(for record: WorkoutCompletionRecord, previous: Double) -> String {
+        let diff = record.value - previous
+        if record.isWeighted {
             let unitDiff = weightUnit.value(fromKilograms: diff)
                 .formatted(.number.precision(.fractionLength(0...2)).grouping(.never).locale(locale))
             return "+\(unitDiff) \(weightUnit.rawValue)"
         }
-        return "+\(Int(diff.rounded()))"
+        let rounded = Int(diff.rounded())
+        return record.isTimed ? "+\(locale.string(.uiSecondsCount(rounded)))" : "+\(rounded)"
     }
 }

@@ -8,4 +8,6 @@ nonisolated struct WorkoutCompletionRecord: Identifiable, Equatable, Sendable {
     let value: Double
     let previousValue: Double?
     let isWeighted: Bool
+
+    var isTimed: Bool { ExerciseMeasurement.isTimed(exerciseName) }
 }

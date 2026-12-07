@@ -1,8 +1,10 @@
-/// Shared planning estimate: three seconds per repetition and rest after every set.
+/// Shared planning estimate: three seconds per repetition (or 1s per hold second) and rest after every set.
 nonisolated struct WorkoutDurationEstimator: Sendable {
-    func seconds(sets: Int, reps: Int, restSeconds: Int) -> Int {
+    func seconds(sets: Int, reps: Int, restSeconds: Int, isTimed: Bool = false) -> Int {
         guard sets > 0 else { return 0 }
-        let work = max(0, reps).multipliedReportingOverflow(by: 3)
+        let work: (partialValue: Int, overflow: Bool) = isTimed
+            ? (max(0, reps), false)
+            : max(0, reps).multipliedReportingOverflow(by: 3)
         guard !work.overflow else { return Int.max }
         let perSet = adding(max(0, restSeconds), to: work.partialValue)
         let total = max(0, sets).multipliedReportingOverflow(by: perSet)

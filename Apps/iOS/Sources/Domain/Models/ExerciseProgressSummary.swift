@@ -8,6 +8,7 @@ nonisolated struct ExerciseProgressSummary: Sendable, Equatable {
     let bestSetReps: Int
     let bestTotalReps: Int
     let hasWeightedHistory: Bool
+    let isTimed: Bool
 
     static let empty = ExerciseProgressSummary(
         points: [],
@@ -15,11 +16,15 @@ nonisolated struct ExerciseProgressSummary: Sendable, Equatable {
         bestEstimatedOneRepMaxKg: 0,
         bestSetReps: 0,
         bestTotalReps: 0,
-        hasWeightedHistory: false
+        hasWeightedHistory: false,
+        isTimed: false
     )
 
     var availableMetrics: [ExerciseProgressMetric] {
-        hasWeightedHistory ? [.maxWeight, .estimatedOneRepMax] : [.maxSetReps, .totalReps]
+        if isTimed {
+            return hasWeightedHistory ? [.maxWeight, .maxSetReps, .totalReps] : [.maxSetReps, .totalReps]
+        }
+        return hasWeightedHistory ? [.maxWeight, .estimatedOneRepMax] : [.maxSetReps, .totalReps]
     }
 
     var defaultMetric: ExerciseProgressMetric {

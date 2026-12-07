@@ -24,7 +24,7 @@ struct SessionEditorItemCard: View {
                 HStack(spacing: Theme.space10) {
                     Text("#")
                         .frame(width: Theme.touchSize)
-                    Text(.uiReps)
+                    Text(item.isTimed ? .uiSecondsShort : .uiReps)
                         .frame(maxWidth: .infinity)
                     if item.showsWeight {
                         Text(viewModel.weightUnitSymbol)

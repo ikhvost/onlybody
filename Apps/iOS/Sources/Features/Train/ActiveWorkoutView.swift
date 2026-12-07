@@ -75,6 +75,8 @@ struct ActiveWorkoutView: View {
         }
         .sensoryFeedback(.impact(weight: .medium), trigger: viewModel.completedSetCount)
         .sensoryFeedback(.selection, trigger: viewModel.viewedItemID)
+        .sensoryFeedback(.impact(weight: .medium), trigger: viewModel.holdStartCueCount)
+        .sensoryFeedback(.success, trigger: viewModel.holdTargetCueCount)
     }
 
     private func formatTime(_ seconds: Int) -> String {

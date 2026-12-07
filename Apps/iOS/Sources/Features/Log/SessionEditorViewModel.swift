@@ -132,7 +132,10 @@ final class SessionEditorViewModel {
     func addSet(to itemID: UUID) {
         guard let itemIndex = items.firstIndex(where: { $0.id == itemID }) else { return }
         let lastSet = items[itemIndex].sets.last
-        let nextReps = lastSet?.repsText ?? "\(max(1, items[itemIndex].plannedReps))"
+        let fallbackTarget = items[itemIndex].plannedReps > 0
+            ? items[itemIndex].plannedReps
+            : ExerciseMeasurement.forExercise(items[itemIndex].exerciseName).defaultTarget
+        let nextReps = lastSet?.repsText ?? "\(fallbackTarget)"
         let nextWeightText = items[itemIndex].showsWeight ? (lastSet?.weightText ?? "") : ""
         let newSet = SessionEditorSetDraft(
             id: UUID(),

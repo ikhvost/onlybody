@@ -9,4 +9,5 @@ nonisolated struct WorkoutItemSnapshot: Identifiable, Sendable, Equatable, Codab
     var restSeconds: Int = 45
     var exercise: ExerciseSnapshot?
 
+    var isTimed: Bool { exercise?.isTimed == true }
 }

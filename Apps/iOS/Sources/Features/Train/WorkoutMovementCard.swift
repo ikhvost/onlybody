@@ -7,6 +7,7 @@ struct WorkoutMovementCard: View {
     let reps: Int
     let restSeconds: Int
     var repetitionHint: String?
+    var isTimed: Bool = false
     let reorderHandle: ExerciseReorderHandle
     let editIdentifier: String
     let dragIdentifier: String
@@ -20,7 +21,7 @@ struct WorkoutMovementCard: View {
             Button(action: onEdit) {
                 VStack(alignment: .leading, spacing: Theme.space8) {
                     Text(name).font(Theme.fontSans(Theme.typeBody, .semibold)).foregroundStyle(Theme.text)
-                    Text(.uiMovementSummary(sets, reps, restSeconds))
+                    Text(isTimed ? .uiTimedMovementSummary(sets, reps, restSeconds) : .uiMovementSummary(sets, reps, restSeconds))
                         .font(Theme.fontSans(Theme.type13)).foregroundStyle(Theme.text2)
                     if let repetitionHint {
                         Text(repetitionHint).font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)

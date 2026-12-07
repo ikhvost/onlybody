@@ -139,6 +139,20 @@ struct ExerciseHistoryViewModelTests {
         #expect(bwVM.selectedMetric == .maxSetReps)
         #expect(bwVM.progress.bestSetReps == 12)
         #expect(bwVM.progress.bestTotalReps == 22)
+
+        let plankRepo = MockSessionRepository()
+        plankRepo.stubbedSessions = [
+            SessionSnapshot(
+                date: Date(timeIntervalSince1970: 1_000),
+                workoutName: "Core",
+                items: [SessionItemSnapshot(exerciseName: "Plank", setReps: [30, 45])]
+            )
+        ]
+        let plankVM = ExerciseHistoryViewModel(exerciseName: "Plank", sessions: plankRepo, preferences: preferences)
+        await plankVM.load()
+        #expect(plankVM.isTimed)
+        #expect(plankVM.progress.isTimed)
+        #expect(plankVM.formattedMetricValue(45, metric: .maxSetReps, locale: Locale(identifier: "en_US")) == "45 sec")
     }
 
 }

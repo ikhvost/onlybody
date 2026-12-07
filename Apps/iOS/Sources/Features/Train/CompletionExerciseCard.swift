@@ -67,7 +67,9 @@ struct CompletionExerciseCard: View {
                     ForEach(item.setReps.indices, id: \.self) { index in
                         HStack(spacing: Theme.space12) {
                             MonoLabel(
-                                text: locale.string(.uiSetReps(index + 1, item.setReps[index])),
+                                text: locale.string(item.isTimed
+                                    ? .uiSetSeconds(index + 1, item.setReps[index])
+                                    : .uiSetReps(index + 1, item.setReps[index])),
                                 size: Theme.type13,
                                 color: Theme.text2,
                                 tracking: 0.3
@@ -107,11 +109,11 @@ struct CompletionExerciseCard: View {
 
     private var summaryText: String {
         let setsPart = locale.string(.uiCompletionSetsCount(item.setReps.count))
-        let repsPart = locale.string(.uiTotalReps(item.totalReps))
+        let workPart = locale.string(item.isTimed ? .uiTotalSeconds(item.totalReps) : .uiTotalReps(item.totalReps))
         if item.totalVolumeKg > 0 {
-            return "\(setsPart) · \(repsPart) · \(weightUnit.formatted(kilograms: item.totalVolumeKg, locale: locale))"
+            return "\(setsPart) · \(workPart) · \(weightUnit.formatted(kilograms: item.totalVolumeKg, locale: locale))"
         }
-        return "\(setsPart) · \(repsPart)"
+        return "\(setsPart) · \(workPart)"
     }
 
     private var isPositiveDelta: Bool {
@@ -132,6 +134,7 @@ struct CompletionExerciseCard: View {
         }
         guard delta.repsDelta != 0 else { return nil }
         let sign = delta.repsDelta > 0 ? "+" : ""
-        return "\(sign)\(delta.repsDelta) \(locale.string(.uiReps))"
+        let unitLabel = locale.string(item.isTimed ? .uiSec : .uiReps)
+        return "\(sign)\(delta.repsDelta) \(unitLabel)"
     }
 }

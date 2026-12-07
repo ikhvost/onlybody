@@ -68,7 +68,10 @@ final class SessionBuilderViewModel {
         if isDailySmart { return SmartPrescription().seconds(workoutItems) }
         let estimator = WorkoutDurationEstimator()
         return movements.reduce(0) { total, movement in
-            estimator.adding(estimator.seconds(sets: movement.sets, reps: movement.reps, restSeconds: movement.restSeconds), to: total)
+            estimator.adding(
+                estimator.seconds(sets: movement.sets, reps: movement.reps, restSeconds: movement.restSeconds, isTimed: movement.isTimed),
+                to: total
+            )
         }
     }
 
@@ -134,7 +137,7 @@ final class SessionBuilderViewModel {
     }
 
     func addMovement(_ exercise: ExerciseSnapshot) {
-        let config = MovementConfig(exercise: exercise, restSeconds: restSeconds)
+        let config = MovementConfig(exercise: exercise, reps: exercise.measurement.defaultTarget, restSeconds: restSeconds)
         movements.append(config)
     }
 
@@ -202,6 +205,11 @@ final class SessionBuilderViewModel {
     func replaceMovement(_ id: UUID, with exercise: ExerciseSnapshot) {
         endRepsEditing(id)
         guard !isSaving, !hasInvalidNumbers, let index = movements.firstIndex(where: { $0.id == id }) else { return }
+        if movements[index].exercise.measurement != exercise.measurement {
+            movements[index].reps = exercise.measurement.defaultTarget
+            numberInputs.removeValue(forKey: "\(id).Reps")
+            numberErrors.remove("\(id).Reps")
+        }
         movements[index].exercise = exercise
     }
 
@@ -276,7 +284,7 @@ final class SessionBuilderViewModel {
         endNumberEditing()
         guard let movement = movements.first(where: { $0.id == id }) else { return }
         let value = field == "Sets" ? movement.sets : field == "Reps" ? movement.reps : movement.restSeconds
-        let step = field == "Rest" ? 15 : 1
+        let step = field == "Rest" ? 15 : (field == "Reps" && movement.isTimed ? 5 : 1)
         let next = max(field == "Rest" ? minimumRest : 1, min(Int(Int32.max), value + (increasing ? step : -step)))
         enterNumber(String(next), field: field, id: id)
     }
@@ -387,7 +395,12 @@ final class SessionBuilderViewModel {
         let budget = estimator.budget(minutes: durationMinutes)
         var total = 0
         movements = movements.filter { movement in
-            let seconds = estimator.seconds(sets: movement.sets, reps: movement.reps, restSeconds: movement.restSeconds)
+            let seconds = estimator.seconds(
+                sets: movement.sets,
+                reps: movement.reps,
+                restSeconds: movement.restSeconds,
+                isTimed: movement.isTimed
+            )
             guard seconds <= budget - total else { return false }
             total += seconds
             return true

@@ -11,6 +11,8 @@ nonisolated struct SessionItemSnapshot: Identifiable, Sendable, Equatable, Codab
     var weightKg: Double?
     var setWeightsKg: [Double]?
 
+    var isTimed: Bool { ExerciseMeasurement.isTimed(exerciseName) }
+
     /// Older records contain only an exercise-wide weight, not the weight of each set.
     func weightForSet(at index: Int) -> Double? {
         guard let setWeightsKg, setWeightsKg.indices.contains(index) else { return nil }

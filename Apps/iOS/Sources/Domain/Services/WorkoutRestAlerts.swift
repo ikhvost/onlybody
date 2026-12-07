@@ -88,6 +88,12 @@ final class WorkoutRestAlerts {
         playForegroundCue()
     }
 
+    /// Plays the foreground cue immediately (used when a timed hold reaches its target).
+    func playImmediateCue() {
+        guard isForeground(), isEnabled() else { return }
+        playCue()
+    }
+
     /// Returns true when the system should present the alert during a foreground transition.
     func shouldPresentNotification(id: String) -> Bool {
         guard notificationID == id, isEnabled(), !hasDeliveredCue else { return false }

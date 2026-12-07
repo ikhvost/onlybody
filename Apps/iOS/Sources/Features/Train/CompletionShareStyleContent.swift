@@ -47,7 +47,10 @@ struct CompletionShareStyleContent: View {
                             .foregroundStyle(Theme.text)
                             .lineLimit(1)
                         Spacer(minLength: Theme.space8)
-                        Text("\(item.setReps.count)× · \(item.totalReps)")
+                        let workSummary = item.isTimed
+                            ? locale.string(.uiSecondsCount(item.totalReps))
+                            : "\(item.totalReps)"
+                        Text("\(item.setReps.count)× · \(workSummary)")
                             .font(Theme.fontMono(Theme.type13))
                             .foregroundStyle(Theme.text2)
                         if item.maxWeightKg > 0 {

@@ -737,4 +737,24 @@ struct SessionBuilderViewModelTests {
         #expect(viewModel.targetMuscleGroups == ["Chest", "Back"])
         #expect(viewModel.mode == .smart)
     }
+
+    @Test
+    func timedExerciseDefaultsToThirtySecondsStepsByFiveAndResetsOnReplace() throws {
+        let model = SessionBuilderViewModel(workouts: MockWorkoutRepository(), exercises: MockExerciseRepository())
+        model.addMovement(ExerciseSnapshot(name: "Plank", primaryMuscle: "Core"))
+        let movement = try #require(model.movements.first)
+        #expect(movement.isTimed)
+        #expect(movement.reps == 30)
+        // 3 * (30 + 45) = 225 seconds.
+        #expect(model.estimatedDurationSeconds == 225)
+
+        model.stepNumber("Reps", id: movement.id, increasing: true)
+        #expect(model.movements.first?.reps == 35)
+        model.stepNumber("Reps", id: movement.id, increasing: false)
+        #expect(model.movements.first?.reps == 30)
+
+        model.replaceMovement(movement.id, with: ExerciseSnapshot(name: "Standard Push-Ups", primaryMuscle: "Chest"))
+        #expect(model.movements.first?.reps == 12)
+        #expect(model.movements.first?.isTimed == false)
+    }
 }

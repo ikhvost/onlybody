@@ -9,10 +9,14 @@ struct CompletionMetricsGrid: View {
         let planned = max(summary.plannedSets, summary.completedSets)
         let progress = planned > 0 ? Double(summary.completedSets) / Double(planned) : 1
         let setsValue = summary.completedSets.formatted(.number.locale(locale))
-        let repsValue = summary.totalReps.formatted(.number.locale(locale))
+        let isHoldOnly = summary.totalReps == 0 && summary.totalHoldSeconds > 0
+        let workLabel = locale.string(isHoldOnly ? .uiHold : .uiReps)
+        let workValue = isHoldOnly
+            ? locale.string(.uiSecondsCount(summary.totalHoldSeconds))
+            : summary.totalReps.formatted(.number.locale(locale))
         let streakValue = locale.string(.uiCompletionDaysCount(summary.streakStats.current))
 
-        if summary.hasWeightedSets {
+        if summary.hasWeightedSets && summary.totalVolumeKg > 0 {
             let volumeValue = weightUnit.value(fromKilograms: summary.totalVolumeKg)
                 .formatted(.number.precision(.fractionLength(0...1)).locale(locale))
             LazyVGrid(
@@ -30,8 +34,8 @@ struct CompletionMetricsGrid: View {
                     valueIdentifier: "completion.sets"
                 )
                 CompletionMetricCard(
-                    label: locale.string(.uiReps),
-                    value: repsValue,
+                    label: workLabel,
+                    value: workValue,
                     isAccent: true
                 )
                 CompletionMetricCard(
@@ -56,8 +60,8 @@ struct CompletionMetricsGrid: View {
                     valueIdentifier: "completion.sets"
                 )
                 CompletionMetricCard(
-                    label: locale.string(.uiReps),
-                    value: repsValue,
+                    label: workLabel,
+                    value: workValue,
                     isAccent: true
                 )
                 CompletionMetricCard(

@@ -13,7 +13,7 @@ struct BuilderMovementCard: View {
 
     var body: some View {
         WorkoutMovementCard(name: movement.exercise.displayName(locale: locale), sets: movement.sets, reps: movement.reps,
-                            restSeconds: movement.restSeconds, reorderHandle: reorderHandle,
+                            restSeconds: movement.restSeconds, isTimed: movement.isTimed, reorderHandle: reorderHandle,
                             editIdentifier: "builder.movement.\(movement.id)", dragIdentifier: "builder.drag.\(movement.id)",
                             replaceIdentifier: "builder.replace.\(movement.id)", onEdit: { original = movement; committed = false; showingEditor = true },
                             onReplace: { showingReplacement = true })

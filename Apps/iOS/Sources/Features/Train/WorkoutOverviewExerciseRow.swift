@@ -10,7 +10,8 @@ struct WorkoutOverviewExerciseRow: View {
             VStack(alignment: .leading, spacing: Theme.space8) {
                 Text(item.exercise?.displayName(locale: locale) ?? locale.string(.uiDesignUnknownExercise))
                     .font(Theme.fontSans(Theme.typeCard, .semibold)).foregroundStyle(Theme.text)
-                Text(.uiMovementSummary(item.sets, item.targetReps, item.restSeconds))
+                Text(item.isTimed ? .uiTimedMovementSummary(item.sets, item.targetReps, item.restSeconds)
+                     : .uiMovementSummary(item.sets, item.targetReps, item.restSeconds))
                     .font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
                 if let exercise = item.exercise {
                     Text(exercise.primaryMuscleLabel(locale: locale)).font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)

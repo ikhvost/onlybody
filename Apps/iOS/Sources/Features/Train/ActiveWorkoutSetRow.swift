@@ -13,7 +13,8 @@ struct ActiveWorkoutSetRow: View {
                 .font(Theme.fontMono(Theme.typeMeta)).foregroundStyle(Theme.text2)
                 .frame(width: Theme.touchSize)
                 .accessibilityHidden(true)
-            NumericTextField(title: locale.string(.uiReps), text: Binding(
+            let unitTitle = locale.string(viewModel.isCurrentExerciseTimed ? .uiSecondsShort : .uiReps)
+            NumericTextField(title: unitTitle, text: Binding(
                 get: { viewModel.repsText(for: setID) }, set: { text in
                     guard focusedField.wrappedValue == .reps(setID) else { return }
                     viewModel.enterReps(text, for: setID)
@@ -24,7 +25,7 @@ struct ActiveWorkoutSetRow: View {
             .overlay { RoundedRectangle(cornerRadius: Theme.buttonRadius)
                     .stroke(viewModel.row(setID).invalidReps ? Theme.danger : Theme.border2) }
             .focused(focusedField, equals: .reps(setID))
-            .accessibilityLabel(locale.string(.uiReps) + " \(setID.index + 1)")
+            .accessibilityLabel(unitTitle + " \(setID.index + 1)")
             .accessibilityIdentifier("active.set.\(setID.index).reps")
             if viewModel.showsWeight {
                 NumericTextField(title: viewModel.weightUnitSymbol, text: Binding(

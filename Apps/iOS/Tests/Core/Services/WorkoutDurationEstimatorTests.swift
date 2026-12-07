@@ -11,6 +11,7 @@ struct WorkoutDurationEstimatorTests {
         #expect(estimate.seconds(sets: 3, reps: 8, restSeconds: 60) == 252)
         #expect(estimate.seconds(sets: 3, reps: 12, restSeconds: 60) == 288)
         #expect(estimate.seconds(sets: 1, reps: 8, restSeconds: 0) == 24)
+        #expect(estimate.seconds(sets: 3, reps: 30, restSeconds: 45, isTimed: true) == 225)
     }
 
     @Test func emptyAndOverflowingPlansAreSafe() {

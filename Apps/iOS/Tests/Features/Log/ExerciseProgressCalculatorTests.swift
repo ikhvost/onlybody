@@ -94,4 +94,20 @@ struct ExerciseProgressCalculatorTests {
         #expect(legacySummary.bestWeightKg == 10)
         #expect(abs(legacySummary.bestEstimatedOneRepMaxKg - 12) < 0.001)
     }
+
+    @Test func timedExercisesExcludeOneRepMaxMetricEvenWhenWeighted() {
+        let entry = ExerciseHistoryEntry(
+            id: UUID(),
+            date: Date(timeIntervalSince1970: 1_000),
+            workoutName: "Carry",
+            items: [SessionItemSnapshot(exerciseName: "Dumbbell Farmer Carry", setReps: [40], setWeightsKg: [24])]
+        )
+        let weightedTimed = ExerciseProgressCalculator().calculate(entries: [entry], isTimed: true)
+        #expect(weightedTimed.isTimed)
+        #expect(weightedTimed.hasWeightedHistory)
+        #expect(weightedTimed.availableMetrics == [.maxWeight, .maxSetReps, .totalReps])
+        #expect(!weightedTimed.availableMetrics.contains(.estimatedOneRepMax))
+        #expect(weightedTimed.bestEstimatedOneRepMaxKg == 0)
+        #expect(weightedTimed.bestSetReps == 40)
+    }
 }

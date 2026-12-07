@@ -7,7 +7,30 @@ struct ExerciseProgressRecordsView: View {
 
     var body: some View {
         HStack(spacing: Theme.space10) {
-            if summary.hasWeightedHistory {
+            if summary.isTimed {
+                if summary.hasWeightedHistory {
+                    ExerciseProgressRecordCard(
+                        label: locale.string(.uiCompletionRecordMaxWeight),
+                        value: formattedWeight(summary.bestWeightKg)
+                    )
+                    ExerciseProgressRecordCard(
+                        label: locale.string(.uiProgressBestSet),
+                        value: "\(summary.bestSetReps)",
+                        detail: locale.string(.uiSec)
+                    )
+                } else {
+                    ExerciseProgressRecordCard(
+                        label: locale.string(.uiProgressBestSet),
+                        value: "\(summary.bestSetReps)",
+                        detail: locale.string(.uiSec)
+                    )
+                    ExerciseProgressRecordCard(
+                        label: locale.string(.uiProgressBestSession),
+                        value: "\(summary.bestTotalReps)",
+                        detail: locale.string(.uiSec)
+                    )
+                }
+            } else if summary.hasWeightedHistory {
                 ExerciseProgressRecordCard(
                     label: locale.string(.uiCompletionRecordMaxWeight),
                     value: formattedWeight(summary.bestWeightKg)

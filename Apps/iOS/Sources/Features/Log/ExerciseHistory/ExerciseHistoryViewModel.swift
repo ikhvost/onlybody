@@ -21,6 +21,7 @@ final class ExerciseHistoryViewModel {
     }
 
     var weightUnit: WeightUnit { preferences.weightUnit }
+    var isTimed: Bool { ExerciseMeasurement.isTimed(exerciseName) }
 
     init(exerciseName: String, sessions: any SessionRepository, preferences: WorkoutPreferences = WorkoutPreferences()) {
         self.exerciseName = exerciseName
@@ -45,7 +46,8 @@ final class ExerciseHistoryViewModel {
         if metric.isWeightMetric {
             return preferences.weightUnit.formatted(kilograms: value, locale: locale)
         }
-        return locale.string(.uiRepsCount(Int(value.rounded())))
+        let rounded = Int(value.rounded())
+        return locale.string(isTimed ? .uiSecondsCount(rounded) : .uiRepsCount(rounded))
     }
 
     func load() async {
@@ -67,7 +69,7 @@ final class ExerciseHistoryViewModel {
                 if $0.date != $1.date { return $0.date > $1.date }
                 return $0.id.uuidString < $1.id.uuidString
             }
-            progress = ExerciseProgressCalculator().calculate(entries: entries)
+            progress = ExerciseProgressCalculator().calculate(entries: entries, isTimed: isTimed)
             if !hasLoadedOnce || !progress.availableMetrics.contains(selectedMetric) {
                 selectedMetric = progress.defaultMetric
             }

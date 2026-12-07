@@ -61,6 +61,8 @@ nonisolated struct ExerciseSnapshot: Identifiable, Sendable, Equatable, Codable 
     }
 
     var smartMetadata: SmartExerciseMetadata? { SmartExerciseProfiles.entries[name] }
+    var measurement: ExerciseMeasurement { ExerciseMeasurement.forExercise(name) }
+    var isTimed: Bool { measurement == .seconds }
 
     func equipmentLabel(locale: Locale) -> String {
         equipment.isEmpty ? CatalogLocalization.label("None", locale: locale)

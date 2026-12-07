@@ -39,6 +39,7 @@ final class ActiveWorkoutViewModel {
 
     let workoutId: UUID
     let restTimer: RestTimer
+    let holdTimer: HoldTimer
     let productBrand: ProductBrand
     let productDisplayName: String
     var weightUnit: WeightUnit { preferences.weightUnit }
@@ -60,6 +61,9 @@ final class ActiveWorkoutViewModel {
     private(set) var isLoadingExercises = false
     private var replacementLoadFailed = false
     var replacementError: String? { replacementLoadFailed ? preferences.appLanguage.resolvedLocale.string(.uiCouldNotLoadExercises) : nil }
+    private(set) var holdStartCueCount = 0
+    private(set) var holdTargetCueCount = 0
+    var holdTargetOverrides: [UUID: Int] = [:]
 
     var currentItem: WorkoutItemSnapshot? { items.first { $0.id == viewedItemID } }
     var muscleSummary: WorkoutMuscleSummary { WorkoutMuscleSummaryCalculator().calculate(items: items) }
@@ -124,6 +128,7 @@ final class ActiveWorkoutViewModel {
 
     func synchronizeRest() {
         restTimer.synchronize()
+        holdTimer.synchronize()
         if let startedAt, !isComplete { elapsedSeconds = max(0, Int(time.now.timeIntervalSince(startedAt))) }
     }
 
@@ -157,7 +162,10 @@ final class ActiveWorkoutViewModel {
         self.productBrand = productBrand
         self.productDisplayName = productDisplayName
         self.restTimer = RestTimer(time: time)
+        self.holdTimer = HoldTimer(time: time)
         restTimer.onFinished = { [weak self] in self?.restDidFinish() }
+        holdTimer.onHoldStarted = { [weak self] in self?.holdStartCueCount += 1 }
+        holdTimer.onTargetReached = { [weak self] in self?.holdDidReachTarget() }
     }
 
     private let reviewedWorkout: WorkoutSnapshot?
@@ -214,6 +222,7 @@ final class ActiveWorkoutViewModel {
         defer { checkpoint() }
         endNumberEditing()
         guard canEdit, !hasInvalidNumbers, items.contains(where: { $0.id == id }) else { return }
+        if viewedItemID != id { cancelHoldTimer() }
         viewedItemID = id
         showsExerciseList = false
     }
@@ -222,6 +231,7 @@ final class ActiveWorkoutViewModel {
         defer { checkpoint() }
         endNumberEditing()
         guard !hasInvalidNumbers else { return }
+        cancelHoldTimer()
         showsExerciseList = true
     }
 
@@ -299,7 +309,7 @@ final class ActiveWorkoutViewModel {
         rows[field.setID] = draft
     }
 
-    private func endNumberEditing() {
+    func endNumberEditing() {
         for field in Array(numberEditingOriginals.keys) { endNumberEditing(field) }
     }
 
@@ -363,6 +373,7 @@ final class ActiveWorkoutViewModel {
         defer { checkpoint() }
         endNumberEditing()
         guard canRemoveSet(id), let index = items.firstIndex(where: { $0.id == id.itemID }) else { return }
+        if holdTimer.targetSetID?.itemID == id.itemID { cancelHoldTimer() }
         let item = items[index]
         // Untouched history defaults depend on position. Freeze only the finite changing prefix;
         // beyond it, the repeated last performance (or target reps) is identical after shifting.
@@ -407,7 +418,7 @@ final class ActiveWorkoutViewModel {
         defer { checkpoint() }
         endNumberEditing()
         guard canAddExercise else { return nil }
-        let item = WorkoutItemSnapshot(order: items.count, sets: 3, targetReps: 12,
+        let item = WorkoutItemSnapshot(order: items.count, sets: 3, targetReps: exercise.measurement.defaultTarget,
                                        restSeconds: defaultRestSeconds, exercise: exercise)
         previousOccurrence[item.id] = items.filter { $0.exercise?.name == exercise.name }.count
         items.append(item)
@@ -421,12 +432,14 @@ final class ActiveWorkoutViewModel {
         endNumberEditing()
         guard canRemoveExercise(id), !hasInvalidNumbers,
               let index = items.firstIndex(where: { $0.id == id }) else { return }
+        if holdTimer.targetSetID?.itemID == id { cancelHoldTimer() }
         items.remove(at: index)
         for position in items.indices { items[position].order = position }
         rows = rows.filter { $0.key.itemID != id }
         removedSetOrdinals.removeValue(forKey: id)
         previousOccurrence.removeValue(forKey: id)
         revealedWeightExercises.remove(id)
+        holdTargetOverrides.removeValue(forKey: id)
         if hasStarted && currentItemID == id {
             let order = Array(items.dropFirst(index)) + Array(items.prefix(index))
             currentItemID = order.first { completedCount(for: $0.id) < $0.sets }?.id
@@ -450,10 +463,15 @@ final class ActiveWorkoutViewModel {
         defer { checkpoint() }
         endNumberEditing()
         guard canReplace(id), !hasInvalidNumbers, let index = items.firstIndex(where: { $0.id == id }) else { return }
+        if holdTimer.targetSetID?.itemID == id { cancelHoldTimer() }
+        if items[index].exercise?.measurement != exercise.measurement {
+            items[index].targetReps = exercise.measurement.defaultTarget
+        }
         items[index].exercise = exercise
         previousOccurrence[id] = 0
         rows = rows.filter { $0.key.itemID != id }
         revealedWeightExercises.remove(id)
+        holdTargetOverrides.removeValue(forKey: id)
         publishActivity()
     }
 
@@ -470,6 +488,7 @@ final class ActiveWorkoutViewModel {
         endNumberEditing()
         guard hasStarted, canEdit, !hasInvalidNumbers, contains(id),
               let item = items.first(where: { $0.id == id.itemID }) else { return }
+        if holdTimer.targetSetID == id { cancelHoldTimer() }
         var draft = row(id)
         draft.isDone.toggle()
         rows[id] = draft
@@ -495,7 +514,7 @@ final class ActiveWorkoutViewModel {
         restAlerts.setDeadline(restTimer.deadline)
     }
 
-    private func cancelRest() {
+    func cancelRest() {
         restTimer.skip()
         restOrigin = nil
         restStartedAt = nil
@@ -509,7 +528,7 @@ final class ActiveWorkoutViewModel {
         publishActivity()
     }
 
-    private func firstIncompleteSet(for item: WorkoutItemSnapshot) -> Int? {
+    func firstIncompleteSet(for item: WorkoutItemSnapshot) -> Int? {
         guard item.sets > 0 else { return nil }
         return (0..<item.sets).first { rows[WorkoutSetID(itemID: item.id, index: $0)]?.isDone != true }
     }
@@ -527,7 +546,7 @@ final class ActiveWorkoutViewModel {
         )
     }
 
-    private func publishActivity() {
+    func publishActivity() {
         guard hasStarted, canEdit, let liveActivity else { return }
         liveActivity.update(activityState())
     }
@@ -539,7 +558,7 @@ final class ActiveWorkoutViewModel {
         if let currentItemID, !keepingViewedExercise { viewedItemID = currentItemID }
     }
 
-    private func contains(_ id: WorkoutSetID) -> Bool {
+    func contains(_ id: WorkoutSetID) -> Bool {
         items.contains { $0.id == id.itemID && id.index >= 0 && id.index < $0.sets }
     }
 
@@ -556,6 +575,7 @@ final class ActiveWorkoutViewModel {
     func cleanup() {
         endNumberEditing()
         elapsedTask?.cancel()
+        cancelHoldTimer()
         if hasStarted {
             cancelRest()
             liveActivity?.end()
@@ -568,6 +588,7 @@ final class ActiveWorkoutViewModel {
     func discardSession() async -> Bool {
         guard !isComplete, saveState == .idle, !isDiscarded else { return false }
         isDiscarded = true
+        cancelHoldTimer()
         await checkpointTask?.value
         do { try await activeWorkouts?.clear() } catch {
             isDiscarded = false
@@ -585,6 +606,7 @@ final class ActiveWorkoutViewModel {
         isComplete = true
         finishTiming()
         refreshCompletionSummary()
+        cancelHoldTimer()
         cancelRest()
         liveActivity?.end()
         checkpoint()
@@ -677,7 +699,8 @@ final class ActiveWorkoutViewModel {
             currentItemID: currentItemID, viewedItemID: viewedItemID, showsExerciseList: showsExerciseList,
             rows: savedRows, previousPerformances: previousPerformances, previousOccurrence: previousOccurrence,
             revealedWeightExercises: revealedWeightExercises, restOrigin: restOrigin,
-            restStartedAt: restStartedAt, restDeadline: restTimer.deadline
+            restStartedAt: restStartedAt, restDeadline: restTimer.deadline,
+            holdTargetOverrides: holdTargetOverrides.isEmpty ? nil : holdTargetOverrides
         )
         let previous = checkpointTask
         checkpointTask = Task { [self] in
@@ -704,6 +727,7 @@ final class ActiveWorkoutViewModel {
         previousPerformances = snapshot.previousPerformances
         previousOccurrence = snapshot.previousOccurrence
         revealedWeightExercises = snapshot.revealedWeightExercises
+        holdTargetOverrides = snapshot.holdTargetOverrides ?? [:]
         hasLoaded = true
         hasStarted = true
         isComplete = finishedAt != nil
@@ -727,4 +751,16 @@ final class ActiveWorkoutViewModel {
         ))
     }
 
+    func commitHoldSeconds(_ seconds: Int, for id: WorkoutSetID) {
+        var draft = row(id)
+        draft.reps = max(1, seconds)
+        draft.repsInput = nil
+        draft.invalidReps = false
+        rows[id] = draft
+    }
+
+    func holdDidReachTarget() {
+        holdTargetCueCount += 1
+        restAlerts.playImmediateCue()
+    }
 }

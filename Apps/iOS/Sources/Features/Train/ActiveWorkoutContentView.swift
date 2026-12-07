@@ -36,8 +36,7 @@ struct ActiveWorkoutContentView: View {
                         .font(Theme.fontSans(Theme.typeExercise, .bold))
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($isTitleFocused)
-                    Text(viewModel.currentTargetReps > 0 ? locale.string(.uiTargetReps(viewModel.currentTargetReps))
-                         : locale.string(.uiMaxHold))
+                    Text(targetSubtitle)
                         .font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
                     if viewModel.smartConfiguration != nil, let rule = viewModel.currentItem?.exercise?.smartMetadata?.repetitionRule, rule != .total {
                         Text(rule.label(locale: locale)).font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.accent)
@@ -50,9 +49,10 @@ struct ActiveWorkoutContentView: View {
                         GhostButton(title: locale.string(.uiDesignAddWeight), action: viewModel.revealWeight)
                             .accessibilityIdentifier("active.addWeight")
                     }
+                    ActiveWorkoutHoldTimerView(viewModel: viewModel, onDismissKeyboard: dismissKeyboard)
                     HStack(spacing: Theme.space10) {
                         Text(.uiWorkoutSet).frame(width: Theme.touchSize)
-                        Text(.uiReps).frame(maxWidth: .infinity)
+                        Text(viewModel.isCurrentExerciseTimed ? .uiSecondsShort : .uiReps).frame(maxWidth: .infinity)
                         if viewModel.showsWeight { Text(viewModel.weightUnitSymbol).frame(maxWidth: .infinity) }
                         CheckIcon().frame(width: Theme.stepSize)
                             .accessibilityHidden(true)
@@ -120,6 +120,13 @@ struct ActiveWorkoutContentView: View {
             try? await Task.sleep(for: .milliseconds(350))
             isTitleFocused = true
         }
+    }
+
+    private var targetSubtitle: String {
+        guard viewModel.currentTargetReps > 0 else { return locale.string(.uiMaxHold) }
+        return locale.string(viewModel.isCurrentExerciseTimed
+            ? .uiTargetSeconds(viewModel.currentTargetReps)
+            : .uiTargetReps(viewModel.currentTargetReps))
     }
 
     private func updateSets(_ update: () -> Void) {

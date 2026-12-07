@@ -108,4 +108,56 @@ struct WorkoutCompletionSummaryCalculatorTests {
         #expect(summary.streakStats.total == 1)
         #expect(summary.streakStats.current == 1)
     }
+
+    @Test func separatesHoldSecondsFromRepsAndSkipsVolumeTonnageForTimedExercises() throws {
+        let cal = calendar
+        let today = try #require(cal.date(from: DateComponents(year: 2026, month: 11, day: 18, hour: 10)))
+        let yesterday = try #require(cal.date(byAdding: .day, value: -1, to: today))
+
+        let plank = ExerciseSnapshot(name: "Plank", primaryMuscle: "Core")
+        let carry = ExerciseSnapshot(name: "Dumbbell Farmer Carry", primaryMuscle: "Forearms")
+        let plankItem = WorkoutItemSnapshot(order: 0, sets: 2, targetReps: 30, exercise: plank)
+        let carryItem = WorkoutItemSnapshot(order: 1, sets: 1, targetReps: 30, exercise: carry)
+
+        let prior = SessionSnapshot(
+            date: yesterday,
+            durationSeconds: 600,
+            workoutName: "Core",
+            items: [
+                SessionItemSnapshot(order: 0, exerciseName: "Plank", plannedSets: 2, plannedReps: 30, setReps: [30, 30]),
+                SessionItemSnapshot(
+                    order: 1,
+                    exerciseName: "Dumbbell Farmer Carry",
+                    plannedSets: 1,
+                    plannedReps: 30,
+                    setReps: [30],
+                    weightKg: 20,
+                    setWeightsKg: [20]
+                ),
+            ]
+        )
+
+        let rows: [WorkoutSetID: WorkoutSetDraft] = [
+            WorkoutSetID(itemID: plankItem.id, index: 0): WorkoutSetDraft(reps: 45, weightKg: 0, isDone: true),
+            WorkoutSetID(itemID: plankItem.id, index: 1): WorkoutSetDraft(reps: 40, weightKg: 0, isDone: true),
+            WorkoutSetID(itemID: carryItem.id, index: 0): WorkoutSetDraft(reps: 40, weightKg: 24, isDone: true),
+        ]
+
+        let summary = WorkoutCompletionSummaryCalculator().calculate(WorkoutCompletionSummaryInput(
+            sessionID: UUID(),
+            workoutName: "Core",
+            finishedAt: today,
+            durationSeconds: 700,
+            items: [plankItem, carryItem],
+            completedRows: rows,
+            priorSessions: [prior],
+            calendar: cal
+        ))
+
+        #expect(summary.totalReps == 0)
+        #expect(summary.totalHoldSeconds == 125)
+        #expect(summary.totalVolumeKg == 0)
+        #expect(summary.records.contains { $0.exerciseName == "Plank" && $0.kind == .maxSetReps && $0.value == 45 })
+        #expect(summary.records.contains { $0.exerciseName == "Dumbbell Farmer Carry" && $0.kind == .maxWeight && $0.value == 24 })
+    }
 }

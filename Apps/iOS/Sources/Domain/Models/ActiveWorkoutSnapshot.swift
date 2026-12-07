@@ -17,4 +17,5 @@ nonisolated struct ActiveWorkoutSnapshot: Codable, Sendable {
     var restOrigin: WorkoutSetID?
     var restStartedAt: Date?
     var restDeadline: Date?
+    var holdTargetOverrides: [UUID: Int]?
 }

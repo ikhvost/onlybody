@@ -19,4 +19,6 @@ nonisolated struct WorkoutCompletionExerciseItem: Identifiable, Equatable, Senda
     var hasWeightedSets: Bool {
         setWeightsKg.contains { $0 > 0 }
     }
+
+    var isTimed: Bool { ExerciseMeasurement.isTimed(exerciseName) }
 }

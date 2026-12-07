@@ -8,6 +8,7 @@ nonisolated struct WorkoutCompletionSummary: Equatable, Sendable {
     let completedSets: Int
     let plannedSets: Int
     let totalReps: Int
+    let totalHoldSeconds: Int
     let totalVolumeKg: Double
     let hasWeightedSets: Bool
     let durationDeltaSeconds: Int?

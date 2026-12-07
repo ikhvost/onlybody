@@ -14,7 +14,12 @@ nonisolated struct SmartPrescription: Sendable {
 
     func seconds(_ movement: GeneratedMovement) -> Int {
         guard let metadata = movement.exercise.smartMetadata else {
-            return WorkoutDurationEstimator().seconds(sets: movement.sets, reps: movement.reps, restSeconds: movement.restSeconds)
+            return WorkoutDurationEstimator().seconds(
+                sets: movement.sets,
+                reps: movement.reps,
+                restSeconds: movement.restSeconds,
+                isTimed: movement.exercise.isTimed
+            )
         }
         let repetitions = multiplied(multiplied(movement.reps, by: metadata.repetitionRule.multiplier), by: metadata.repetitionSeconds)
         let perSet = WorkoutDurationEstimator().adding(movement.restSeconds, to: repetitions)

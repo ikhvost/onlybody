@@ -15,7 +15,8 @@ struct SessionEditorSetRow: View {
                 .foregroundStyle(Theme.text2)
                 .frame(width: Theme.touchSize)
 
-            NumericTextField(title: locale.string(.uiReps), text: Binding(
+            let unitTitle = locale.string(item.isTimed ? .uiSecondsShort : .uiReps)
+            NumericTextField(title: unitTitle, text: Binding(
                 get: { set.repsText },
                 set: { viewModel.updateReps($0, itemID: item.id, setID: set.id) }
             ))
@@ -26,7 +27,7 @@ struct SessionEditorSetRow: View {
                     .stroke(viewModel.isRepsValid(set) ? Theme.border2 : Theme.danger)
             }
             .focused(focusedField, equals: .reps(set.id))
-            .accessibilityLabel("\(locale.string(.uiReps)) \(setIndex + 1)")
+            .accessibilityLabel("\(unitTitle) \(setIndex + 1)")
             .accessibilityIdentifier("sessionEditor.reps.\(item.order).\(setIndex)")
 
             if item.showsWeight {

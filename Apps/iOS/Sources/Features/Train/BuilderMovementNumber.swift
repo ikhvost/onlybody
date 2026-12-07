@@ -31,7 +31,7 @@ struct BuilderMovementNumber: View {
     private var title: String {
         switch field {
         case "Sets": locale.string(.uiSets)
-        case "Reps": locale.string(.uiReps)
+        case "Reps": locale.string(movement.isTimed ? .uiSeconds : .uiReps)
         default: locale.string(.uiRest)
         }
     }

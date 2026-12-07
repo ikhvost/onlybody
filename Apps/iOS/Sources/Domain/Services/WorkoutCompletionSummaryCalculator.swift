@@ -24,7 +24,8 @@ nonisolated struct WorkoutCompletionSummaryCalculator: Sendable {
 
         let completedSetCount = builtExercises.reduce(0) { $0 + $1.setReps.count }
         let plannedSetCount = sortedItems.reduce(0) { $0 + max(0, $1.sets) }
-        let totalReps = builtExercises.reduce(0) { $0 + $1.totalReps }
+        let totalReps = builtExercises.filter { !$0.isTimed }.reduce(0) { $0 + $1.totalReps }
+        let totalHoldSeconds = builtExercises.filter(\.isTimed).reduce(0) { $0 + $1.totalReps }
         let totalVolumeKg = builtExercises.reduce(0) { $0 + $1.totalVolumeKg }
         let hasWeightedSets = builtExercises.contains { $0.hasWeightedSets }
         let allRecords = builtExercises.flatMap(\.records)
@@ -49,6 +50,7 @@ nonisolated struct WorkoutCompletionSummaryCalculator: Sendable {
             completedSets: completedSetCount,
             plannedSets: plannedSetCount,
             totalReps: totalReps,
+            totalHoldSeconds: totalHoldSeconds,
             totalVolumeKg: totalVolumeKg,
             hasWeightedSets: hasWeightedSets,
             durationDeltaSeconds: durationDelta,
@@ -76,10 +78,11 @@ nonisolated struct WorkoutCompletionSummaryCalculator: Sendable {
             let completed = completedSets(for: item.id, in: completedRows)
             guard !completed.isEmpty else { continue }
 
+            let isTimed = ExerciseMeasurement.isTimed(name)
             let setReps = completed.map(\.reps)
             let setWeightsKg = completed.map(\.weightKg)
             let totalReps = setReps.reduce(0, +)
-            let totalVolumeKg = completed.reduce(0.0) { partial, draft in
+            let totalVolumeKg = isTimed ? 0.0 : completed.reduce(0.0) { partial, draft in
                 draft.weightKg > 0 ? partial + Double(draft.reps) * draft.weightKg : partial
             }
             let maxWeightKg = setWeightsKg.max() ?? 0
@@ -210,7 +213,7 @@ nonisolated struct WorkoutCompletionSummaryCalculator: Sendable {
             ))
         }
         if records.isEmpty {
-            if item.maxWeightKg > 0 || bestPrevVolumeKg > 0 {
+            if !item.isTimed && (item.maxWeightKg > 0 || bestPrevVolumeKg > 0) {
                 if item.totalVolumeKg > bestPrevVolumeKg + 0.01 {
                     records.append(WorkoutCompletionRecord(
                         id: "\(item.id.uuidString).\(WorkoutCompletionRecordKind.exerciseVolume.rawValue)",

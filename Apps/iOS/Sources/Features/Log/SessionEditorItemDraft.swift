@@ -12,4 +12,6 @@ struct SessionEditorItemDraft: Identifiable, Equatable {
     let originalSetCount: Int
     var showsWeight: Bool
     var sets: [SessionEditorSetDraft]
+
+    var isTimed: Bool { ExerciseMeasurement.isTimed(exerciseName) }
 }

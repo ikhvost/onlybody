@@ -39,7 +39,9 @@ struct SessionItemRow: View {
 
                 VStack(alignment: .trailing, spacing: Theme.space6) {
                     MonoLabel(
-                        text: locale.string(.uiTotalReps(item.setReps.reduce(0, +))),
+                        text: locale.string(item.isTimed
+                            ? .uiTotalSeconds(item.setReps.reduce(0, +))
+                            : .uiTotalReps(item.setReps.reduce(0, +))),
                         size: Theme.typeMeta,
                         color: Theme.text3,
                         tracking: 0.3
@@ -57,7 +59,9 @@ struct SessionItemRow: View {
             ForEach(item.setReps.indices, id: \.self) { setIndex in
                 HStack(spacing: Theme.space12) {
                     MonoLabel(
-                        text: locale.string(.uiSetReps(setIndex + 1, item.setReps[setIndex])),
+                        text: locale.string(item.isTimed
+                            ? .uiSetSeconds(setIndex + 1, item.setReps[setIndex])
+                            : .uiSetReps(setIndex + 1, item.setReps[setIndex])),
                         size: Theme.typeMeta,
                         color: Theme.text3,
                         tracking: 0.3

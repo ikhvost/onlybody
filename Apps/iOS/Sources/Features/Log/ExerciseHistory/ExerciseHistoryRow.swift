@@ -22,7 +22,9 @@ struct ExerciseHistoryRow: View {
                             Text(.uiSetNumber(index + 1))
                                 .foregroundStyle(Theme.text2)
                             Spacer()
-                            Text(.uiRepsCount(item.setReps[index]))
+                            Text(item.isTimed
+                                ? .uiSecondsCount(item.setReps[index])
+                                : .uiRepsCount(item.setReps[index]))
                                 .foregroundStyle(Theme.text)
                             Text("· \(weightText(item.weightForSet(at: index)))")
                                 .foregroundStyle(Theme.accent)
