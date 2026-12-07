@@ -27,6 +27,21 @@ for product in ('OnlyBody', 'OnlyWeights'):
     for key in ('CFBundleShortVersionString', 'CFBundleVersion'):
         assert extension_info[key] == info[key], (product, key)
     assert (bundle / 'rest-complete.wav').is_file(), product
+    privacy_path = bundle / 'PrivacyInfo.xcprivacy'
+    assert privacy_path.is_file(), f'{product}: missing PrivacyInfo.xcprivacy'
+    privacy = plistlib.loads(privacy_path.read_bytes())
+    assert privacy.get('NSPrivacyTracking') is False, f'{product}: unexpected NSPrivacyTracking'
+    assert privacy.get('NSPrivacyTrackingDomains') == [], f'{product}: unexpected NSPrivacyTrackingDomains'
+    collected = privacy.get('NSPrivacyCollectedDataTypes', [])
+    assert len(collected) == 5, f'{product}: unexpected collected data types count'
+    for entry in collected:
+        assert entry.get('NSPrivacyCollectedDataTypeLinked') is False, f'{product}: linked data not expected'
+        assert entry.get('NSPrivacyCollectedDataTypeTracking') is False, f'{product}: tracking not expected'
+    accessed_apis = privacy.get('NSPrivacyAccessedAPITypes', [])
+    assert any(
+        api.get('NSPrivacyAccessedAPIType') == 'NSPrivacyAccessedAPICategoryUserDefaults'
+        for api in accessed_apis
+    ), f'{product}: missing UserDefaults accessed API declaration'
     stores = list(bundle.rglob('*.store'))
     assert len(stores) == 1, stores
     expected = ROOT / f'Apps/iOS/Products/{product}/Resources/SeedStore/default.store'

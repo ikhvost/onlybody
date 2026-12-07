@@ -60,4 +60,54 @@ struct YouTubeIntegrationTests {
         }
         #expect(DemonstrationFailure(playerError: 153) == .configuration)
     }
+
+    @Test func privacyManifestDeclaresNonTrackingNonLinkedYouTubeData() throws {
+        let url = try #require(Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
+        let data = try Data(contentsOf: url)
+        let manifest = try #require(PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+        #expect(manifest["NSPrivacyTracking"] as? Bool == false)
+        let trackingDomains = try #require(manifest["NSPrivacyTrackingDomains"] as? [String])
+        #expect(trackingDomains.isEmpty)
+
+        let accessedAPIs = try #require(manifest["NSPrivacyAccessedAPITypes"] as? [[String: Any]])
+        #expect(accessedAPIs.contains { entry in
+            entry["NSPrivacyAccessedAPIType"] as? String == "NSPrivacyAccessedAPICategoryUserDefaults"
+                && (entry["NSPrivacyAccessedAPITypeReasons"] as? [String])?.contains("CA92.1") == true
+        })
+
+        let expectedPurposes: [String: [String]] = [
+            "NSPrivacyCollectedDataTypeCoarseLocation": [
+                "NSPrivacyCollectedDataTypePurposeAppFunctionality",
+                "NSPrivacyCollectedDataTypePurposeAnalytics"
+            ],
+            "NSPrivacyCollectedDataTypeProductInteraction": [
+                "NSPrivacyCollectedDataTypePurposeAppFunctionality",
+                "NSPrivacyCollectedDataTypePurposeAnalytics"
+            ],
+            "NSPrivacyCollectedDataTypeOtherDiagnosticData": [
+                "NSPrivacyCollectedDataTypePurposeAppFunctionality",
+                "NSPrivacyCollectedDataTypePurposeAnalytics"
+            ],
+            "NSPrivacyCollectedDataTypeAdvertisingData": [
+                "NSPrivacyCollectedDataTypePurposeAppFunctionality",
+                "NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising"
+            ],
+            "NSPrivacyCollectedDataTypeDeviceID": [
+                "NSPrivacyCollectedDataTypePurposeAppFunctionality",
+                "NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising"
+            ]
+        ]
+
+        let collected = try #require(manifest["NSPrivacyCollectedDataTypes"] as? [[String: Any]])
+        #expect(collected.count == expectedPurposes.count)
+        var observedPurposes: [String: [String]] = [:]
+        for entry in collected {
+            let dataType = try #require(entry["NSPrivacyCollectedDataType"] as? String)
+            #expect(entry["NSPrivacyCollectedDataTypeLinked"] as? Bool == false)
+            #expect(entry["NSPrivacyCollectedDataTypeTracking"] as? Bool == false)
+            let purposes = try #require(entry["NSPrivacyCollectedDataTypePurposes"] as? [String])
+            observedPurposes[dataType] = purposes
+        }
+        #expect(observedPurposes == expectedPurposes)
+    }
 }
