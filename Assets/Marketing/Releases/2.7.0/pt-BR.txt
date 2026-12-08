@@ -1,0 +1,3 @@
+• Cronômetro integrado para exercícios isométricos e registro de séries em segundos durante o treino ativo.
+• Seis novos idiomas adicionados — espanhol, japonês, português do Brasil, chinês tradicional, sueco e holandês — ampliando o suporte completo do app, catálogo e dicas de técnica para 11 idiomas.
+• Declarações de privacidade atualizadas e melhorias de estabilidade.

@@ -1,0 +1,3 @@
+• Wbudowany timer izometrycznych przytrzymań i śledzenie serii w sekundach podczas aktywnego treningu.
+• Dodano sześć nowych języków — hiszpański, japoński, portugalski (Brazylia), chiński tradycyjny, szwedzki i niderlandzki (łącznie 11 języków w interfejsie, katalogu ćwiczeń i wskazówkach technicznych).
+• Zaktualizowane informacje o prywatności i usprawnienia stabilności działania.

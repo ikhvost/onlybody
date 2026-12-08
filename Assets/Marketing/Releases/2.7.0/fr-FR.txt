@@ -1,0 +1,3 @@
+• Minuteur intégré pour les exercices isométriques et suivi des séries en secondes pendant l'entraînement actif.
+• Ajout de six nouvelles langues — espagnol, japonais, portugais du Brésil, chinois traditionnel, suédois et néerlandais — portant à 11 le nombre de langues prises en charge pour l'interface, le catalogue et les conseils techniques.
+• Mise à jour des informations de confidentialité et améliorations de fiabilité.

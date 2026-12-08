@@ -3,6 +3,13 @@
 Changes for OnlyBody and OnlyWeights, newest version first. Record the app version,
 build number when assigned and user-facing changes for each update.
 
+## 2.7.0 — Build 11
+
+- Added an isometric hold timer and seconds-based tracking during active workouts.
+- Expanded localization to 11 languages by adding Spanish, Japanese, Brazilian Portuguese, Traditional Chinese, Swedish, and Dutch across the interface, exercise catalogs, and technique cues.
+- Updated `PrivacyInfo.xcprivacy` to reflect zero cross-app tracking and non-linked YouTube embed categories.
+- Recorded localized release preparation and refreshed App Store marketing assets in `Assets/Marketing/Releases/2.7.0/README.md`.
+
 ## 2.6.0 — Build 10
 
 - Offline exercise technique cues: concise 2–3 bullet cues on every exercise detail screen (`MovementDetailView`), localized across all five languages without requiring video or network access, alongside refined exercise names and UI localizations.

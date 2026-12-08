@@ -1,0 +1,3 @@
+• Inbyggd timer för isometriska övningar och sekundbaserad setspårning under pågående träningspass.
+• Sex nya språk tillagda — spanska, japanska, brasiliansk portugisiska, traditionell kinesiska, svenska och nederländska — vilket ger fullt stöd för 11 språk i appen, övningskatalogen och tekniktipsen.
+• Uppdaterad integritetsinformation och förbättrad stabilitet.

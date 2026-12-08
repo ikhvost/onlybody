@@ -1,0 +1,3 @@
+• Built-in isometric hold timer and seconds-based set tracking during active workouts so you can time holds directly in your session.
+• Six new languages added — Spanish, Japanese, Brazilian Portuguese, Traditional Chinese, Swedish, and Dutch — expanding full app, catalog, and technique cue support to 11 languages.
+• Updated privacy disclosures and under-the-hood reliability refinements.

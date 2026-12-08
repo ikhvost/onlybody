@@ -1,0 +1,3 @@
+• Temporizador integrado para ejercicios isométricos y seguimiento de series en segundos durante el entrenamiento activo.
+• Seis nuevos idiomas agregados: español, japonés, portugués de Brasil, chino tradicional, sueco y neerlandés (11 idiomas en total en la app, el catálogo y los consejos de técnica).
+• Declaraciones de privacidad actualizadas y mejoras de estabilidad.

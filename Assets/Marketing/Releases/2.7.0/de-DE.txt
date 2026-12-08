@@ -1,0 +1,3 @@
+• Integrierter Timer für isometrische Halteübungen und Sekundentracking direkt während des aktiven Trainings.
+• Sechs neue Sprachen hinzugefügt — Spanisch, Japanisch, Brasilianisches Portugiesisch, Traditionelles Chinesisch, Schwedisch und Niederländisch (insgesamt 11 Sprachen für Oberfläche, Übungskatalog und Techniktipps).
+• Aktualisierte Datenschutzangaben und Verbesserungen bei Stabilität und Zuverlässigkeit.
