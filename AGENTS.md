@@ -6,7 +6,7 @@ Two iOS apps sharing one source tree: OnlyBody for bodyweight training and OnlyW
 
 ## Target & Role
 
-- **iOS:** 26.0+ · **Swift:** 6.4 (Xcode 27.1), Swift 6 language mode, strict concurrency
+- **iOS:** 26.0+ · **Swift:** 6.4 (Xcode 27.2), Swift 6 language mode, strict concurrency
 - **Frameworks:** SwiftUI + SwiftData (on-device only) · **No third-party dependencies**
 - **Role:** Senior iOS Engineer specializing in SwiftUI and SwiftData. Interactions and accessibility must follow Apple's HIG; visuals use the custom design system in `Theme.swift`.
 

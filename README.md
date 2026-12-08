@@ -6,7 +6,7 @@ The repository folder is `onlybody`; `Apps/iOS` contains both iOS products. `Web
 ## Development
 
 Open `Apps/iOS/Apps.xcodeproj` and select `onlybody` or `onlyweights`.
-Use Xcode 27.1 / Swift 6.4, iOS 26.0+, and SwiftLint 0.65.1 (`brew install swiftlint`).
+Use Xcode 27.2 / Swift 6.4, iOS 26.0+, and SwiftLint 0.65.1 (`brew install swiftlint`).
 Coding, architecture, navigation and testing rules live in [AGENTS.md](AGENTS.md).
 
 | Location | Purpose |
