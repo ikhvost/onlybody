@@ -13,14 +13,20 @@ args = parser.parse_args()
 artifacts = args.captures.resolve()
 if not artifacts.is_relative_to(review):
     parser.error('Captures must be inside Assets/Marketing so the local preview can load them.')
+
+DEVICES = [
+    ('iPhone-6.9', 1320, 2868),
+    ('iPhone-6.3', 1206, 2622),
+]
+
 metadata = json.loads((review / 'metadata.json').read_text())
 copy = json.loads((review / 'screenshot-copy.json').read_text())
 locale_variants = {(item['product'], item['locale']) for item in metadata['localizations']}
 assert len(locale_variants) == len(metadata['localizations']), 'Duplicate product/locale metadata'
 language_variants = {(item['product'], item['language']) for item in metadata['localizations']}
 assert language_variants == {(product, language) for product, languages in copy.items() for language in languages}, 'Metadata and screenshot languages must match'
-assert all(len(headlines) == 6 for languages in copy.values() for headlines in languages.values()), 'Each variant needs six screenshot headlines'
-expected = len(language_variants) * 6
+assert all(len(headlines) == 7 for languages in copy.values() for headlines in languages.values()), 'Each variant needs seven screenshot headlines'
+expected = len(language_variants) * 7 * len(DEVICES)
 checks = []
 for item in metadata['localizations']:
     for key, limit in [('name', 30), ('subtitle', 30), ('promotional_text', 170), ('description', 4000)]:
@@ -41,9 +47,10 @@ for item in metadata['localizations']:
 shots = []
 artwork = []
 artwork_manifest = review / 'Artwork/manifest.json'
+valid_devices = {d for d, _, _ in DEVICES}
 if artwork_manifest.exists():
     for card in json.loads(artwork_manifest.read_text()):
-        if card['device'] != 'iPhone':
+        if card['device'] not in valid_devices:
             continue
         image = review / 'Artwork' / card['file']
         if not image.exists():
@@ -51,7 +58,7 @@ if artwork_manifest.exists():
         width, height = struct.unpack('>II', image.read_bytes()[16:24])
         assert (width, height) == (card['width'], card['height'])
         artwork.append({**card, 'path': 'Artwork/' + card['file']})
-for manifest in sorted(artifacts.glob('*/iPhone/*/manifest.json')):
+for manifest in sorted(artifacts.glob('*/iPhone-*/*/manifest.json')):
     capture = json.loads(manifest.read_text())
     for shot in capture['screenshots']:
         image = manifest.parent / shot['file']
@@ -74,10 +81,10 @@ assert template.count('__REVIEW_DATA__') == 1
 coverage = []
 for product in copy:
     for language in copy[product]:
-        for device in ['iPhone']:
+        for device, _, _ in DEVICES:
             count = sum(x['product'] == product and x['language'] == language and x['device'] == device and x['kind'] == 'Store' for x in shots)
             coverage.append({'product': product, 'language': language, 'device': device, 'store_screenshots': count,
-                             'status': 'PASS' if count == 6 else 'PENDING'})
+                             'status': 'PASS' if count == 7 else 'PENDING'})
 verification = {'status': 'LOCAL_PACKAGE_CHECK', 'text_checks': checks, 'screenshot_coverage': coverage,
                 'complete_store_screenshots': sum(x['kind'] == 'Store' for x in shots), 'expected_store_screenshots': expected,
                 'complete_artwork': len(artwork), 'expected_artwork': expected}

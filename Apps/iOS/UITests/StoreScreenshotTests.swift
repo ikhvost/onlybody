@@ -37,53 +37,94 @@ final class StoreScreenshotTests: XCTestCase {
         app.launchEnvironment["ONLYBODY_NOTIFICATION_FIXTURE"] = "authorized"
         app.launchEnvironment["ONLYBODY_SCREENSHOT_FIXTURE"] = "populated"
         app.launchEnvironment["ONLYBODY_SCREENSHOT_LANGUAGE"] = language
+        app.launchEnvironment["ONLYBODY_SCREENSHOT_ELAPSED_SECONDS"] = "1638"
         XCUIDevice.shared.orientation = .portrait
         XCUIDevice.shared.press(.home)
         app.launch()
         defer { app.terminate() }
+
+        let isWeights = JourneyProduct.name == "OnlyWeights"
+
+        // 1. Train screen (OnlyBody 01 / OnlyWeights 03)
         XCTAssertTrue(app.buttons["workout.start.\(workout)"].waitForExistence(timeout: 10))
-        capture("01-train", language: language)
+        capture(isWeights ? "03-train" : "01-train", language: language)
+
+        // 2. Training Log (OnlyWeights 01 / OnlyBody 03) — captured before saving today's workout
+        tapTab(.log, language: language, in: app)
+        XCTAssertTrue(app.buttons["session.row"].firstMatch.waitForExistence(timeout: 10))
+        capture(isWeights ? "01-training-log" : "03-training-log", language: language)
+
+        // 3. Workout Builder (04-workout-builder)
+        tapTab(.train, language: language, in: app)
         tap("workout.edit.\(workout)", in: app)
         let save = app.buttons["builder.save"]
         XCTAssertTrue(save.waitForExistence(timeout: 10))
         XCTAssertGreaterThan(save.frame.width, save.frame.height, "Save must retain its intrinsic horizontal size")
-        capture("02-workout-builder", language: language)
+        capture("04-workout-builder", language: language)
         tap("builder.back", in: app)
+
+        // 4. Active Workout + Rest Timer (02-active-rest) & clean Active Workout (08-active-workout)
         tap("workout.start.\(workout)", in: app)
         tap("active.start", in: app)
         tap("active.set.0.done", in: app)
-        capture("07-rest-timer", language: language)
+        XCTAssertTrue(app.staticTexts["rest.remaining"].waitForExistence(timeout: 10))
+        capture("02-active-rest", language: language)
         tap("rest.skip", in: app)
-        capture("03-active-workout", language: language)
-        tap("active.list", in: app)
+        XCTAssertTrue(app.staticTexts["rest.remaining"].waitForNonExistence(timeout: 5))
+        capture("08-active-workout", language: language)
+
+        // 5. Complete all 4 exercises × 3 sets and capture Completion screen (05-completion)
+        tap("active.set.1.done", in: app)
+        tap("active.set.2.done", in: app)
+        for exerciseIndex in 1...3 {
+            if app.buttons["active.exercise.\(exerciseIndex)"].exists {
+                tap("active.exercise.\(exerciseIndex)", in: app)
+            }
+            for setIndex in 0..<3 {
+                tap("active.set.\(setIndex).done", in: app)
+            }
+        }
         tap("active.end", in: app)
-        let discardTitles = [
-            "en": "End Without Saving", "uk": "Завершити без збереження", "pl": "Zakończ bez zapisywania",
-            "de": "Ohne Speichern beenden", "fr": "Terminer sans enregistrer", "es": "Terminar sin guardar",
-            "ja": "保存せずに終了", "pt-BR": "Encerrar sem salvar", "zh-Hant": "不儲存並結束",
-            "sv": "Avsluta utan att spara", "nl": "Beëindigen zonder opslaan"
+        let endSaveTitles = [
+            "en": "End & Save", "uk": "Завершити й зберегти", "pl": "Zakończ i zapisz",
+            "de": "Beenden und speichern", "fr": "Terminer et enregistrer", "es": "Terminar y guardar",
+            "ja": "終了して保存", "pt-BR": "Encerrar e salvar", "zh-Hant": "結束並儲存",
+            "sv": "Avsluta och spara", "nl": "Beëindigen en opslaan"
         ]
-        let discard = app.alerts.buttons[discardTitles[language] ?? "End Without Saving"]
-        XCTAssertTrue(discard.waitForExistence(timeout: 10))
-        discard.tap()
+        let endSave = app.alerts.buttons[endSaveTitles[language] ?? "End & Save"]
+        XCTAssertTrue(endSave.waitForExistence(timeout: 10))
+        endSave.tap()
+
+        XCTAssertTrue(app.staticTexts["completion.status"].waitForExistence(timeout: 10))
+        let closeButton = app.buttons["active.close"]
+        XCTAssertTrue(closeButton.waitForExistence(timeout: 10))
+        let savedPredicate = NSPredicate(format: "isEnabled == true")
+        expectation(for: savedPredicate, evaluatedWith: closeButton)
+        waitForExpectations(timeout: 10)
+        XCTAssertTrue(app.descendants(matching: .any)["completion.muscles.diagram"].firstMatch.waitForExistence(timeout: 5))
+        capture("05-completion", language: language)
+        closeButton.tap()
         XCTAssertTrue(app.buttons["workout.start.\(workout)"].waitForExistence(timeout: 10))
-        tapTab(.log, language: language, in: app)
-        XCTAssertTrue(app.buttons["session.row"].firstMatch.waitForExistence(timeout: 10))
-        capture("04-training-log", language: language)
+
+        // 6. Exercise Library (06-exercise-library)
         tapTab(.library, language: language, in: app)
         let search = app.textFields["library.search"]
         XCTAssertTrue(search.waitForExistence(timeout: 10))
-        capture("05-exercise-library", language: language)
+        capture("06-exercise-library", language: language)
+
+        // 7. Exercise Guide with offline technique cues + muscle map (07-exercise-guide)
+        let guideExercise = isWeights ? JourneyProduct.libraryExercise : JourneyProduct.exercise
         search.tap()
-        search.typeText(JourneyProduct.libraryExercise)
-        tap("library.exercise.\(JourneyProduct.libraryExercise)", in: app)
+        search.typeText(guideExercise)
+        tap("library.exercise.\(guideExercise)", in: app)
         XCTAssertFalse(app.buttons["demonstration.openYouTube"].exists)
         XCTAssertEqual(app.webViews.count, 0, "Screenshots must not enable third-party connections")
         let diagram = app.descendants(matching: .any)["movement.muscleDiagram"]
         XCTAssertTrue(diagram.waitForExistence(timeout: 10))
-        app.swipeUp()
-        app.swipeUp()
-        capture("06-exercise-guide", language: language)
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+        start.press(forDuration: 0.05, thenDragTo: end)
+        capture("07-exercise-guide", language: language)
         tap("movement.back", in: app)
         tapTab(.train, language: language, in: app)
     }

@@ -14,6 +14,7 @@ final class ActiveWorkoutViewModel {
     private let liveActivity: (any WorkoutLiveActivity)?
     private var restOrigin: WorkoutSetID?
     private var restStartedAt: Date?
+    private let initialElapsedSeconds: Int
     private var startedAt: Date?
     private var finishedAt: Date?
     private var hasLoaded = false
@@ -145,8 +146,10 @@ final class ActiveWorkoutViewModel {
         alwaysShowsWeight: Bool = false, reviewedWorkout: WorkoutSnapshot? = nil,
         restAlerts: WorkoutRestAlerts? = nil, liveActivity: (any WorkoutLiveActivity)? = nil,
         activeWorkouts: (any ActiveWorkoutRepository)? = nil, recovery: ActiveWorkoutSnapshot? = nil,
-        productBrand: ProductBrand = .onlyBody, productDisplayName: String = "OnlyBody"
+        productBrand: ProductBrand = .onlyBody, productDisplayName: String = "OnlyBody",
+        initialElapsedSeconds: Int = 0
     ) {
+        self.initialElapsedSeconds = max(0, initialElapsedSeconds)
         self.activeWorkouts = activeWorkouts
         self.recovery = recovery
         self.reviewedWorkout = reviewedWorkout ?? recovery?.workout
@@ -212,7 +215,8 @@ final class ActiveWorkoutViewModel {
         currentItemID = items.first?.id
         viewedItemID = currentItemID
         showsExerciseList = false
-        startedAt = time.now
+        startedAt = time.now.addingTimeInterval(-TimeInterval(initialElapsedSeconds))
+        elapsedSeconds = initialElapsedSeconds
         startElapsedTimer()
         liveActivity?.start(sessionID: sessionID, workoutName: workoutName, state: activityState())
         restAlerts.prepare()

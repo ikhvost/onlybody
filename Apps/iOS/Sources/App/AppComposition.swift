@@ -86,11 +86,22 @@ struct AppComposition {
             workoutID: workoutID, targets: targets, equipmentMode: configuration.smartEquipmentMode, opensPreview: opensPreview, locale: currentLocale)
     }
     func active(workoutID: UUID, reviewedWorkout: WorkoutSnapshot? = nil, recovery: ActiveWorkoutSnapshot? = nil) -> ActiveWorkoutViewModel {
-        ActiveWorkoutViewModel(
+        var initialElapsedSeconds = 0
+        #if DEBUG
+        let environment = ProcessInfo.processInfo.environment
+        if environment["ONLYBODY_SCREENSHOT_FIXTURE"] == "populated",
+           environment["ONLYBODY_UI_FIXTURE"] == "catalog",
+           environment["ONLYBODY_UI_STORE"].flatMap(UUID.init(uuidString:)) != nil,
+           let raw = environment["ONLYBODY_SCREENSHOT_ELAPSED_SECONDS"].flatMap(Int.init) {
+            initialElapsedSeconds = max(0, raw)
+        }
+        #endif
+        return ActiveWorkoutViewModel(
             workouts: workouts, sessions: sessions, workoutId: workoutID, exercises: exercises,
             preferences: preferences, alwaysShowsWeight: configuration.alwaysShowsWeight, reviewedWorkout: reviewedWorkout,
             restAlerts: restAlerts, liveActivity: liveActivity, activeWorkouts: activeWorkouts, recovery: recovery,
-            productBrand: configuration.brand, productDisplayName: configuration.displayName
+            productBrand: configuration.brand, productDisplayName: configuration.displayName,
+            initialElapsedSeconds: initialElapsedSeconds
         )
     }
     func exerciseHistory(exerciseName: String) -> ExerciseHistoryViewModel {

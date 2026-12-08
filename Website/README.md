@@ -14,7 +14,7 @@ Keep `<!--email_off-->` comments around email links: the site's CSP blocks Cloud
 
 ## Assets
 
-Screenshots are real app UI with demonstration data, captured in iPhone 17 Pro Max / iOS 26.4.1 Simulator on 2026-11-03, not physical-device tests. The English-only Visual scenario uses `en_US` and these Debug fixtures:
+Screenshots are real app UI with demonstration data, captured in iPhone 17 Pro Max / iOS 26.4 Simulator on 2026-12-08, not physical-device tests. The English-only Visual scenario uses `en_US` and these Debug fixtures:
 
 ```text
 ONLYBODY_UI_FIXTURE=catalog
@@ -23,6 +23,7 @@ ONLYBODY_DEMONSTRATION_FIXTURE=ready
 ONLYBODY_NOTIFICATION_FIXTURE=authorized
 ONLYBODY_SCREENSHOT_FIXTURE=populated
 ONLYBODY_SCREENSHOT_LANGUAGE=en
+ONLYBODY_SCREENSHOT_ELAPSED_SECONDS=1638
 ```
 
 Run each product serially on the same simulator:
@@ -41,7 +42,7 @@ xcrun xcresulttool export attachments --path Release/Website-OnlyBody.xcresult \
 
 Use the attachment manifest to select train, workout builder, rest timer and exercise library from OnlyBody, and active workout and training log from OnlyWeights. The scenario returns to the Home screen before launch so screenshots do not carry a return-to-other-app status-bar link.
 
-The six JPEGs are 880 × 1912, converted from 1320 × 2868 PNGs with `sips -Z 1912 -s format jpeg -s formatOptions 87 INPUT --out OUTPUT`. Their combined size is about 882 KiB. The phone frame is CSS; screenshots retain the full app viewport. Demo workouts and history are fictional, not actual training records. The video fixture does not contact YouTube.
+The six JPEGs are 880 × 1912, converted from 1320 × 2868 PNGs with `sips -Z 1912 -s format jpeg -s formatOptions 87 INPUT --out OUTPUT`. Their combined size is about 948 KiB. The phone frame is CSS; screenshots retain the full app viewport. Demo workouts and history are fictional, not actual training records. The video fixture does not contact YouTube.
 
 The push-up muscle map uses the app's own anatomy image, renderer and seed metadata. Regenerate it with:
 

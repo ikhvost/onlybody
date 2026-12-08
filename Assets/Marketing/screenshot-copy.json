@@ -2,576 +2,664 @@
   "OnlyBody": {
     "en": [
       [
-        "Bodyweight training.",
+        "Plan bodyweight workouts.",
         "Your way."
       ],
       [
-        "Your exercises.",
-        "Your plan."
+        "Track reps & rest.",
+        "Stay in flow."
       ],
       [
-        "Every set.",
-        "Every rep."
+        "No account needed.",
+        "100% offline."
       ],
       [
-        "Consistency",
-        "you can see."
+        "Build or Smart pick.",
+        "Your routine."
       ],
       [
-        "Find your",
-        "next exercise."
+        "Finish strong.",
+        "See every win."
       ],
       [
-        "Know the muscles",
-        "you train."
+        "140 bodyweight moves.",
+        "Filter by gear."
+      ],
+      [
+        "Muscle maps & cues.",
+        "Know every move."
       ]
     ],
     "uk": [
       [
-        "Тренування\nз вагою тіла.",
-        "По-твоєму."
+        "Плануй тренування.",
+        "З вагою тіла."
       ],
       [
-        "Твої вправи.",
-        "Твій план."
+        "Повтори й відпочинок.",
+        "У твоєму ритмі."
       ],
       [
-        "Кожен підхід.",
-        "Кожен повтор."
+        "Без акаунта.",
+        "Повністю офлайн."
       ],
       [
-        "Регулярність",
-        "видно."
+        "Свій план або розумний підбір.",
+        "За хвилину."
       ],
       [
-        "Знайди свою",
-        "наступну вправу."
+        "Фінішуй сильно.",
+        "Бач усі результати."
       ],
       [
-        "Знай, які м’язи",
-        "працюють."
+        "140 вправ із вагою тіла.",
+        "Фільтр за спорядженням."
+      ],
+      [
+        "Карти м’язів і техніка.",
+        "Усе під рукою."
       ]
     ],
     "pl": [
       [
-        "Trening z masą ciała.",
-        "Po Twojemu."
+        "Planuj treningi.",
+        "Z masą ciała."
       ],
       [
-        "Twoje ćwiczenia.",
-        "Twój plan."
+        "Serie i przerwy.",
+        "Zawsze pod ręką."
       ],
       [
-        "Każda seria.",
-        "Każde powtórzenie."
+        "Bez konta.",
+        "W pełni offline."
       ],
       [
-        "Regularność,",
-        "którą widać."
+        "Własny plan lub Smart.",
+        "Ułóż po swojemu."
       ],
       [
-        "Znajdź swoje",
-        "kolejne ćwiczenie."
+        "Mocny finisz.",
+        "Pełne podsumowanie."
       ],
       [
-        "Poznaj mięśnie,",
-        "które ćwiczysz."
+        "140 ćwiczeń z masą ciała.",
+        "Filtruj po sprzęcie."
+      ],
+      [
+        "Mapy mięśni i wskazówki.",
+        "Pewna technika."
       ]
     ],
     "de": [
       [
-        "Bodyweight-Training.",
+        "Bodyweight planen.",
         "Auf deine Art."
       ],
       [
-        "Deine Übungen.",
-        "Dein Plan."
+        "Sätze & Pause.",
+        "Direkt im Takt."
       ],
       [
-        "Jeder Satz.",
-        "Jede Wiederholung."
+        "Ohne Konto.",
+        "Komplett offline."
       ],
       [
-        "Dranbleiben",
-        "wird sichtbar."
+        "Eigenes Workout oder Smart.",
+        "Sofort bereit."
       ],
       [
-        "Finde deine",
-        "nächste Übung."
+        "Stark abschließen.",
+        "Jeden Erfolg sehen."
       ],
       [
-        "Wisse, welche",
-        "Muskeln du trainierst."
+        "140 Bodyweight-Übungen.",
+        "Nach Gerät filtern."
+      ],
+      [
+        "Muskelkarten & Tipps.",
+        "Jede Übung verstehen."
       ]
     ],
     "fr": [
       [
-        "Au poids du corps.",
-        "À votre rythme."
+        "Planifiez au poids du corps.",
+        "À votre façon."
       ],
       [
-        "Vos exercices.",
+        "Répétitions et repos.",
+        "Restez dans le rythme."
+      ],
+      [
+        "Sans compte.",
+        "100 % hors ligne."
+      ],
+      [
+        "Créez ou choix Smart.",
         "Votre programme."
       ],
       [
-        "Chaque série.",
-        "Chaque répétition."
+        "Finissez fort.",
+        "Chaque victoire compte."
       ],
       [
-        "La régularité",
-        "se voit."
+        "140 exercices.",
+        "Filtrez par matériel."
       ],
       [
-        "Trouvez votre",
-        "prochain exercice."
-      ],
-      [
-        "Découvrez les muscles",
-        "que vous travaillez."
+        "Cartes muscles et conseils.",
+        "Maîtrisez chaque geste."
       ]
     ],
     "es": [
       [
-        "Entrena con tu peso.",
+        "Planifica con tu peso.",
         "A tu manera."
       ],
       [
-        "Tus ejercicios.",
-        "Tu plan."
+        "Reps y descanso.",
+        "Siempre al ritmo."
       ],
       [
-        "Cada serie.",
-        "Cada repetición."
+        "Sin cuenta.",
+        "100 % sin conexión."
       ],
       [
-        "Constancia",
-        "a la vista."
+        "Crea o usa Smart.",
+        "Tu rutina ideal."
       ],
       [
-        "Encuentra tu",
-        "próximo ejercicio."
+        "Cierra fuerte.",
+        "Mira cada logro."
       ],
       [
-        "Conoce los músculos",
-        "que entrenas."
+        "140 ejercicios.",
+        "Filtra por equipo."
+      ],
+      [
+        "Mapas y técnica.",
+        "Domina cada movimiento."
       ]
     ],
     "ja": [
       [
-        "自重トレーニングを、",
-        "あなたのスタイルで。"
+        "自重ワークアウトを",
+        "思い通りに計画。"
       ],
       [
-        "種目もメニューも、",
-        "思いのままに。"
+        "回数と休憩を記録。",
+        "集中を切らさない。"
       ],
       [
-        "すべてのセット、",
-        "すべての回数を記録。"
+        "アカウント不要。",
+        "完全オフライン。"
       ],
       [
-        "積み重ねが、",
-        "ひと目でわかる。"
+        "自作もスマート選択も。",
+        "自分だけのメニュー。"
       ],
       [
-        "次の種目が、",
-        "すぐ見つかる。"
+        "達成感をその手に。",
+        "成果がひと目で。"
       ],
       [
-        "鍛える筋肉を、",
-        "しっかり把握。"
+        "140種類の自重種目。",
+        "器具で簡単絞り込み。"
+      ],
+      [
+        "筋肉マップ＆コツ。",
+        "正しい動きがわかる。"
       ]
     ],
     "pt-BR": [
       [
-        "Treino com peso do corpo.",
-        "Do seu jeito."
+        "Planeje treinos.",
+        "Com peso do corpo."
       ],
       [
-        "Seus exercícios.",
-        "Seu plano."
+        "Reps e descanso.",
+        "Sem perder o ritmo."
       ],
       [
-        "Cada série.",
-        "Cada repetição."
+        "Sem conta.",
+        "100% offline."
       ],
       [
-        "Consistência",
-        "que você vê."
+        "Monte ou escolha Smart.",
+        "Sua rotina pronta."
       ],
       [
-        "Encontre seu",
-        "próximo exercício."
+        "Termine firme.",
+        "Veja cada conquista."
       ],
       [
-        "Saiba quais músculos",
-        "você treina."
+        "140 exercícios.",
+        "Filtre por equipamento."
+      ],
+      [
+        "Mapas e dicas.",
+        "Domine cada movimento."
       ]
     ],
     "zh-Hant": [
       [
-        "徒手訓練。",
-        "照你的方式。"
+        "徒手訓練計畫，",
+        "照你的節奏。"
       ],
       [
-        "你的動作。",
-        "你的計畫。"
+        "記錄次數與休息。",
+        "保持專注節奏。"
       ],
       [
-        "每一組。",
-        "每一次。"
+        "無需帳號。",
+        "完全離線使用。"
       ],
       [
-        "你的堅持，",
-        "一眼看見。"
+        "自訂或智慧挑選。",
+        "專屬你的課表。"
       ],
       [
-        "發掘你的",
-        "下一個動作。"
+        "完美收尾。",
+        "看見每次突破。"
       ],
       [
-        "清楚掌握",
-        "鍛鍊的肌群。"
+        "140 個徒手動作。",
+        "依器材快速篩選。"
+      ],
+      [
+        "肌群圖與動作要領。",
+        "掌握每個細節。"
       ]
     ],
     "sv": [
       [
-        "Kroppsviktsträning.",
+        "Planera kroppsvikt.",
         "På ditt sätt."
       ],
       [
-        "Dina övningar.",
-        "Din plan."
+        "Reps och vila.",
+        "Håll ditt tempo."
       ],
       [
-        "Varje set.",
-        "Varje rep."
+        "Inget konto krävs.",
+        "100 % offline."
       ],
       [
-        "Kontinuitet",
-        "du kan se."
+        "Bygg eller Smart-val.",
+        "Ditt eget pass."
       ],
       [
-        "Hitta din",
-        "nästa övning."
+        "Avsluta starkt.",
+        "Se varje framsteg."
       ],
       [
-        "Se musklerna",
-        "du tränar."
+        "140 kroppsviktsövningar.",
+        "Filtrera efter redskap."
+      ],
+      [
+        "Muskelkartor & tips.",
+        "Förstå varje rörelse."
       ]
     ],
     "nl": [
       [
-        "Train met eigen gewicht.",
+        "Plan eigengewicht-training.",
         "Op jouw manier."
       ],
       [
-        "Jouw oefeningen.",
+        "Herhalingen & rust.",
+        "Blijf in je ritme."
+      ],
+      [
+        "Geen account nodig.",
+        "100% offline."
+      ],
+      [
+        "Zelf maken of Smart.",
         "Jouw schema."
       ],
       [
-        "Elke set.",
-        "Elke herhaling."
+        "Sluit sterk af.",
+        "Zie elk resultaat."
       ],
       [
-        "Consistentie",
-        "die je ziet."
+        "140 oefeningen.",
+        "Filter op materiaal."
       ],
       [
-        "Vind je volgende",
-        "oefening."
-      ],
-      [
-        "Weet welke spieren",
-        "je traint."
+        "Spierkaarten & tips.",
+        "Ken elke beweging."
       ]
     ]
   },
   "OnlyWeights": {
     "en": [
       [
-        "Your gym training.",
-        "All planned."
+        "Your gym workout log.",
+        "Built for consistency."
       ],
       [
-        "Build your",
-        "strength routine."
+        "Log weight, reps & rest.",
+        "Between every set."
       ],
       [
-        "Sets. Reps.",
-        "Weights."
+        "No account needed.",
+        "100% offline."
       ],
       [
-        "Consistency",
-        "you can see."
+        "Plan your split.",
+        "Or let Smart pick."
       ],
       [
-        "Find your",
-        "next exercise."
+        "Session summary.",
+        "Volume & muscles."
       ],
       [
-        "Know the muscles",
-        "you train."
+        "184 gym exercises.",
+        "Free weights & machines."
+      ],
+      [
+        "Muscle maps & cues.",
+        "Train with precision."
       ]
     ],
     "uk": [
       [
-        "Тренування в залі.",
-        "Усе за планом."
+        "Журнал для залу.",
+        "Стабільний прогрес."
       ],
       [
-        "Створи свій",
-        "силовий план."
+        "Вага, повтори й відпочинок.",
+        "У кожному підході."
       ],
       [
-        "Підходи. Повтори.",
-        "Робоча вага."
+        "Без акаунта.",
+        "Повністю офлайн."
       ],
       [
-        "Регулярність",
-        "видно."
+        "Сплануй спліт.",
+        "Або обери Smart-підбір."
       ],
       [
-        "Знайди свою",
-        "наступну вправу."
+        "Підсумки сесії.",
+        "Тоннаж і м’язи."
       ],
       [
-        "Знай, які м’язи",
-        "працюють."
+        "184 вправи для залу.",
+        "Вільна вага й тренажери."
+      ],
+      [
+        "Карти м’язів і техніка.",
+        "Точність у рухах."
       ]
     ],
     "pl": [
       [
-        "Twój trening na siłowni.",
-        "Gotowy plan."
+        "Dziennik na siłownię.",
+        "Buduj regularność."
       ],
       [
-        "Zbuduj swój",
-        "plan siłowy."
+        "Ciężar, powtórzenia, przerwy.",
+        "W każdej serii."
       ],
       [
-        "Serie. Powtórzenia.",
-        "Ciężary."
+        "Bez konta.",
+        "W pełni offline."
       ],
       [
-        "Regularność,",
-        "którą widać."
+        "Zaplanuj swój split.",
+        "Lub wybierz Smart."
       ],
       [
-        "Znajdź swoje",
-        "kolejne ćwiczenie."
+        "Podsumowanie sesji.",
+        "Objętość i mięśnie."
       ],
       [
-        "Poznaj mięśnie,",
-        "które ćwiczysz."
+        "184 ćwiczenia siłowe.",
+        "Wolne ciężary i maszyny."
+      ],
+      [
+        "Mapy mięśni i wskazówki.",
+        "Trenuj precyzyjnie."
       ]
     ],
     "de": [
       [
-        "Dein Training im Gym.",
-        "Alles geplant."
+        "Dein Gym-Tagebuch.",
+        "Für echte Konstanz."
       ],
       [
-        "Erstelle deinen",
-        "Krafttrainingsplan."
+        "Gewicht, Sätze & Pause.",
+        "Satz für Satz."
       ],
       [
-        "Sätze. Wiederholungen.",
-        "Gewichte."
+        "Ohne Konto.",
+        "Komplett offline."
       ],
       [
-        "Dranbleiben",
-        "wird sichtbar."
+        "Plane deinen Split.",
+        "Oder wähle Smart."
       ],
       [
-        "Finde deine",
-        "nächste Übung."
+        "Trainingsbericht.",
+        "Volumen & Muskeln."
       ],
       [
-        "Wisse, welche",
-        "Muskeln du trainierst."
+        "184 Gym-Übungen.",
+        "Freie Gewichte & Geräte."
+      ],
+      [
+        "Muskelkarten & Tipps.",
+        "Präzise trainieren."
       ]
     ],
     "fr": [
       [
-        "Vos séances en salle.",
-        "Tout est prévu."
+        "Votre carnet de salle.",
+        "Pensé pour durer."
       ],
       [
-        "Créez votre",
-        "programme de force."
+        "Charges, reps et repos.",
+        "Entre chaque série."
       ],
       [
-        "Séries. Répétitions.",
-        "Charges."
+        "Sans compte.",
+        "100 % hors ligne."
       ],
       [
-        "La régularité",
-        "se voit."
+        "Planifiez votre split.",
+        "Ou utilisez Smart."
       ],
       [
-        "Trouvez votre",
-        "prochain exercice."
+        "Bilan de séance.",
+        "Volume et muscles."
       ],
       [
-        "Découvrez les muscles",
-        "que vous travaillez."
+        "184 exercices.",
+        "Poids libres et machines."
+      ],
+      [
+        "Cartes muscles et conseils.",
+        "Précision maximale."
       ]
     ],
     "es": [
       [
-        "Tu rutina de gym.",
-        "Todo planificado."
+        "Tu diario de gym.",
+        "Hecho para avanzar."
       ],
       [
-        "Crea tu rutina",
-        "de fuerza."
+        "Peso, reps y descanso.",
+        "En cada serie."
       ],
       [
-        "Series. Reps.",
-        "Pesos."
+        "Sin cuenta.",
+        "100 % sin conexión."
       ],
       [
-        "Constancia",
-        "a la vista."
+        "Planifica tu split.",
+        "O elige modo Smart."
       ],
       [
-        "Encuentra tu",
-        "próximo ejercicio."
+        "Resumen de sesión.",
+        "Volumen y músculos."
       ],
       [
-        "Conoce los músculos",
-        "que entrenas."
+        "184 ejercicios.",
+        "Pesas libres y máquinas."
+      ],
+      [
+        "Mapas y técnica.",
+        "Entrena con precisión."
       ]
     ],
     "ja": [
       [
-        "ジムでの筋トレを、",
-        "スマートに計画。"
+        "ジムの筋トレ記録。",
+        "継続を力に変える。"
       ],
       [
-        "自分だけの筋トレ",
-        "メニューを作成。"
+        "重量・回数・休憩を",
+        "セットごとに記録。"
       ],
       [
-        "セット・回数・重量を",
-        "逃さず記録。"
+        "アカウント不要。",
+        "完全オフライン。"
       ],
       [
-        "積み重ねが、",
-        "ひと目でわかる。"
+        "分割法を自在に計画。",
+        "スマート選択にも対応。"
       ],
       [
-        "次の種目が、",
-        "すぐ見つかる。"
+        "ワークアウト総括。",
+        "総負荷量と対象筋。"
       ],
       [
-        "鍛える筋肉を、",
-        "しっかり把握。"
+        "184種類のジム種目。",
+        "フリー＆マシン網羅。"
+      ],
+      [
+        "筋肉マップ＆コツ。",
+        "狙った部位へ正確に。"
       ]
     ],
     "pt-BR": [
       [
-        "Seu treino na academia.",
-        "Tudo planejado."
+        "Seu diário de treino.",
+        "Feito para evoluir."
       ],
       [
-        "Monte sua",
-        "rotina de força."
+        "Carga, reps e descanso.",
+        "A cada série."
       ],
       [
-        "Séries. Repetições.",
-        "Cargas."
+        "Sem conta.",
+        "100% offline."
       ],
       [
-        "Consistência",
-        "que você vê."
+        "Planeje sua divisão.",
+        "Ou deixe o Smart montar."
       ],
       [
-        "Encontre seu",
-        "próximo exercício."
+        "Resumo da sessão.",
+        "Volume e músculos."
       ],
       [
-        "Saiba quais músculos",
-        "você treina."
+        "184 exercícios.",
+        "Pesos livres e máquinas."
+      ],
+      [
+        "Mapas e dicas.",
+        "Treine com precisão."
       ]
     ],
     "zh-Hant": [
       [
-        "健身房訓練，",
-        "全面規劃。"
+        "你的健身重訓日誌。",
+        "打造穩定進步。"
       ],
       [
-        "打造你的",
-        "肌力課表。"
+        "重量、次數與休息。",
+        "逐組精準記錄。"
       ],
       [
-        "組數。次數。",
-        "重量。"
+        "無需帳號。",
+        "完全離線使用。"
       ],
       [
-        "你的堅持，",
-        "一眼看見。"
+        "規劃分化課表。",
+        "或讓智慧挑選幫你排。"
       ],
       [
-        "發掘你的",
-        "下一個動作。"
+        "訓練總結。",
+        "總訓練量與肌群。"
       ],
       [
-        "清楚掌握",
-        "鍛鍊的肌群。"
+        "184 個重訓動作。",
+        "自由重量與機械式。"
+      ],
+      [
+        "肌群圖與動作要領。",
+        "精準鍛鍊目標肌群。"
       ]
     ],
     "sv": [
       [
-        "Din gymträning.",
-        "Helt planerad."
+        "Din gymjournal.",
+        "Byggd för kontinuitet."
       ],
       [
-        "Bygg ditt",
-        "styrkeschema."
+        "Vikt, reps och vila.",
+        "Mellan varje set."
       ],
       [
-        "Set. Reps.",
-        "Vikter."
+        "Inget konto krävs.",
+        "100 % offline."
       ],
       [
-        "Kontinuitet",
-        "du kan se."
+        "Planera din split.",
+        "Eller välj Smart."
       ],
       [
-        "Hitta din",
-        "nästa övning."
+        "Passammanfattning.",
+        "Volym och muskler."
       ],
       [
-        "Se musklerna",
-        "du tränar."
+        "184 gymövningar.",
+        "Fria vikter & maskiner."
+      ],
+      [
+        "Muskelkartor & tips.",
+        "Träna med precision."
       ]
     ],
     "nl": [
       [
-        "Jouw gymtraining.",
-        "Alles gepland."
+        "Jouw gym-logboek.",
+        "Gebouwd voor regelmaat."
       ],
       [
-        "Bouw je eigen",
-        "krachtschema."
+        "Gewicht, reps & rust.",
+        "Tussen elke set."
       ],
       [
-        "Sets. Herhalingen.",
-        "Gewichten."
+        "Geen account nodig.",
+        "100% offline."
       ],
       [
-        "Consistentie",
-        "die je ziet."
+        "Plan je split.",
+        "Of kies Smart."
       ],
       [
-        "Vind je volgende",
-        "oefening."
+        "Sessiesamenvatting.",
+        "Volume & spieren."
       ],
       [
-        "Weet welke spieren",
-        "je traint."
+        "184 gymoefeningen.",
+        "Losse gewichten & toestellen."
+      ],
+      [
+        "Spierkaarten & tips.",
+        "Train met precisie."
       ]
     ]
   }
