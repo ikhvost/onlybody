@@ -14,7 +14,7 @@ struct LocalizationTests {
         #expect(CatalogLocalization.label("Custom equipment", locale: Locale(identifier: "de")) == "Custom equipment")
     }
 
-    @Test(arguments: ["en", "uk", "pl", "de", "fr"])
+    @Test(arguments: ["en", "uk", "pl", "de", "fr", "es", "ja", "pt-BR", "zh-Hant", "sv", "nl"])
     func formattedResourcesResolveAllArguments(_ language: String) {
         var resource = LocalizedStringResource.uiMovementSummary(3, 12, 45)
         resource.locale = Locale(identifier: language)

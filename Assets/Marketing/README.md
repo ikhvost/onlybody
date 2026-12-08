@@ -7,7 +7,8 @@ These sources are independent of release versions; version/build history lives i
 ## Sources
 
 - `metadata.json`: names, subtitles, keywords, promotional text, descriptions and
-  links for both products in English, Ukrainian, Polish, German and French.
+  links for both products in English, Ukrainian, Polish, German, French, Spanish,
+  Japanese, Brazilian Portuguese, Traditional Chinese, Swedish, and Dutch.
 - `screenshot-copy.json`: six headline/accent pairs for each product and language.
 - `review-template.html`: local preview of copy and available screenshots.
 - `Artwork/render.html`: six iPhone feature cards, exported at 1320 × 2868.

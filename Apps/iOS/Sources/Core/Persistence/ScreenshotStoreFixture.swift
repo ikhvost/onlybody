@@ -31,19 +31,7 @@ enum ScreenshotStoreFixture {
             ["Incline Push-Ups", "Superman", "Bird Dog", "Dead Bug"],
             ["Pull-Ups", "Standard Push-Ups", "Bulgarian Split Squats", "Glute Bridge"]
         ]
-        let localizedNames = [
-            "en": ["Upper Body", "Legs & Glutes", "Core & Balance", "Full Body"],
-            "uk": ["Верх тіла", "Ноги та сідниці", "Кор і баланс", "Усе тіло"],
-            "pl": ["Góra ciała", "Nogi i pośladki", "Core i równowaga", "Całe ciało"],
-            "de": ["Oberkörper", "Beine & Gesäß", "Rumpf & Balance", "Ganzkörper"],
-            "fr": ["Haut du corps", "Jambes et fessiers", "Centre et équilibre", "Corps entier"]
-        ]
-        var names = localizedNames[language] ?? localizedNames["en"] ?? []
-        if isWeights {
-            let pullNames = ["en": "Back & Arms", "uk": "Спина та руки", "pl": "Plecy i ramiona",
-                             "de": "Rücken & Arme", "fr": "Dos et bras"]
-            names[2] = pullNames[language] ?? "Back & Arms"
-        }
+        let names = workoutNames(language: language, isWeights: isWeights)
         let todayIndex = Calendar.current.component(.weekday, from: today) - 1
         var workouts: [Workout] = []
         for (index, selectedNames) in selections.enumerated() {
@@ -101,6 +89,33 @@ enum ScreenshotStoreFixture {
             context.rollback()
             throw error
         }
+    }
+
+    private static func workoutNames(language: String, isWeights: Bool) -> [String] {
+        let localizedNames = [
+            "en": ["Upper Body", "Legs & Glutes", "Core & Balance", "Full Body"],
+            "uk": ["Верх тіла", "Ноги та сідниці", "Кор і баланс", "Усе тіло"],
+            "pl": ["Góra ciała", "Nogi i pośladki", "Core i równowaga", "Całe ciało"],
+            "de": ["Oberkörper", "Beine & Gesäß", "Rumpf & Balance", "Ganzkörper"],
+            "fr": ["Haut du corps", "Jambes et fessiers", "Centre et équilibre", "Corps entier"],
+            "es": ["Tren superior", "Piernas y glúteos", "Core y equilibrio", "Cuerpo completo"],
+            "ja": ["上半身", "脚・お尻", "体幹・バランス", "全身"],
+            "pt-BR": ["Superiores", "Pernas e glúteos", "Core e equilíbrio", "Corpo inteiro"],
+            "zh-Hant": ["上肢訓練", "臀腿訓練", "核心與平衡", "全身訓練"],
+            "sv": ["Överkropp", "Ben & säte", "Core & balans", "Helkropp"],
+            "nl": ["Bovenlichaam", "Benen & billen", "Core & balans", "Hele lichaam"]
+        ]
+        var names = localizedNames[language] ?? localizedNames["en"] ?? []
+        if isWeights {
+            let pullNames = [
+                "en": "Back & Arms", "uk": "Спина та руки", "pl": "Plecy i ramiona",
+                "de": "Rücken & Arme", "fr": "Dos et bras", "es": "Espalda y brazos",
+                "ja": "背中・腕", "pt-BR": "Costas e braços", "zh-Hant": "背部與手臂",
+                "sv": "Rygg & armar", "nl": "Rug & armen"
+            ]
+            names[2] = pullNames[language] ?? "Back & Arms"
+        }
+        return names
     }
 }
 #endif

@@ -8,6 +8,12 @@ nonisolated enum AppLanguage: String, CaseIterable, Sendable, Codable {
     case polish = "pl"
     case german = "de"
     case french = "fr"
+    case spanish = "es"
+    case japanese = "ja"
+    case portugueseBrazil = "pt-BR"
+    case traditionalChinese = "zh-Hant"
+    case swedish = "sv"
+    case dutch = "nl"
 
     var locale: Locale? {
         self == .system ? nil : Locale(identifier: rawValue)
@@ -16,13 +22,20 @@ nonisolated enum AppLanguage: String, CaseIterable, Sendable, Codable {
     var resolvedLocale: Locale { locale ?? .autoupdatingCurrent }
 
     func title(locale: Locale) -> String {
-        switch self {
-        case .system: locale.string(.uiSystemDefaultLanguage)
-        case .english: "English"
-        case .ukrainian: "Українська"
-        case .polish: "Polski"
-        case .german: "Deutsch"
-        case .french: "Français"
-        }
+        Self.nativeTitles[self] ?? locale.string(.uiSystemDefaultLanguage)
     }
+
+    private static let nativeTitles: [Self: String] = [
+        .english: "English",
+        .ukrainian: "Українська",
+        .polish: "Polski",
+        .german: "Deutsch",
+        .french: "Français",
+        .spanish: "Español",
+        .japanese: "日本語",
+        .portugueseBrazil: "Português (Brasil)",
+        .traditionalChinese: "繁體中文",
+        .swedish: "Svenska",
+        .dutch: "Nederlands"
+    ]
 }

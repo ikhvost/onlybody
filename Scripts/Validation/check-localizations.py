@@ -33,7 +33,7 @@ def parameters(value):
 def validate(root):
     source = root / 'Apps/iOS/Sources'
     strings = json.loads((source / 'Localizable.xcstrings').read_text())['strings']
-    languages = {'en', 'uk', 'pl', 'de', 'fr'}
+    languages = {'en', 'uk', 'pl', 'de', 'fr', 'es', 'ja', 'pt-BR', 'zh-Hant', 'sv', 'nl'}
     info_strings = json.loads((source / 'InfoPlist.xcstrings').read_text())['strings']
     assert not strings.keys() & info_strings.keys(), 'Resource keys must be unambiguous across catalogs'
     for key, entry in (strings | info_strings).items():

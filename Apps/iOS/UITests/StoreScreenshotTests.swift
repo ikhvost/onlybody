@@ -15,7 +15,13 @@ final class StoreScreenshotTests: XCTestCase {
             ("uk", "uk_UA", "Верх тіла"),
             ("pl", "pl_PL", "Góra ciała"),
             ("de", "de_DE", "Oberkörper"),
-            ("fr", "fr_FR", "Haut du corps")
+            ("fr", "fr_FR", "Haut du corps"),
+            ("es", "es_ES", "Tren superior"),
+            ("ja", "ja_JP", "上半身"),
+            ("pt-BR", "pt_BR", "Superiores"),
+            ("zh-Hant", "zh_Hant_TW", "上肢訓練"),
+            ("sv", "sv_SE", "Överkropp"),
+            ("nl", "nl_NL", "Bovenlichaam")
         ]
         for (language, locale, workout) in languages {
             captureScenario(language: language, locale: locale, workout: workout)
@@ -53,7 +59,9 @@ final class StoreScreenshotTests: XCTestCase {
         tap("active.end", in: app)
         let discardTitles = [
             "en": "End Without Saving", "uk": "Завершити без збереження", "pl": "Zakończ bez zapisywania",
-            "de": "Ohne Speichern beenden", "fr": "Terminer sans enregistrer"
+            "de": "Ohne Speichern beenden", "fr": "Terminer sans enregistrer", "es": "Terminar sin guardar",
+            "ja": "保存せずに終了", "pt-BR": "Encerrar sem salvar", "zh-Hant": "不儲存並結束",
+            "sv": "Avsluta utan att spara", "nl": "Beëindigen zonder opslaan"
         ]
         let discard = app.alerts.buttons[discardTitles[language] ?? "End Without Saving"]
         XCTAssertTrue(discard.waitForExistence(timeout: 10))
@@ -94,11 +102,26 @@ final class StoreScreenshotTests: XCTestCase {
         func title(for language: String) -> String {
             switch self {
             case .train:
-                ["en": "Train", "uk": "Тренування", "pl": "Trening", "de": "Training", "fr": "Entraînement"][language] ?? "Train"
+                let titles = [
+                    "en": "Train", "uk": "Тренування", "pl": "Trening", "de": "Training",
+                    "fr": "Entraînement", "es": "Entrenar", "ja": "トレーニング", "pt-BR": "Treinar",
+                    "zh-Hant": "訓練", "sv": "Träning", "nl": "Trainen"
+                ]
+                return titles[language] ?? "Train"
             case .log:
-                ["en": "Log", "uk": "Журнал", "pl": "Dziennik", "de": "Protokoll", "fr": "Journal"][language] ?? "Log"
+                let titles = [
+                    "en": "Log", "uk": "Журнал", "pl": "Dziennik", "de": "Protokoll",
+                    "fr": "Journal", "es": "Registro", "ja": "履歴", "pt-BR": "Histórico",
+                    "zh-Hant": "紀錄", "sv": "Logg", "nl": "Logboek"
+                ]
+                return titles[language] ?? "Log"
             case .library:
-                ["en": "Exercises", "uk": "Вправи", "pl": "Ćwiczenia", "de": "Übungen", "fr": "Exercices"][language] ?? "Exercises"
+                let titles = [
+                    "en": "Exercises", "uk": "Вправи", "pl": "Ćwiczenia", "de": "Übungen",
+                    "fr": "Exercices", "es": "Ejercicios", "ja": "種目", "pt-BR": "Exercícios",
+                    "zh-Hant": "動作庫", "sv": "Övningar", "nl": "Oefeningen"
+                ]
+                return titles[language] ?? "Exercises"
             }
         }
     }

@@ -480,6 +480,12 @@
 				pl,
 				de,
 				fr,
+				es,
+				ja,
+				"pt-BR",
+				"zh-Hant",
+				sv,
+				nl,
 				Base,
 			);
 			mainGroup = DFA38F942FA5365800489D14;

@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-LANGUAGES = ('en', 'uk', 'pl', 'de', 'fr')
+LANGUAGES = ('en', 'uk', 'pl', 'de', 'fr', 'es', 'ja', 'pt-BR', 'zh-Hant', 'sv', 'nl')
 PRODUCTS = (
     ('OnlyBody', ROOT / 'Scripts/StoreGenerator/SeedData.json'),
     ('OnlyWeights', ROOT / 'Scripts/StoreGenerator/OnlyWeights/SeedData.json'),

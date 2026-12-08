@@ -129,6 +129,162 @@
         "Découvrez les muscles",
         "que vous travaillez."
       ]
+    ],
+    "es": [
+      [
+        "Entrena con tu peso.",
+        "A tu manera."
+      ],
+      [
+        "Tus ejercicios.",
+        "Tu plan."
+      ],
+      [
+        "Cada serie.",
+        "Cada repetición."
+      ],
+      [
+        "Constancia",
+        "a la vista."
+      ],
+      [
+        "Encuentra tu",
+        "próximo ejercicio."
+      ],
+      [
+        "Conoce los músculos",
+        "que entrenas."
+      ]
+    ],
+    "ja": [
+      [
+        "自重トレーニングを、",
+        "あなたのスタイルで。"
+      ],
+      [
+        "種目もメニューも、",
+        "思いのままに。"
+      ],
+      [
+        "すべてのセット、",
+        "すべての回数を記録。"
+      ],
+      [
+        "積み重ねが、",
+        "ひと目でわかる。"
+      ],
+      [
+        "次の種目が、",
+        "すぐ見つかる。"
+      ],
+      [
+        "鍛える筋肉を、",
+        "しっかり把握。"
+      ]
+    ],
+    "pt-BR": [
+      [
+        "Treino com peso do corpo.",
+        "Do seu jeito."
+      ],
+      [
+        "Seus exercícios.",
+        "Seu plano."
+      ],
+      [
+        "Cada série.",
+        "Cada repetição."
+      ],
+      [
+        "Consistência",
+        "que você vê."
+      ],
+      [
+        "Encontre seu",
+        "próximo exercício."
+      ],
+      [
+        "Saiba quais músculos",
+        "você treina."
+      ]
+    ],
+    "zh-Hant": [
+      [
+        "徒手訓練。",
+        "照你的方式。"
+      ],
+      [
+        "你的動作。",
+        "你的計畫。"
+      ],
+      [
+        "每一組。",
+        "每一次。"
+      ],
+      [
+        "你的堅持，",
+        "一眼看見。"
+      ],
+      [
+        "發掘你的",
+        "下一個動作。"
+      ],
+      [
+        "清楚掌握",
+        "鍛鍊的肌群。"
+      ]
+    ],
+    "sv": [
+      [
+        "Kroppsviktsträning.",
+        "På ditt sätt."
+      ],
+      [
+        "Dina övningar.",
+        "Din plan."
+      ],
+      [
+        "Varje set.",
+        "Varje rep."
+      ],
+      [
+        "Kontinuitet",
+        "du kan se."
+      ],
+      [
+        "Hitta din",
+        "nästa övning."
+      ],
+      [
+        "Se musklerna",
+        "du tränar."
+      ]
+    ],
+    "nl": [
+      [
+        "Train met eigen gewicht.",
+        "Op jouw manier."
+      ],
+      [
+        "Jouw oefeningen.",
+        "Jouw schema."
+      ],
+      [
+        "Elke set.",
+        "Elke herhaling."
+      ],
+      [
+        "Consistentie",
+        "die je ziet."
+      ],
+      [
+        "Vind je volgende",
+        "oefening."
+      ],
+      [
+        "Weet welke spieren",
+        "je traint."
+      ]
     ]
   },
   "OnlyWeights": {
@@ -260,6 +416,162 @@
       [
         "Découvrez les muscles",
         "que vous travaillez."
+      ]
+    ],
+    "es": [
+      [
+        "Tu rutina de gym.",
+        "Todo planificado."
+      ],
+      [
+        "Crea tu rutina",
+        "de fuerza."
+      ],
+      [
+        "Series. Reps.",
+        "Pesos."
+      ],
+      [
+        "Constancia",
+        "a la vista."
+      ],
+      [
+        "Encuentra tu",
+        "próximo ejercicio."
+      ],
+      [
+        "Conoce los músculos",
+        "que entrenas."
+      ]
+    ],
+    "ja": [
+      [
+        "ジムでの筋トレを、",
+        "スマートに計画。"
+      ],
+      [
+        "自分だけの筋トレ",
+        "メニューを作成。"
+      ],
+      [
+        "セット・回数・重量を",
+        "逃さず記録。"
+      ],
+      [
+        "積み重ねが、",
+        "ひと目でわかる。"
+      ],
+      [
+        "次の種目が、",
+        "すぐ見つかる。"
+      ],
+      [
+        "鍛える筋肉を、",
+        "しっかり把握。"
+      ]
+    ],
+    "pt-BR": [
+      [
+        "Seu treino na academia.",
+        "Tudo planejado."
+      ],
+      [
+        "Monte sua",
+        "rotina de força."
+      ],
+      [
+        "Séries. Repetições.",
+        "Cargas."
+      ],
+      [
+        "Consistência",
+        "que você vê."
+      ],
+      [
+        "Encontre seu",
+        "próximo exercício."
+      ],
+      [
+        "Saiba quais músculos",
+        "você treina."
+      ]
+    ],
+    "zh-Hant": [
+      [
+        "健身房訓練，",
+        "全面規劃。"
+      ],
+      [
+        "打造你的",
+        "肌力課表。"
+      ],
+      [
+        "組數。次數。",
+        "重量。"
+      ],
+      [
+        "你的堅持，",
+        "一眼看見。"
+      ],
+      [
+        "發掘你的",
+        "下一個動作。"
+      ],
+      [
+        "清楚掌握",
+        "鍛鍊的肌群。"
+      ]
+    ],
+    "sv": [
+      [
+        "Din gymträning.",
+        "Helt planerad."
+      ],
+      [
+        "Bygg ditt",
+        "styrkeschema."
+      ],
+      [
+        "Set. Reps.",
+        "Vikter."
+      ],
+      [
+        "Kontinuitet",
+        "du kan se."
+      ],
+      [
+        "Hitta din",
+        "nästa övning."
+      ],
+      [
+        "Se musklerna",
+        "du tränar."
+      ]
+    ],
+    "nl": [
+      [
+        "Jouw gymtraining.",
+        "Alles gepland."
+      ],
+      [
+        "Bouw je eigen",
+        "krachtschema."
+      ],
+      [
+        "Sets. Herhalingen.",
+        "Gewichten."
+      ],
+      [
+        "Consistentie",
+        "die je ziet."
+      ],
+      [
+        "Vind je volgende",
+        "oefening."
+      ],
+      [
+        "Weet welke spieren",
+        "je traint."
       ]
     ]
   }

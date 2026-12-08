@@ -49,7 +49,12 @@ final class NativeDesignReviewTests: XCTestCase {
 
     func testNativeScreenMatrix() {
         continueAfterFailure = false
-        for (language, locale) in [("uk", "uk_UA"), ("en", "en_US"), ("pl", "pl_PL"), ("de", "de_DE"), ("fr", "fr_FR")] {
+        let locales = [
+            ("uk", "uk_UA"), ("en", "en_US"), ("pl", "pl_PL"), ("de", "de_DE"), ("fr", "fr_FR"),
+            ("es", "es_ES"), ("ja", "ja_JP"), ("pt-BR", "pt_BR"), ("zh-Hant", "zh_Hant_TW"),
+            ("sv", "sv_SE"), ("nl", "nl_NL")
+        ]
+        for (language, locale) in locales {
             capture(language: language, locale: locale)
         }
     }

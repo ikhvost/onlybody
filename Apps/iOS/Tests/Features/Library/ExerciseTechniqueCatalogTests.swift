@@ -14,7 +14,7 @@ struct ExerciseTechniqueCatalogTests {
 
         let english = Locale(identifier: "en")
         let ukrainian = Locale(identifier: "uk")
-        let languages = ["en", "uk", "pl", "de", "fr"]
+        let languages = ["en", "uk", "pl", "de", "fr", "es", "ja", "pt-BR", "zh-Hant", "sv", "nl"]
 
         for exercise in exercises {
             let tips = ExerciseTechniqueCatalog.tips(for: exercise.name)

@@ -4,7 +4,7 @@ import Testing
 
 @MainActor
 struct CatalogLocalizationTests {
-    @Test(arguments: ["uk", "pl", "de", "fr"])
+    @Test(arguments: ["uk", "pl", "de", "fr", "es", "ja", "pt-BR", "zh-Hant", "sv", "nl"])
     func catalogTranslationsPreserveCanonicalData(_ language: String) {
         let exercise = ExerciseSnapshot(name: "Standard Push-Ups", primaryMuscle: "Chest", equipment: ["Wall"])
         let locale = Locale(identifier: language)
@@ -25,7 +25,13 @@ struct CatalogLocalizationTests {
         ("uk", "Класичні віджимання"),
         ("pl", "Pompki klasyczne"),
         ("de", "Klassische Liegestütze"),
-        ("fr", "Pompes classiques")
+        ("fr", "Pompes classiques"),
+        ("es", "Flexiones estándar"),
+        ("ja", "スタンダードプッシュアップ"),
+        ("pt-BR", "Flexão tradicional"),
+        ("zh-Hant", "標準伏地挺身"),
+        ("sv", "Klassiska armhävningar"),
+        ("nl", "Standaard push-ups")
     ])
     func exerciseUsesRequestedLanguage(language: String, expected: String) {
         #expect(CatalogLocalization.exercise("Standard Push-Ups", locale: Locale(identifier: language)) == expected)

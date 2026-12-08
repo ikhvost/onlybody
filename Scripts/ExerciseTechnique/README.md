@@ -6,7 +6,7 @@ Offline technique cues shown in `MovementDetailView` for every bundled catalog e
 
 `tips.json` is a JSON object keyed by canonical exercise `name` (in OnlyBody seed order, followed by OnlyWeights seed order; shared exercises such as `"Ab Wheel Rollout"` appear once).
 
-Each value is an array of 2–3 objects, each with the 5 supported language keys:
+Each value is an array of 2–3 objects, each with the 11 supported language keys:
 
 ```json
 {
@@ -16,7 +16,13 @@ Each value is an array of 2–3 objects, each with the 5 supported language keys
       "uk": "...",
       "pl": "...",
       "de": "...",
-      "fr": "..."
+      "fr": "...",
+      "es": "...",
+      "ja": "...",
+      "pt-BR": "...",
+      "zh-Hant": "...",
+      "sv": "...",
+      "nl": "..."
     }
   ]
 }
@@ -26,9 +32,9 @@ Each value is an array of 2–3 objects, each with the 5 supported language keys
 
 - 3 cues per exercise by default; 2 only if a third cue would be filler.
 - Imperative, concrete, and specific to the exercise variant and its equipment: setup, key form point, common mistake or safety point.
-- Character limits: `en` ≤ 90 characters; `uk`, `pl`, `de`, `fr` ≤ 130 characters.
+- Character limits: `en` ≤ 90 characters; all other supported languages (`uk`, `pl`, `de`, `fr`, `es`, `ja`, `pt-BR`, `zh-Hant`, `sv`, `nl`) ≤ 130 characters.
 - Non-empty, trimmed strings, no `%` characters, no emojis, no trailing periods, no rep/weight prescriptions, and no medical claims.
-- Natural, idiomatic translations in `uk`, `pl`, `de`, `fr` (Ukrainian must use typographic apostrophe `’`, U+2019).
+- Natural, idiomatic translations across all supported languages (Ukrainian must use typographic apostrophe `’`, U+2019).
 
 ## Regenerating & Validating
 

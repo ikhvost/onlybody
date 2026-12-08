@@ -15,11 +15,12 @@ if not artifacts.is_relative_to(review):
     parser.error('Captures must be inside Assets/Marketing so the local preview can load them.')
 metadata = json.loads((review / 'metadata.json').read_text())
 copy = json.loads((review / 'screenshot-copy.json').read_text())
-variants = {(item['product'], item['language']) for item in metadata['localizations']}
-assert len(variants) == len(metadata['localizations']), 'Duplicate product/language metadata'
-assert variants == {(product, language) for product, languages in copy.items() for language in languages}, 'Metadata and screenshot languages must match'
+locale_variants = {(item['product'], item['locale']) for item in metadata['localizations']}
+assert len(locale_variants) == len(metadata['localizations']), 'Duplicate product/locale metadata'
+language_variants = {(item['product'], item['language']) for item in metadata['localizations']}
+assert language_variants == {(product, language) for product, languages in copy.items() for language in languages}, 'Metadata and screenshot languages must match'
 assert all(len(headlines) == 6 for languages in copy.values() for headlines in languages.values()), 'Each variant needs six screenshot headlines'
-expected = len(variants) * 6
+expected = len(language_variants) * 6
 checks = []
 for item in metadata['localizations']:
     for key, limit in [('name', 30), ('subtitle', 30), ('promotional_text', 170), ('description', 4000)]:
@@ -27,7 +28,8 @@ for item in metadata['localizations']:
     assert len(item['keywords'].encode('utf-8')) <= 100
     terms = item['keywords'].split(',')
     assert len(set(terms)) == len(terms)
-    assert all(len(term) > 2 and term == term.strip() for term in terms)
+    min_term_len = 2 if item['language'] in {'ja', 'zh-Hant', 'zh-Hans', 'ko'} else 3
+    assert all(len(term) >= min_term_len and term == term.strip() for term in terms)
     destination = review / 'localizations' / item['locale'] / item['product']
     destination.mkdir(parents=True, exist_ok=True)
     (destination / 'metadata.json').write_text(json.dumps(item, ensure_ascii=False, indent=2) + '\n')

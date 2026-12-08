@@ -1,9 +1,10 @@
 # Localization
 
-Languages: English (source/fallback), Ukrainian, Polish, German, and French.
+Languages: English (source/fallback), Ukrainian, Polish, German, French, Spanish, Japanese,
+Portuguese (Brazil), Traditional Chinese, Swedish, and Dutch.
 Both targets compile the shared `Apps/iOS/Sources/Localizable.xcstrings` catalog.
 **Settings → General → Language** lets each app follow iOS (the default) or use one
-of the five translations immediately. Each app stores its choice locally.
+of the 11 translations immediately. Each app stores its choice locally.
 
 ## Authoring rules
 
@@ -32,7 +33,7 @@ policy pages are not translated by this app localization.
 ## Adding keys and validating
 
 When adding a catalog exercise or equipment label, add a stable resource key,
-all five translations, and its entry in the product `ExerciseLocalizationCatalog`
+all 11 translations, and its entry in the product `ExerciseLocalizationCatalog`
 (for exercises) or shared `CatalogLocalization` (for equipment labels). New catalog
 exercises also require 2–3 technique cues in `Scripts/ExerciseTechnique/tips.json`
 followed by `python3 Scripts/ExerciseTechnique/generate.py`.
