@@ -107,4 +107,40 @@ import Testing
         await model.loadPreviousPerformances()
         #expect(model.historyErrorMessage == nil)
     }
+
+    @Test func smartSessionKeepsTargetRepsAndPreFillsPreviousWorkingWeights() async {
+        let multiSetExercise = ExerciseSnapshot(name: "Fixture press")
+        let legacyExercise = ExerciseSnapshot(name: "Fixture row")
+        let freshExercise = ExerciseSnapshot(name: "Fixture curl")
+        let multiSetItem = WorkoutItemSnapshot(order: 0, sets: 3, targetReps: 8, exercise: multiSetExercise)
+        let legacyItem = WorkoutItemSnapshot(order: 1, sets: 1, targetReps: 8, exercise: legacyExercise)
+        let freshItem = WorkoutItemSnapshot(order: 2, sets: 1, targetReps: 8, exercise: freshExercise)
+        let settings = SmartWorkoutSettings(configuration: SmartWorkoutConfiguration(targetMuscleGroups: ["Chest"]))
+        let reviewed = WorkoutSnapshot(name: "Smart", smartSettings: settings, items: [multiSetItem, legacyItem, freshItem])
+        let sessions = MockSessionRepository()
+        sessions.stubbedSessions = [SessionSnapshot(items: [
+            SessionItemSnapshot(exerciseName: multiSetExercise.name, setReps: [12, 10], setWeightsKg: [50, 55]),
+            SessionItemSnapshot(exerciseName: legacyExercise.name, setReps: [10], weightKg: 42.5)
+        ])]
+        let model = ActiveWorkoutViewModel(
+            workouts: MockWorkoutRepository(),
+            sessions: sessions,
+            workoutId: reviewed.id,
+            time: ManualWorkoutTimeSource(),
+            reviewedWorkout: reviewed
+        )
+        await model.load()
+        defer { model.cleanup() }
+        #expect(model.row(WorkoutSetID(itemID: multiSetItem.id, index: 0)).reps == 8)
+        #expect(model.row(WorkoutSetID(itemID: multiSetItem.id, index: 0)).weightKg == 50)
+        #expect(model.row(WorkoutSetID(itemID: multiSetItem.id, index: 1)).reps == 8)
+        #expect(model.row(WorkoutSetID(itemID: multiSetItem.id, index: 1)).weightKg == 55)
+        #expect(model.row(WorkoutSetID(itemID: multiSetItem.id, index: 2)).reps == 8)
+        #expect(model.row(WorkoutSetID(itemID: multiSetItem.id, index: 2)).weightKg == 55)
+        #expect(model.showsWeight)
+        #expect(model.row(WorkoutSetID(itemID: legacyItem.id, index: 0)).reps == 8)
+        #expect(model.row(WorkoutSetID(itemID: legacyItem.id, index: 0)).weightKg == 42.5)
+        #expect(model.row(WorkoutSetID(itemID: freshItem.id, index: 0)).reps == 8)
+        #expect(model.row(WorkoutSetID(itemID: freshItem.id, index: 0)).weightKg == 0)
+    }
 }

@@ -108,4 +108,48 @@ struct ActiveWorkoutSetRemovalTests {
         #expect(model.setPresentation(model.lastSetID).id != lastIdentity)
         #expect(model.row(model.lastSetID).reps == 8)
     }
+
+    @Test func removingFirstSetInSmartSessionPreservesRemainingWeightsAndTargetRepsAcrossRecovery() async throws {
+        let workouts = MockWorkoutRepository()
+        let sessions = MockSessionRepository()
+        let recovery = MockActiveWorkoutRepository()
+        let exercise = ExerciseSnapshot(name: "A")
+        let item = WorkoutItemSnapshot(sets: 4, targetReps: 12, exercise: exercise)
+        let settings = SmartWorkoutSettings(configuration: SmartWorkoutConfiguration(targetMuscleGroups: ["Chest"]))
+        let reviewed = WorkoutSnapshot(name: "Smart", smartSettings: settings, items: [item])
+        sessions.stubbedSessions = [SessionSnapshot(items: [SessionItemSnapshot(
+            exerciseName: "A", setReps: [5, 6, 7, 8], setWeightsKg: [10, 20, 30, 40])])]
+        let model = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: reviewed.id,
+            time: ManualWorkoutTimeSource(),
+            reviewedWorkout: reviewed,
+            activeWorkouts: recovery
+        )
+        await model.load()
+        defer { model.cleanup() }
+        let ids = (0..<4).map { WorkoutSetID(itemID: item.id, index: $0) }
+        model.removeSet(ids[0])
+        let expectedWeights = [20.0, 30, 40]
+        for position in 0..<3 {
+            #expect(model.row(ids[position]).reps == 12)
+            #expect(model.row(ids[position]).weightKg == expectedWeights[position])
+        }
+        await model.checkpointTask?.value
+        let snapshot = try #require(recovery.snapshot)
+        let restored = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: reviewed.id,
+            time: ManualWorkoutTimeSource(),
+            recovery: snapshot
+        )
+        await restored.load()
+        defer { restored.cleanup() }
+        for position in 0..<3 {
+            #expect(restored.row(ids[position]).reps == 12)
+            #expect(restored.row(ids[position]).weightKg == expectedWeights[position])
+        }
+    }
 }

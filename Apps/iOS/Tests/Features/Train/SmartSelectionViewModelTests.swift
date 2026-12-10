@@ -143,7 +143,7 @@ struct SmartSelectionViewModelTests {
         #expect(model.editorContext != nil)
         #expect(workouts.savedWorkouts.isEmpty)
     }
-    @Test func activeSessionUsesDetachedReviewedPlanAndStartsWeightsAtZero() async throws {
+    @Test func activeSessionUsesDetachedReviewedPlanWithTargetRepsAndPreviousWeight() async throws {
         let exercise = try #require(try exercises().stubbedAllExercises.first { $0.smartMetadata != nil })
         let item = WorkoutItemSnapshot(targetReps: 8, exercise: exercise)
         let reviewed = WorkoutSnapshot(name: "Reviewed", smartSettings: SmartWorkoutSettings(
@@ -160,7 +160,7 @@ struct SmartSelectionViewModelTests {
                                             time: time, reviewedWorkout: reviewed, liveActivity: liveActivity)
         await active.load()
         #expect(active.items == reviewed.items)
-        #expect(active.row(WorkoutSetID(itemID: item.id, index: 0)).weightKg == 0)
+        #expect(active.row(WorkoutSetID(itemID: item.id, index: 0)).weightKg == 55)
         #expect(active.row(WorkoutSetID(itemID: item.id, index: 0)).reps == 8)
         #expect(active.hasStarted)
         #expect(liveActivity.workoutName == reviewed.name)

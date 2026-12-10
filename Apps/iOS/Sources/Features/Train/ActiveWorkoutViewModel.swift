@@ -244,12 +244,13 @@ final class ActiveWorkoutViewModel {
     func row(_ id: WorkoutSetID) -> WorkoutSetDraft {
         if let edited = rows[id] { return edited }
         guard let item = items.first(where: { $0.id == id.itemID }) else { return WorkoutSetDraft(reps: 0) }
-        if smartConfiguration != nil { return WorkoutSetDraft(reps: item.targetReps) }
         guard let previous = previousPerformance(for: item), !previous.setReps.isEmpty else {
             return WorkoutSetDraft(reps: item.targetReps)
         }
         let index = min(max(0, id.index), previous.setReps.count - 1)
-        return WorkoutSetDraft(reps: previous.setReps[index], weightKg: previous.weightForSet(at: index) ?? previous.weightKg ?? 0)
+        let reps = smartConfiguration == nil ? previous.setReps[index] : item.targetReps
+        let weightKg = previous.weightForSet(at: index) ?? previous.weightKg ?? 0
+        return WorkoutSetDraft(reps: reps, weightKg: weightKg)
     }
 
     /// Retrying history loading changes only untouched rows; edits and completion stay in `rows`.
@@ -381,7 +382,7 @@ final class ActiveWorkoutViewModel {
         let item = items[index]
         // Untouched history defaults depend on position. Freeze only the finite changing prefix;
         // beyond it, the repeated last performance (or target reps) is identical after shifting.
-        if smartConfiguration == nil, let previous = previousPerformance(for: item) {
+        if let previous = previousPerformance(for: item) {
             let end = min(item.sets, previous.setReps.count)
             if id.index + 1 < end {
                 for sourceIndex in (id.index + 1)..<end {

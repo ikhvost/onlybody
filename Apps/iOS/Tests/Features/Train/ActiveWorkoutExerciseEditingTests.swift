@@ -102,8 +102,8 @@ struct ActiveWorkoutExerciseEditingTests {
         let key1 = WorkoutSetID(itemID: added1.id, index: 0)
         let key2 = WorkoutSetID(itemID: added2.id, index: 0)
         if smart {
-            #expect(model.row(key1).reps == 12 && model.row(key1).weightKg == 0)
-            #expect(model.row(key2).reps == 12 && model.row(key2).weightKg == 0)
+            #expect(model.row(key1).reps == 12 && model.row(key1).weightKg == 10)
+            #expect(model.row(key2).reps == 12 && model.row(key2).weightKg == 5)
         } else {
             #expect(model.row(key1).reps == 7 && model.row(key1).weightKg == 10)
             #expect(model.row(key2).reps == 5 && model.row(key2).weightKg == 5)
