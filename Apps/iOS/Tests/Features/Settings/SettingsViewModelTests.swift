@@ -55,6 +55,22 @@ struct SettingsViewModelTests {
         #expect(savedValues == [false, true])
     }
 
+    @Test func changingKeepScreenAwakePersistsAndIsVisibleWhenSettingsReopen() {
+        var savedValues: [Bool] = []
+        let preferences = WorkoutPreferences(saveKeepScreenAwake: { savedValues.append($0) })
+        let model = SettingsViewModel(appName: "Test", version: "1", preferences: preferences)
+        #expect(model.keepsScreenAwake)
+        #expect(savedValues.isEmpty)
+        model.keepsScreenAwake = false
+        model.keepsScreenAwake = false
+        let reopened = SettingsViewModel(appName: "Test", version: "1", preferences: preferences)
+        #expect(!reopened.keepsScreenAwake)
+        #expect(savedValues == [false])
+        reopened.keepsScreenAwake = true
+        #expect(model.keepsScreenAwake)
+        #expect(savedValues == [false, true])
+    }
+
     @Test func exportBackupWritesJSONFileAndClearRemovesIt() async throws {
         let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -68,7 +84,7 @@ struct SettingsViewModelTests {
         var utcCalendar = Calendar(identifier: .gregorian)
         utcCalendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
 
-        let preferences = WorkoutPreferences(weightUnit: .pounds, appLanguage: .english)
+        let preferences = WorkoutPreferences(keepsScreenAwake: false, weightUnit: .pounds, appLanguage: .english)
         let model = SettingsViewModel(
             appName: "OnlyBody",
             version: "2.4.0",
@@ -86,6 +102,7 @@ struct SettingsViewModelTests {
         let decoded = try BackupCodec().decode(Data(contentsOf: file.url), expectedProduct: .onlyBody)
         #expect(decoded.workouts == [workout])
         #expect(decoded.sessions == [session])
+        #expect(!decoded.settings.keepsScreenAwake)
         #expect(decoded.settings.weightUnit == .pounds)
 
         model.clearExportedFile()
@@ -174,6 +191,7 @@ struct SettingsViewModelTests {
             smartDailyVariants: [],
             settings: BackupSettings(
                 isTimerSoundEnabled: false,
+                keepsScreenAwake: false,
                 areWorkoutRemindersEnabled: true,
                 workoutReminderMinutes: 18 * 60 + 15,
                 weightUnit: .pounds,
@@ -198,6 +216,7 @@ struct SettingsViewModelTests {
         #expect(didNotifyImport)
         #expect(model.importSuccessSummary == BackupImportSummary(workoutCount: 1, sessionCount: 1))
         #expect(!preferences.isTimerSoundEnabled)
+        #expect(!preferences.keepsScreenAwake)
         #expect(preferences.areWorkoutRemindersEnabled)
         #expect(preferences.workoutReminderTime.minutes == 18 * 60 + 15)
         #expect(preferences.weightUnit == .pounds)

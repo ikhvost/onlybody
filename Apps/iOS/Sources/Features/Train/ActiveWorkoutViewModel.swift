@@ -84,6 +84,7 @@ final class ActiveWorkoutViewModel {
     var hasInvalidNumbers: Bool { rows.values.contains { $0.invalidReps || $0.invalidWeight } }
     var canClose: Bool { saveState == .saved || saveState == .noCompletedSets }
     var canEdit: Bool { !isComplete && !isDiscarded && saveState == .idle }
+    var keepsScreenAwake: Bool { preferences.keepsScreenAwake && hasStarted && !isComplete && !isDiscarded }
     var canAddSet: Bool {
         hasStarted && canEdit && !hasInvalidNumbers && currentSetsTotal > 0 && currentSetsTotal < Int.max
     }

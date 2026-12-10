@@ -48,6 +48,8 @@ struct SettingsView: View {
                                 .padding(.horizontal, Theme.cardInset)
                             }
                             Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
+                            SettingsKeepScreenAwakeToggle(isEnabled: $viewModel.keepsScreenAwake)
+                            Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
                             SettingsNotificationsLink(action: onNotifications)
                             Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
                             SettingsWeightUnitPicker(viewModel: viewModel)

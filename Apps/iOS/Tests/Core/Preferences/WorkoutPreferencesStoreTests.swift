@@ -100,4 +100,23 @@ struct WorkoutPreferencesStoreTests {
         #expect(WorkoutPreferencesStore(defaults: defaults, namespace: "Other-test").makePreferences().isTimerSoundEnabled)
         #expect(!WorkoutPreferencesStore(defaults: defaults, namespace: "UI-test").makePreferences().isTimerSoundEnabled)
     }
+
+    @Test func keepScreenAwakeDefaultsOnPersistsAndRespectsNamespace() throws {
+        let suite = "WorkoutPreferencesTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let preferences = WorkoutPreferencesStore(defaults: defaults).makePreferences()
+        #expect(preferences.keepsScreenAwake)
+        preferences.keepsScreenAwake = false
+        let reloaded = WorkoutPreferencesStore(defaults: defaults).makePreferences()
+        #expect(!reloaded.keepsScreenAwake)
+        reloaded.keepsScreenAwake = true
+        #expect(WorkoutPreferencesStore(defaults: defaults).makePreferences().keepsScreenAwake)
+
+        let isolated = WorkoutPreferencesStore(defaults: defaults, namespace: "UI-test").makePreferences()
+        isolated.keepsScreenAwake = false
+        #expect(WorkoutPreferencesStore(defaults: defaults).makePreferences().keepsScreenAwake)
+        #expect(WorkoutPreferencesStore(defaults: defaults, namespace: "Other-test").makePreferences().keepsScreenAwake)
+        #expect(!WorkoutPreferencesStore(defaults: defaults, namespace: "UI-test").makePreferences().keepsScreenAwake)
+    }
 }

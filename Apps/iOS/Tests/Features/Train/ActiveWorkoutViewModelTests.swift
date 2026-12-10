@@ -195,4 +195,81 @@ struct ActiveWorkoutViewModelTests {
         #expect(vm.completionSummary?.totalReps == 10)
         #expect(vm.completionSummary?.muscleSummary.higherVolume == ["Chest"])
     }
+
+    @Test func keepsScreenAwakeTracksActiveSessionStateAndPreference() async {
+        let workouts = MockWorkoutRepository()
+        let workout = WorkoutSnapshot(name: "Core", items: [
+            WorkoutItemSnapshot(order: 0, sets: 2, targetReps: 30, restSeconds: 45, exercise: ExerciseSnapshot(name: "Plank"))
+        ])
+        workouts.stubbedWorkouts = [workout]
+        let sessions = MockSessionRepository()
+        let preferences = WorkoutPreferences()
+        let time = ManualWorkoutTimeSource()
+        let vm = ActiveWorkoutViewModel(
+            workouts: workouts, sessions: sessions, workoutId: workout.id,
+            time: time, preferences: preferences
+        )
+        defer { vm.cleanup() }
+        await vm.load()
+        #expect(!vm.keepsScreenAwake)
+
+        vm.beginSession()
+        #expect(vm.keepsScreenAwake)
+
+        vm.startHoldTimer()
+        #expect(vm.isHoldTimerActive)
+        #expect(vm.keepsScreenAwake)
+
+        time.advance(seconds: 5)
+        vm.stopHoldTimer()
+        #expect(vm.isRestActive)
+        #expect(vm.keepsScreenAwake)
+
+        vm.showList()
+        #expect(vm.keepsScreenAwake)
+
+        preferences.keepsScreenAwake = false
+        #expect(!vm.keepsScreenAwake)
+
+        preferences.keepsScreenAwake = true
+        #expect(vm.keepsScreenAwake)
+
+        await vm.endSession()
+        #expect(!vm.keepsScreenAwake)
+
+        let discardVM = ActiveWorkoutViewModel(
+            workouts: workouts, sessions: sessions, workoutId: workout.id,
+            time: ManualWorkoutTimeSource(), preferences: preferences
+        )
+        defer { discardVM.cleanup() }
+        await discardVM.load()
+        discardVM.beginSession()
+        #expect(discardVM.keepsScreenAwake)
+        #expect(await discardVM.discardSession())
+        #expect(!discardVM.keepsScreenAwake)
+
+        let inProgressSnapshot = ActiveWorkoutSnapshot(
+            sessionID: UUID(), workout: workout, startedAt: Date(), showsExerciseList: false,
+            rows: [:], previousPerformances: [:], previousOccurrence: [:], revealedWeightExercises: []
+        )
+        let restoredActive = ActiveWorkoutViewModel(
+            workouts: workouts, sessions: sessions, workoutId: workout.id,
+            time: ManualWorkoutTimeSource(), preferences: preferences, recovery: inProgressSnapshot
+        )
+        defer { restoredActive.cleanup() }
+        await restoredActive.load()
+        #expect(restoredActive.keepsScreenAwake)
+
+        let completedSnapshot = ActiveWorkoutSnapshot(
+            sessionID: UUID(), workout: workout, startedAt: Date(), finishedAt: Date(), showsExerciseList: false,
+            rows: [:], previousPerformances: [:], previousOccurrence: [:], revealedWeightExercises: []
+        )
+        let restoredComplete = ActiveWorkoutViewModel(
+            workouts: workouts, sessions: sessions, workoutId: workout.id,
+            time: ManualWorkoutTimeSource(), preferences: preferences, recovery: completedSnapshot
+        )
+        defer { restoredComplete.cleanup() }
+        await restoredComplete.load()
+        #expect(!restoredComplete.keepsScreenAwake)
+    }
 }

@@ -9,6 +9,10 @@ struct ActiveWorkoutRootView: View {
     let onEnd: () -> Void
     @State private var path: [ActiveWorkoutRoute] = []
 
+    private var shouldKeepScreenAwake: Bool {
+        scenePhase == .active && viewModel.keepsScreenAwake
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
             ActiveWorkoutView(
@@ -37,6 +41,12 @@ struct ActiveWorkoutRootView: View {
         .preferredColorScheme(.dark)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { viewModel.synchronizeRest() } else { viewModel.suspend() }
+        }
+        .onChange(of: shouldKeepScreenAwake, initial: true) { _, isDisabled in
+            composition.setIdleTimerDisabled(isDisabled)
+        }
+        .onDisappear {
+            composition.setIdleTimerDisabled(false)
         }
         .onContinueUserActivity(NSUserActivityTypeLiveActivity) { _ in
             path.removeAll()

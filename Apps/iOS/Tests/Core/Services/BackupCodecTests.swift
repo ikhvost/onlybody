@@ -79,6 +79,7 @@ struct BackupCodecTests {
             smartDailyVariants: [variant],
             settings: BackupSettings(
                 isTimerSoundEnabled: false,
+                keepsScreenAwake: false,
                 areWorkoutRemindersEnabled: true,
                 workoutReminderMinutes: 19 * 60 + 30,
                 weightUnit: .pounds,
@@ -174,6 +175,30 @@ struct BackupCodecTests {
         let decoded = try codec.decode(data, expectedProduct: .onlyWeights)
         #expect(decoded.smartDailyVariants == [keptVariant])
         #expect(decoded.settings.workoutReminderMinutes == WorkoutReminderTime.defaultMinutes)
+    }
+
+    @Test func decodeLegacySettingsWithoutKeepScreenAwakeDefaultsToTrue() throws {
+        let legacyJSON = """
+        {
+          "appVersion": "2.4.0",
+          "exportedAt": "2026-12-04T20:30:00Z",
+          "product": "onlyBody",
+          "schemaVersion": 1,
+          "sessions": [],
+          "settings": {
+            "appLanguage": "en",
+            "areWorkoutRemindersEnabled": false,
+            "isTimerSoundEnabled": false,
+            "weightUnit": "kg",
+            "workoutReminderMinutes": 780
+          },
+          "smartDailyVariants": [],
+          "workouts": []
+        }
+        """
+        let decoded = try BackupCodec().decode(Data(legacyJSON.utf8), expectedProduct: .onlyBody)
+        #expect(!decoded.settings.isTimerSoundEnabled)
+        #expect(decoded.settings.keepsScreenAwake)
     }
 
     private func sampleBackup(product: ProductBrand) -> AppBackup {

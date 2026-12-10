@@ -11,7 +11,15 @@ final class WorkoutPreferences {
         }
     }
 
+    var keepsScreenAwake: Bool {
+        didSet {
+            guard keepsScreenAwake != oldValue else { return }
+            saveKeepScreenAwake(keepsScreenAwake)
+        }
+    }
+
     private let saveTimerSound: @MainActor (Bool) -> Void
+    private let saveKeepScreenAwake: @MainActor (Bool) -> Void
     private let saveRemindersEnabled: @MainActor (Bool) -> Void
     private let saveReminderTime: @MainActor (WorkoutReminderTime) -> Void
     private let saveWeightUnit: @MainActor (WeightUnit) -> Void
@@ -48,6 +56,8 @@ final class WorkoutPreferences {
     init(
         isTimerSoundEnabled: Bool = true,
         saveTimerSound: @escaping @MainActor (Bool) -> Void = { _ in },
+        keepsScreenAwake: Bool = true,
+        saveKeepScreenAwake: @escaping @MainActor (Bool) -> Void = { _ in },
         areWorkoutRemindersEnabled: Bool = false,
         workoutReminderTime: WorkoutReminderTime = WorkoutReminderTime(),
         saveRemindersEnabled: @escaping @MainActor (Bool) -> Void = { _ in },
@@ -59,6 +69,8 @@ final class WorkoutPreferences {
     ) {
         self.isTimerSoundEnabled = isTimerSoundEnabled
         self.saveTimerSound = saveTimerSound
+        self.keepsScreenAwake = keepsScreenAwake
+        self.saveKeepScreenAwake = saveKeepScreenAwake
         self.areWorkoutRemindersEnabled = areWorkoutRemindersEnabled
         self.workoutReminderTime = workoutReminderTime
         self.saveRemindersEnabled = saveRemindersEnabled

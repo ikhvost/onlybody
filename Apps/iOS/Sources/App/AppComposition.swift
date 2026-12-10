@@ -17,6 +17,7 @@ struct AppComposition {
     var activeWorkouts: (any ActiveWorkoutRepository)?
     var backups: (any BackupRepository)?
     var reviewPrompts: AppReviewCoordinator?
+    var setIdleTimerDisabled: @MainActor (Bool) -> Void = { _ in }
 
     private var currentLocale: @MainActor () -> Locale {
         { [preferences] in preferences.appLanguage.resolvedLocale }

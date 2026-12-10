@@ -53,6 +53,11 @@ final class SettingsViewModel {
         set { preferences.isTimerSoundEnabled = newValue }
     }
 
+    var keepsScreenAwake: Bool {
+        get { preferences.keepsScreenAwake }
+        set { preferences.keepsScreenAwake = newValue }
+    }
+
     var showsRestAlertSettings: Bool { isTimerSoundEnabled && restAlertsUnavailable }
 
     func refreshRestAlertStatus() async {
@@ -240,6 +245,7 @@ final class SettingsViewModel {
     private func currentBackupSettings() -> BackupSettings {
         BackupSettings(
             isTimerSoundEnabled: preferences.isTimerSoundEnabled,
+            keepsScreenAwake: preferences.keepsScreenAwake,
             areWorkoutRemindersEnabled: preferences.areWorkoutRemindersEnabled,
             workoutReminderMinutes: preferences.workoutReminderTime.minutes,
             weightUnit: preferences.weightUnit,
@@ -249,6 +255,7 @@ final class SettingsViewModel {
 
     private func applyImportedSettings(_ settings: BackupSettings) {
         preferences.isTimerSoundEnabled = settings.isTimerSoundEnabled
+        preferences.keepsScreenAwake = settings.keepsScreenAwake
         preferences.areWorkoutRemindersEnabled = settings.areWorkoutRemindersEnabled
         preferences.workoutReminderTime = WorkoutReminderTime(minutes: settings.workoutReminderMinutes)
         preferences.weightUnit = settings.weightUnit

@@ -131,12 +131,14 @@ struct BodyweightApp: App {
     }
 
     var body: some Scene {
+        let isLiveApp = container != nil
         WindowGroup {
             AppContentView(composition: AppComposition(
                 configuration: configuration, exercises: exercises, workouts: workouts,
                 sessions: sessions, preferences: preferences, reminders: reminders, smartVariants: smartVariants,
                 restAlerts: restAlerts, restNotifications: systemNotifications, liveActivity: liveActivity,
-                activeWorkouts: activeWorkouts, backups: backups, reviewPrompts: reviewPrompts
+                activeWorkouts: activeWorkouts, backups: backups, reviewPrompts: reviewPrompts,
+                setIdleTimerDisabled: { if isLiveApp { UIApplication.shared.isIdleTimerDisabled = $0 } }
             ))
             .environment(\.locale, preferences.appLanguage.resolvedLocale)
             .task(id: preferences.appLanguage) { await reminders.refresh() }
