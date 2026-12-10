@@ -321,4 +321,106 @@ struct SettingsViewModelTests {
         #expect(preferences.weightUnit == .kilograms)
         #expect(preferences.appLanguage == .english)
     }
+
+    @Test func appleHealthToggleRequestsPermissionAndHandlesDeniedAndUnavailableStates() async {
+        let healthWorkouts = MockHealthWorkoutClient()
+        healthWorkouts.status = .notDetermined
+        healthWorkouts.statusAfterRequest = .authorized
+        var savedValues: [Bool] = []
+        let preferences = WorkoutPreferences(saveAppleHealthEnabled: { savedValues.append($0) })
+        var settingsOpenCount = 0
+        let model = SettingsViewModel(
+            appName: "OnlyBody",
+            version: "2.7.0",
+            preferences: preferences,
+            healthWorkouts: healthWorkouts,
+            openSystemSettings: { settingsOpenCount += 1 }
+        )
+
+        #expect(model.showsAppleHealth)
+        #expect(!model.isAppleHealthEnabled)
+        #expect(!model.showsAppleHealthSettings)
+
+        await model.setAppleHealthEnabled(true)
+        #expect(healthWorkouts.requestCount == 1)
+        #expect(model.isAppleHealthEnabled)
+        #expect(preferences.isAppleHealthEnabled)
+        #expect(savedValues == [true])
+
+        await model.setAppleHealthEnabled(false)
+        #expect(healthWorkouts.requestCount == 1)
+        #expect(!model.isAppleHealthEnabled)
+        #expect(!preferences.isAppleHealthEnabled)
+        #expect(savedValues == [true, false])
+
+        healthWorkouts.status = .notDetermined
+        healthWorkouts.statusAfterRequest = .denied
+        await model.setAppleHealthEnabled(true)
+        #expect(healthWorkouts.requestCount == 2)
+        #expect(!model.isAppleHealthEnabled)
+        #expect(model.showsAppleHealthSettings)
+
+        await model.setAppleHealthEnabled(true)
+        #expect(settingsOpenCount == 1)
+        #expect(healthWorkouts.requestCount == 2)
+
+        healthWorkouts.status = .authorized
+        model.refreshAppleHealthStatus()
+        #expect(model.isAppleHealthEnabled)
+        #expect(!model.showsAppleHealthSettings)
+
+        healthWorkouts.status = .denied
+        model.refreshAppleHealthStatus()
+        #expect(!model.isAppleHealthEnabled)
+        #expect(!preferences.isAppleHealthEnabled)
+
+        healthWorkouts.status = .notDetermined
+        healthWorkouts.requestShouldThrow = true
+        await model.setAppleHealthEnabled(true)
+        #expect(!model.isAppleHealthEnabled)
+
+        healthWorkouts.status = .unavailable
+        model.refreshAppleHealthStatus()
+        #expect(!model.showsAppleHealth)
+    }
+
+    @Test func backupImportReconcilesAppleHealthPreferenceAndProductConfigurationsMapActivityType() async throws {
+        let backups = MockBackupRepository()
+        let healthWorkouts = MockHealthWorkoutClient()
+        healthWorkouts.status = .notDetermined
+        let preferences = WorkoutPreferences()
+        let model = SettingsViewModel(
+            appName: "OnlyBody",
+            version: "2.7.0",
+            preferences: preferences,
+            productBrand: .onlyBody,
+            backups: backups,
+            healthWorkouts: healthWorkouts
+        )
+
+        let incoming = AppBackup(
+            schemaVersion: AppBackup.currentSchemaVersion,
+            product: .onlyBody,
+            appVersion: "2.7.0",
+            exportedAt: Date(timeIntervalSince1970: 1_764_889_000),
+            workouts: [],
+            sessions: [],
+            smartDailyVariants: [],
+            settings: BackupSettings(
+                isTimerSoundEnabled: true,
+                isAppleHealthEnabled: true,
+                areWorkoutRemindersEnabled: false,
+                workoutReminderMinutes: WorkoutReminderTime.defaultMinutes,
+                weightUnit: .kilograms,
+                appLanguage: .system
+            )
+        )
+        try model.prepareBackupImport(data: BackupCodec().encode(incoming))
+        await model.confirmImport()
+
+        #expect(!preferences.isAppleHealthEnabled)
+        #expect(!model.isAppleHealthEnabled)
+        #expect(AppConfiguration.onlyBody.healthActivityType == .functionalStrengthTraining)
+        #expect(AppConfiguration.onlyWeights.healthActivityType == .traditionalStrengthTraining)
+    }
 }

@@ -17,6 +17,7 @@ struct BodyweightApp: App {
     let systemNotifications: SystemWorkoutNotificationClient?
     let restAlerts: WorkoutRestAlerts?
     let liveActivity: SystemWorkoutLiveActivity?
+    let healthWorkouts: any HealthWorkoutClient
     let reviewPrompts: AppReviewCoordinator
 
     init() {
@@ -33,6 +34,7 @@ struct BodyweightApp: App {
             systemNotifications = nil
             restAlerts = nil
             liveActivity = nil
+            healthWorkouts = PreviewHealthWorkoutClient()
             reminders = WorkoutReminderCoordinator(
                 preferences: preferences, workouts: workouts, notifications: PreviewWorkoutNotificationClient()
             )
@@ -100,6 +102,7 @@ struct BodyweightApp: App {
             restAlerts = alerts
             system.restAlerts = alerts
             liveActivity = isolatedUITest ? nil : SystemWorkoutLiveActivity()
+            healthWorkouts = isolatedUITest ? PreviewHealthWorkoutClient() : SystemHealthWorkoutClient()
             reviewPrompts = Self.makeReviewCoordinator(
                 sessions: sessions,
                 namespace: preferenceNamespace,
@@ -137,7 +140,8 @@ struct BodyweightApp: App {
                 configuration: configuration, exercises: exercises, workouts: workouts,
                 sessions: sessions, preferences: preferences, reminders: reminders, smartVariants: smartVariants,
                 restAlerts: restAlerts, restNotifications: systemNotifications, liveActivity: liveActivity,
-                activeWorkouts: activeWorkouts, backups: backups, reviewPrompts: reviewPrompts,
+                activeWorkouts: activeWorkouts, backups: backups, healthWorkouts: healthWorkouts,
+                reviewPrompts: reviewPrompts,
                 setIdleTimerDisabled: { if isLiveApp { UIApplication.shared.isIdleTimerDisabled = $0 } }
             ))
             .environment(\.locale, preferences.appLanguage.resolvedLocale)

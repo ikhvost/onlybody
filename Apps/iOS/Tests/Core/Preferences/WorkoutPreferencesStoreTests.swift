@@ -144,4 +144,24 @@ struct WorkoutPreferencesStoreTests {
         #expect(WorkoutPreferencesStore(defaults: defaults, namespace: "Other-test").makePreferences().weeklyStreakGoal == 7)
         #expect(WorkoutPreferencesStore(defaults: defaults).makePreferences().weeklyStreakGoal == 7)
     }
+
+    @Test func appleHealthDefaultsOffPersistsAndRespectsNamespace() throws {
+        let suite = "WorkoutPreferencesTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let preferences = WorkoutPreferencesStore(defaults: defaults).makePreferences()
+        #expect(!preferences.isAppleHealthEnabled)
+        preferences.isAppleHealthEnabled = true
+        #expect(WorkoutPreferencesStore(defaults: defaults).makePreferences().isAppleHealthEnabled)
+
+        let isolated = WorkoutPreferencesStore(defaults: defaults, namespace: "UI-test").makePreferences()
+        #expect(!isolated.isAppleHealthEnabled)
+        isolated.isAppleHealthEnabled = true
+        #expect(WorkoutPreferencesStore(defaults: defaults, namespace: "UI-test").makePreferences().isAppleHealthEnabled)
+        #expect(!WorkoutPreferencesStore(defaults: defaults, namespace: "Other-test").makePreferences().isAppleHealthEnabled)
+        preferences.isAppleHealthEnabled = false
+        #expect(!WorkoutPreferencesStore(defaults: defaults).makePreferences().isAppleHealthEnabled)
+        #expect(WorkoutPreferencesStore(defaults: defaults, namespace: "UI-test").makePreferences().isAppleHealthEnabled)
+    }
 }

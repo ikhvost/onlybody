@@ -4,6 +4,7 @@ import Foundation
 nonisolated struct BackupSettings: Codable, Equatable, Sendable {
     var isTimerSoundEnabled: Bool
     var keepsScreenAwake: Bool
+    var isAppleHealthEnabled: Bool
     var areWorkoutRemindersEnabled: Bool
     var workoutReminderMinutes: Int
     var weightUnit: WeightUnit
@@ -13,6 +14,7 @@ nonisolated struct BackupSettings: Codable, Equatable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case isTimerSoundEnabled
         case keepsScreenAwake
+        case isAppleHealthEnabled
         case areWorkoutRemindersEnabled
         case workoutReminderMinutes
         case weightUnit
@@ -23,6 +25,7 @@ nonisolated struct BackupSettings: Codable, Equatable, Sendable {
     init(
         isTimerSoundEnabled: Bool,
         keepsScreenAwake: Bool = true,
+        isAppleHealthEnabled: Bool = false,
         areWorkoutRemindersEnabled: Bool,
         workoutReminderMinutes: Int,
         weightUnit: WeightUnit,
@@ -31,6 +34,7 @@ nonisolated struct BackupSettings: Codable, Equatable, Sendable {
     ) {
         self.isTimerSoundEnabled = isTimerSoundEnabled
         self.keepsScreenAwake = keepsScreenAwake
+        self.isAppleHealthEnabled = isAppleHealthEnabled
         self.areWorkoutRemindersEnabled = areWorkoutRemindersEnabled
         self.workoutReminderMinutes = workoutReminderMinutes
         self.weightUnit = weightUnit
@@ -42,6 +46,7 @@ nonisolated struct BackupSettings: Codable, Equatable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         isTimerSoundEnabled = try container.decode(Bool.self, forKey: .isTimerSoundEnabled)
         keepsScreenAwake = try container.decodeIfPresent(Bool.self, forKey: .keepsScreenAwake) ?? true
+        isAppleHealthEnabled = try container.decodeIfPresent(Bool.self, forKey: .isAppleHealthEnabled) ?? false
         areWorkoutRemindersEnabled = try container.decode(Bool.self, forKey: .areWorkoutRemindersEnabled)
         workoutReminderMinutes = try container.decode(Int.self, forKey: .workoutReminderMinutes)
         weightUnit = try container.decode(WeightUnit.self, forKey: .weightUnit)

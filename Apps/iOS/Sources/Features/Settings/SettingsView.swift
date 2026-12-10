@@ -49,6 +49,10 @@ struct SettingsView: View {
                             }
                             Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
                             SettingsKeepScreenAwakeToggle(isEnabled: $viewModel.keepsScreenAwake)
+                            if viewModel.showsAppleHealth {
+                                Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
+                                SettingsAppleHealthToggle(viewModel: viewModel)
+                            }
                             Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
                             SettingsNotificationsLink(action: onNotifications)
                             Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
@@ -119,7 +123,10 @@ struct SettingsView: View {
         )
         .toolbar(.hidden, for: .navigationBar)
         .task(id: scenePhase) {
-            if scenePhase == .active { await viewModel.refreshRestAlertStatus() }
+            if scenePhase == .active {
+                await viewModel.refreshRestAlertStatus()
+                viewModel.refreshAppleHealthStatus()
+            }
         }
         .fileImporter(
             isPresented: $isImportingBackup,
@@ -194,7 +201,8 @@ struct SettingsView: View {
     SettingsView(
         viewModel: SettingsViewModel(
             appName: "OnlyBody", version: "1.0", appStoreReviewURL: AppConfiguration.onlyBody.appStoreReviewURL,
-            preferences: preferences, productBrand: .onlyBody, backups: PreviewBackupRepository()
+            preferences: preferences, productBrand: .onlyBody, backups: PreviewBackupRepository(),
+            healthWorkouts: PreviewHealthWorkoutClient()
         ),
         onNotifications: {}
     )
@@ -207,7 +215,8 @@ struct SettingsView: View {
     SettingsView(
         viewModel: SettingsViewModel(
             appName: "OnlyWeights", version: "1.0", appStoreReviewURL: AppConfiguration.onlyWeights.appStoreReviewURL,
-            preferences: preferences, productBrand: .onlyWeights, backups: PreviewBackupRepository()
+            preferences: preferences, productBrand: .onlyWeights, backups: PreviewBackupRepository(),
+            healthWorkouts: PreviewHealthWorkoutClient()
         ),
         onNotifications: {}
     )

@@ -1,0 +1,13 @@
+import Foundation
+
+extension ActiveWorkoutViewModel {
+    func syncSessionToAppleHealth(_ session: SessionSnapshot) async {
+        guard preferences.isAppleHealthEnabled, let healthWorkouts else { return }
+        let record = HealthWorkoutRecord.make(
+            session: session,
+            startedAt: startedAt,
+            activityType: healthActivityType
+        )
+        try? await healthWorkouts.saveWorkout(record)
+    }
+}

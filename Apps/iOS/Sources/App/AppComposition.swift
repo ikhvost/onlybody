@@ -16,6 +16,7 @@ struct AppComposition {
     var liveActivity: (any WorkoutLiveActivity)?
     var activeWorkouts: (any ActiveWorkoutRepository)?
     var backups: (any BackupRepository)?
+    var healthWorkouts: (any HealthWorkoutClient)?
     var reviewPrompts: AppReviewCoordinator?
     var setIdleTimerDisabled: @MainActor (Bool) -> Void = { _ in }
 
@@ -41,7 +42,12 @@ struct AppComposition {
         LogViewModel(sessions: sessions, preferences: preferences, locale: currentLocale)
     }
     func sessionDetail(_ session: SessionSnapshot) -> SessionDetailViewModel {
-        SessionDetailViewModel(session: session, sessions: sessions, preferences: preferences)
+        SessionDetailViewModel(
+            session: session,
+            sessions: sessions,
+            preferences: preferences,
+            healthWorkouts: healthWorkouts
+        )
     }
     func sessionEditor(_ session: SessionSnapshot) -> SessionEditorViewModel {
         SessionEditorViewModel(
@@ -67,6 +73,11 @@ struct AppComposition {
             productBrand: configuration.brand,
             backups: backups,
             activeWorkouts: activeWorkouts,
+            healthWorkouts: healthWorkouts,
+            openSystemSettings: {
+                guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+                await UIApplication.shared.open(url)
+            },
             onDataImported: {
                 await reminders.refresh()
                 await onDataImported()
@@ -110,6 +121,7 @@ struct AppComposition {
             workouts: workouts, sessions: sessions, workoutId: workoutID, exercises: exercises,
             preferences: preferences, alwaysShowsWeight: configuration.alwaysShowsWeight, reviewedWorkout: reviewedWorkout,
             restAlerts: restAlerts, liveActivity: liveActivity, activeWorkouts: activeWorkouts, recovery: recovery,
+            healthWorkouts: healthWorkouts, healthActivityType: configuration.healthActivityType,
             productBrand: configuration.brand, productDisplayName: configuration.displayName,
             initialElapsedSeconds: initialElapsedSeconds
         )

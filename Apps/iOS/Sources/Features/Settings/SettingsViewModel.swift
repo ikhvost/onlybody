@@ -16,16 +16,21 @@ final class SettingsViewModel {
     private let productBrand: ProductBrand
     private let backups: (any BackupRepository)?
     private let activeWorkouts: (any ActiveWorkoutRepository)?
+    private let healthWorkouts: (any HealthWorkoutClient)?
+    private let openSystemSettings: @MainActor () async -> Void
     private let onDataImported: @MainActor () async -> Void
     private let now: () -> Date
     private let calendar: Calendar
     private let timeZone: TimeZone
     private let fileWriter: BackupFileWriter
     private var restAlertsUnavailable = false
+    private var appleHealthAuthorization: HealthWorkoutAuthorization = .notDetermined
+    private var shouldEnableAppleHealthAfterSettings = false
     let weightUnits = WeightUnit.allCases
     let weeklyGoalOptions = Array(StreakCalculator.weeklyGoalRange)
 
     private(set) var isProcessingData = false
+    private(set) var isUpdatingAppleHealth = false
     var exportedFile: BackupExportFile?
     var pendingImport: PendingBackupImport?
     var importSuccessSummary: BackupImportSummary?
@@ -64,6 +69,10 @@ final class SettingsViewModel {
         set { preferences.keepsScreenAwake = newValue }
     }
 
+    var showsAppleHealth: Bool { healthWorkouts != nil && appleHealthAuthorization != .unavailable }
+    var isAppleHealthEnabled: Bool { preferences.isAppleHealthEnabled && appleHealthAuthorization == .authorized }
+    var showsAppleHealthSettings: Bool { appleHealthAuthorization == .denied }
+
     var showsRestAlertSettings: Bool { isTimerSoundEnabled && restAlertsUnavailable }
 
     func refreshRestAlertStatus() async {
@@ -71,6 +80,60 @@ final class SettingsViewModel {
     }
 
     func showNotificationSettings() async { await openNotificationSettings() }
+
+    func refreshAppleHealthStatus() {
+        guard let healthWorkouts else {
+            appleHealthAuthorization = .unavailable
+            return
+        }
+        let status = healthWorkouts.authorizationStatus()
+        appleHealthAuthorization = status
+        if shouldEnableAppleHealthAfterSettings {
+            shouldEnableAppleHealthAfterSettings = false
+            preferences.isAppleHealthEnabled = (status == .authorized)
+        } else if status != .authorized, preferences.isAppleHealthEnabled {
+            preferences.isAppleHealthEnabled = false
+        }
+    }
+
+    func setAppleHealthEnabled(_ enabled: Bool) async {
+        guard !isUpdatingAppleHealth, let healthWorkouts else { return }
+        guard enabled else {
+            shouldEnableAppleHealthAfterSettings = false
+            preferences.isAppleHealthEnabled = false
+            return
+        }
+
+        isUpdatingAppleHealth = true
+        defer { isUpdatingAppleHealth = false }
+
+        let status = healthWorkouts.authorizationStatus()
+        appleHealthAuthorization = status
+        switch status {
+        case .unavailable:
+            preferences.isAppleHealthEnabled = false
+        case .authorized:
+            preferences.isAppleHealthEnabled = true
+        case .denied:
+            preferences.isAppleHealthEnabled = false
+            await showSystemSettings()
+        case .notDetermined:
+            do {
+                try await healthWorkouts.requestWriteAuthorization()
+                let updated = healthWorkouts.authorizationStatus()
+                appleHealthAuthorization = updated
+                preferences.isAppleHealthEnabled = (updated == .authorized)
+            } catch {
+                appleHealthAuthorization = healthWorkouts.authorizationStatus()
+                preferences.isAppleHealthEnabled = false
+            }
+        }
+    }
+
+    func showSystemSettings() async {
+        shouldEnableAppleHealthAfterSettings = true
+        await openSystemSettings()
+    }
 
     func exportBackupJSON() async {
         guard !isProcessingData else { return }
@@ -222,6 +285,8 @@ final class SettingsViewModel {
         productBrand: ProductBrand = .onlyBody,
         backups: (any BackupRepository)? = nil,
         activeWorkouts: (any ActiveWorkoutRepository)? = nil,
+        healthWorkouts: (any HealthWorkoutClient)? = nil,
+        openSystemSettings: @escaping @MainActor () async -> Void = {},
         onDataImported: @escaping @MainActor () async -> Void = {},
         now: @escaping () -> Date = Date.init,
         calendar: Calendar = .autoupdatingCurrent,
@@ -237,11 +302,14 @@ final class SettingsViewModel {
         self.productBrand = productBrand
         self.backups = backups
         self.activeWorkouts = activeWorkouts
+        self.healthWorkouts = healthWorkouts
+        self.openSystemSettings = openSystemSettings
         self.onDataImported = onDataImported
         self.now = now
         self.calendar = calendar
         self.timeZone = timeZone
         self.fileWriter = fileWriter
+        refreshAppleHealthStatus()
     }
 
     private var currentLocale: Locale {
@@ -252,6 +320,7 @@ final class SettingsViewModel {
         BackupSettings(
             isTimerSoundEnabled: preferences.isTimerSoundEnabled,
             keepsScreenAwake: preferences.keepsScreenAwake,
+            isAppleHealthEnabled: preferences.isAppleHealthEnabled,
             areWorkoutRemindersEnabled: preferences.areWorkoutRemindersEnabled,
             workoutReminderMinutes: preferences.workoutReminderTime.minutes,
             weightUnit: preferences.weightUnit,
@@ -263,11 +332,13 @@ final class SettingsViewModel {
     private func applyImportedSettings(_ settings: BackupSettings) {
         preferences.isTimerSoundEnabled = settings.isTimerSoundEnabled
         preferences.keepsScreenAwake = settings.keepsScreenAwake
+        preferences.isAppleHealthEnabled = settings.isAppleHealthEnabled
         preferences.areWorkoutRemindersEnabled = settings.areWorkoutRemindersEnabled
         preferences.workoutReminderTime = WorkoutReminderTime(minutes: settings.workoutReminderMinutes)
         preferences.weightUnit = settings.weightUnit
         preferences.appLanguage = settings.appLanguage
         preferences.weeklyStreakGoal = StreakCalculator.clampedWeeklyGoal(settings.weeklyStreakGoal)
+        refreshAppleHealthStatus()
     }
 
     private func replaceExportedFile(with file: BackupExportFile) {

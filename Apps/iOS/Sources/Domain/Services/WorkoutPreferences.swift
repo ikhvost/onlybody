@@ -18,8 +18,16 @@ final class WorkoutPreferences {
         }
     }
 
+    var isAppleHealthEnabled: Bool {
+        didSet {
+            guard isAppleHealthEnabled != oldValue else { return }
+            saveAppleHealthEnabled(isAppleHealthEnabled)
+        }
+    }
+
     private let saveTimerSound: @MainActor (Bool) -> Void
     private let saveKeepScreenAwake: @MainActor (Bool) -> Void
+    private let saveAppleHealthEnabled: @MainActor (Bool) -> Void
     private let saveRemindersEnabled: @MainActor (Bool) -> Void
     private let saveReminderTime: @MainActor (WorkoutReminderTime) -> Void
     private let saveWeightUnit: @MainActor (WeightUnit) -> Void
@@ -71,6 +79,8 @@ final class WorkoutPreferences {
         saveTimerSound: @escaping @MainActor (Bool) -> Void = { _ in },
         keepsScreenAwake: Bool = true,
         saveKeepScreenAwake: @escaping @MainActor (Bool) -> Void = { _ in },
+        isAppleHealthEnabled: Bool = false,
+        saveAppleHealthEnabled: @escaping @MainActor (Bool) -> Void = { _ in },
         areWorkoutRemindersEnabled: Bool = false,
         workoutReminderTime: WorkoutReminderTime = WorkoutReminderTime(),
         saveRemindersEnabled: @escaping @MainActor (Bool) -> Void = { _ in },
@@ -86,6 +96,8 @@ final class WorkoutPreferences {
         self.saveTimerSound = saveTimerSound
         self.keepsScreenAwake = keepsScreenAwake
         self.saveKeepScreenAwake = saveKeepScreenAwake
+        self.isAppleHealthEnabled = isAppleHealthEnabled
+        self.saveAppleHealthEnabled = saveAppleHealthEnabled
         self.areWorkoutRemindersEnabled = areWorkoutRemindersEnabled
         self.workoutReminderTime = workoutReminderTime
         self.saveRemindersEnabled = saveRemindersEnabled

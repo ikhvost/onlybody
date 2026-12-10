@@ -80,6 +80,7 @@ struct BackupCodecTests {
             settings: BackupSettings(
                 isTimerSoundEnabled: false,
                 keepsScreenAwake: false,
+                isAppleHealthEnabled: true,
                 areWorkoutRemindersEnabled: true,
                 workoutReminderMinutes: 19 * 60 + 30,
                 weightUnit: .pounds,
@@ -200,6 +201,7 @@ struct BackupCodecTests {
         let decoded = try BackupCodec().decode(Data(legacyJSON.utf8), expectedProduct: .onlyBody)
         #expect(!decoded.settings.isTimerSoundEnabled)
         #expect(decoded.settings.keepsScreenAwake)
+        #expect(!decoded.settings.isAppleHealthEnabled)
         #expect(decoded.settings.weeklyStreakGoal == 3)
     }
 

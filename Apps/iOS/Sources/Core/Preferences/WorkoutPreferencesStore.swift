@@ -6,6 +6,7 @@ struct WorkoutPreferencesStore {
     private let defaults: UserDefaults
     private let timerSoundKey: String
     private let keepScreenAwakeKey: String
+    private let appleHealthEnabledKey: String
     private let remindersEnabledKey: String
     private let reminderTimeKey: String
     private let weightUnitKey: String
@@ -16,6 +17,7 @@ struct WorkoutPreferencesStore {
         self.defaults = defaults
         timerSoundKey = namespace.map { "\($0).timerSoundEnabled" } ?? "timerSoundEnabled"
         keepScreenAwakeKey = namespace.map { "\($0).keepScreenAwake" } ?? "keepScreenAwake"
+        appleHealthEnabledKey = namespace.map { "\($0).appleHealthEnabled" } ?? "appleHealthEnabled"
         remindersEnabledKey = namespace.map { "\($0).workoutRemindersEnabled" } ?? "workoutRemindersEnabled"
         reminderTimeKey = namespace.map { "\($0).workoutReminderMinutes" } ?? "workoutReminderMinutes"
         weightUnitKey = namespace.map { "\($0).weightUnit" } ?? "weightUnit"
@@ -29,6 +31,8 @@ struct WorkoutPreferencesStore {
             saveTimerSound: { defaults.set($0, forKey: timerSoundKey) },
             keepsScreenAwake: defaults.object(forKey: keepScreenAwakeKey) as? Bool ?? true,
             saveKeepScreenAwake: { defaults.set($0, forKey: keepScreenAwakeKey) },
+            isAppleHealthEnabled: defaults.bool(forKey: appleHealthEnabledKey),
+            saveAppleHealthEnabled: { defaults.set($0, forKey: appleHealthEnabledKey) },
             areWorkoutRemindersEnabled: defaults.bool(forKey: remindersEnabledKey),
             workoutReminderTime: WorkoutReminderTime(
                 minutes: defaults.object(forKey: reminderTimeKey) as? Int ?? WorkoutReminderTime.defaultMinutes

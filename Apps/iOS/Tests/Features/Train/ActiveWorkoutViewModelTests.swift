@@ -272,4 +272,93 @@ struct ActiveWorkoutViewModelTests {
         await restoredComplete.load()
         #expect(!restoredComplete.keepsScreenAwake)
     }
+
+    @Test func appleHealthWritesCompletedWorkoutOnlyWhenEnabledAndNeverBlocksLocalSave() async {
+        let workouts = MockWorkoutRepository()
+        let workout = WorkoutSnapshot(name: "Push Day", items: [
+            WorkoutItemSnapshot(order: 0, sets: 1, targetReps: 10, restSeconds: 45, exercise: ExerciseSnapshot(name: "Push-Up"))
+        ])
+        workouts.stubbedWorkouts = [workout]
+
+        let enabledSessions = MockSessionRepository()
+        let healthWorkouts = MockHealthWorkoutClient()
+        let enabledPreferences = WorkoutPreferences(isAppleHealthEnabled: true)
+        let time = ManualWorkoutTimeSource()
+        let enabledVM = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: enabledSessions,
+            workoutId: workout.id,
+            time: time,
+            preferences: enabledPreferences,
+            healthWorkouts: healthWorkouts,
+            healthActivityType: .traditionalStrengthTraining
+        )
+        defer { enabledVM.cleanup() }
+        await enabledVM.load()
+        enabledVM.beginSession()
+        let startDate = time.now
+        time.advance(seconds: 120)
+        enabledVM.toggleSet(WorkoutSetID(itemID: enabledVM.items[0].id, index: 0))
+        await enabledVM.endSession()
+
+        #expect(enabledVM.saveState == .saved)
+        #expect(healthWorkouts.savedWorkouts.count == 1)
+        let saved = healthWorkouts.savedWorkouts[0]
+        #expect(saved.sessionID == enabledVM.sessionID)
+        #expect(saved.workoutName == "Push Day")
+        #expect(saved.activityType == .traditionalStrengthTraining)
+        #expect(saved.startDate == startDate)
+        #expect(saved.endDate > saved.startDate)
+
+        let disabledHealth = MockHealthWorkoutClient()
+        let disabledVM = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            time: ManualWorkoutTimeSource(),
+            preferences: WorkoutPreferences(isAppleHealthEnabled: false),
+            healthWorkouts: disabledHealth
+        )
+        defer { disabledVM.cleanup() }
+        await disabledVM.load()
+        disabledVM.beginSession()
+        disabledVM.toggleSet(WorkoutSetID(itemID: disabledVM.items[0].id, index: 0))
+        await disabledVM.endSession()
+        #expect(disabledVM.saveState == .saved)
+        #expect(disabledHealth.savedWorkouts.isEmpty)
+
+        let failingHealth = MockHealthWorkoutClient()
+        failingHealth.saveShouldThrow = true
+        let failingVM = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            time: ManualWorkoutTimeSource(),
+            preferences: WorkoutPreferences(isAppleHealthEnabled: true),
+            healthWorkouts: failingHealth
+        )
+        defer { failingVM.cleanup() }
+        await failingVM.load()
+        failingVM.beginSession()
+        failingVM.toggleSet(WorkoutSetID(itemID: failingVM.items[0].id, index: 0))
+        await failingVM.endSession()
+        #expect(failingVM.saveState == .saved)
+        #expect(failingHealth.savedWorkouts.isEmpty)
+
+        let emptyHealth = MockHealthWorkoutClient()
+        let emptyVM = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            time: ManualWorkoutTimeSource(),
+            preferences: WorkoutPreferences(isAppleHealthEnabled: true),
+            healthWorkouts: emptyHealth
+        )
+        defer { emptyVM.cleanup() }
+        await emptyVM.load()
+        emptyVM.beginSession()
+        await emptyVM.endSession()
+        #expect(emptyVM.saveState == .noCompletedSets)
+        #expect(emptyHealth.savedWorkouts.isEmpty)
+    }
 }

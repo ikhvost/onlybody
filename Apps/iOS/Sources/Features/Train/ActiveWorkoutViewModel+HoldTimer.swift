@@ -66,4 +66,12 @@ extension ActiveWorkoutViewModel {
     func cancelHoldTimer() {
         holdTimer.cancel()
     }
+
+    func commitHoldSeconds(_ seconds: Int, for id: WorkoutSetID) {
+        var draft = row(id)
+        draft.reps = max(1, seconds)
+        draft.repsInput = nil
+        draft.invalidReps = false
+        rows[id] = draft
+    }
 }

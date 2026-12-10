@@ -7,15 +7,17 @@ final class ActiveWorkoutViewModel {
     private let workoutsRepository: any WorkoutRepository
     private let sessionsRepository: any SessionRepository
     private let exercisesRepository: (any ExerciseRepository)?
-    private let preferences: WorkoutPreferences
+    let preferences: WorkoutPreferences
     private let alwaysShowsWeight: Bool
     private let time: any WorkoutTimeSource
-    private let restAlerts: WorkoutRestAlerts
+    let restAlerts: WorkoutRestAlerts
     private let liveActivity: (any WorkoutLiveActivity)?
+    let healthWorkouts: (any HealthWorkoutClient)?
+    let healthActivityType: HealthWorkoutActivityType
     private var restOrigin: WorkoutSetID?
     private var restStartedAt: Date?
     private let initialElapsedSeconds: Int
-    private var startedAt: Date?
+    private(set) var startedAt: Date?
     private var finishedAt: Date?
     private var hasLoaded = false
     private var isDiscarded = false
@@ -26,7 +28,7 @@ final class ActiveWorkoutViewModel {
     private var recoverySaveFailed = false
     var recoveryErrorMessage: String? { recoverySaveFailed ? preferences.appLanguage.resolvedLocale.string(.uiCouldNotSaveSession) : nil }
     private var elapsedTask: Task<Void, Never>?
-    private var rows: [WorkoutSetID: WorkoutSetDraft] = [:]
+    var rows: [WorkoutSetID: WorkoutSetDraft] = [:]
     // Sparse presentation tombstones preserve row identity without allocating every planned set.
     private var removedSetOrdinals: [UUID: [UInt64]] = [:]
     private var numberEditingOriginals: [WorkoutSetField: WorkoutSetDraft] = [:]
@@ -147,6 +149,8 @@ final class ActiveWorkoutViewModel {
         alwaysShowsWeight: Bool = false, reviewedWorkout: WorkoutSnapshot? = nil,
         restAlerts: WorkoutRestAlerts? = nil, liveActivity: (any WorkoutLiveActivity)? = nil,
         activeWorkouts: (any ActiveWorkoutRepository)? = nil, recovery: ActiveWorkoutSnapshot? = nil,
+        healthWorkouts: (any HealthWorkoutClient)? = nil,
+        healthActivityType: HealthWorkoutActivityType = .functionalStrengthTraining,
         productBrand: ProductBrand = .onlyBody, productDisplayName: String = "OnlyBody",
         initialElapsedSeconds: Int = 0
     ) {
@@ -163,6 +167,8 @@ final class ActiveWorkoutViewModel {
         self.alwaysShowsWeight = alwaysShowsWeight
         self.restAlerts = restAlerts ?? WorkoutRestAlerts(time: time, isEnabled: { preferences.isTimerSoundEnabled })
         self.liveActivity = liveActivity
+        self.healthWorkouts = healthWorkouts
+        self.healthActivityType = healthActivityType
         self.productBrand = productBrand
         self.productDisplayName = productDisplayName
         self.restTimer = RestTimer(time: time)
@@ -662,6 +668,7 @@ final class ActiveWorkoutViewModel {
             try await sessionsRepository.save(session)
             try await activeWorkouts?.clear()
             saveState = .saved
+            await syncSessionToAppleHealth(session)
         } catch {
             saveState = .failed
             errorResource = .uiCouldNotSaveSession
@@ -756,14 +763,6 @@ final class ActiveWorkoutViewModel {
             durationSeconds: elapsedSeconds, items: items, completedRows: rows, priorSessions: allPriorSessions,
             weeklyStreakGoal: preferences.weeklyStreakGoal
         ))
-    }
-
-    func commitHoldSeconds(_ seconds: Int, for id: WorkoutSetID) {
-        var draft = row(id)
-        draft.reps = max(1, seconds)
-        draft.repsInput = nil
-        draft.invalidReps = false
-        rows[id] = draft
     }
 
     func holdDidReachTarget() {

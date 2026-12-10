@@ -49,4 +49,31 @@ import Testing
         #expect(repository.stubbedSessions.isEmpty)
         #expect(model.errorMessage == nil)
     }
+
+    @Test func deleteRemovesMatchingAppleHealthWorkoutAndIgnoresHealthError() async {
+        let repository = MockSessionRepository()
+        let healthWorkouts = MockHealthWorkoutClient()
+        let session = SessionSnapshot(workoutName: "Upper")
+        repository.stubbedSessions = [session]
+        let model = SessionDetailViewModel(
+            session: session,
+            sessions: repository,
+            healthWorkouts: healthWorkouts
+        )
+
+        #expect(await model.delete())
+        #expect(healthWorkouts.deletedSessionIDs == [session.id])
+
+        let secondSession = SessionSnapshot(workoutName: "Lower")
+        repository.stubbedSessions = [secondSession]
+        healthWorkouts.deleteShouldThrow = true
+        let secondModel = SessionDetailViewModel(
+            session: secondSession,
+            sessions: repository,
+            healthWorkouts: healthWorkouts
+        )
+        #expect(await secondModel.delete())
+        #expect(repository.deletedIDs.contains(secondSession.id))
+        #expect(secondModel.errorMessage == nil)
+    }
 }

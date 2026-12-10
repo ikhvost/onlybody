@@ -1,5 +1,77 @@
 {
   "sourceLanguage": "en",
-  "strings": {},
+  "strings": {
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save completed strength workouts to Apple Health to track your training history and activity rings."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігайте завершені силові тренування в Apple Health, щоб відстежувати історію та закривати кільця активності."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisuj ukończone treningi siłowe w Apple Health, aby śledzić historię i zamykać pierścienie aktywności."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichere abgeschlossene Krafttrainings in Apple Health, um deinen Trainingsverlauf zu verfolgen und Aktivitätsringe zu schließen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez vos séances de musculation terminées dans Apple Health pour suivre votre historique et fermer vos anneaux d’activité."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda los entrenamientos de fuerza completados en Apple Health para seguir tu historial y cerrar tus anillos de actividad."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了した筋力トレーニングをヘルスケアに保存して、トレーニング履歴やアクティビティリングを記録します。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salve treinos de força concluídos no Apple Health para acompanhar seu histórico e fechar seus círculos de atividade."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將已完成的力量訓練儲存至 Apple 健康，以追蹤訓練記錄並完成活動圓圈。"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spara slutförda styrkepass i Apple Health för att följa din träningshistorik och stänga dina aktivitetsringar."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar voltooide krachttrainingen in Apple Health om je trainingsgeschiedenis bij te houden en je activiteitenringen te sluiten."
+          }
+        }
+      }
+    }
+  },
   "version": "1.0"
 }

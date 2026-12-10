@@ -6,6 +6,7 @@ import Observation
     private(set) var session: SessionSnapshot
     private let sessions: (any SessionRepository)?
     private let preferences: WorkoutPreferences
+    private let healthWorkouts: (any HealthWorkoutClient)?
 
     private(set) var isDeleting = false
     private(set) var errorMessage: String?
@@ -19,11 +20,13 @@ import Observation
     init(
         session: SessionSnapshot,
         sessions: (any SessionRepository)? = nil,
-        preferences: WorkoutPreferences = WorkoutPreferences()
+        preferences: WorkoutPreferences = WorkoutPreferences(),
+        healthWorkouts: (any HealthWorkoutClient)? = nil
     ) {
         self.session = session
         self.sessions = sessions
         self.preferences = preferences
+        self.healthWorkouts = healthWorkouts
     }
 
     func weightText(kilograms: Double?) -> String {
@@ -46,6 +49,9 @@ import Observation
         defer { isDeleting = false }
         do {
             try await sessions.delete(by: session.id)
+            if let healthWorkouts {
+                try? await healthWorkouts.deleteWorkout(sessionID: session.id)
+            }
             return true
         } catch {
             errorMessage = preferences.appLanguage.resolvedLocale.string(.uiCouldNotDeleteSession)

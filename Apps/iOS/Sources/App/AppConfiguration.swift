@@ -8,12 +8,14 @@ nonisolated struct AppConfiguration: Sendable {
     let workoutFallback: WorkoutFallbackPolicy
     let appStoreReviewURL: URL?
     var smartEquipmentMode: SmartEquipmentMode = .confirmed
+    let healthActivityType: HealthWorkoutActivityType
 
     static let onlyBody = AppConfiguration(
         brand: .onlyBody,
         displayName: "OnlyBody",
         workoutFallback: .bodyweight,
-        appStoreReviewURL: URL(string: "https://apps.apple.com/app/id6827692702?action=write-review")
+        appStoreReviewURL: URL(string: "https://apps.apple.com/app/id6827692702?action=write-review"),
+        healthActivityType: .functionalStrengthTraining
     )
     static let onlyWeights = AppConfiguration(
         brand: .onlyWeights,
@@ -21,7 +23,8 @@ nonisolated struct AppConfiguration: Sendable {
         alwaysShowsWeight: true,
         workoutFallback: .matchingCatalog,
         appStoreReviewURL: URL(string: "https://apps.apple.com/app/id6827693301?action=write-review"),
-        smartEquipmentMode: .standardGym
+        smartEquipmentMode: .standardGym,
+        healthActivityType: .traditionalStrengthTraining
     )
 
     static var current: AppConfiguration {

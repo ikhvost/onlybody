@@ -1,4 +1,5 @@
 #include "App.xcconfig"
 APP_DISPLAY_NAME = OnlyWeights
 PRODUCT_BUNDLE_IDENTIFIER = ikhvost.onlyweights
+CODE_SIGN_ENTITLEMENTS = Configuration/App.entitlements
 SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) ONLYWEIGHTS
