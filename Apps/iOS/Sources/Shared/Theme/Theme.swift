@@ -88,6 +88,10 @@ enum Theme {
     static let muscleDiagramMaximumWidth: CGFloat = 560
     static let muscleDiagramNeutral = Color(white: 0.66)
     static let muscleDiagramSecondary = Color(red: 143 / 255, green: 171 / 255, blue: 176 / 255).opacity(0.6)
+    static let muscleHeatmapLow = Color(red: 232 / 255, green: 162 / 255, blue: 58 / 255, opacity: 0.35)
+    static let muscleHeatmapMedium = Color(red: 232 / 255, green: 162 / 255, blue: 58 / 255, opacity: 0.68)
+    static let muscleHeatmapDimmedOpacity: Double = 0.12
+    static let muscleVolumeAnatomyMaxHeight: CGFloat = 260
     static let muscleLegendMarkerSize: CGFloat = 8
     static let completionProgressHeight: CGFloat = 4
     static let completionBadgeCornerRadius: CGFloat = 8

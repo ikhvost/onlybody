@@ -73,9 +73,20 @@ struct LogActivityView: View {
                         .stroke(Theme.border, lineWidth: 1)
                 )
             }
+
+            if !viewModel.sessions.isEmpty {
+                LogMuscleVolumeCard(
+                    summary: viewModel.muscleVolume,
+                    selectedPeriod: viewModel.selectedMusclePeriod,
+                    selectedMuscle: viewModel.selectedMuscle,
+                    onSelectPeriod: viewModel.selectMusclePeriod,
+                    onSelectMuscle: viewModel.toggleSelectedMuscle
+                )
+            }
         }
         .padding(.horizontal, Theme.horizontalPadding)
         .padding(.bottom, Theme.space24)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("log.activity")
     }
 }

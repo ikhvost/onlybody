@@ -70,28 +70,36 @@ struct LogView: View {
 #Preview("Log — filled") {
     LogView(
         viewModel: {
-            var may1 = SessionSnapshot()
-            may1.id = UUID()
-            may1.workoutName = "Full Body"
-            may1.durationSeconds = 1450
+            var recent1 = SessionSnapshot()
+            recent1.id = UUID()
+            recent1.workoutName = "Upper Body"
+            recent1.durationSeconds = 1450
+            recent1.date = Calendar.current.date(byAdding: .day, value: -1, to: .now) ?? .now
+            recent1.items = [
+                SessionItemSnapshot(order: 0, exerciseName: "Standard Push-Ups", setReps: [12, 12, 10]),
+                SessionItemSnapshot(order: 1, exerciseName: "Pull-Ups", setReps: [8, 8, 7]),
+            ]
 
-            may1.date = Calendar.current.date(from: DateComponents(year: 2026, month: 5, day: 1)) ?? .now
+            var recent2 = SessionSnapshot()
+            recent2.id = UUID()
+            recent2.workoutName = "Lower Body"
+            recent2.durationSeconds = 2178
+            recent2.date = Calendar.current.date(byAdding: .day, value: -3, to: .now) ?? .now
+            recent2.items = [
+                SessionItemSnapshot(order: 0, exerciseName: "Squats", setReps: [15, 15, 15]),
+            ]
 
-            var april25 = SessionSnapshot()
-            april25.id = UUID()
-            april25.workoutName = "Upper Body"
-            april25.durationSeconds = 2178
+            var older = SessionSnapshot()
+            older.id = UUID()
+            older.workoutName = "Full Body"
+            older.durationSeconds = 1800
+            older.date = Calendar.current.date(byAdding: .day, value: -12, to: .now) ?? .now
+            older.items = [
+                SessionItemSnapshot(order: 0, exerciseName: "Standard Push-Ups", setReps: [12, 12, 12]),
+                SessionItemSnapshot(order: 1, exerciseName: "Squats", setReps: [15, 15, 15]),
+            ]
 
-            april25.date = Calendar.current.date(from: DateComponents(year: 2026, month: 4, day: 25)) ?? .now
-
-            var april20 = SessionSnapshot()
-            april20.id = UUID()
-            april20.workoutName = "Lower Body"
-            april20.durationSeconds = 1800
-
-            april20.date = Calendar.current.date(from: DateComponents(year: 2026, month: 4, day: 20)) ?? .now
-
-            let vm = LogViewModel(sessions: PreviewSessionRepository(sessions: [may1, april25, april20]))
+            let vm = LogViewModel(sessions: PreviewSessionRepository(sessions: [recent1, recent2, older]))
             Task { await vm.load() }
             return vm
         }(),

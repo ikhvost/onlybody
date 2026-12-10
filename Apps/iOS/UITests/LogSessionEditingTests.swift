@@ -47,6 +47,11 @@ final class LogSessionEditingTests: XCTestCase {
         XCTAssertTrue(logTab.waitForExistence(timeout: 10))
         logTab.tap()
 
+        XCTAssertTrue(app.descendants(matching: .any)["log.muscleVolume"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any)["log.muscleVolume.diagram"].waitForExistence(timeout: 10))
+        tapButton("log.muscleVolume.period.30")
+        tapButton("log.muscleVolume.period.7")
+
         tapButton("session.row")
         XCTAssertTrue(app.staticTexts["session.duration"].waitForExistence(timeout: 10))
 
@@ -75,6 +80,7 @@ final class LogSessionEditingTests: XCTestCase {
         confirmDelete.tap()
 
         XCTAssertTrue(app.descendants(matching: .any)["log.activity"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.descendants(matching: .any)["log.muscleVolume"].exists)
         XCTAssertEqual(app.buttons.matching(identifier: "session.row").count, 0)
 
         let libraryTab = app.tabBars.buttons["Exercises"]

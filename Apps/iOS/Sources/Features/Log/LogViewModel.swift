@@ -7,6 +7,7 @@ final class LogViewModel {
     private let locale: @MainActor () -> Locale
     private let sessionsRepository: any SessionRepository
     private let preferences: WorkoutPreferences
+    private let muscleProfiles: [String: ExerciseMuscleProfile]
 
     let weeklyGoalOptions = Array(StreakCalculator.weeklyGoalRange)
 
@@ -23,7 +24,11 @@ final class LogViewModel {
             calendar: calendar
         )
     }
+
     var heatmap: [[Bool]] = Array(repeating: Array(repeating: false, count: 20), count: 7)
+    var selectedMusclePeriod: MuscleVolumePeriod = .week
+    var selectedMuscle: MuscleGroup?
+    var muscleVolume = MuscleVolumeSummary.empty(period: .week)
 
     var activeDaysInHeatmap: Int { heatmap.flatMap { $0 }.filter { $0 }.count }
 
@@ -49,13 +54,15 @@ final class LogViewModel {
         preferences: WorkoutPreferences = WorkoutPreferences(),
         now: @escaping () -> Date = Date.init,
         calendar: Calendar = .current,
-        locale: (@MainActor () -> Locale)? = nil
+        locale: (@MainActor () -> Locale)? = nil,
+        muscleProfiles: [String: ExerciseMuscleProfile] = ExerciseMuscleCatalog.profiles
     ) {
         self.locale = locale ?? { calendar.locale ?? .autoupdatingCurrent }
         self.preferences = preferences
         self.now = now
         self.calendar = calendar
         self.sessionsRepository = sessions
+        self.muscleProfiles = muscleProfiles
     }
 
     func load() async {
@@ -68,9 +75,20 @@ final class LogViewModel {
             sessions = try await sessionsRepository.allSessions()
                 .sorted { $0.date > $1.date }
             heatmap = buildHeatmap(sessions: sessions)
+            refreshMuscleVolume()
         } catch {
             loadFailed = true
         }
+    }
+
+    func selectMusclePeriod(_ period: MuscleVolumePeriod) {
+        selectedMusclePeriod = period
+        selectedMuscle = nil
+        refreshMuscleVolume()
+    }
+
+    func toggleSelectedMuscle(_ muscle: MuscleGroup) {
+        selectedMuscle = (selectedMuscle == muscle) ? nil : muscle
     }
 
     func dayText(for session: SessionSnapshot) -> String {
@@ -88,6 +106,18 @@ final class LogViewModel {
 
     private let calendar: Calendar
     private let now: () -> Date
+
+    private func refreshMuscleVolume() {
+        muscleVolume = MuscleVolumeCalculator(profiles: muscleProfiles).calculate(
+            sessions: sessions,
+            period: selectedMusclePeriod,
+            today: now(),
+            calendar: calendar
+        )
+        if let selected = selectedMuscle, muscleVolume.entry(for: selected) == nil {
+            selectedMuscle = nil
+        }
+    }
 
     private func monthKey(for date: Date) -> String {
         let components = calendar.dateComponents([.year, .month], from: date)
@@ -113,6 +143,7 @@ final class LogViewModel {
         }
         return "\(monthName) \(year)"
     }
+
     private func buildHeatmap(sessions: [SessionSnapshot]) -> [[Bool]] {
         ActivityHeatmapCalculator().calculate(sessions: sessions, weeks: 20, today: now(), calendar: calendar).grid
     }

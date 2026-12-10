@@ -10,10 +10,16 @@ import Testing
 struct LogActivityTests {
     private let calendar = Calendar.current
 
-    private func makeSession(daysAgo: Int) -> SessionSnapshot {
+    private let profiles: [String: ExerciseMuscleProfile] = [
+        "Fixture Push": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders"], isFullBody: false),
+        "Fixture Squat": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Core"], isFullBody: false),
+    ]
+
+    private func makeSession(daysAgo: Int, items: [SessionItemSnapshot] = []) -> SessionSnapshot {
         let date = calendar.date(byAdding: .day, value: -daysAgo, to: Date())!
         var session = SessionSnapshot()
         session.date = date
+        session.items = items
         return session
     }
 
@@ -188,5 +194,56 @@ struct LogActivityTests {
         await viewModel.load()
 
         #expect(viewModel.errorMessage == nil)
+    }
+
+    // MARK: - Muscle volume
+
+    @Test
+    func loadPopulatesSevenDayMuscleVolumeAndPeriodSwitchExpandsToThirtyDays() async {
+        let repo = MockSessionRepository()
+        repo.stubbedSessions = [
+            makeSession(daysAgo: 1, items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [12, 10, 10])]),
+            makeSession(daysAgo: 14, items: [SessionItemSnapshot(exerciseName: "Fixture Squat", setReps: [10, 10, 10, 10])]),
+        ]
+
+        let viewModel = LogViewModel(sessions: repo, muscleProfiles: profiles)
+        await viewModel.load()
+
+        #expect(viewModel.selectedMusclePeriod == .week)
+        #expect(viewModel.muscleVolume.totalSets == 3)
+        #expect(viewModel.muscleVolume.entry(for: .chest)?.primarySets == 3)
+        #expect(viewModel.muscleVolume.entry(for: .quads) == nil)
+
+        viewModel.toggleSelectedMuscle(.chest)
+        #expect(viewModel.selectedMuscle == .chest)
+
+        viewModel.selectMusclePeriod(.month)
+        #expect(viewModel.selectedMusclePeriod == .month)
+        #expect(viewModel.selectedMuscle == nil)
+        #expect(viewModel.muscleVolume.totalSets == 7)
+        #expect(viewModel.muscleVolume.entry(for: .quads)?.primarySets == 4)
+    }
+
+    @Test
+    func toggleSelectedMuscleTogglesSelectionAndLoadClearsStaleSelection() async {
+        let repo = MockSessionRepository()
+        repo.stubbedSessions = [
+            makeSession(daysAgo: 0, items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [10, 10])]),
+        ]
+
+        let viewModel = LogViewModel(sessions: repo, muscleProfiles: profiles)
+        await viewModel.load()
+
+        viewModel.toggleSelectedMuscle(.chest)
+        #expect(viewModel.selectedMuscle == .chest)
+        viewModel.toggleSelectedMuscle(.chest)
+        #expect(viewModel.selectedMuscle == nil)
+
+        viewModel.toggleSelectedMuscle(.chest)
+        repo.stubbedSessions = [
+            makeSession(daysAgo: 0, items: [SessionItemSnapshot(exerciseName: "Fixture Squat", setReps: [10, 10])]),
+        ]
+        await viewModel.load()
+        #expect(viewModel.selectedMuscle == nil)
     }
 }
