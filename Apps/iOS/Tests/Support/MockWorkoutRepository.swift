@@ -39,6 +39,18 @@ final class MockWorkoutRepository: WorkoutRepository {
         }
         savedWorkouts.append(workout)
     }
+
+    func save(_ workouts: [WorkoutSnapshot]) async throws {
+        if shouldThrow {
+            throw TestError.expectedFailure
+        }
+        savedWorkouts.append(contentsOf: workouts)
+        for workout in workouts {
+            stubbedWorkouts.removeAll { $0.id == workout.id }
+            stubbedWorkouts.append(workout)
+        }
+        stubbedWorkouts.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
     func save(_ workout: WorkoutSnapshot, dailyVariant: SmartDailyVariant) async throws {
         if shouldThrow { throw TestError.expectedFailure }
         savedWorkouts.append(workout)

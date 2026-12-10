@@ -123,4 +123,87 @@ struct SwiftDataWorkoutRepositoryTests {
         #expect(all[0].scheduledDays == ["Sat"])
     }
 
+    @Test
+    func batchSavePersistsSharedExercisesAtomically() async throws {
+        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(
+            for: Exercise.self,
+            Workout.self, SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self,
+            WorkoutItem.self,
+            configurations: configuration
+        )
+        let pushUps = ExerciseSnapshot(name: "Standard Push-Ups", primaryMuscle: "Chest", equipment: ["None"])
+        let squats = ExerciseSnapshot(name: "Squats", primaryMuscle: "Quads", equipment: ["None"])
+        let repository = SwiftDataWorkoutRepository(
+            context: container.mainContext,
+            catalog: [pushUps, squats]
+        )
+
+        let first = WorkoutSnapshot(
+            name: "Day A",
+            mode: WorkoutMode.manual.rawValue,
+            scheduledDays: ["Mon"],
+            restSeconds: 60,
+            items: [
+                WorkoutItemSnapshot(order: 0, sets: 3, targetReps: 12, restSeconds: 60, exercise: pushUps),
+                WorkoutItemSnapshot(order: 1, sets: 3, targetReps: 15, restSeconds: 60, exercise: squats),
+            ]
+        )
+        let second = WorkoutSnapshot(
+            name: "Day B",
+            mode: WorkoutMode.manual.rawValue,
+            scheduledDays: ["Thu"],
+            restSeconds: 60,
+            items: [
+                WorkoutItemSnapshot(order: 0, sets: 4, targetReps: 10, restSeconds: 60, exercise: pushUps),
+            ]
+        )
+
+        try await repository.save([first, second])
+
+        let saved = try await repository.allWorkouts()
+        #expect(saved.map(\.name) == ["Day A", "Day B"])
+        #expect(saved[0].items.map { $0.exercise?.name } == ["Standard Push-Ups", "Squats"])
+        #expect(saved[1].items.map { $0.exercise?.name } == ["Standard Push-Ups"])
+        let exerciseCount = try container.mainContext.fetchCount(FetchDescriptor<Exercise>())
+        #expect(exerciseCount == 2)
+    }
+
+    @Test
+    func batchSaveRollsBackAllWorkoutsOnFailure() async throws {
+        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(
+            for: Exercise.self,
+            Workout.self, SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self,
+            WorkoutItem.self,
+            configurations: configuration
+        )
+        let pushUps = ExerciseSnapshot(name: "Standard Push-Ups", primaryMuscle: "Chest", equipment: ["None"])
+        let missing = ExerciseSnapshot(name: "Missing Exercise", primaryMuscle: "Chest", equipment: ["None"])
+        let repository = SwiftDataWorkoutRepository(
+            context: container.mainContext,
+            catalog: [pushUps]
+        )
+
+        let valid = WorkoutSnapshot(
+            name: "Valid Workout",
+            mode: WorkoutMode.manual.rawValue,
+            items: [WorkoutItemSnapshot(order: 0, sets: 3, targetReps: 12, restSeconds: 60, exercise: pushUps)]
+        )
+        let invalid = WorkoutSnapshot(
+            name: "Invalid Workout",
+            mode: WorkoutMode.manual.rawValue,
+            items: [WorkoutItemSnapshot(order: 0, sets: 3, targetReps: 12, restSeconds: 60, exercise: missing)]
+        )
+
+        await #expect(throws: PersistenceError.exerciseUnavailable) {
+            try await repository.save([valid, invalid])
+        }
+
+        let remaining = try await repository.allWorkouts()
+        #expect(remaining.isEmpty)
+        let exerciseCount = try container.mainContext.fetchCount(FetchDescriptor<Exercise>())
+        #expect(exerciseCount == 0)
+    }
+
 }

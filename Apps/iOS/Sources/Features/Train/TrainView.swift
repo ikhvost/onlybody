@@ -57,11 +57,15 @@ struct TrainView: View {
                         }
                         .transition(.opacity)
                     } else if viewModel.workouts.isEmpty {
-                        VStack {
-                            Spacer()
-                            TrainEmptyState(onCreate: showMusclePicker)
-                            Spacer()
-                        }
+                        TrainEmptyState(
+                            programs: viewModel.starterPrograms,
+                            installingProgramID: viewModel.installingProgramID,
+                            errorMessage: viewModel.installErrorMessage,
+                            onSelectProgram: { program in
+                                Task { await viewModel.installStarterProgram(program) }
+                            },
+                            onCreate: showMusclePicker
+                        )
                         .transition(.opacity)
                     } else {
                         VStack(spacing: Theme.space0) {

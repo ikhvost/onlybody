@@ -28,7 +28,14 @@ struct AppComposition {
     }
 
     func train() -> TrainViewModel {
-        TrainViewModel(workouts: workouts, appName: configuration.displayName, activeWorkouts: activeWorkouts, locale: currentLocale)
+        TrainViewModel(
+            workouts: workouts,
+            appName: configuration.displayName,
+            exercises: exercises,
+            activeWorkouts: activeWorkouts,
+            onScheduleChanged: { await reminders.refresh() },
+            locale: currentLocale
+        )
     }
     func log() -> LogViewModel {
         LogViewModel(sessions: sessions, preferences: preferences, locale: currentLocale)
