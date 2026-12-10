@@ -8,6 +8,7 @@ nonisolated struct BackupSettings: Codable, Equatable, Sendable {
     var workoutReminderMinutes: Int
     var weightUnit: WeightUnit
     var appLanguage: AppLanguage
+    var weeklyStreakGoal: Int
 
     private enum CodingKeys: String, CodingKey {
         case isTimerSoundEnabled
@@ -16,6 +17,7 @@ nonisolated struct BackupSettings: Codable, Equatable, Sendable {
         case workoutReminderMinutes
         case weightUnit
         case appLanguage
+        case weeklyStreakGoal
     }
 
     init(
@@ -24,7 +26,8 @@ nonisolated struct BackupSettings: Codable, Equatable, Sendable {
         areWorkoutRemindersEnabled: Bool,
         workoutReminderMinutes: Int,
         weightUnit: WeightUnit,
-        appLanguage: AppLanguage
+        appLanguage: AppLanguage,
+        weeklyStreakGoal: Int = StreakCalculator.defaultWeeklyGoal
     ) {
         self.isTimerSoundEnabled = isTimerSoundEnabled
         self.keepsScreenAwake = keepsScreenAwake
@@ -32,6 +35,7 @@ nonisolated struct BackupSettings: Codable, Equatable, Sendable {
         self.workoutReminderMinutes = workoutReminderMinutes
         self.weightUnit = weightUnit
         self.appLanguage = appLanguage
+        self.weeklyStreakGoal = weeklyStreakGoal
     }
 
     init(from decoder: any Decoder) throws {
@@ -42,5 +46,6 @@ nonisolated struct BackupSettings: Codable, Equatable, Sendable {
         workoutReminderMinutes = try container.decode(Int.self, forKey: .workoutReminderMinutes)
         weightUnit = try container.decode(WeightUnit.self, forKey: .weightUnit)
         appLanguage = try container.decode(AppLanguage.self, forKey: .appLanguage)
+        weeklyStreakGoal = try container.decodeIfPresent(Int.self, forKey: .weeklyStreakGoal) ?? StreakCalculator.defaultWeeklyGoal
     }
 }

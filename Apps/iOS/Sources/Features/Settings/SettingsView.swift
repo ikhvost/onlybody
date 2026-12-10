@@ -53,6 +53,8 @@ struct SettingsView: View {
                             SettingsNotificationsLink(action: onNotifications)
                             Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
                             SettingsWeightUnitPicker(viewModel: viewModel)
+                            Rectangle().fill(Theme.border).frame(height: Theme.dividerThickness)
+                            SettingsWeeklyGoalPicker(viewModel: viewModel)
                         }
 
                         SettingsLanguageSection(viewModel: viewModel)

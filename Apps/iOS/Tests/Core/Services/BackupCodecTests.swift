@@ -83,7 +83,8 @@ struct BackupCodecTests {
                 areWorkoutRemindersEnabled: true,
                 workoutReminderMinutes: 19 * 60 + 30,
                 weightUnit: .pounds,
-                appLanguage: .ukrainian
+                appLanguage: .ukrainian,
+                weeklyStreakGoal: 4
             )
         )
 
@@ -199,6 +200,20 @@ struct BackupCodecTests {
         let decoded = try BackupCodec().decode(Data(legacyJSON.utf8), expectedProduct: .onlyBody)
         #expect(!decoded.settings.isTimerSoundEnabled)
         #expect(decoded.settings.keepsScreenAwake)
+        #expect(decoded.settings.weeklyStreakGoal == 3)
+    }
+
+    @Test func decodeClampsOutOfRangeWeeklyStreakGoal() throws {
+        let codec = BackupCodec()
+        var low = sampleBackup(product: .onlyBody)
+        low.settings.weeklyStreakGoal = 0
+        let decodedLow = try codec.decode(try codec.encode(low), expectedProduct: .onlyBody)
+        #expect(decodedLow.settings.weeklyStreakGoal == 1)
+
+        var high = sampleBackup(product: .onlyBody)
+        high.settings.weeklyStreakGoal = 12
+        let decodedHigh = try codec.decode(try codec.encode(high), expectedProduct: .onlyBody)
+        #expect(decodedHigh.settings.weeklyStreakGoal == 7)
     }
 
     private func sampleBackup(product: ProductBrand) -> AppBackup {

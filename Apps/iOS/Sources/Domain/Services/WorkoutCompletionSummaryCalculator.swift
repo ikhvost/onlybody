@@ -296,6 +296,7 @@ nonisolated struct WorkoutCompletionSummaryCalculator: Sendable {
         }
         return StreakCalculator().calculate(
             sessions: sessionsForStats,
+            weeklyGoal: input.weeklyStreakGoal,
             today: input.finishedAt,
             calendar: input.calendar
         )

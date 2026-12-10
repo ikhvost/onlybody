@@ -55,6 +55,7 @@ struct WorkoutCompletionSummaryCalculatorTests {
             items: [benchItem, squatItem],
             completedRows: rows,
             priorSessions: [priorSession],
+            weeklyStreakGoal: 2,
             calendar: cal
         ))
 
@@ -71,8 +72,10 @@ struct WorkoutCompletionSummaryCalculatorTests {
         #expect(summary.exercises[0].delta?.maxWeightKgDelta == 10)
         #expect(summary.records.contains { $0.kind == .maxWeight && $0.value == 60 })
         #expect(summary.records.contains { $0.kind == .maxSetReps && $0.value == 10 })
-        #expect(summary.streakStats.current == 2)
-        #expect(summary.streakStats.longest == 2)
+        #expect(summary.streakStats.current == 1)
+        #expect(summary.streakStats.longest == 1)
+        #expect(summary.streakStats.currentWeekCompleted == 2)
+        #expect(summary.streakStats.weeklyGoal == 2)
     }
 
     @Test func skipsFakeRecordsOnFirstSessionAndStaysIdempotentWhenSavedSessionIncluded() throws {
@@ -106,7 +109,9 @@ struct WorkoutCompletionSummaryCalculatorTests {
         #expect(summary.records.isEmpty)
         #expect(!summary.hasWeightedSets)
         #expect(summary.streakStats.total == 1)
-        #expect(summary.streakStats.current == 1)
+        #expect(summary.streakStats.current == 0)
+        #expect(summary.streakStats.currentWeekCompleted == 1)
+        #expect(summary.streakStats.weeklyGoal == 3)
     }
 
     @Test func separatesHoldSecondsFromRepsAndSkipsVolumeTonnageForTimedExercises() throws {

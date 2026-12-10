@@ -46,6 +46,9 @@ nonisolated struct BackupCodec: Sendable {
         backup.settings.workoutReminderMinutes = WorkoutReminderTime(
             minutes: backup.settings.workoutReminderMinutes
         ).minutes
+        backup.settings.weeklyStreakGoal = StreakCalculator.clampedWeeklyGoal(
+            backup.settings.weeklyStreakGoal
+        )
 
         return backup
     }

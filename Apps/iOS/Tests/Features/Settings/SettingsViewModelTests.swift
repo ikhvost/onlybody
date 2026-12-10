@@ -71,6 +71,34 @@ struct SettingsViewModelTests {
         #expect(savedValues == [false, true])
     }
 
+    @Test func changingWeeklyStreakGoalPersistsAndReopensAndExportsIntoBackup() async throws {
+        let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        var savedGoals: [Int] = []
+        let preferences = WorkoutPreferences(saveWeeklyStreakGoal: { savedGoals.append($0) })
+        let backups = MockBackupRepository()
+        let model = SettingsViewModel(
+            appName: "OnlyBody",
+            version: "2.4.0",
+            preferences: preferences,
+            productBrand: .onlyBody,
+            backups: backups,
+            fileWriter: BackupFileWriter(baseDirectory: directory)
+        )
+
+        #expect(model.weeklyStreakGoal == 3)
+        model.weeklyStreakGoal = 5
+        model.weeklyStreakGoal = 5
+        let reopened = SettingsViewModel(appName: "OnlyBody", version: "2.4.0", preferences: preferences)
+        #expect(reopened.weeklyStreakGoal == 5)
+        #expect(savedGoals == [5])
+
+        await model.exportBackupJSON()
+        let file = try #require(model.exportedFile)
+        let decoded = try BackupCodec().decode(Data(contentsOf: file.url), expectedProduct: .onlyBody)
+        #expect(decoded.settings.weeklyStreakGoal == 5)
+    }
+
     @Test func exportBackupWritesJSONFileAndClearRemovesIt() async throws {
         let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -195,7 +223,8 @@ struct SettingsViewModelTests {
                 areWorkoutRemindersEnabled: true,
                 workoutReminderMinutes: 18 * 60 + 15,
                 weightUnit: .pounds,
-                appLanguage: .ukrainian
+                appLanguage: .ukrainian,
+                weeklyStreakGoal: 6
             )
         )
         let data = try BackupCodec().encode(incomingBackup)
@@ -221,6 +250,7 @@ struct SettingsViewModelTests {
         #expect(preferences.workoutReminderTime.minutes == 18 * 60 + 15)
         #expect(preferences.weightUnit == .pounds)
         #expect(preferences.appLanguage == .ukrainian)
+        #expect(preferences.weeklyStreakGoal == 6)
     }
 
     @Test func invalidImportAndReplaceFailuresLeaveExistingStateIntactAndSurfaceLocalizedError() async throws {

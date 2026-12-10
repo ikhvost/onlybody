@@ -24,7 +24,7 @@ struct ScreenshotStoreFixtureTests {
         }
         try context.save()
         let product = AppConfiguration.current.displayName
-        let today = Date.now
+        let today = try #require(Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 18, hour: 12)))
         try ScreenshotStoreFixture.populate(store, product: product, language: "uk", today: today)
         let workouts = try context.fetch(FetchDescriptor<Workout>())
         #expect(workouts.count == 4)
@@ -33,7 +33,7 @@ struct ScreenshotStoreFixtureTests {
         let sessions = try await SwiftDataSessionRepository(context: context).allSessions()
         #expect(sessions.count == 55)
         #expect(sessions.allSatisfy { $0.items.count == 4 && $0.items.allSatisfy { $0.setReps.count == 3 } })
-        #expect(StreakCalculator().calculate(sessions: sessions, today: today).current == 3)
+        #expect(StreakCalculator().calculate(sessions: sessions, today: today).current == 18)
         try ScreenshotStoreFixture.populate(store, product: product, language: "en", today: today)
         #expect(try context.fetchCount(FetchDescriptor<Workout>()) == 4)
         #expect(try context.fetchCount(FetchDescriptor<Session>()) == 55)

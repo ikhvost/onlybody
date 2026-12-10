@@ -9,5 +9,6 @@ nonisolated struct WorkoutCompletionSummaryInput: Sendable {
     let items: [WorkoutItemSnapshot]
     let completedRows: [WorkoutSetID: WorkoutSetDraft]
     let priorSessions: [SessionSnapshot]
+    var weeklyStreakGoal: Int = StreakCalculator.defaultWeeklyGoal
     var calendar: Calendar = .current
 }

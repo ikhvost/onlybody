@@ -6,8 +6,23 @@ import Observation
 final class LogViewModel {
     private let locale: @MainActor () -> Locale
     private let sessionsRepository: any SessionRepository
+    private let preferences: WorkoutPreferences
 
-    var stats = StreakStats(current: 0, longest: 0, total: 0)
+    let weeklyGoalOptions = Array(StreakCalculator.weeklyGoalRange)
+
+    var weeklyStreakGoal: Int {
+        get { preferences.weeklyStreakGoal }
+        set { preferences.weeklyStreakGoal = newValue }
+    }
+
+    var stats: StreakStats {
+        StreakCalculator().calculate(
+            sessions: sessions,
+            weeklyGoal: preferences.weeklyStreakGoal,
+            today: now(),
+            calendar: calendar
+        )
+    }
     var heatmap: [[Bool]] = Array(repeating: Array(repeating: false, count: 20), count: 7)
 
     var activeDaysInHeatmap: Int { heatmap.flatMap { $0 }.filter { $0 }.count }
@@ -30,10 +45,14 @@ final class LogViewModel {
     }
 
     init(
-        sessions: any SessionRepository, now: @escaping () -> Date = Date.init, calendar: Calendar = .current,
+        sessions: any SessionRepository,
+        preferences: WorkoutPreferences = WorkoutPreferences(),
+        now: @escaping () -> Date = Date.init,
+        calendar: Calendar = .current,
         locale: (@MainActor () -> Locale)? = nil
     ) {
         self.locale = locale ?? { calendar.locale ?? .autoupdatingCurrent }
+        self.preferences = preferences
         self.now = now
         self.calendar = calendar
         self.sessionsRepository = sessions
@@ -48,7 +67,6 @@ final class LogViewModel {
         do {
             sessions = try await sessionsRepository.allSessions()
                 .sorted { $0.date > $1.date }
-            stats = StreakCalculator().calculate(sessions: sessions, today: now(), calendar: calendar)
             heatmap = buildHeatmap(sessions: sessions)
         } catch {
             loadFailed = true

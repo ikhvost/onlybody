@@ -44,7 +44,7 @@ struct NativeDesignReviewFixture {
         active = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: workout.id,
                                         time: PreviewWorkoutTimeSource(now: date), alwaysShowsWeight: AppConfiguration.current.alwaysShowsWeight)
         library = LibraryViewModel(exercises: exercises)
-        log = LogViewModel(sessions: sessions, now: { date })
+        log = LogViewModel(sessions: sessions, preferences: preferences, now: { date })
         overview = WorkoutOverviewViewModel(workoutID: workout.id, workouts: workouts)
         history = ExerciseHistoryViewModel(exerciseName: name, sessions: sessions)
         settings = SettingsViewModel(
@@ -59,7 +59,8 @@ struct NativeDesignReviewFixture {
         ]
         completionSummary = WorkoutCompletionSummaryCalculator().calculate(WorkoutCompletionSummaryInput(
             sessionID: UUID(), workoutName: workout.name, finishedAt: date, durationSeconds: 240,
-            items: [item], completedRows: rows, priorSessions: [session]
+            items: [item], completedRows: rows, priorSessions: [session],
+            weeklyStreakGoal: preferences.weeklyStreakGoal
         ))
         await train.load()
         await emptyTrain.load()

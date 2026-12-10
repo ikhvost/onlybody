@@ -6,22 +6,37 @@ struct LogActivityView: View {
     let viewModel: LogViewModel
 
     var body: some View {
+        let stats = viewModel.stats
         VStack(spacing: Theme.space20) {
-            HStack(spacing: Theme.space8) {
-                StatCard(
-                    label: locale.string(.uiDesignStreak),
-                    value: "\(viewModel.stats.current)",
-                    isAccent: false
-                )
-                StatCard(
-                    label: locale.string(.uiDesignBest),
-                    value: "\(viewModel.stats.longest)",
-                    isAccent: true
-                )
-                StatCard(
-                    label: locale.string(.uiDesignSessions),
-                    value: "\(viewModel.stats.total)",
-                    isAccent: true
+            VStack(spacing: Theme.space10) {
+                HStack(spacing: Theme.space8) {
+                    StatCard(
+                        label: locale.string(.uiDesignStreak),
+                        value: "\(stats.current)",
+                        unit: locale.string(.uiStreakWeeksUnit),
+                        isAccent: stats.current > 0
+                    )
+                    StatCard(
+                        label: locale.string(.uiDesignBest),
+                        value: "\(stats.longest)",
+                        unit: locale.string(.uiStreakWeeksUnit),
+                        isAccent: true
+                    )
+                    StatCard(
+                        label: locale.string(.uiDesignSessions),
+                        value: "\(stats.total)",
+                        isAccent: true
+                    )
+                }
+
+                LogWeeklyGoalCard(
+                    completed: stats.currentWeekCompleted,
+                    goal: stats.weeklyGoal,
+                    options: viewModel.weeklyGoalOptions,
+                    selectedGoal: Binding(
+                        get: { viewModel.weeklyStreakGoal },
+                        set: { viewModel.weeklyStreakGoal = $0 }
+                    )
                 )
             }
 

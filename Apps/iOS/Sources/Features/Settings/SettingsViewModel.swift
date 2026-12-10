@@ -23,6 +23,7 @@ final class SettingsViewModel {
     private let fileWriter: BackupFileWriter
     private var restAlertsUnavailable = false
     let weightUnits = WeightUnit.allCases
+    let weeklyGoalOptions = Array(StreakCalculator.weeklyGoalRange)
 
     private(set) var isProcessingData = false
     var exportedFile: BackupExportFile?
@@ -46,6 +47,11 @@ final class SettingsViewModel {
     var weightUnit: WeightUnit {
         get { preferences.weightUnit }
         set { preferences.weightUnit = newValue }
+    }
+
+    var weeklyStreakGoal: Int {
+        get { preferences.weeklyStreakGoal }
+        set { preferences.weeklyStreakGoal = newValue }
     }
 
     var isTimerSoundEnabled: Bool {
@@ -249,7 +255,8 @@ final class SettingsViewModel {
             areWorkoutRemindersEnabled: preferences.areWorkoutRemindersEnabled,
             workoutReminderMinutes: preferences.workoutReminderTime.minutes,
             weightUnit: preferences.weightUnit,
-            appLanguage: preferences.appLanguage
+            appLanguage: preferences.appLanguage,
+            weeklyStreakGoal: preferences.weeklyStreakGoal
         )
     }
 
@@ -260,6 +267,7 @@ final class SettingsViewModel {
         preferences.workoutReminderTime = WorkoutReminderTime(minutes: settings.workoutReminderMinutes)
         preferences.weightUnit = settings.weightUnit
         preferences.appLanguage = settings.appLanguage
+        preferences.weeklyStreakGoal = StreakCalculator.clampedWeeklyGoal(settings.weeklyStreakGoal)
     }
 
     private func replaceExportedFile(with file: BackupExportFile) {

@@ -119,4 +119,29 @@ struct WorkoutPreferencesStoreTests {
         #expect(WorkoutPreferencesStore(defaults: defaults, namespace: "Other-test").makePreferences().keepsScreenAwake)
         #expect(!WorkoutPreferencesStore(defaults: defaults, namespace: "UI-test").makePreferences().keepsScreenAwake)
     }
+
+    @Test func weeklyStreakGoalDefaultsToThreeClampsAndRespectsNamespace() throws {
+        let suite = "WorkoutPreferencesTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let preferences = WorkoutPreferencesStore(defaults: defaults).makePreferences()
+        #expect(preferences.weeklyStreakGoal == 3)
+        preferences.weeklyStreakGoal = 5
+        #expect(WorkoutPreferencesStore(defaults: defaults).makePreferences().weeklyStreakGoal == 5)
+
+        preferences.weeklyStreakGoal = 0
+        #expect(preferences.weeklyStreakGoal == 1)
+        #expect(WorkoutPreferencesStore(defaults: defaults).makePreferences().weeklyStreakGoal == 1)
+
+        preferences.weeklyStreakGoal = 99
+        #expect(preferences.weeklyStreakGoal == 7)
+        #expect(WorkoutPreferencesStore(defaults: defaults).makePreferences().weeklyStreakGoal == 7)
+
+        defaults.set(0, forKey: "UI-test.weeklyStreakGoal")
+        #expect(WorkoutPreferencesStore(defaults: defaults, namespace: "UI-test").makePreferences().weeklyStreakGoal == 1)
+        defaults.set(42, forKey: "Other-test.weeklyStreakGoal")
+        #expect(WorkoutPreferencesStore(defaults: defaults, namespace: "Other-test").makePreferences().weeklyStreakGoal == 7)
+        #expect(WorkoutPreferencesStore(defaults: defaults).makePreferences().weeklyStreakGoal == 7)
+    }
 }

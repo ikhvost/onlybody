@@ -24,6 +24,19 @@ final class WorkoutPreferences {
     private let saveReminderTime: @MainActor (WorkoutReminderTime) -> Void
     private let saveWeightUnit: @MainActor (WeightUnit) -> Void
     private let saveAppLanguage: @MainActor (AppLanguage) -> Void
+    private let saveWeeklyStreakGoal: @MainActor (Int) -> Void
+
+    var weeklyStreakGoal: Int {
+        didSet {
+            let clamped = StreakCalculator.clampedWeeklyGoal(weeklyStreakGoal)
+            if weeklyStreakGoal != clamped {
+                weeklyStreakGoal = clamped
+                return
+            }
+            guard weeklyStreakGoal != oldValue else { return }
+            saveWeeklyStreakGoal(weeklyStreakGoal)
+        }
+    }
 
     var appLanguage: AppLanguage {
         didSet {
@@ -65,7 +78,9 @@ final class WorkoutPreferences {
         weightUnit: WeightUnit = .kilograms,
         saveWeightUnit: @escaping @MainActor (WeightUnit) -> Void = { _ in },
         appLanguage: AppLanguage = .system,
-        saveAppLanguage: @escaping @MainActor (AppLanguage) -> Void = { _ in }
+        saveAppLanguage: @escaping @MainActor (AppLanguage) -> Void = { _ in },
+        weeklyStreakGoal: Int = StreakCalculator.defaultWeeklyGoal,
+        saveWeeklyStreakGoal: @escaping @MainActor (Int) -> Void = { _ in }
     ) {
         self.isTimerSoundEnabled = isTimerSoundEnabled
         self.saveTimerSound = saveTimerSound
@@ -79,5 +94,7 @@ final class WorkoutPreferences {
         self.saveWeightUnit = saveWeightUnit
         self.appLanguage = appLanguage
         self.saveAppLanguage = saveAppLanguage
+        self.weeklyStreakGoal = StreakCalculator.clampedWeeklyGoal(weeklyStreakGoal)
+        self.saveWeeklyStreakGoal = saveWeeklyStreakGoal
     }
 }

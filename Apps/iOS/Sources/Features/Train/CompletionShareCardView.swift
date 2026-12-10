@@ -53,7 +53,7 @@ struct CompletionShareCardView: View {
                 } else {
                     CompletionShareStatPill(
                         label: locale.string(.uiDesignStreak),
-                        value: locale.string(.uiCompletionDaysCount(summary.streakStats.current))
+                        value: locale.string(.uiCompletionWeeksCount(summary.streakStats.current))
                     )
                 }
             }

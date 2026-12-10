@@ -30,7 +30,9 @@ struct AppComposition {
     func train() -> TrainViewModel {
         TrainViewModel(workouts: workouts, appName: configuration.displayName, activeWorkouts: activeWorkouts, locale: currentLocale)
     }
-    func log() -> LogViewModel { LogViewModel(sessions: sessions, locale: currentLocale) }
+    func log() -> LogViewModel {
+        LogViewModel(sessions: sessions, preferences: preferences, locale: currentLocale)
+    }
     func sessionDetail(_ session: SessionSnapshot) -> SessionDetailViewModel {
         SessionDetailViewModel(session: session, sessions: sessions, preferences: preferences)
     }

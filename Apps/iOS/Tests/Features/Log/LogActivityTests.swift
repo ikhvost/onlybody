@@ -20,20 +20,65 @@ struct LogActivityTests {
     // MARK: - Load populates stats
 
     @Test
-    func loadPopulatesStatsFromSessions() async {
+    func loadPopulatesStatsFromSessions() async throws {
+        var fixedCalendar = Calendar(identifier: .gregorian)
+        fixedCalendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let wednesday = try #require(fixedCalendar.date(from: DateComponents(year: 2026, month: 6, day: 3, hour: 12)))
+        let tuesday = try #require(fixedCalendar.date(from: DateComponents(year: 2026, month: 6, day: 2, hour: 12)))
+        let monday = try #require(fixedCalendar.date(from: DateComponents(year: 2026, month: 6, day: 1, hour: 12)))
+
         let repo = MockSessionRepository()
         repo.stubbedSessions = [
-            makeSession(daysAgo: 2),
-            makeSession(daysAgo: 1),
-            makeSession(daysAgo: 0),
+            SessionSnapshot(date: monday),
+            SessionSnapshot(date: tuesday),
+            SessionSnapshot(date: wednesday),
         ]
 
-        let viewModel = LogViewModel(sessions: repo)
+        let viewModel = LogViewModel(sessions: repo, now: { wednesday }, calendar: fixedCalendar)
         await viewModel.load()
 
-        #expect(viewModel.stats.current == 3)
-        #expect(viewModel.stats.longest == 3)
+        #expect(viewModel.stats.current == 1)
+        #expect(viewModel.stats.longest == 1)
         #expect(viewModel.stats.total == 3)
+        #expect(viewModel.stats.currentWeekCompleted == 3)
+        #expect(viewModel.stats.weeklyGoal == 3)
+    }
+
+    @Test
+    func changingWeeklyGoalRecalculatesStatsFromLogAndSharedPreferences() async throws {
+        var fixedCalendar = Calendar(identifier: .gregorian)
+        fixedCalendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let wednesday = try #require(fixedCalendar.date(from: DateComponents(year: 2026, month: 6, day: 3, hour: 12)))
+        let monday = try #require(fixedCalendar.date(from: DateComponents(year: 2026, month: 6, day: 1, hour: 12)))
+
+        let repo = MockSessionRepository()
+        repo.stubbedSessions = [
+            SessionSnapshot(date: monday),
+            SessionSnapshot(date: wednesday),
+        ]
+
+        let preferences = WorkoutPreferences()
+        let viewModel = LogViewModel(
+            sessions: repo,
+            preferences: preferences,
+            now: { wednesday },
+            calendar: fixedCalendar
+        )
+        await viewModel.load()
+
+        #expect(viewModel.stats.current == 0)
+        #expect(viewModel.stats.currentWeekCompleted == 2)
+        #expect(viewModel.stats.weeklyGoal == 3)
+
+        viewModel.weeklyStreakGoal = 2
+        #expect(preferences.weeklyStreakGoal == 2)
+        #expect(viewModel.stats.current == 1)
+        #expect(viewModel.stats.longest == 1)
+        #expect(viewModel.stats.weeklyGoal == 2)
+
+        preferences.weeklyStreakGoal = 4
+        #expect(viewModel.stats.current == 0)
+        #expect(viewModel.stats.weeklyGoal == 4)
     }
 
     @Test

@@ -55,7 +55,7 @@ enum ScreenshotStoreFixture {
             }
             workouts.append(workout)
         }
-        // Three sessions per week across 18 weeks, plus yesterday for a three-day current streak.
+        // Three sessions per week across 18 weeks for an 18-week streak, plus an extra recent session.
         var offsets = [1]
         for week in 0..<18 { offsets.append(contentsOf: [week * 7, week * 7 + 2, week * 7 + 4]) }
         offsets.sort()

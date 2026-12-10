@@ -753,7 +753,8 @@ final class ActiveWorkoutViewModel {
     private func refreshCompletionSummary() {
         completionSummary = WorkoutCompletionSummaryCalculator().calculate(WorkoutCompletionSummaryInput(
             sessionID: sessionID, workoutName: workoutName, finishedAt: finishedAt ?? time.now,
-            durationSeconds: elapsedSeconds, items: items, completedRows: rows, priorSessions: allPriorSessions
+            durationSeconds: elapsedSeconds, items: items, completedRows: rows, priorSessions: allPriorSessions,
+            weeklyStreakGoal: preferences.weeklyStreakGoal
         ))
     }
 

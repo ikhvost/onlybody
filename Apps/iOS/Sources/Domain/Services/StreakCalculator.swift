@@ -1,13 +1,24 @@
 import Foundation
 
 nonisolated struct StreakCalculator: Sendable {
+    static let defaultWeeklyGoal = 3
+    static let weeklyGoalRange = 1...7
 
-    func calculate(sessions: [SessionSnapshot], today: Date = .now, calendar: Calendar = .current) -> StreakStats {
+    static func clampedWeeklyGoal(_ goal: Int) -> Int {
+        min(max(goal, weeklyGoalRange.lowerBound), weeklyGoalRange.upperBound)
+    }
+
+    func calculate(
+        sessions: [SessionSnapshot],
+        weeklyGoal: Int = StreakCalculator.defaultWeeklyGoal,
+        today: Date = .now,
+        calendar: Calendar = .current
+    ) -> StreakStats {
+        let goal = Self.clampedWeeklyGoal(weeklyGoal)
         let total = sessions.count
-        let todayStart = calendar.startOfDay(for: today)
 
         guard !sessions.isEmpty else {
-            return StreakStats(current: 0, longest: 0, total: 0)
+            return StreakStats(current: 0, longest: 0, total: 0, currentWeekCompleted: 0, weeklyGoal: goal)
         }
 
         var uniqueDays: Set<Date> = []
@@ -15,43 +26,73 @@ nonisolated struct StreakCalculator: Sendable {
             uniqueDays.insert(calendar.startOfDay(for: session.date))
         }
 
-        let sortedDays = uniqueDays.sorted()
+        var daysPerWeek: [Date: Int] = [:]
+        for day in uniqueDays {
+            let weekStart = startOfMondayWeek(for: day, calendar: calendar)
+            daysPerWeek[weekStart, default: 0] += 1
+        }
+
+        let currentWeekStart = startOfMondayWeek(for: today, calendar: calendar)
+        let currentWeekCompleted = daysPerWeek[currentWeekStart, default: 0]
+
+        let qualifyingWeeks = daysPerWeek
+            .filter { $0.value >= goal }
+            .map(\.key)
+            .sorted()
+        let qualifyingWeekSet = Set(qualifyingWeeks)
 
         var current = 0
-        if let lastDay = sortedDays.last, calendar.isDate(lastDay, inSameDayAs: today) {
-            current = 1
-            var cursor = calendar.date(byAdding: .day, value: -1, to: todayStart) ?? todayStart
-            for day in sortedDays.dropLast().reversed() {
-                if calendar.isDate(day, inSameDayAs: cursor) {
-                    current += 1
-                    guard let previous = calendar.date(byAdding: .day, value: -1, to: cursor) else {
-                        break
-                    }
-                    cursor = previous
-                } else {
-                    break
-                }
-            }
+        var cursor: Date
+        if qualifyingWeekSet.contains(currentWeekStart) {
+            cursor = currentWeekStart
+        } else {
+            cursor = previousMondayWeek(before: currentWeekStart, calendar: calendar)
+        }
+
+        while qualifyingWeekSet.contains(cursor) {
+            current += 1
+            let previous = previousMondayWeek(before: cursor, calendar: calendar)
+            guard previous < cursor else { break }
+            cursor = previous
         }
 
         var longest = 0
-        if !sortedDays.isEmpty {
+        if !qualifyingWeeks.isEmpty {
             var run = 1
-            var prev = sortedDays[0]
-            for i in 1..<sortedDays.count {
-                let day = sortedDays[i]
-                let diff = calendar.dateComponents([.day], from: prev, to: day).day ?? 0
-                if diff == 1 {
+            var prev = qualifyingWeeks[0]
+            for i in 1..<qualifyingWeeks.count {
+                let week = qualifyingWeeks[i]
+                if let expectedNext = calendar.date(byAdding: .day, value: 7, to: prev),
+                   calendar.isDate(week, inSameDayAs: expectedNext) {
                     run += 1
                 } else {
                     longest = max(longest, run)
                     run = 1
                 }
-                prev = day
+                prev = week
             }
             longest = max(longest, run)
         }
 
-        return StreakStats(current: current, longest: longest, total: total)
+        return StreakStats(
+            current: current,
+            longest: longest,
+            total: total,
+            currentWeekCompleted: currentWeekCompleted,
+            weeklyGoal: goal
+        )
+    }
+
+    private func startOfMondayWeek(for date: Date, calendar: Calendar) -> Date {
+        let dayStart = calendar.startOfDay(for: date)
+        let weekday = calendar.component(.weekday, from: dayStart)
+        let daysSinceMonday = weekday >= 2 ? weekday - 2 : 6
+        let monday = calendar.date(byAdding: .day, value: -daysSinceMonday, to: dayStart) ?? dayStart
+        return calendar.startOfDay(for: monday)
+    }
+
+    private func previousMondayWeek(before weekStart: Date, calendar: Calendar) -> Date {
+        let previous = calendar.date(byAdding: .day, value: -7, to: weekStart) ?? weekStart
+        return calendar.startOfDay(for: previous)
     }
 }
