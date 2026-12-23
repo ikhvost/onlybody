@@ -102,7 +102,7 @@ struct BodyweightApp: App {
             restAlerts = alerts
             system.restAlerts = alerts
             liveActivity = isolatedUITest ? nil : SystemWorkoutLiveActivity()
-            healthWorkouts = isolatedUITest ? PreviewHealthWorkoutClient() : SystemHealthWorkoutClient()
+            healthWorkouts = Self.makeHealthWorkoutClient(isolatedUITest: isolatedUITest)
             reviewPrompts = Self.makeReviewCoordinator(
                 sessions: sessions,
                 namespace: preferenceNamespace,
@@ -115,6 +115,13 @@ struct BodyweightApp: App {
         } catch {
             fatalError("ModelContainer failed: \(error)")
         }
+    }
+
+    private static func makeHealthWorkoutClient(isolatedUITest: Bool) -> any HealthWorkoutClient {
+        #if DEBUG
+        if isolatedUITest { return PreviewHealthWorkoutClient() }
+        #endif
+        return SystemHealthWorkoutClient()
     }
 
     private static func makeReviewCoordinator(
