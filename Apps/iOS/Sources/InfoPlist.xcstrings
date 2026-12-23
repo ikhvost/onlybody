@@ -1,6 +1,77 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app only saves completed strength workouts to Apple Health and does not read your Apple Health data."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей застосунок лише зберігає завершені силові тренування в Apple Health і не читає ваші дані Apple Health."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta aplikacja zapisuje tylko ukończone treningi siłowe w Apple Health i nie odczytuje Twoich danych z Apple Health."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese App speichert nur abgeschlossene Krafttrainings in Apple Health und liest keine deiner Apple Health-Daten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette app enregistre uniquement vos séances de musculation terminées dans Apple Health et ne lit pas vos données Apple Health."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta app solo guarda los entrenamientos de fuerza completados en Apple Health y no lee tus datos de Apple Health."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリは完了した筋力トレーニングをヘルスケアに保存するだけで、ヘルスケアのデータを読み取ることはありません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este app apenas salva treinos de força concluídos no Apple Health e não lê seus dados do Apple Health."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 App 只會將已完成的力量訓練儲存至 Apple 健康，不會讀取您的 Apple 健康資料。"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den här appen sparar bara slutförda styrkepass i Apple Health och läser inte dina Apple Health-data."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app slaat alleen voltooide krachttrainingen op in Apple Health en leest je Apple Health-gegevens niet."
+          }
+        }
+      }
+    },
     "NSHealthUpdateUsageDescription": {
       "extractionState": "manual",
       "localizations": {

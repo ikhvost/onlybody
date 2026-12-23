@@ -10,6 +10,8 @@
 	<true/>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Save completed strength workouts to Apple Health to track your training history and activity rings.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>This app only saves completed strength workouts to Apple Health and does not read your Apple Health data.</string>
 	<key>UIUserInterfaceStyle</key>
 	<string>Dark</string>
 	<key>UIAppFonts</key>
