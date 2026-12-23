@@ -44,6 +44,11 @@ final class LibraryViewModel {
         allExercises.first { $0.id == id }
     }
 
+    func includeIfNeeded(_ exercise: ExerciseSnapshot) {
+        guard !allExercises.contains(where: { $0.id == exercise.id }) else { return }
+        allExercises.append(exercise)
+    }
+
     func load() async {
         guard !isLoading else {
             return

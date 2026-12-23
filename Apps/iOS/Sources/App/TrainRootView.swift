@@ -5,6 +5,7 @@ struct TrainRootView: View {
     let composition: AppComposition
     @Environment(\.scenePhase) private var scenePhase
     @Binding var path: [TrainRoute]
+    let deepLinkRouter: ExerciseDeepLinkRouter
     let onSessionSaved: () -> Void
     let onDataImported: () -> Void
     @State private var viewModel: TrainViewModel
@@ -17,11 +18,13 @@ struct TrainRootView: View {
     init(
         composition: AppComposition,
         path: Binding<[TrainRoute]>,
+        deepLinkRouter: ExerciseDeepLinkRouter,
         onSessionSaved: @escaping () -> Void,
         onDataImported: @escaping () -> Void = {}
     ) {
         self.composition = composition
         _path = path
+        self.deepLinkRouter = deepLinkRouter
         self.onSessionSaved = onSessionSaved
         self.onDataImported = onDataImported
         _viewModel = State(initialValue: composition.train())
@@ -82,6 +85,9 @@ struct TrainRootView: View {
             }
         }
         .task { await restoreWorkout() }
+        .task(id: "\(didRestore)-\(activeWorkout != nil)") {
+            await deepLinkRouter.setActiveWorkoutState(restored: didRestore, isPresented: activeWorkout != nil)
+        }
         .disabled(!didRestore)
         .alert(locale.string(.uiCouldNotLoadWorkout), isPresented: $recoveryError) {
             Button(locale.string(.uiRetry)) { Task { await restoreWorkout() } }
@@ -112,8 +118,13 @@ struct TrainRootView: View {
             },
             content: {
                 if let activeWorkout {
-                    ActiveWorkoutRootView(composition: composition, viewModel: activeWorkout, onEnd: dismissWorkout)
-                        .interactiveDismissDisabled()
+                    ActiveWorkoutRootView(
+                        composition: composition,
+                        viewModel: activeWorkout,
+                        deepLinkRouter: deepLinkRouter,
+                        onEnd: dismissWorkout
+                    )
+                    .interactiveDismissDisabled()
                 }
             }
         )
@@ -143,6 +154,7 @@ struct TrainRootView: View {
         }
         activeWorkout?.cleanup()
         activeWorkout = nil
+        deepLinkRouter.dismissActiveWorkoutExercise()
         Task { await viewModel.load() }
     }
 }

@@ -1,0 +1,26 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "X65J587KN3.ikhvost.onlybody"
+        ],
+        "components": [
+          {
+            "/": "/ob/e/*"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "X65J587KN3.ikhvost.onlyweights"
+        ],
+        "components": [
+          {
+            "/": "/ow/e/*"
+          }
+        ]
+      }
+    ]
+  }
+}

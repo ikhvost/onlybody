@@ -130,4 +130,18 @@ struct LibraryViewModelTests {
         #expect(viewModel.errorMessage == String(localized: .uiCouldNotLoadExerciseLibrary))
         #expect(viewModel.isLoading == false)
     }
+
+    @Test
+    func includeIfNeededAddsMissingExerciseOnce() {
+        let repository = MockExerciseRepository()
+        let viewModel = LibraryViewModel(exercises: repository)
+        let exercise = ExerciseSnapshot(name: "Bulgarian Split Squats", primaryMuscle: "Quads")
+
+        viewModel.includeIfNeeded(exercise)
+        #expect(viewModel.exercise(id: exercise.id) == exercise)
+        #expect(viewModel.allExercises.count == 1)
+
+        viewModel.includeIfNeeded(exercise)
+        #expect(viewModel.allExercises.count == 1)
+    }
 }

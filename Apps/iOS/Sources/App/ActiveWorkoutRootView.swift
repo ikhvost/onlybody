@@ -6,6 +6,7 @@ struct ActiveWorkoutRootView: View {
     @Environment(\.scenePhase) private var scenePhase
     let composition: AppComposition
     let viewModel: ActiveWorkoutViewModel
+    let deepLinkRouter: ExerciseDeepLinkRouter
     let onEnd: () -> Void
     @State private var path: [ActiveWorkoutRoute] = []
 
@@ -51,6 +52,27 @@ struct ActiveWorkoutRootView: View {
         .onContinueUserActivity(NSUserActivityTypeLiveActivity) { _ in
             path.removeAll()
             viewModel.resume()
+        }
+        .sheet(item: Binding(
+            get: { deepLinkRouter.activeWorkoutExercise },
+            set: { if $0 == nil { deepLinkRouter.dismissActiveWorkoutExercise() } }
+        )) { exercise in
+            MovementDetailView(
+                viewModel: composition.movement(exercise),
+                backLabel: .uiClose,
+                usesCloseButton: true,
+                onAddToWorkout: viewModel.isComplete ? nil : {
+                    if let added = viewModel.addExercise(exercise) {
+                        if !viewModel.showsExerciseList {
+                            path.removeAll()
+                            viewModel.showExercise(added.id)
+                        }
+                        deepLinkRouter.dismissActiveWorkoutExercise()
+                    }
+                },
+                canAddToWorkout: viewModel.canAddExercise
+            )
+            .preferredColorScheme(.dark)
         }
     }
 }

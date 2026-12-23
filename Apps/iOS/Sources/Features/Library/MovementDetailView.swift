@@ -7,7 +7,10 @@ struct MovementDetailView: View {
     @AccessibilityFocusState private var isTitleFocused: Bool
     @State var viewModel: MovementDetailViewModel
     var backLabel: LocalizedStringResource = .uiBackToLibrary
+    var usesCloseButton = false
     var onHistory: (() -> Void)?
+    var onAddToWorkout: (() -> Void)?
+    var canAddToWorkout = true
 
     var body: some View {
         ZStack {
@@ -18,29 +21,51 @@ struct MovementDetailView: View {
                     Button {
                         dismiss()
                     } label: {
-                        ChevronIcon(isBack: true, color: Theme.text, size: Theme.type20)
-                            .frame(width: Theme.touchSize, height: Theme.touchSize)
-                            .contentShape(.rect)
+                        Group {
+                            if usesCloseButton {
+                                CloseIcon(color: Theme.text, size: Theme.type20)
+                            } else {
+                                ChevronIcon(isBack: true, color: Theme.text, size: Theme.type20)
+                            }
+                        }
+                        .frame(width: Theme.touchSize, height: Theme.touchSize)
+                        .contentShape(.rect)
                     }
                     .buttonStyle(.glass).buttonBorderShape(.circle)
                     .accessibilityLabel(Text(backLabel))
-                    .accessibilityIdentifier("movement.back")
+                    .accessibilityIdentifier(usesCloseButton ? "movement.close" : "movement.back")
                 } trailing: {
-                    if let onHistory {
-                        Button(action: onHistory) {
-                            HStack(spacing: Theme.space6) {
-                                LogIcon(color: Theme.accent, size: Theme.type16)
-                                Text(.uiHistory)
-                                    .font(Theme.fontSans(Theme.typeMeta, .semibold))
-                                    .foregroundStyle(Theme.text)
+                    HStack(spacing: Theme.space8) {
+                        if let shareURL = viewModel.shareURL {
+                            ShareLink(
+                                item: shareURL,
+                                preview: SharePreview(viewModel.exercise.displayName(locale: locale))
+                            ) {
+                                ShareIcon(color: Theme.text, size: Theme.type18)
+                                    .frame(width: Theme.touchSize, height: Theme.touchSize)
+                                    .contentShape(.rect)
                             }
-                            .padding(.horizontal, Theme.space12)
-                            .frame(minHeight: Theme.touchSize)
-                            .contentShape(.rect)
+                            .buttonStyle(.glass).buttonBorderShape(.circle)
+                            .accessibilityLabel(Text(.uiShareExercise))
+                            .accessibilityIdentifier("movement.share")
                         }
-                        .buttonStyle(.glass).buttonBorderShape(.capsule)
-                        .accessibilityLabel(Text(.uiShowExerciseHistory))
-                        .accessibilityIdentifier("movement.history")
+
+                        if let onHistory {
+                            Button(action: onHistory) {
+                                HStack(spacing: Theme.space6) {
+                                    LogIcon(color: Theme.accent, size: Theme.type16)
+                                    Text(.uiHistory)
+                                        .font(Theme.fontSans(Theme.typeMeta, .semibold))
+                                        .foregroundStyle(Theme.text)
+                                }
+                                .padding(.horizontal, Theme.space12)
+                                .frame(minHeight: Theme.touchSize)
+                                .contentShape(.rect)
+                            }
+                            .buttonStyle(.glass).buttonBorderShape(.capsule)
+                            .accessibilityLabel(Text(.uiShowExerciseHistory))
+                            .accessibilityIdentifier("movement.history")
+                        }
                     }
                 }
 
@@ -117,7 +142,19 @@ struct MovementDetailView: View {
                 .scrollIndicators(.hidden)
             }
         }
-        .background(BackSwipeBridge().allowsHitTesting(false))
+        .safeAreaInset(edge: .bottom, spacing: Theme.space0) {
+            if let onAddToWorkout {
+                PrimaryButton(
+                    title: locale.string(.uiAddToWorkout),
+                    action: onAddToWorkout,
+                    disabled: !canAddToWorkout
+                )
+                .padding(Theme.cardInset)
+                .background(Theme.bg)
+                .accessibilityIdentifier("movement.addToWorkout")
+            }
+        }
+        .background(BackSwipeBridge(shouldBegin: { !usesCloseButton }).allowsHitTesting(false))
         .toolbar(.hidden, for: .navigationBar)
         .task {
             guard voiceOverEnabled else { return }
@@ -139,6 +176,7 @@ struct MovementDetailView: View {
             exercise: exercise,
             demonstration: ExerciseDemonstrationCatalog.demonstration(for: exercise.name),
             techniqueTips: ExerciseTechniqueCatalog.tips(for: exercise.name),
+            shareURL: ExerciseShareLink.url(for: exercise.name, brand: .onlyBody),
             allowsVideoLoading: false
         )
     )

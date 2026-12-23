@@ -4,11 +4,13 @@ struct LibraryRootView: View {
     @Environment(\.locale) private var locale
     let composition: AppComposition
     @Binding var path: [LibraryRoute]
+    let deepLinkRouter: ExerciseDeepLinkRouter
     @State private var viewModel: LibraryViewModel
 
-    init(composition: AppComposition, path: Binding<[LibraryRoute]>) {
+    init(composition: AppComposition, path: Binding<[LibraryRoute]>, deepLinkRouter: ExerciseDeepLinkRouter) {
         self.composition = composition
         _path = path
+        self.deepLinkRouter = deepLinkRouter
         _viewModel = State(initialValue: composition.library())
     }
 
@@ -37,6 +39,11 @@ struct LibraryRootView: View {
         }
         .onChange(of: path) { _, value in
             if value.isEmpty { Task { await viewModel.load() } }
+        }
+        .task(id: deepLinkRouter.libraryExercise?.id) {
+            guard let exercise = deepLinkRouter.consumeLibraryExercise() else { return }
+            viewModel.includeIfNeeded(exercise)
+            path = [.movement(exercise.id)]
         }
     }
 }

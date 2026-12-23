@@ -59,6 +59,9 @@ struct AppComposition {
         )
     }
     func library() -> LibraryViewModel { LibraryViewModel(exercises: exercises, locale: currentLocale) }
+    func exerciseDeepLinkRouter() -> ExerciseDeepLinkRouter {
+        ExerciseDeepLinkRouter(exercises: exercises, brand: configuration.brand)
+    }
     func settings(onDataImported: @escaping @MainActor () async -> Void = {}) -> SettingsViewModel {
         SettingsViewModel(
             appName: configuration.displayName,
@@ -147,6 +150,7 @@ struct AppComposition {
             exercise: exercise,
             demonstration: ExerciseDemonstrationCatalog.demonstration(for: exercise.name),
             techniqueTips: ExerciseTechniqueCatalog.tips(for: exercise.name),
+            shareURL: ExerciseShareLink.url(for: exercise.name, brand: configuration.brand),
             bundleIdentifier: Bundle.main.bundleIdentifier ?? "",
             allowsVideoLoading: allowsVideoLoading,
             localPlayerDocument: localPlayerDocument,
