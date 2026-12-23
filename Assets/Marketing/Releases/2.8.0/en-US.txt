@@ -1,0 +1,6 @@
+• Optional Apple Health workout sync in Settings (off by default, write-only): save completed strength workouts locally with start time, end time, duration, and workout name, and remove matching entries when you delete a session in Log.
+• One-tap starter workout programs on the empty Train screen — four tailored presets ready to save and edit as regular plans.
+• 7- and 30-day muscle volume heatmap in Log with front and back anatomy shading, primary and secondary muscle highlighting, and a full set breakdown.
+• Configurable weekly workout streak (Monday–Sunday, 1–7 days per week) replacing the daily streak across Log, Settings, Completion, and JSON backups.
+• Keep Screen Awake during active workouts (on by default, toggleable in Settings and saved in JSON backups).
+• Smart workouts now pre-fill your previous working weight per set while keeping Smart target reps and preserving remaining set weights if you delete a set.

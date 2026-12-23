@@ -1,0 +1,6 @@
+• Synchronisation optionnelle avec Apple Santé dans les Réglages (désactivée par défaut, écriture uniquement) : enregistrez localement vos séances de musculation terminées avec l'heure de début, de fin, la durée et le nom, et supprimez l'entrée correspondante si vous supprimez une séance dans le Journal.
+• Programmes de démarrage en un geste sur l'écran Entraînement vide — quatre plans prêts à l'emploi, enregistrés et modifiables comme vos programmes habituels.
+• Carte thermique du volume musculaire sur 7 et 30 jours dans le Journal avec vue avant et arrière, mise en avant des muscles principaux et secondaires et détail des séries.
+• Série hebdomadaire configurable (lun.–dim., objectif de 1 à 7 jours par semaine) à la place de la série quotidienne dans le Journal, les Réglages, le résumé et les sauvegardes JSON.
+• Maintien de l'écran allumé pendant l'entraînement actif (activé par défaut, réglable dans les Réglages et inclus dans les sauvegardes JSON).
+• Les séances Smart pré-remplissent désormais votre charge de travail précédente par série tout en conservant les répétitions cibles Smart et les charges restantes si vous supprimez une série.

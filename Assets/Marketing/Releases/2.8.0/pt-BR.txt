@@ -1,0 +1,6 @@
+• Sincronização opcional com o Apple Saúde nos Ajustes (desativada por padrão, somente gravação): salve localmente seus treinos de força concluídos com início, fim, duração e nome, e remova o registro correspondente ao excluir uma sessão no Histórico.
+• Programas iniciais com um toque na tela vazia de Treinar — quatro modelos prontos salvos como planos editáveis.
+• Mapa de calor de volume muscular de 7 e 30 dias no Histórico com anatomia frontal e traseira, destaque para músculos principais e secundários e detalhamento de séries.
+• Sequência semanal configurável (segunda a domingo, meta de 1 a 7 dias por semana) no lugar da sequência diária no Histórico, Ajustes, tela de conclusão e backups JSON.
+• Manter a tela acesa durante treinos ativos (ativado por padrão, ajustável nos Ajustes e salvo nos backups JSON).
+• Os treinos Smart agora preenchem automaticamente o peso de trabalho anterior por série, mantendo as repetições-alvo do Smart e preservando os pesos das demais séries ao remover uma série.

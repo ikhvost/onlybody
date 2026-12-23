@@ -1,0 +1,6 @@
+• Optionale Apple Health-Synchronisierung in den Einstellungen (standardmäßig deaktiviert, nur Schreibzugriff): Abgeschlossene Krafttrainings lokal mit Startzeit, Endzeit, Dauer und Namen speichern und beim Löschen einer Einheit im Protokoll ebenfalls entfernen.
+• Starter-Trainingsprogramme per Tipp auf dem leeren Trainingsbildschirm — vier abgestimmte Vorlagen, die sofort als bearbeitbare Pläne gespeichert werden.
+• 7- und 30-Tage-Heatmap für das Muskelvolumen im Protokoll mit Vorder- und Rückansicht, Hervorhebung von Haupt- und Hilfsmuskeln sowie Satzübersicht.
+• Konfigurierbare Wochenserie (Mo–So, Ziel 1–7 Tage pro Woche) statt täglicher Serie in Protokoll, Einstellungen, Abschlussansicht und JSON-Backups.
+• Bildschirm während aktiver Trainings wach halten (standardmäßig aktiviert, in den Einstellungen umschaltbar und im JSON-Backup gespeichert).
+• Smart-Workouts übernehmen jetzt dein vorheriges Arbeitsgewicht pro Satz, behalten die Smart-Zielwiederholungen bei und erhalten die Gewichte der übrigen Sätze beim Löschen eines Satzes.

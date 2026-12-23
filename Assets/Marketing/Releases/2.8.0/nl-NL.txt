@@ -1,0 +1,6 @@
+• Optionele synchronisatie met Apple Gezondheid in Instellingen (standaard uit, alleen schrijven): sla voltooide krachttrainingen lokaal op met starttijd, eindtijd, duur en naam, en verwijder de bijbehorende invoer wanneer je een sessie in Log verwijdert.
+• Startprogramma's met één tik op het lege Training-scherm — vier op maat gemaakte presets die als bewerkbare schema's worden opgeslagen.
+• Heatmap voor spiervolume over 7 en 30 dagen in Log met voor- en achteraanzicht, markering van primaire en secundaire spieren en een volledig setoverzicht.
+• Instelbare wekelijkse reeks (maandag–zondag, doel van 1–7 dagen per week) ter vervanging van de dagelijkse reeks in Log, Instellingen, het overzichtsscherm en JSON-back-ups.
+• Scherm wakker houden tijdens actieve trainingen (standaard aan, in te stellen in Instellingen en opgeslagen in JSON-back-ups).
+• Smart-trainingen vullen nu je vorige werkgewicht per set in, met behoud van de Smart-doelherhalingen en de resterende setgewichten als je een set verwijdert.

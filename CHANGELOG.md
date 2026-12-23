@@ -3,6 +3,26 @@
 Changes for OnlyBody and OnlyWeights, newest version first. Record the app version,
 build number when assigned and user-facing changes for each update.
 
+## 2.8.0 — Build 12
+
+- Optional Apple Health (HealthKit) workout sync (`Settings → Training`): off by default, requests write-only permission to save completed workouts locally (`Functional Strength Training` in OnlyBody, `Traditional Strength Training` in OnlyWeights) with start time, end time, duration, and workout name, and removes matching workouts when deleting a session in `Log`. Updated `Website/dist/privacy/index.html`.
+- One-tap starter workout programs on the empty `Train` screen (four tailored presets per app), saved atomically as editable plans.
+- 7- and 30-day muscle volume heatmap in `Log` with front and back anatomy shading, primary and secondary muscle highlighting, and set breakdown.
+- Configurable weekly workout streak (Monday–Sunday, 1–7 days/week goal) replacing the strict daily streak across `Log`, `Settings`, `Completion`, and JSON backups.
+- Keep Screen Awake during active workouts (on by default, toggleable in `Settings → Training`, persisted in JSON backups).
+- Pre-fill previous working weight per set in Smart workouts while keeping Smart-generated target reps and preserving remaining set weights on set removal.
+- Fixed a Release compilation issue in `BodyweightApp` for `PreviewHealthWorkoutClient`.
+
+[App Store release notes in 12 locales](Assets/Marketing/Releases/2.8.0/README.md).
+
+### Preparation record
+
+- Version `2.8.0`, build `12`, is assigned to both products in
+  `Apps/iOS/Configuration/App.xcconfig` and verified through archive preparation.
+  Upload and App Review submission are separate steps.
+- YouTube player integration and exercise media catalogs are unchanged since `2.5.0`;
+  manual pre-submission playback spot-check remains documented in `Scripts/ExerciseMedia/CHECKLIST.md`.
+
 ## 2.7.0 — Build 11
 
 - Added an isometric hold timer and seconds-based tracking during active workouts.

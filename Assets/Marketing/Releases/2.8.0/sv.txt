@@ -1,0 +1,6 @@
+• Valfri synkronisering med Apple Hälsa i Inställningar (av som standard, endast skrivning): spara slutförda styrkepass lokalt med starttid, sluttid, längd och namn, och ta bort motsvarande post när du raderar ett pass i Logg.
+• Startprogram med ett tryck på den tomma Träna-skärmen — fyra anpassade mallar som sparas som vanliga redigerbara planer.
+• Värmekarta för muskelvolym över 7 och 30 dagar i Logg med fram- och baksidesanatomi, markering av primära och sekundära muskler samt setfördelning.
+• Konfigurerbar veckostreak (måndag–söndag, mål på 1–7 dagar per vecka) som ersätter den dagliga streaken i Logg, Inställningar, slutförandevyn och JSON-säkerhetskopior.
+• Håll skärmen vaken under aktiva träningspass (på som standard, växlas i Inställningar och sparas i JSON-säkerhetskopior).
+• Smart-pass fyller nu i din tidigare arbetsvikt per set samtidigt som Smart-målrepetitionerna behålls och återstående setvikter ligger kvar om du tar bort ett set.

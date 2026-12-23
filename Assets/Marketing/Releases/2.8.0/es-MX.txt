@@ -1,0 +1,6 @@
+• Sincronización opcional con Apple Salud en Configuración (desactivada de forma predeterminada, solo escritura): guarda localmente tus entrenamientos de fuerza completados con hora de inicio, fin, duración y nombre, y elimina el registro correspondiente cuando borras una sesión en Registro.
+• Programas de inicio con un toque en la pantalla vacía de Entrenar — cuatro planes adaptados que se guardan como rutinas editables.
+• Mapa de calor de volumen muscular de 7 y 30 días en Registro con anatomía frontal y trasera, resaltado de músculos principales y secundarios y desglose de series.
+• Racha semanal configurable (lunes–domingo, meta de 1 a 7 días por semana) en lugar de la racha diaria en Registro, Configuración, resumen final y respaldos JSON.
+• Mantener la pantalla encendida durante los entrenamientos activos (activado de forma predeterminada, configurable en Configuración y guardado en respaldos JSON).
+• Los entrenamientos Smart ahora rellenan tu peso de trabajo anterior por serie manteniendo las repeticiones objetivo de Smart y conservando los pesos restantes si eliminas una serie.

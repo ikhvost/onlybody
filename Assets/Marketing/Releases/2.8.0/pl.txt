@@ -1,0 +1,6 @@
+• Opcjonalna synchronizacja treningów z Apple Health w Ustawieniach (domyślnie wyłączona, tylko zapis): zapisuj ukończone treningi siłowe lokalnie z godziną rozpoczęcia, zakończenia, czasem trwania i nazwą oraz usuwaj powiązane wpisy po usunięciu sesji w Dzienniku.
+• Gotowe programy startowe jednym dotknięciem na pustym ekranie Trening — cztery dopasowane zestawy, które możesz od razu edytować jak własne plany.
+• Mapa cieplna objętości mięśni z ostatnich 7 i 30 dni w Dzienniku z podglądem przodu i tyłu sylwetki, podświetlaniem głównych i pomocniczych partii oraz podsumowaniem serii.
+• Konfigurowalna tygodniowa passa (pon.–niedz., cel 1–7 dni w tygodniu) zamiast codziennej passy w Dzienniku, Ustawieniach, podsumowaniu i kopiach JSON.
+• Opcja niegaszenia ekranu podczas aktywnego treningu (domyślnie włączona, przełączana w Ustawieniach i zapisywana w kopiach JSON).
+• Treningi Smart podpowiadają teraz poprzedni ciężar roboczy dla każdej serii, zachowując docelowe powtórzenia Smart i nie przesuwając ciężarów pozostałych serii po usunięciu jednej z nich.
