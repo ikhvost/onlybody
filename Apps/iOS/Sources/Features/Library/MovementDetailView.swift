@@ -41,7 +41,7 @@ struct MovementDetailView: View {
                                 item: shareURL,
                                 preview: SharePreview(viewModel.exercise.displayName(locale: locale))
                             ) {
-                                ShareIcon(color: Theme.text, size: Theme.type18)
+                                ShareIcon(color: Theme.text, size: Theme.type24)
                                     .frame(width: Theme.touchSize, height: Theme.touchSize)
                                     .contentShape(.rect)
                             }

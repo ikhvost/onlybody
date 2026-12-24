@@ -60,6 +60,7 @@ struct TrainRootView: View {
                 case .guide(let id):
                     if let selectedExercise, selectedExercise.id == id {
                         MovementDetailView(viewModel: composition.movement(selectedExercise), backLabel: .uiDesignOverview)
+                            .id(selectedExercise.id)
                     } else {
                         Text(.uiMovementUnavailable).foregroundStyle(Theme.text2)
                     }

@@ -26,6 +26,7 @@ struct LibraryRootView: View {
                                 viewModel: composition.movement(exercise),
                                 onHistory: { path.append(.exerciseHistory(exercise.name)) }
                             )
+                            .id(exercise.id)
                         } else {
                             MonoLabel(text: locale.string(.uiMovementUnavailable), size: Theme.type10, color: Theme.text2)
                         }

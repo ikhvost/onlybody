@@ -29,6 +29,7 @@ struct ActiveWorkoutRootView: View {
                 case .guide(let exerciseID):
                     if let exercise = viewModel.items.compactMap(\.exercise).first(where: { $0.id == exerciseID }) {
                         MovementDetailView(viewModel: composition.movement(exercise), backLabel: .uiBackToWorkout)
+                            .id(exercise.id)
                     }
                 case .history(let exerciseName):
                     ExerciseHistoryView(viewModel: composition.exerciseHistory(exerciseName: exerciseName))
@@ -62,16 +63,15 @@ struct ActiveWorkoutRootView: View {
                 backLabel: .uiClose,
                 usesCloseButton: true,
                 onAddToWorkout: viewModel.isComplete ? nil : {
-                    if let added = viewModel.addExercise(exercise) {
-                        if !viewModel.showsExerciseList {
-                            path.removeAll()
-                            viewModel.showExercise(added.id)
-                        }
+                    if viewModel.addExercise(exercise) != nil {
+                        path.removeAll()
+                        viewModel.showList()
                         deepLinkRouter.dismissActiveWorkoutExercise()
                     }
                 },
                 canAddToWorkout: viewModel.canAddExercise
             )
+            .id(exercise.id)
             .preferredColorScheme(.dark)
         }
     }
