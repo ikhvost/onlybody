@@ -249,7 +249,7 @@ struct ActiveWorkoutViewModelTests {
         #expect(!discardVM.keepsScreenAwake)
 
         let inProgressSnapshot = ActiveWorkoutSnapshot(
-            sessionID: UUID(), workout: workout, startedAt: Date(), showsExerciseList: false,
+            sessionID: UUID(), workout: workout, startedAt: Date(timeIntervalSince1970: 1_700_000_000), showsExerciseList: false,
             rows: [:], previousPerformances: [:], previousOccurrence: [:], revealedWeightExercises: []
         )
         let restoredActive = ActiveWorkoutViewModel(
@@ -261,7 +261,8 @@ struct ActiveWorkoutViewModelTests {
         #expect(restoredActive.keepsScreenAwake)
 
         let completedSnapshot = ActiveWorkoutSnapshot(
-            sessionID: UUID(), workout: workout, startedAt: Date(), finishedAt: Date(), showsExerciseList: false,
+            sessionID: UUID(), workout: workout, startedAt: Date(timeIntervalSince1970: 1_700_000_000),
+            finishedAt: Date(timeIntervalSince1970: 1_700_000_600), showsExerciseList: false,
             rows: [:], previousPerformances: [:], previousOccurrence: [:], revealedWeightExercises: []
         )
         let restoredComplete = ActiveWorkoutViewModel(

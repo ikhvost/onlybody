@@ -91,7 +91,7 @@ struct SmartSchemaUpgradeTests {
         workout.smartSettings = settings
         try await repository.save(workout)
         let variant = SmartDailyVariant(workoutID: workoutID, localDay: "2026-11-6", settingsRevision: settings.revision,
-            items: workout.items, estimatedSeconds: 600, uncoveredNeeds: [], createdAt: Date())
+            items: workout.items, estimatedSeconds: 600, uncoveredNeeds: [], createdAt: Date(timeIntervalSince1970: 1_700_000_000))
         let daily = SwiftDataSmartDailyVariantRepository(context: ModelContext(upgraded))
         try await daily.save(variant)
         #expect(try await daily.variant(workoutID: workoutID, localDay: variant.localDay, settingsRevision: settings.revision) == variant)
@@ -104,7 +104,6 @@ struct SmartSchemaUpgradeTests {
     }
 
     private func container(_ url: URL) throws -> ModelContainer {
-        try ModelContainer(for: Exercise.self, Workout.self, WorkoutItem.self, Session.self, SessionItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, configurations: ModelConfiguration(url: url))
+        try TestModelStore.makeContainer(at: url)
     }
 }

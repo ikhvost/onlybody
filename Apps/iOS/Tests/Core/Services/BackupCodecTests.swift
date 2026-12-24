@@ -218,6 +218,132 @@ struct BackupCodecTests {
         #expect(decodedHigh.settings.weeklyStreakGoal == 7)
     }
 
+    @Test func seededRandomBackupsRoundTripLosslessly() throws {
+        let codec = BackupCodec()
+        var rng = SeededRandomNumberGenerator(seed: 0xBA0C_0DEC)
+        for iteration in 0..<25 {
+            let backup = randomBackup(seedIndex: iteration, using: &rng)
+            let encoded = try codec.encode(backup)
+            let decoded = try codec.decode(encoded, expectedProduct: backup.product)
+            #expect(decoded == backup)
+        }
+    }
+
+    private func randomBackup(seedIndex: Int, using rng: inout SeededRandomNumberGenerator) -> AppBackup {
+        let product: ProductBrand = Bool.random(using: &rng) ? .onlyBody : .onlyWeights
+        let workoutCount = Int.random(in: 0...4, using: &rng)
+        let workouts = (0..<workoutCount).map { randomWorkout(index: $0, using: &rng) }
+        let sessionCount = Int.random(in: 0...5, using: &rng)
+        let sessions = (0..<sessionCount).map { randomSession(index: $0, using: &rng) }
+        let variants = randomVariants(for: workouts, using: &rng)
+        let reminderMinutes = Bool.random(using: &rng)
+            ? Int.random(in: 0...23, using: &rng) * 60 + (Bool.random(using: &rng) ? 0 : 30)
+            : WorkoutReminderTime.defaultMinutes
+        let language = AppLanguage.allCases[Int.random(in: 0..<AppLanguage.allCases.count, using: &rng)]
+        let weightUnit = WeightUnit.allCases[Int.random(in: 0..<WeightUnit.allCases.count, using: &rng)]
+        return AppBackup(
+            schemaVersion: AppBackup.currentSchemaVersion,
+            product: product,
+            appVersion: "2.5.\(seedIndex)",
+            exportedAt: Date(timeIntervalSince1970: Double(1_764_889_000 + seedIndex * 60)),
+            workouts: workouts,
+            sessions: sessions,
+            smartDailyVariants: variants,
+            settings: BackupSettings(
+                isTimerSoundEnabled: Bool.random(using: &rng),
+                keepsScreenAwake: Bool.random(using: &rng),
+                isAppleHealthEnabled: Bool.random(using: &rng),
+                areWorkoutRemindersEnabled: Bool.random(using: &rng),
+                workoutReminderMinutes: reminderMinutes,
+                weightUnit: weightUnit,
+                appLanguage: language,
+                weeklyStreakGoal: Int.random(in: 1...7, using: &rng)
+            )
+        )
+    }
+
+    private func randomWorkout(index: Int, using rng: inout SeededRandomNumberGenerator) -> WorkoutSnapshot {
+        let isSmart = Bool.random(using: &rng)
+        let exercise = ExerciseSnapshot(
+            id: UUID(),
+            name: "Move \(index)",
+            primaryMuscle: ["Chest", "Back", "Quads", "Core"][Int.random(in: 0..<4, using: &rng)],
+            secondaryMuscles: Bool.random(using: &rng) ? ["Triceps"] : [],
+            equipment: Bool.random(using: &rng) ? ["None"] : ["Dumbbells", "Bench"]
+        )
+        let item = WorkoutItemSnapshot(
+            id: UUID(), order: 0,
+            sets: Int.random(in: 1...6, using: &rng),
+            targetReps: Int.random(in: 5...20, using: &rng),
+            restSeconds: Int.random(in: 30...120, using: &rng),
+            exercise: Bool.random(using: &rng) ? exercise : nil
+        )
+        let regions = Set(SmartBodyRegion.allCases.filter { _ in Bool.random(using: &rng) })
+        let loads = Set(ExerciseLoad.allCases.filter { _ in Bool.random(using: &rng) })
+        let settings = isSmart ? SmartWorkoutSettings(
+            revision: UUID(),
+            configuration: SmartWorkoutConfiguration(
+                targetMuscleGroups: ["Chest"],
+                durationMinutes: [15, 30, 45, 60][Int.random(in: 0..<4, using: &rng)],
+                restSeconds: [60, 75, 90][Int.random(in: 0..<3, using: &rng)],
+                equipmentMode: Bool.random(using: &rng) ? .confirmed : .standardGym,
+                availableEquipment: ["None", "Pull-up Bar"],
+                excludedLoads: loads,
+                excludedExercises: [],
+                excludedRegions: regions
+            ),
+            mainExerciseNames: [exercise.name]
+        ) : nil
+        return WorkoutSnapshot(
+            id: UUID(),
+            name: "Workout \(index)",
+            mode: isSmart ? WorkoutMode.smart.rawValue : WorkoutMode.manual.rawValue,
+            targetMuscleGroups: ["Chest"],
+            scheduledDays: Bool.random(using: &rng) ? ["Mon", "Thu"] : [],
+            durationMinutes: Bool.random(using: &rng) ? Int.random(in: 15...60, using: &rng) : nil,
+            restSeconds: Bool.random(using: &rng) ? Int.random(in: 30...120, using: &rng) : nil,
+            smartSettings: settings,
+            items: [item]
+        )
+    }
+
+    private func randomSession(index: Int, using rng: inout SeededRandomNumberGenerator) -> SessionSnapshot {
+        let repCount = Int.random(in: 1...4, using: &rng)
+        let reps = (0..<repCount).map { _ in Int.random(in: 1...25, using: &rng) }
+        let weights: [Double]? = Bool.random(using: &rng) ? (0..<repCount).map { _ in Double(Int.random(in: 0...40, using: &rng)) * 2.5 } : nil
+        return SessionSnapshot(
+            id: UUID(),
+            date: Date(timeIntervalSince1970: Double(1_764_800_000 + index * 3_600)),
+            durationSeconds: Int.random(in: 60...5_400, using: &rng),
+            workoutName: "Session \(index)",
+            items: [
+                SessionItemSnapshot(
+                    id: UUID(), order: 0, exerciseName: "Move \(index)",
+                    plannedSets: repCount, plannedReps: 10, setReps: reps,
+                    weightKg: weights?.last ?? 0, setWeightsKg: weights
+                )
+            ]
+        )
+    }
+
+    private func randomVariants(for workouts: [WorkoutSnapshot], using rng: inout SeededRandomNumberGenerator) -> [SmartDailyVariant] {
+        workouts.compactMap { workout in
+            guard let settings = workout.smartSettings, Bool.random(using: &rng) else { return nil }
+            let day = Int.random(in: 1...28, using: &rng)
+            let dayText = day < 10 ? "0\(day)" : "\(day)"
+            return SmartDailyVariant(
+                workoutID: workout.id,
+                localDay: "2026-12-\(dayText)",
+                settingsRevision: settings.revision,
+                items: workout.items,
+                estimatedSeconds: Int.random(in: 300...3_600, using: &rng),
+                uncoveredNeeds: Bool.random(using: &rng) ? ["Core"] : [],
+                createdAt: Date(timeIntervalSince1970: 1_764_888_000),
+                acceptedShortPlan: Bool.random(using: &rng)
+            )
+        }
+    }
+
     private func sampleBackup(product: ProductBrand) -> AppBackup {
         AppBackup(
             schemaVersion: AppBackup.currentSchemaVersion,

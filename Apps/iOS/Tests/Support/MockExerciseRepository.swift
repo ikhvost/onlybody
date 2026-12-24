@@ -25,5 +25,8 @@ final class MockExerciseRepository: ExerciseRepository {
         }
 
         savedExercises.append(exercise)
+        stubbedAllExercises.removeAll { $0.id == exercise.id }
+        stubbedAllExercises.append(exercise)
+        stubbedAllExercises.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 }

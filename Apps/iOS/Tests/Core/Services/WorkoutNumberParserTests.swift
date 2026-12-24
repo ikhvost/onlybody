@@ -55,4 +55,34 @@ struct WorkoutNumberParserTests {
         #expect(parser.filterDecimal("25,559", locale: ukUA) == "25,55")
         #expect(parser.filterDecimal("25,,5", locale: ukUA) == "25,5")
     }
+
+    @Test func seededFilterInvariantsHoldAcrossRandomUnicodeInputs() {
+        let alphabet: [String] = [
+            "0", "1", "2", "5", "9", ".", ",", "-", "+", " ", "a", "Z", "x", "١", "٢", "💪"
+        ]
+        var rng = SeededRandomNumberGenerator(seed: 0x4E55_4D50)
+        for _ in 0..<200 {
+            let length = Int.random(in: 0...16, using: &rng)
+            let input = (0..<length).map { _ in alphabet[Int.random(in: 0..<alphabet.count, using: &rng)] }.joined()
+
+            let integer = parser.filterInteger(input)
+            #expect(integer.allSatisfy { $0.isASCII && $0.isNumber })
+
+            for (localeID, separator) in [("en_US", "."), ("uk_UA", ",")] {
+                let locale = Locale(identifier: localeID)
+                let decimal = parser.filterDecimal(input, locale: locale)
+                let separatorChar = Character(separator)
+                let separatorCount = decimal.filter { $0 == separatorChar }.count
+                #expect(separatorCount <= 1)
+                #expect(decimal.allSatisfy { ($0.isASCII && $0.isNumber) || $0 == separatorChar })
+                if let sepIndex = decimal.firstIndex(of: separatorChar) {
+                    let fraction = decimal[decimal.index(after: sepIndex)...]
+                    #expect(fraction.count <= 2)
+                }
+                if !decimal.isEmpty && decimal != separator {
+                    #expect(parser.filterDecimal(decimal, locale: locale) == decimal)
+                }
+            }
+        }
+    }
 }

@@ -8,15 +8,22 @@ import Testing
 
 @MainActor
 struct LogActivityTests {
-    private let calendar = Calendar.current
+    private let fixedCalendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .gmt
+        return calendar
+    }()
+
+    // Wednesday, June 3, 2026 12:00 UTC.
+    private let fixedNow = Date(timeIntervalSince1970: 1_780_488_000)
 
     private let profiles: [String: ExerciseMuscleProfile] = [
         "Fixture Push": ExerciseMuscleProfile(primary: ["Chest", "Triceps"], secondary: ["Shoulders"], isFullBody: false),
         "Fixture Squat": ExerciseMuscleProfile(primary: ["Quads", "Glutes"], secondary: ["Core"], isFullBody: false),
     ]
 
-    private func makeSession(daysAgo: Int, items: [SessionItemSnapshot] = []) -> SessionSnapshot {
-        let date = calendar.date(byAdding: .day, value: -daysAgo, to: Date())!
+    private func makeSession(daysAgo: Int, items: [SessionItemSnapshot] = []) throws -> SessionSnapshot {
+        let date = try #require(fixedCalendar.date(byAdding: .day, value: -daysAgo, to: fixedNow))
         var session = SessionSnapshot()
         session.date = date
         session.items = items
@@ -27,11 +34,9 @@ struct LogActivityTests {
 
     @Test
     func loadPopulatesStatsFromSessions() async throws {
-        var fixedCalendar = Calendar(identifier: .gregorian)
-        fixedCalendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
-        let wednesday = try #require(fixedCalendar.date(from: DateComponents(year: 2026, month: 6, day: 3, hour: 12)))
-        let tuesday = try #require(fixedCalendar.date(from: DateComponents(year: 2026, month: 6, day: 2, hour: 12)))
-        let monday = try #require(fixedCalendar.date(from: DateComponents(year: 2026, month: 6, day: 1, hour: 12)))
+        let wednesday = fixedNow
+        let tuesday = try #require(fixedCalendar.date(byAdding: .day, value: -1, to: wednesday))
+        let monday = try #require(fixedCalendar.date(byAdding: .day, value: -2, to: wednesday))
 
         let repo = MockSessionRepository()
         repo.stubbedSessions = [
@@ -52,10 +57,8 @@ struct LogActivityTests {
 
     @Test
     func changingWeeklyGoalRecalculatesStatsFromLogAndSharedPreferences() async throws {
-        var fixedCalendar = Calendar(identifier: .gregorian)
-        fixedCalendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
-        let wednesday = try #require(fixedCalendar.date(from: DateComponents(year: 2026, month: 6, day: 3, hour: 12)))
-        let monday = try #require(fixedCalendar.date(from: DateComponents(year: 2026, month: 6, day: 1, hour: 12)))
+        let wednesday = fixedNow
+        let monday = try #require(fixedCalendar.date(byAdding: .day, value: -2, to: wednesday))
 
         let repo = MockSessionRepository()
         repo.stubbedSessions = [
@@ -92,7 +95,7 @@ struct LogActivityTests {
         let repo = MockSessionRepository()
         repo.stubbedSessions = []
 
-        let viewModel = LogViewModel(sessions: repo)
+        let viewModel = LogViewModel(sessions: repo, now: { fixedNow }, calendar: fixedCalendar)
         await viewModel.load()
 
         #expect(viewModel.stats.current == 0)
@@ -100,113 +103,64 @@ struct LogActivityTests {
         #expect(viewModel.stats.total == 0)
     }
 
-    // MARK: - Heatmap dimensions
+    // MARK: - Heatmap dimensions & cells
 
     @Test
-    func heatmapHasSevenRows() async {
+    func emptySessionsProducesEmptySevenByTwentyHeatmap() async {
         let repo = MockSessionRepository()
         repo.stubbedSessions = []
 
-        let viewModel = LogViewModel(sessions: repo)
+        let viewModel = LogViewModel(sessions: repo, now: { fixedNow }, calendar: fixedCalendar)
         await viewModel.load()
 
         #expect(viewModel.heatmap.count == 7)
-    }
-
-    @Test
-    func heatmapHasTwentyColumns() async {
-        let repo = MockSessionRepository()
-        repo.stubbedSessions = []
-
-        let viewModel = LogViewModel(sessions: repo)
-        await viewModel.load()
-
         for row in viewModel.heatmap {
             #expect(row.count == 20)
+            #expect(row.allSatisfy { !$0 })
         }
     }
 
-    // MARK: - Heatmap cells reflect sessions
-
     @Test
-    func sessionTodayMarksHeatmapCell() async {
+    func sessionTodayMarksHeatmapCell() async throws {
         let repo = MockSessionRepository()
-        repo.stubbedSessions = [makeSession(daysAgo: 0)]
+        repo.stubbedSessions = [try makeSession(daysAgo: 0)]
 
-        let viewModel = LogViewModel(sessions: repo)
+        let viewModel = LogViewModel(sessions: repo, now: { fixedNow }, calendar: fixedCalendar)
         await viewModel.load()
 
-        let todayStart = calendar.startOfDay(for: Date())
-        let weekday = calendar.component(.weekday, from: todayStart)
+        let weekday = fixedCalendar.component(.weekday, from: fixedNow)
         let todayRow = (weekday + 5) % 7
 
         #expect(viewModel.heatmap[todayRow][19])
     }
 
-    @Test
-    func emptySessionsProducesAllFalseHeatmap() async {
-        let repo = MockSessionRepository()
-        repo.stubbedSessions = []
-
-        let viewModel = LogViewModel(sessions: repo)
-        await viewModel.load()
-
-        for row in viewModel.heatmap {
-            for cell in row {
-                #expect(!cell)
-            }
-        }
-    }
-
-    // MARK: - isLoading
-
-    @Test
-    func loadSetsAndClearsIsLoading() async {
-        let repo = MockSessionRepository()
-        repo.stubbedSessions = []
-
-        let viewModel = LogViewModel(sessions: repo)
-        await viewModel.load()
-
-        #expect(!viewModel.isLoading)
-    }
-
     // MARK: - Error handling
-
-    @Test
-    func repositoryErrorSetsErrorMessage() async {
-        let repo = MockSessionRepository()
-        repo.shouldThrow = true
-
-        let viewModel = LogViewModel(sessions: repo)
-        await viewModel.load()
-
-        #expect(viewModel.errorMessage != nil)
-        #expect(!viewModel.isLoading)
-    }
 
     @Test
     func successfulLoadClearsErrorMessage() async {
         let repo = MockSessionRepository()
-        repo.stubbedSessions = []
+        repo.shouldThrow = true
+        let viewModel = LogViewModel(sessions: repo, now: { fixedNow }, calendar: fixedCalendar)
 
-        let viewModel = LogViewModel(sessions: repo)
         await viewModel.load()
+        #expect(viewModel.errorMessage != nil)
 
+        repo.shouldThrow = false
+        await viewModel.load()
         #expect(viewModel.errorMessage == nil)
     }
 
     // MARK: - Muscle volume
 
     @Test
-    func loadPopulatesSevenDayMuscleVolumeAndPeriodSwitchExpandsToThirtyDays() async {
+    func loadPopulatesSevenDayMuscleVolumeAndPeriodSwitchExpandsToThirtyDays() async throws {
         let repo = MockSessionRepository()
         repo.stubbedSessions = [
-            makeSession(daysAgo: 1, items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [12, 10, 10])]),
-            makeSession(daysAgo: 14, items: [SessionItemSnapshot(exerciseName: "Fixture Squat", setReps: [10, 10, 10, 10])]),
+            try makeSession(daysAgo: 1, items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [12, 10, 10])]),
+            try makeSession(daysAgo: 14, items: [SessionItemSnapshot(exerciseName: "Fixture Squat", setReps: [10, 10, 10, 10])]),
         ]
 
-        let viewModel = LogViewModel(sessions: repo, muscleProfiles: profiles)
+        let viewModel = LogViewModel(sessions: repo, now: { fixedNow }, calendar: fixedCalendar, muscleProfiles: profiles)
         await viewModel.load()
 
         #expect(viewModel.selectedMusclePeriod == .week)
@@ -225,13 +179,13 @@ struct LogActivityTests {
     }
 
     @Test
-    func toggleSelectedMuscleTogglesSelectionAndLoadClearsStaleSelection() async {
+    func toggleSelectedMuscleTogglesSelectionAndLoadClearsStaleSelection() async throws {
         let repo = MockSessionRepository()
         repo.stubbedSessions = [
-            makeSession(daysAgo: 0, items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [10, 10])]),
+            try makeSession(daysAgo: 0, items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [10, 10])]),
         ]
 
-        let viewModel = LogViewModel(sessions: repo, muscleProfiles: profiles)
+        let viewModel = LogViewModel(sessions: repo, now: { fixedNow }, calendar: fixedCalendar, muscleProfiles: profiles)
         await viewModel.load()
 
         viewModel.toggleSelectedMuscle(.chest)
@@ -241,7 +195,7 @@ struct LogActivityTests {
 
         viewModel.toggleSelectedMuscle(.chest)
         repo.stubbedSessions = [
-            makeSession(daysAgo: 0, items: [SessionItemSnapshot(exerciseName: "Fixture Squat", setReps: [10, 10])]),
+            try makeSession(daysAgo: 0, items: [SessionItemSnapshot(exerciseName: "Fixture Squat", setReps: [10, 10])]),
         ]
         await viewModel.load()
         #expect(viewModel.selectedMuscle == nil)

@@ -78,8 +78,7 @@ struct SmartConfigurationCompatibilityTests {
     }
 
     @Test func malformedRegionsFailWithoutResettingStoredSettings() async throws {
-        let store = try ModelContainer(for: Exercise.self, Workout.self, WorkoutItem.self, Session.self, SessionItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let store = try TestModelStore.makeInMemory()
         let context = ModelContext(store)
         let workout = Workout()
         let record = SmartWorkoutSettingsRecord()
@@ -122,7 +121,6 @@ struct SmartConfigurationCompatibilityTests {
     }
 
     private func container(_ url: URL) throws -> ModelContainer {
-        try ModelContainer(for: Exercise.self, Workout.self, WorkoutItem.self, Session.self, SessionItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, configurations: ModelConfiguration(url: url))
+        try TestModelStore.makeContainer(at: url)
     }
 }

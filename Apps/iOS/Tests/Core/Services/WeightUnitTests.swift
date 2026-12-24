@@ -36,4 +36,22 @@ struct WeightUnitTests {
         #expect(WeightUnit.pounds.formatted(kilograms: 20, locale: english) == "44.09 lb")
         #expect(WeightUnit.pounds.formatted(kilograms: 20, locale: Locale(identifier: "de_DE")) == "44,09 lb")
     }
+
+    @Test func seededRoundTripsAndSteppingInvariantsHold() {
+        var rng = SeededRandomNumberGenerator(seed: 0x5745_4947)
+        for _ in 0..<100 {
+            let kilograms = Double.random(in: 0...500, using: &rng)
+            for unit in WeightUnit.allCases {
+                let roundTripped = unit.kilograms(from: unit.value(fromKilograms: kilograms))
+                #expect(abs(roundTripped - kilograms) < 1e-9)
+
+                let steppedUp = unit.stepping(kilograms: kilograms, increasing: true)
+                #expect(steppedUp > kilograms)
+
+                let steppedDown = unit.stepping(kilograms: kilograms, increasing: false)
+                #expect(steppedDown >= 0)
+                #expect(steppedDown <= kilograms)
+            }
+        }
+    }
 }

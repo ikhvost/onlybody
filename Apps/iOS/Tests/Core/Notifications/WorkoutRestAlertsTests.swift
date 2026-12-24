@@ -16,7 +16,7 @@ struct WorkoutRestAlertsTests {
         let deadline = time.now.addingTimeInterval(30)
         alerts.setDeadline(deadline)
         let id = try #require(alerts.notificationID)
-        for _ in 0..<100 where client.pending[id] == nil { await Task.yield() }
+        try #require(await TestSync.waitUntil { client.pending[id] != nil })
         #expect(client.pending[id] == deadline)
         time.advance(seconds: 30)
         alerts.restDidFinish()
@@ -36,7 +36,7 @@ struct WorkoutRestAlertsTests {
         let alerts = WorkoutRestAlerts(time: time, notifications: client, isEnabled: { true }, playCue: { cues += 1 })
         alerts.setDeadline(time.now.addingTimeInterval(30))
         let id = alerts.notificationID
-        for _ in 0..<100 { await Task.yield() }
+        await TestSync.settle()
         time.advance(seconds: 30.5)
         alerts.enterForeground()
         alerts.restDidFinish()
@@ -51,22 +51,21 @@ struct WorkoutRestAlertsTests {
         let alerts = WorkoutRestAlerts(time: time, notifications: client, isEnabled: { true })
         alerts.setDeadline(time.now.addingTimeInterval(30))
         let original = try #require(alerts.notificationID)
-        for _ in 0..<100 where client.heldSchedule == nil { await Task.yield() }
-        #expect(client.heldSchedule != nil)
+        try #require(await TestSync.waitUntil { client.heldSchedule != nil })
 
         let extended = time.now.addingTimeInterval(45)
         alerts.setDeadline(extended)
         let replacement = try #require(alerts.notificationID)
-        for _ in 0..<100 where client.pending[replacement] == nil { await Task.yield() }
+        try #require(await TestSync.waitUntil { client.pending[replacement] != nil })
         #expect(client.pending == [replacement: extended])
         #expect(!alerts.shouldPresentNotification(id: original))
         alerts.setDeadline(nil)
         client.releaseSchedule()
-        for _ in 0..<100 { await Task.yield() }
+        await TestSync.settle()
         #expect(client.pending.isEmpty)
     }
 
-    @Test func permissionRequestIsContextualAndSoundOffSuppressesScheduling() async {
+    @Test func permissionRequestIsContextualAndSoundOffSuppressesScheduling() async throws {
         let client = MockWorkoutRestNotificationClient()
         client.authorization = .notDetermined
         let time = ManualWorkoutTimeSource()
@@ -78,7 +77,28 @@ struct WorkoutRestAlertsTests {
 
         let audible = WorkoutRestAlerts(time: time, notifications: client, isEnabled: { true })
         audible.prepare()
-        for _ in 0..<100 where client.permissionRequests == 0 { await Task.yield() }
+        try #require(await TestSync.waitUntil { client.permissionRequests == 1 })
         #expect(client.permissionRequests == 1)
+    }
+
+    @Test func authorizationAndSchedulingErrorsFailGracefullyWithoutSuppressingInAppCue() async throws {
+        let client = MockWorkoutRestNotificationClient()
+        client.authorization = .notDetermined
+        client.requestShouldThrow = true
+        let time = ManualWorkoutTimeSource()
+        var cues = 0
+        let alerts = WorkoutRestAlerts(time: time, notifications: client, isEnabled: { true }, playCue: { cues += 1 })
+        alerts.prepare()
+        try #require(await TestSync.waitUntil { client.permissionRequests == 1 })
+
+        client.authorization = .authorized
+        client.scheduleShouldThrow = true
+        alerts.setDeadline(time.now.addingTimeInterval(30))
+        await TestSync.settle()
+        #expect(client.pending.isEmpty)
+
+        time.advance(seconds: 30)
+        alerts.restDidFinish()
+        #expect(cues == 1)
     }
 }

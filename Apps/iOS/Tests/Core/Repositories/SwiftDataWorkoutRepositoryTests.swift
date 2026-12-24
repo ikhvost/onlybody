@@ -10,13 +10,7 @@ import Testing
 struct SwiftDataWorkoutRepositoryTests {
     @Test
     func saveAndFetchWorkouts() async throws {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(
-            for: Exercise.self,
-            Workout.self, SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self,
-            WorkoutItem.self,
-            configurations: configuration
-        )
+        let container = try TestModelStore.makeInMemory()
         let repository = SwiftDataWorkoutRepository(context: container.mainContext)
 
         var fullBody = WorkoutSnapshot()
@@ -43,13 +37,7 @@ struct SwiftDataWorkoutRepositoryTests {
 
     @Test
     func saveWorkoutWithItems() async throws {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(
-            for: Exercise.self,
-            Workout.self, SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self,
-            WorkoutItem.self,
-            configurations: configuration
-        )
+        let container = try TestModelStore.makeInMemory()
         let workoutRepo = SwiftDataWorkoutRepository(context: container.mainContext)
         let exerciseRepo = SwiftDataExerciseRepository(context: container.mainContext)
 
@@ -97,13 +85,7 @@ struct SwiftDataWorkoutRepositoryTests {
 
     @Test
     func updateWorkout() async throws {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(
-            for: Exercise.self,
-            Workout.self, SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self,
-            WorkoutItem.self,
-            configurations: configuration
-        )
+        let container = try TestModelStore.makeInMemory()
         let repository = SwiftDataWorkoutRepository(context: container.mainContext)
 
         var workout = WorkoutSnapshot()
@@ -125,13 +107,7 @@ struct SwiftDataWorkoutRepositoryTests {
 
     @Test
     func batchSavePersistsSharedExercisesAtomically() async throws {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(
-            for: Exercise.self,
-            Workout.self, SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self,
-            WorkoutItem.self,
-            configurations: configuration
-        )
+        let container = try TestModelStore.makeInMemory()
         let pushUps = ExerciseSnapshot(name: "Standard Push-Ups", primaryMuscle: "Chest", equipment: ["None"])
         let squats = ExerciseSnapshot(name: "Squats", primaryMuscle: "Quads", equipment: ["None"])
         let repository = SwiftDataWorkoutRepository(
@@ -171,13 +147,7 @@ struct SwiftDataWorkoutRepositoryTests {
 
     @Test
     func batchSaveRollsBackAllWorkoutsOnFailure() async throws {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(
-            for: Exercise.self,
-            Workout.self, SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self,
-            WorkoutItem.self,
-            configurations: configuration
-        )
+        let container = try TestModelStore.makeInMemory()
         let pushUps = ExerciseSnapshot(name: "Standard Push-Ups", primaryMuscle: "Chest", equipment: ["None"])
         let missing = ExerciseSnapshot(name: "Missing Exercise", primaryMuscle: "Chest", equipment: ["None"])
         let repository = SwiftDataWorkoutRepository(

@@ -15,7 +15,7 @@ struct SmartDailyEditingTests {
         let workout = WorkoutSnapshot(name: "Daily", mode: WorkoutMode.smart.rawValue, targetMuscleGroups: ["Chest"],
             durationMinutes: 15, smartSettings: settings, items: [WorkoutItemSnapshot(exercise: exercise)])
         let daily = SmartDailyVariant(workoutID: workout.id, localDay: "2026-11-11", settingsRevision: settings.revision,
-            items: workout.items, estimatedSeconds: 100, uncoveredNeeds: ["time"], createdAt: Date())
+            items: workout.items, estimatedSeconds: 100, uncoveredNeeds: ["time"], createdAt: Date(timeIntervalSince1970: 1_700_000_000))
         return SmartEditorContext(workout: workout, variant: daily, isExisting: true, requiresSave: false)
     }
 

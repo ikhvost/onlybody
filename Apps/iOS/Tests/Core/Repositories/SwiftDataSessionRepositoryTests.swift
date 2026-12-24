@@ -11,12 +11,7 @@ import Testing
 struct SwiftDataSessionRepositoryTests {
     @Test
     func saveAndFetchSessions() async throws {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(
-            for: Session.self,
-            SessionItem.self,
-            configurations: configuration
-        )
+        let container = try TestModelStore.makeInMemory()
         let repository = SwiftDataSessionRepository(context: container.mainContext)
 
         var session1 = SessionSnapshot()
@@ -42,12 +37,7 @@ struct SwiftDataSessionRepositoryTests {
 
     @Test
     func saveSessionWithItems() async throws {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(
-            for: Session.self,
-            SessionItem.self,
-            configurations: configuration
-        )
+        let container = try TestModelStore.makeInMemory()
         let repository = SwiftDataSessionRepository(context: container.mainContext)
 
         var item1 = SessionItemSnapshot()
@@ -89,12 +79,7 @@ struct SwiftDataSessionRepositoryTests {
 
     @Test
     func updateSession() async throws {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(
-            for: Session.self,
-            SessionItem.self,
-            configurations: configuration
-        )
+        let container = try TestModelStore.makeInMemory()
         let repository = SwiftDataSessionRepository(context: container.mainContext)
 
         var session = SessionSnapshot()
@@ -116,12 +101,7 @@ struct SwiftDataSessionRepositoryTests {
 
     @Test
     func deleteSessionCascadesItemsAndIsIdempotent() async throws {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(
-            for: Session.self,
-            SessionItem.self,
-            configurations: configuration
-        )
+        let container = try TestModelStore.makeInMemory()
         let repository = SwiftDataSessionRepository(context: container.mainContext)
 
         let first = SessionSnapshot(

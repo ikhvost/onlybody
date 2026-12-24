@@ -8,7 +8,7 @@ import Testing
 
 @MainActor
 struct HoldTimerTests {
-    @Test func preparesThreeSecondsThenTransitionsToHoldingAndFiresStartCueOnce() async {
+    @Test func preparesThreeSecondsThenTransitionsToHoldingAndFiresStartCueOnce() async throws {
         let time = ManualWorkoutTimeSource()
         var holdStarts = 0
         var targetHits = 0
@@ -27,14 +27,14 @@ struct HoldTimerTests {
         await time.waitForSleepers(1)
 
         time.advance(seconds: 1)
-        for _ in 0..<100 where timer.preparationRemainingSeconds == 3 { await Task.yield() }
+        try #require(await TestSync.waitUntil { timer.preparationRemainingSeconds != 3 })
         #expect(timer.isPreparing)
         #expect(timer.preparationRemainingSeconds == 2)
         #expect(holdStarts == 0)
 
         await time.waitForSleepers(1)
         time.advance(seconds: 2)
-        for _ in 0..<100 where timer.isPreparing { await Task.yield() }
+        try #require(await TestSync.waitUntil { !timer.isPreparing })
         #expect(timer.isHolding)
         #expect(timer.elapsedSeconds == 0)
         #expect(holdStarts == 1)
@@ -42,7 +42,7 @@ struct HoldTimerTests {
 
         await time.waitForSleepers(1)
         time.advance(seconds: 5)
-        for _ in 0..<100 where timer.elapsedSeconds == 0 { await Task.yield() }
+        try #require(await TestSync.waitUntil { timer.elapsedSeconds != 0 })
         #expect(timer.elapsedSeconds == 5)
         #expect(holdStarts == 1)
         #expect(targetHits == 0)
@@ -130,7 +130,7 @@ struct HoldTimerTests {
 
         timer.cancel()
         time.advance(seconds: 30)
-        for _ in 0..<100 { await Task.yield() }
+        await TestSync.settle()
         #expect(holdStarts == 1)
         #expect(targetHits == 0)
     }

@@ -18,7 +18,7 @@ final class ControlAccessibilityTests: XCTestCase {
             }
             app.terminate()
         }
-        for index in 0...7 {
+        for index in 0...15 {
             let counter = app.staticTexts["designReview.index"]
             if !counter.exists || counter.label != String(index) {
                 expectation(for: NSPredicate(format: "label == %@", String(index)), evaluatedWith: counter)
@@ -46,6 +46,9 @@ final class ControlAccessibilityTests: XCTestCase {
             if index == 7 {
                 assertHitArea(app.buttons["active.set.0.done"], minimum: 48)
                 assertHitArea(app.textFields["active.set.0.reps"], minimum: 48)
+            }
+            if index == 15 {
+                assertHitArea(app.buttons["movement.share"], minimum: 44)
             }
             app.buttons["designReview.next"].tap()
         }

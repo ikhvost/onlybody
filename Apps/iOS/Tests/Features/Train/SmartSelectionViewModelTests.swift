@@ -103,7 +103,7 @@ struct SmartSelectionViewModelTests {
         let settings = SmartWorkoutSettings(configuration: SmartWorkoutConfiguration(
             targetMuscleGroups: ["Upper", "Chest"], excludedExercises: [first.name]))
         let workout = WorkoutSnapshot(name: "Legacy", smartSettings: settings, items: [WorkoutItemSnapshot(exercise: first)])
-        let now = Date()
+        let now = Date(timeIntervalSince1970: 1_780_000_000)
         let daily = SmartDailyVariant(workoutID: workout.id, localDay: SmartPlanningClock().localDay(at: now),
             settingsRevision: settings.revision, items: workout.items, estimatedSeconds: 1800,
             uncoveredNeeds: ["constraints"], createdAt: now, acceptedShortPlan: false)
@@ -154,7 +154,9 @@ struct SmartSelectionViewModelTests {
         sessions.stubbedSessions = [SessionSnapshot(items: [SessionItemSnapshot(
             exerciseName: exercise.name, setReps: [42], weightKg: 55, setWeightsKg: [55])])]
         let time = ManualWorkoutTimeSource()
-        time.now = Calendar.current.startOfDay(for: Date()).addingTimeInterval(86_390)
+        var utcCalendar = Calendar(identifier: .gregorian)
+        utcCalendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        time.now = utcCalendar.startOfDay(for: Date(timeIntervalSince1970: 1_780_000_000)).addingTimeInterval(86_390)
         let liveActivity = MockWorkoutLiveActivity()
         let active = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: reviewed.id,
                                             time: time, reviewedWorkout: reviewed, liveActivity: liveActivity)

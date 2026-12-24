@@ -64,7 +64,7 @@ struct AppReviewCoordinatorTests {
         )
 
         coordinator.schedulePromptIfEligible { true }
-        #expect(coordinator.pendingPromptTask == nil)
+        #expect(time.sleeperCount == 0)
         #expect(client.requestCount == 0)
         #expect(coordinator.history.completedSessionsSinceLastRequest == 0)
 
@@ -160,7 +160,8 @@ struct AppReviewCoordinatorTests {
 
         nilClientCoordinator.recordCompletedSession(id: UUID())
         nilClientCoordinator.schedulePromptIfEligible { true }
-        #expect(nilClientCoordinator.pendingPromptTask == nil)
+        await TestSync.settle()
+        #expect(time.sleeperCount == 0)
         #expect(nilClientCoordinator.history.completedSessionsSinceLastRequest == 1)
 
         let client = MockAppReviewClient()
@@ -229,12 +230,12 @@ struct AppReviewCoordinatorTests {
         coordinator.recordCompletedSession(id: UUID())
         coordinator.schedulePromptIfEligible { true }
         await firstTask?.value
-        #expect(coordinator.pendingPromptTask != nil)
+        #expect(time.sleeperCount == 1)
+        #expect(client.requestCount == 0)
 
-        await time.waitForSleepers(1)
         time.advance(seconds: 0.7)
         await coordinator.pendingPromptTask?.value
         #expect(client.requestCount == 1)
-        #expect(coordinator.pendingPromptTask == nil)
+        #expect(time.sleeperCount == 0)
     }
 }

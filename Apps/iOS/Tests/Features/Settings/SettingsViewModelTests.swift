@@ -181,7 +181,7 @@ struct SettingsViewModelTests {
         activeWorkouts.snapshot = ActiveWorkoutSnapshot(
             sessionID: UUID(),
             workout: existingWorkout,
-            startedAt: Date(),
+            startedAt: Date(timeIntervalSince1970: 1_700_000_000),
             showsExerciseList: false,
             rows: [:],
             previousPerformances: [:],

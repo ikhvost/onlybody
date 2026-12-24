@@ -9,9 +9,18 @@ import Foundation
 final class MockSessionRepository: SessionRepository {
     var stubbedSessions: [SessionSnapshot] = []
     var shouldThrow = false
+    var suspendLoads = false
     var suspendSaves = false
+    private var loadContinuation: CheckedContinuation<Void, Never>?
     private var saveContinuation: CheckedContinuation<Void, Never>?
+    var isWaitingToLoad: Bool { loadContinuation != nil }
     var isWaitingToSave: Bool { saveContinuation != nil }
+    private(set) var loadCallCount = 0
+
+    func resumeLoad() {
+        loadContinuation?.resume()
+        loadContinuation = nil
+    }
 
     func resumeSave() {
         saveContinuation?.resume()
@@ -21,8 +30,12 @@ final class MockSessionRepository: SessionRepository {
     var deletedIDs: [UUID] = []
 
     func allSessions() async throws -> [SessionSnapshot] {
+        loadCallCount += 1
         if shouldThrow {
             throw TestError.expectedFailure
+        }
+        if suspendLoads {
+            await withCheckedContinuation { loadContinuation = $0 }
         }
         return stubbedSessions
     }
@@ -35,6 +48,8 @@ final class MockSessionRepository: SessionRepository {
             await withCheckedContinuation { saveContinuation = $0 }
         }
         savedSessions.append(session)
+        stubbedSessions.removeAll { $0.id == session.id }
+        stubbedSessions.append(session)
     }
 
     func delete(by id: UUID) async throws {

@@ -32,16 +32,15 @@ struct TrainViewModelTests {
     }
 
     @Test
-    func todaysWorkoutsFiltersCorrectly() async {
+    func todaysWorkoutsFiltersCorrectly() async throws {
         let workoutRepo = MockWorkoutRepository()
-
-        let today = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][
-            Calendar.current.component(.weekday, from: Date()) - 1
-        ]
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let monday = try #require(calendar.date(from: DateComponents(year: 2026, month: 6, day: 1, hour: 12)))
 
         var fullBody = WorkoutSnapshot()
         fullBody.name = "Full Body"
-        fullBody.scheduledDays = [today, "Fri"]
+        fullBody.scheduledDays = ["Mon", "Fri"]
 
         var upperBody = WorkoutSnapshot()
         upperBody.name = "Upper Body"
@@ -49,15 +48,11 @@ struct TrainViewModelTests {
 
         workoutRepo.stubbedWorkouts = [fullBody, upperBody]
 
-        let viewModel = TrainViewModel(workouts: workoutRepo, appName: "OnlyBody")
+        let viewModel = TrainViewModel(workouts: workoutRepo, appName: "OnlyBody", now: { monday }, calendar: calendar)
         await viewModel.load()
 
-        let todaysNames = viewModel.todaysWorkouts.map(\.name)
-        #expect(todaysNames.contains("Full Body"))
-
-        if today != "Wed" {
-            #expect(!todaysNames.contains("Upper Body"))
-        }
+        #expect(viewModel.todaysWorkouts.map(\.name) == ["Full Body"])
+        #expect(viewModel.otherWorkouts.map(\.name) == ["Upper Body"])
     }
 
     @Test

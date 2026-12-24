@@ -7,7 +7,7 @@ import Testing
 
 @MainActor
 struct RestTimerTests {
-    @Test func finishesUsingElapsedTimeAfterBackgroundGap() async {
+    @Test func finishesUsingElapsedTimeAfterBackgroundGap() async throws {
         let time = ManualWorkoutTimeSource()
         var finishes = 0
         let timer = RestTimer(time: time, onFinished: { finishes += 1 })
@@ -18,26 +18,26 @@ struct RestTimerTests {
         #expect(time.sleeperCount == 1)
         time.advance(seconds: 95)
         await time.waitForSleepers(0)
-        for _ in 0..<100 where timer.isActive { await Task.yield() }
+        try #require(await TestSync.waitUntil { !timer.isActive })
         #expect(timer.remainingSeconds == 0)
         #expect(!timer.isActive)
         #expect(finishes == 1)
         time.advance(seconds: 120)
-        for _ in 0..<100 { await Task.yield() }
+        await TestSync.settle()
         #expect(finishes == 1)
     }
 
-    @Test func restartingCancelsPreviousCountdown() async {
+    @Test func restartingCancelsPreviousCountdown() async throws {
         let time = ManualWorkoutTimeSource()
         var finishes = 0
         let timer = RestTimer(time: time, onFinished: { finishes += 1 })
         timer.start(seconds: 60)
         await time.waitForSleepers(1)
         timer.start(seconds: 30)
-        for _ in 0..<100 { await Task.yield() }
+        await TestSync.settle()
         #expect(time.sleeperCount == 1)
         time.advance(seconds: 5)
-        for _ in 0..<100 where timer.remainingSeconds == 30 { await Task.yield() }
+        try #require(await TestSync.waitUntil { timer.remainingSeconds != 30 })
         #expect(timer.remainingSeconds == 25)
         #expect(finishes == 0)
         timer.skip()
@@ -59,24 +59,24 @@ struct RestTimerTests {
         #expect(finishes == 0)
     }
 
-    @Test func onlyTheReplacementCountdownCanFinish() async {
+    @Test func onlyTheReplacementCountdownCanFinish() async throws {
         let time = ManualWorkoutTimeSource()
         var finishes = 0
         let timer = RestTimer(time: time, onFinished: { finishes += 1 })
         timer.start(seconds: 5)
         await time.waitForSleepers(1)
         timer.start(seconds: 20)
-        for _ in 0..<100 { await Task.yield() }
+        await TestSync.settle()
         time.advance(seconds: 5)
-        for _ in 0..<100 where timer.remainingSeconds == 20 { await Task.yield() }
+        try #require(await TestSync.waitUntil { timer.remainingSeconds != 20 })
         #expect(finishes == 0)
         await time.waitForSleepers(1)
         time.advance(seconds: 15)
-        for _ in 0..<100 where timer.isActive { await Task.yield() }
+        try #require(await TestSync.waitUntil { !timer.isActive })
         #expect(!timer.isActive)
         #expect(finishes == 1)
     }
-    @Test func extensionMovesDeadlineWithoutRestartingOrPlayingCue() async {
+    @Test func extensionMovesDeadlineWithoutRestartingOrPlayingCue() async throws {
         let time = ManualWorkoutTimeSource()
         var cues = 0
         let timer = RestTimer(time: time, onFinished: { cues += 1 })
@@ -85,15 +85,14 @@ struct RestTimerTests {
         time.advance(seconds: 10)
         timer.add(seconds: 15)
         #expect(timer.remainingSeconds == 35)
-        for _ in 0..<100 { await Task.yield() }
         await time.waitForSleepers(1)
         time.advance(seconds: 20)
-        for _ in 0..<100 { await Task.yield() }
+        await TestSync.settle()
         #expect(timer.isActive)
         #expect(cues == 0)
         await time.waitForSleepers(1)
         time.advance(seconds: 15)
-        for _ in 0..<100 where timer.isActive { await Task.yield() }
+        try #require(await TestSync.waitUntil { !timer.isActive })
         #expect(!timer.isActive)
         #expect(cues == 1)
         timer.add(seconds: 15)

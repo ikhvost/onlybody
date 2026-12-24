@@ -89,10 +89,9 @@ struct SessionPersistenceRegressionTests {
         model.markSetDone()
         var completions = 0
         let first = Task { await model.endSession(); completions += 1 }
-        for _ in 0..<1_000 where !sessions.isWaitingToSave { await Task.yield() }
-        try #require(sessions.isWaitingToSave)
+        try #require(await TestSync.waitUntil { sessions.isWaitingToSave })
         let second = Task { await model.endSession(); completions += 1 }
-        for _ in 0..<100 { await Task.yield() }
+        await TestSync.settle()
         #expect(completions == 0)
         #expect(model.saveState == .saving)
         sessions.resumeSave()

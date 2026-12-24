@@ -10,11 +10,7 @@ import Testing
 @MainActor
 struct ScreenshotStoreFixtureTests {
     @Test func demonstrationHistoryUsesCatalogExercisesAndDoesNotDuplicateOnRelaunch() async throws {
-        let store = try ModelContainer(
-            for: Exercise.self, Workout.self, WorkoutItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, Session.self, SessionItem.self,
-            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-        )
+        let store = try TestModelStore.makeInMemory()
         let context = ModelContext(store)
         for snapshot in try TestCatalogCache.exercises() {
             let exercise = Exercise()
@@ -41,11 +37,7 @@ struct ScreenshotStoreFixtureTests {
     }
 
     @Test func screenshotFixturePreservesExistingWorkouts() throws {
-        let store = try ModelContainer(
-            for: Exercise.self, Workout.self, WorkoutItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, Session.self, SessionItem.self,
-            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-        )
+        let store = try TestModelStore.makeInMemory()
         let context = ModelContext(store)
         let original = Workout()
         original.name = "Existing"

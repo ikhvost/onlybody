@@ -22,11 +22,7 @@ struct BundledExerciseCatalogTests {
         let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
         let url = directory.appending(path: "default.store")
         try FileManager.default.copyItem(at: seed, to: url)
-        let container = try ModelContainer(
-            for: Exercise.self, Workout.self, WorkoutItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, Session.self, SessionItem.self,
-            configurations: ModelConfiguration(url: url)
-        )
+        let container = try TestModelStore.makeContainer(at: url)
         let context = ModelContext(container)
         let repository = SwiftDataExerciseRepository(context: context)
         let viewModel = LibraryViewModel(exercises: repository)

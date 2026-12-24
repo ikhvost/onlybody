@@ -8,6 +8,13 @@ import Testing
 
 @MainActor
 struct LogViewModelTests {
+    private func utcCalendar(localeID: String = "en_US") throws -> Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        calendar.locale = Locale(identifier: localeID)
+        return calendar
+    }
+
     @Test
     func loadPopulatesSessionsSortedNewestFirst() async {
         let sessionRepo = MockSessionRepository()
@@ -52,41 +59,33 @@ struct LogViewModelTests {
     }
 
     @Test
-    func monthSectionsGroupsByMonth() async {
+    func monthSectionsGroupsByMonth() async throws {
+        let calendar = try utcCalendar()
+        let fixedNow = try #require(calendar.date(from: DateComponents(year: 2026, month: 5, day: 15, hour: 12)))
         let sessionRepo = MockSessionRepository()
 
         var maySession = SessionSnapshot()
         maySession.id = UUID()
         maySession.workoutName = "May Workout"
-        maySession.date = Calendar.current.date(from: DateComponents(year: 2026, month: 5, day: 1))!
+        maySession.date = try #require(calendar.date(from: DateComponents(year: 2026, month: 5, day: 1)))
 
         var aprilSession = SessionSnapshot()
         aprilSession.id = UUID()
         aprilSession.workoutName = "April Workout"
-        aprilSession.date = Calendar.current.date(from: DateComponents(year: 2026, month: 4, day: 25))!
+        aprilSession.date = try #require(calendar.date(from: DateComponents(year: 2026, month: 4, day: 25)))
 
         var alsoApril = SessionSnapshot()
         alsoApril.id = UUID()
         alsoApril.workoutName = "Also April"
-        alsoApril.date = Calendar.current.date(from: DateComponents(year: 2026, month: 4, day: 20))!
+        alsoApril.date = try #require(calendar.date(from: DateComponents(year: 2026, month: 4, day: 20)))
 
         sessionRepo.stubbedSessions = [maySession, aprilSession, alsoApril]
 
-        let viewModel = LogViewModel(sessions: sessionRepo)
+        let viewModel = LogViewModel(sessions: sessionRepo, now: { fixedNow }, calendar: calendar)
         await viewModel.load()
 
         let sections = viewModel.monthSections
-        #expect(sections.count == 2)
-
-        let currentYear = Calendar.current.component(.year, from: Date())
-        let currentMay = Calendar.current.standaloneMonthSymbols[4]
-        let currentApril = Calendar.current.standaloneMonthSymbols[3]
-
-        if currentYear == 2026 {
-            #expect(sections[0].label == currentMay)
-            #expect(sections[1].label == currentApril)
-        }
-
+        #expect(sections.map(\.label) == ["May", "April"])
         #expect(sections[0].sessions.count == 1)
         #expect(sections[0].sessions.first?.workoutName == "May Workout")
         #expect(sections[1].sessions.count == 2)
@@ -114,7 +113,7 @@ struct LogViewModelTests {
         session.id = UUID()
         session.workoutName = "Test"
         session.durationSeconds = 1450
-        session.date = Date()
+        session.date = Date(timeIntervalSince1970: 1_700_000_000)
 
         sessionRepo.stubbedSessions = [session]
 
@@ -125,22 +124,24 @@ struct LogViewModelTests {
     }
 
     @Test
-    func pastYearMonthLabelIncludesYear() async {
+    func pastYearMonthLabelIncludesYear() async throws {
+        let calendar = try utcCalendar()
+        let fixedNow = try #require(calendar.date(from: DateComponents(year: 2026, month: 5, day: 15, hour: 12)))
         let sessionRepo = MockSessionRepository()
 
         var pastSession = SessionSnapshot()
         pastSession.id = UUID()
         pastSession.workoutName = "Past"
-        pastSession.date = Calendar.current.date(from: DateComponents(year: 2024, month: 12, day: 15))!
+        pastSession.date = try #require(calendar.date(from: DateComponents(year: 2024, month: 12, day: 15)))
 
         sessionRepo.stubbedSessions = [pastSession]
 
-        let viewModel = LogViewModel(sessions: sessionRepo)
+        let viewModel = LogViewModel(sessions: sessionRepo, now: { fixedNow }, calendar: calendar)
         await viewModel.load()
 
         let sections = viewModel.monthSections
         #expect(sections.count == 1)
-        #expect(sections[0].label == "\(Calendar.current.standaloneMonthSymbols[11]) 2024")
+        #expect(sections[0].label == "December 2024")
     }
 
     @Test(arguments: [
@@ -181,22 +182,31 @@ struct LogViewModelTests {
     }
 
     @Test
-    func loadGuardsAgainstConcurrentCalls() async {
+    func loadGuardsAgainstConcurrentCalls() async throws {
         let sessionRepo = MockSessionRepository()
+        sessionRepo.suspendLoads = true
         var session = SessionSnapshot()
         session.workoutName = "Test"
-        session.date = Date()
+        session.date = Date(timeIntervalSince1970: 1_700_000_000)
         sessionRepo.stubbedSessions = [session]
 
         let viewModel = LogViewModel(sessions: sessionRepo)
 
-        // Gun off two concurrent loads
-        async let _ = viewModel.load()
-        async let _ = viewModel.load()
+        let first = Task { await viewModel.load() }
+        try #require(await TestSync.waitUntil { sessionRepo.isWaitingToLoad })
+        #expect(viewModel.isLoading)
+        #expect(sessionRepo.loadCallCount == 1)
 
-        // Wait for both to potentially finish
-        try? await Task.sleep(for: .milliseconds(100))
+        let second = Task { await viewModel.load() }
+        await second.value
+        #expect(sessionRepo.loadCallCount == 1)
+        #expect(viewModel.isLoading)
+
+        sessionRepo.resumeLoad()
+        await first.value
 
         #expect(viewModel.sessions.count == 1)
+        #expect(!viewModel.isLoading)
+        #expect(sessionRepo.loadCallCount == 1)
     }
 }

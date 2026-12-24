@@ -46,15 +46,22 @@ struct SystemWorkoutNotificationTests {
     }
 
     @Test func timeAlreadyPassedTodaySchedulesTheFollowingWeek() throws {
-        let now = Date.now
-        let weekday = Calendar.current.component(.weekday, from: now)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        // Monday, June 1, 2026 10:00 UTC (weekday == 2).
+        let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 6, day: 1, hour: 10)))
+        let expectedNext = try #require(calendar.date(from: DateComponents(year: 2026, month: 6, day: 8, hour: 0)))
+        let weekday = calendar.component(.weekday, from: now)
         let request = SystemWorkoutNotificationClient.notificationRequest(
             for: WorkoutReminderRequest(weekday: weekday, time: WorkoutReminderTime(minutes: 0)), locale: .current
         )
         let trigger = try #require(request.trigger as? UNCalendarNotificationTrigger)
-        let next = try #require(trigger.nextTriggerDate())
+        #expect(trigger.dateComponents.weekday == weekday)
+        #expect(trigger.dateComponents.hour == 0)
+        #expect(trigger.dateComponents.minute == 0)
+        let next = try #require(calendar.nextDate(after: now, matching: trigger.dateComponents, matchingPolicy: .nextTime))
         #expect(next > now)
-        #expect(next.timeIntervalSince(now) > 6 * 23 * 60 * 60)
-        #expect(Calendar.current.component(.weekday, from: next) == weekday)
+        #expect(calendar.component(.weekday, from: next) == weekday)
+        #expect(next == expectedNext)
     }
 }

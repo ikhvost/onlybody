@@ -64,11 +64,7 @@ struct GymCatalogTests {
         let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
         let url = directory.appending(path: "default.store")
         try FileManager.default.copyItem(at: seed, to: url)
-        let container = try ModelContainer(
-            for: Exercise.self, Workout.self, WorkoutItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, Session.self, SessionItem.self,
-            configurations: ModelConfiguration(url: url)
-        )
+        let container = try TestModelStore.makeContainer(at: url)
         let context = ModelContext(container)
         let catalog = try TestCatalogCache.exercises()
         let library = LibraryViewModel(exercises: SwiftDataExerciseRepository(context: context, catalog: catalog))
@@ -120,11 +116,7 @@ struct GymCatalogTests {
         let workout = WorkoutSnapshot(name: "Gym routine", items: [WorkoutItemSnapshot(exercise: exercise)])
         let workouts = SwiftDataWorkoutRepository(context: ModelContext(container), catalog: catalog)
         try await workouts.save(workout)
-        let reopened = try ModelContainer(
-            for: Exercise.self, Workout.self, WorkoutItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, Session.self, SessionItem.self,
-            configurations: ModelConfiguration(url: url)
-        )
+        let reopened = try TestModelStore.makeContainer(at: url)
         let repository = SwiftDataWorkoutRepository(context: ModelContext(reopened), catalog: catalog)
         #expect(try await repository.workout(by: workout.id)?.items.first?.exercise?.id == exercise.id)
     }

@@ -10,11 +10,7 @@ import Testing
 @MainActor
 struct SwiftDataExerciseRepositoryTests {
     @Test func metadataUpdatesPreserveStoredIdentityAndHistoryWithoutDuplicates() async throws {
-        let container = try ModelContainer(
-            for: Exercise.self, Workout.self, WorkoutItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, Session.self, SessionItem.self,
-            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-        )
+        let container = try TestModelStore.makeInMemory()
         let original = ExerciseSnapshot(name: "Stable fixture movement", primaryMuscle: "Chest", equipment: ["None"])
         let exerciseRepository = SwiftDataExerciseRepository(context: ModelContext(container))
         try await exerciseRepository.save(original)
@@ -51,13 +47,7 @@ struct SwiftDataExerciseRepositoryTests {
 
     @Test
     func saveAndFetchExercises() async throws {
-        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        let container = try ModelContainer(
-            for: Exercise.self,
-            Workout.self, SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self,
-            WorkoutItem.self,
-            configurations: configuration
-        )
+        let container = try TestModelStore.makeInMemory()
         let repository = SwiftDataExerciseRepository(context: container.mainContext)
 
         var squat = ExerciseSnapshot()

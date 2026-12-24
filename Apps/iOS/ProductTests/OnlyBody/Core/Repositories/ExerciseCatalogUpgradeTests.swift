@@ -11,11 +11,7 @@ struct ExerciseCatalogUpgradeTests {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let storeURL = directory.appending(path: "existing.store")
-        let container = try ModelContainer(
-            for: Exercise.self, Workout.self, WorkoutItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, Session.self, SessionItem.self,
-            configurations: ModelConfiguration(url: storeURL)
-        )
+        let container = try TestModelStore.makeContainer(at: storeURL)
         let context = ModelContext(container)
         let existing = Exercise()
         existing.name = "Squats"
@@ -59,11 +55,7 @@ struct ExerciseCatalogUpgradeTests {
         #expect(try await workouts.workout(by: workout.id)?.items.first?.exercise?.id == existing.id)
         #expect(try ModelContext(container).fetch(FetchDescriptor<Session>()).first?.workoutName == "My completed workout")
 
-        let reopened = try ModelContainer(
-            for: Exercise.self, Workout.self, WorkoutItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, Session.self, SessionItem.self,
-            configurations: ModelConfiguration(url: storeURL)
-        )
+        let reopened = try TestModelStore.makeContainer(at: storeURL)
         let reopenedWorkouts = SwiftDataWorkoutRepository(context: ModelContext(reopened), catalog: catalog)
         #expect(try await reopenedWorkouts.workout(by: value.id)?.items.first?.exercise?.id == newExercise.id)
         #expect(try await reopenedWorkouts.workout(by: workout.id)?.items.first?.exercise?.id == existing.id)
@@ -75,11 +67,7 @@ struct ExerciseCatalogUpgradeTests {
     }
 
     @Test func failedWorkoutRollsBackOnDemandCatalogInsertion() async throws {
-        let container = try ModelContainer(
-            for: Exercise.self, Workout.self, WorkoutItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self,
-            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-        )
+        let container = try TestModelStore.makeInMemory()
         var valid = ExerciseSnapshot()
         valid.name = "Bird Dog"
         let repository = SwiftDataWorkoutRepository(context: ModelContext(container), catalog: [valid])

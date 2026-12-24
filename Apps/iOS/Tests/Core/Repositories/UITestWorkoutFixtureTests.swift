@@ -10,11 +10,7 @@ import Testing
 @MainActor
 struct UITestWorkoutFixtureTests {
     private func container() throws -> ModelContainer {
-        let store = try ModelContainer(
-            for: Exercise.self, Workout.self, WorkoutItem.self, Session.self, SessionItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self,
-            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-        )
+        let store = try TestModelStore.makeInMemory()
         let context = ModelContext(store)
         for name in ["First movement", "Second movement"] {
             let exercise = Exercise()

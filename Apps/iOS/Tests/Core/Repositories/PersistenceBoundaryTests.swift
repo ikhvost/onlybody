@@ -10,10 +10,10 @@ import Testing
 @MainActor
 struct PersistenceBoundaryTests {
     private func container(url: URL? = nil) throws -> ModelContainer {
-        let config = url.map { ModelConfiguration(url: $0) } ?? ModelConfiguration(isStoredInMemoryOnly: true)
-        return try ModelContainer(for: Exercise.self, Workout.self, WorkoutItem.self,
-            SmartWorkoutSettingsRecord.self, SmartDailyVariantRecord.self, Session.self, SessionItem.self,
-                                  configurations: config)
+        if let url {
+            return try TestModelStore.makeContainer(at: url)
+        }
+        return try TestModelStore.makeInMemory()
     }
 
     @Test func failedReplacementRollsBackAndDetachedReadsStayUnchanged() async throws {
@@ -58,48 +58,47 @@ struct PersistenceBoundaryTests {
     }
 
     @Test func shippedSeedMigratesAndExistingHistoryReopens() async throws {
-        let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
-        let url = directory.appending(path: "default.store")
-        try FileManager.default.copyItem(at: seed, to: url)
-        // Open the shipped older seed schema, add history, then reopen through domain repositories.
-        let sessionID = UUID()
-        let workoutID = UUID()
-        let count: Int
-        do {
-            let legacy = try container(url: url)
-            let context = ModelContext(legacy)
-            let exercises = try context.fetch(FetchDescriptor<Exercise>())
-            count = exercises.count
-            #expect(count > 0)
-            let workout = Workout()
-            workout.id = workoutID
-            workout.name = "Existing workout"
-            let item = WorkoutItem()
-            item.exercise = exercises.first
-            item.workout = workout
-            workout.items = [item]
-            context.insert(workout)
-            let session = Session()
-            session.id = sessionID
-            session.workoutName = "Existing history"
-            let sessionItem = SessionItem()
-            sessionItem.setReps = [9, 8]
-            session.items = [sessionItem]
-            context.insert(session)
-            try context.save()
+        try await TestModelStore.withTemporaryDirectory { directory in
+            let seed = try #require(Bundle.main.url(forResource: "default", withExtension: "store"))
+            let url = directory.appending(path: "default.store")
+            try FileManager.default.copyItem(at: seed, to: url)
+            // Open the shipped older seed schema, add history, then reopen through domain repositories.
+            let sessionID = UUID()
+            let workoutID = UUID()
+            let count: Int
+            do {
+                let legacy = try container(url: url)
+                let context = ModelContext(legacy)
+                let exercises = try context.fetch(FetchDescriptor<Exercise>())
+                count = exercises.count
+                #expect(count > 0)
+                let workout = Workout()
+                workout.id = workoutID
+                workout.name = "Existing workout"
+                let item = WorkoutItem()
+                item.exercise = exercises.first
+                item.workout = workout
+                workout.items = [item]
+                context.insert(workout)
+                let session = Session()
+                session.id = sessionID
+                session.workoutName = "Existing history"
+                let sessionItem = SessionItem()
+                sessionItem.setReps = [9, 8]
+                session.items = [sessionItem]
+                context.insert(session)
+                try context.save()
+            }
+            let reopened = try container(url: url)
+            let context = ModelContext(reopened)
+            #expect(try await SwiftDataExerciseRepository(context: context).allExercises().count == count)
+            let workout = try #require(try await SwiftDataWorkoutRepository(context: context).workout(by: workoutID))
+            #expect(workout.name == "Existing workout")
+            #expect(workout.items.first?.exercise != nil)
+            let sessions = try await SwiftDataSessionRepository(context: context).allSessions()
+            #expect(sessions.first?.id == sessionID)
+            #expect(sessions.first?.items.first?.setReps == [9, 8])
+            #expect(sessions.first?.items.first?.setWeightsKg == nil)
         }
-        let reopened = try container(url: url)
-        let context = ModelContext(reopened)
-        #expect(try await SwiftDataExerciseRepository(context: context).allExercises().count == count)
-        let workout = try #require(try await SwiftDataWorkoutRepository(context: context).workout(by: workoutID))
-        #expect(workout.name == "Existing workout")
-        #expect(workout.items.first?.exercise != nil)
-        let sessions = try await SwiftDataSessionRepository(context: context).allSessions()
-        #expect(sessions.first?.id == sessionID)
-        #expect(sessions.first?.items.first?.setReps == [9, 8])
-        #expect(sessions.first?.items.first?.setWeightsKg == nil)
     }
 }
