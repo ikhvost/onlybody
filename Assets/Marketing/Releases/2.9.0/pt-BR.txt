@@ -1,0 +1,3 @@
+• Compartilhe qualquer exercício do catálogo direto pela tela de detalhes com o novo botão de compartilhamento, que copia ou envia um link direto.
+• Ao abrir um link compartilhado, o app abre diretamente nesse exercício — ou redireciona para a App Store se ainda não estiver instalado.
+• Ao abrir um link de exercício durante um treino ativo, ele é exibido em uma visualização rápida sem interromper os timers, com o botão “Adicionar ao treino” que volta à lista de exercícios.

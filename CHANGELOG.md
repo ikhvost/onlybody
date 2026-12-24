@@ -3,6 +3,22 @@
 Changes for OnlyBody and OnlyWeights, newest version first. Record the app version,
 build number when assigned and user-facing changes for each update.
 
+## 2.9.0 — Build 13
+
+- Exercise sharing via Universal Links (`https://onlybody.app/ob/e/<slug>` in OnlyBody and `https://onlybody.app/ow/e/<slug>` in OnlyWeights): native share button on every catalog exercise detail screen (`MovementDetailView`) copying a clean link, direct navigation to the shared exercise on warm or cold launch (resetting view state cleanly if another exercise is already open), and `302` App Store fallback redirects when the target app is not installed.
+- Opening a shared exercise link during an active workout presents it in a sheet over the session without interrupting timers, with a one-tap **Add to workout** action that returns to the workout's exercise list.
+- Added Universal Links website configuration (`Website/dist/.well-known/apple-app-site-association`, `_headers`, `_redirects`) and the `com.apple.developer.associated-domains` entitlement.
+
+[App Store release notes in 12 locales](Assets/Marketing/Releases/2.9.0/README.md).
+
+### Preparation record
+
+- Version `2.9.0`, build `13`, is assigned to both products in
+  `Apps/iOS/Configuration/App.xcconfig` and verified through archive preparation.
+  Upload and App Review submission are separate steps.
+- YouTube player integration and exercise media catalogs are unchanged since `2.5.0`;
+  manual pre-submission playback spot-check remains documented in `Scripts/ExerciseMedia/CHECKLIST.md`.
+
 ## 2.8.0 — Build 12
 
 - Optional Apple Health (HealthKit) workout sync (`Settings → Training`): off by default, requests write-only permission to save completed workouts locally (`Functional Strength Training` in OnlyBody, `Traditional Strength Training` in OnlyWeights) with start time, end time, duration, and workout name, and removes matching workouts when deleting a session in `Log`. Updated `Website/dist/privacy/index.html`.

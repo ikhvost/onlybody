@@ -1,0 +1,3 @@
+• Comparte cualquier ejercicio del catálogo directamente desde su pantalla con el nuevo botón para compartir, que copia o envía un enlace directo.
+• Al abrir un enlace compartido, la app se abre directamente en ese ejercicio — o redirige al App Store si aún no está instalada.
+• Al abrir un enlace de ejercicio durante un entrenamiento activo, se muestra en una vista previa sin interrumpir tus temporizadores, con el botón «Añadir al entrenamiento» que vuelve a la lista de ejercicios.

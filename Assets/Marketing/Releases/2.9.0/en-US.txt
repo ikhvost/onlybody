@@ -1,0 +1,3 @@
+• Share any catalog exercise right from its detail screen using the new share button, which copies or sends a clean direct link.
+• Opening a shared link launches straight to that exercise in the app — or takes the recipient to the App Store if the app isn’t installed yet.
+• Opening a shared exercise link during an active workout previews it in a sheet without interrupting your timers, with a one-tap Add to workout button that returns to your exercise list.

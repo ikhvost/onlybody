@@ -1,0 +1,3 @@
+• Partagez n’importe quel exercice du catalogue directement depuis sa fiche grâce au nouveau bouton de partage qui copie ou envoie un lien direct.
+• Ouvrir un lien partagé affiche directement cet exercice dans l’app, ou redirige vers l’App Store si l’app n’est pas encore installée.
+• Ouvrir un lien d’exercice pendant un entraînement actif l’affiche dans une feuille sans interrompre vos minuteurs, avec le bouton « Ajouter à la séance » qui ramène à la liste des exercices.

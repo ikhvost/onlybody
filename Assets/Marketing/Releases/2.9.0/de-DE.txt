@@ -1,0 +1,3 @@
+• Teile jede Katalogübung direkt aus ihrer Detailansicht über den neuen Teilen-Button, der einen sauberen Direktlink kopiert oder sendet.
+• Ein geteilter Link öffnet die Übung direkt in der App – oder leitet zum App Store weiter, falls die App noch nicht installiert ist.
+• Öffnest du einen Übungslink während eines aktiven Trainings, erscheint eine Vorschau ohne Unterbrechung deiner Timer und mit dem Button „Zum Training hinzufügen“, der zur Übungsliste zurückführt.

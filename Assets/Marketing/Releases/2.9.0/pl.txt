@@ -1,0 +1,3 @@
+• Udostępniaj dowolne ćwiczenie z katalogu bezpośrednio z jego ekranu za pomocą nowego przycisku udostępniania, który kopiuje lub wysyła czysty link bezpośredni.
+• Otwarcie linku przenosi od razu do tego ćwiczenia w aplikacji, a jeśli aplikacja nie jest jeszcze zainstalowana — przekierowuje do App Store.
+• Otwarcie linku do ćwiczenia podczas aktywnego treningu otwiera jego podgląd bez przerywania timerów, z przyciskiem „Dodaj do treningu” jednym stuknięciem, który wraca do listy ćwiczeń.

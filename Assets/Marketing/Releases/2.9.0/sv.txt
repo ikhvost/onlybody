@@ -1,0 +1,3 @@
+• Dela valfri övning från katalogen direkt från dess detaljvy med den nya delningsknappen som kopierar eller skickar en ren direktlänk.
+• När du öppnar en delad länk öppnas appen direkt på övningen — eller så skickas du vidare till App Store om appen inte är installerad ännu.
+• Om du öppnar en övningslänk under ett aktivt pass visas den i en förhandsvisning utan att avbryta dina timers, med knappen ”Lägg till i passet” som tar dig tillbaka till övningslistan.

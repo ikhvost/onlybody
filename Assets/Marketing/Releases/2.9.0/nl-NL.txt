@@ -1,0 +1,3 @@
+• Deel elke oefening uit de catalogus direct vanaf het detailscherm met de nieuwe deelknop, die een schone directe link kopieert of verzendt.
+• Een gedeelde link opent de app direct op die oefening — of stuurt door naar de App Store als de app nog niet is geïnstalleerd.
+• Open je een oefeningslink tijdens een actieve training, dan verschijnt een voorbeeld zonder je timers te onderbreken, met de knop ‘Toevoegen aan training’ die terugkeert naar je oefeningenlijst.
