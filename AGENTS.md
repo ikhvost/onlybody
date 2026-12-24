@@ -115,6 +115,8 @@ Optimize for fast iteration without sacrificing release quality: run the smalles
 | Catalog key renames/removals, schema, product identity/build config, broad architecture, or release prep | `Scripts/validate.sh full` |
 
 - **Speed rules:** Reuse `DerivedData/Validation` and `-parallel-testing-enabled NO` (`PARALLEL_WORKERS` defaults to `1` because simulator clones can fail with `RequestDenied` under Xcode 27.1). Target a specific simulator `id=<SIM_ID>` rather than `generic/platform=iOS Simulator` for fast `arm64`-only incremental builds. Don't re-run unit tests after pure View tweaks if they already passed. Only build and install onto a physical iPhone when the user explicitly asks (or for required pre-release physical-device checks like YouTube/VoiceOver).
+- **Simulator cleanup:** Always shut down booted iOS Simulator devices once tests or simulator runs finish (`xcrun simctl shutdown all`, or `xcrun simctl shutdown <SIM_ID>` for the device you booted; quit `Simulator.app` if it was opened) so simulators are not left running in the background after finishing a task.
+
 ### Testing Rules
 
 - **Specs, contracts & honesty:** Treat tests as executable specs and the source of truth. Never delete, weaken, or loosen a failing assertion to make a build pass; if requirements are ambiguous or a failure conflicts with existing behavior, clarify with the user instead of guessing. Test observable behavior (returned snapshots, ViewModel state, persisted SwiftData state, accessibility labels/actions) in clear Arrange–Act–Assert flow rather than private internals.
