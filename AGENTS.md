@@ -14,6 +14,20 @@ Two iOS apps sharing one source tree: OnlyBody for bodyweight training and OnlyW
 
 Keep completed (`[x]`) tasks at the beginning of `BACKLOG.md` and unfinished (`[ ]`) tasks at the end. When marking a task complete, move it to the end of the completed group, before all unfinished tasks.
 
+## Git Worktrees
+
+Every new conversation that implements an idea or modifies files must run in its own isolated Git worktree inside `.worktrees/` (gitignored):
+
+- **When to create:** Before making the first file edit for a new task or idea, create a worktree branched from `main` (or the explicitly requested base branch):
+  `git worktree add -b <type>/<slug> .worktrees/<slug> main` (e.g. `feat/timer-haptics`, `fix/streak-reset`, `chore/docs-update`).
+- **When to skip:** Do not create a worktree for read-only conversations (questions, research, code reviews) or when already working inside an existing worktree (never nest `.worktrees/` inside another worktree). Keep branches per-task only — never create product-specific (`onlybody` / `onlyweights`) branches.
+- **During implementation:** Perform all edits, builds, lints, tests, and commits inside `.worktrees/<slug>` rather than modifying the main working tree directly.
+- **Finishing & cleanup:** Once implementation and verification pass, commit all intended changes on the worktree branch and summarize the result. **Ask the user for confirmation before merging and removing the worktree** (unless the user already asked to finish and clean up automatically). After confirmation:
+  1. From the main repository root (never from inside the worktree directory), ensure `main` is clean and checked out (`git checkout main`), then merge the branch into `main` (`git merge --ff-only <branch>` when possible, otherwise `git merge <branch>`). If conflicts occur, resolve and re-verify before removing the worktree.
+  2. Delete the worktree and merged branch: `git worktree remove .worktrees/<slug>` and `git branch -d <branch>` (plus `git worktree prune` if needed).
+  3. Verify with `git worktree list` and `git status` that the worktree is removed and `main` is clean.
+- **Discarding work:** If the user asks to abandon the idea instead of merging, confirm first, then clean up with `git worktree remove --force .worktrees/<slug>` and `git branch -D <branch>`.
+
 ## Code Philosophy
 
 - **Readable over clever.** Prefer obvious names and explicit control flow over compact or indirect expressions.

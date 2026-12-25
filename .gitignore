@@ -6,6 +6,9 @@ xcuserdata/
 *.hmap
 DerivedData/
 
+# Local agent / task git worktrees
+.worktrees/
+
 # Build artifacts
 .build/
 .swiftpm/
