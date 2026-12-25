@@ -29,7 +29,7 @@ ONLYBODY_SCREENSHOT_ELAPSED_SECONDS=1638
 Run each product serially on the same simulator:
 
 ```sh
-xcodebuild test -project Apps/iOS/Apps.xcodeproj -scheme onlybody \
+xcodebuild test -project Apps/Apps.xcodeproj -scheme onlybody \
   -testPlan Visual \
   -only-testing:onlybodyUITests/StoreScreenshotTests/testWebsiteScreenshots \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \

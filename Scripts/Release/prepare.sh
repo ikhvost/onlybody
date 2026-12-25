@@ -93,10 +93,10 @@ trap 'echo "Release preparation failed. Retained artifacts: $output" >&2' ERR
 echo "Release artifacts: $output"
 echo "Archive build cache: $archive_derived_data"
 
-xcconfig_version=$(sed -n 's/^MARKETING_VERSION[[:space:]]*=[[:space:]]*//p' "$root/Apps/iOS/Configuration/App.xcconfig" | tr -d '[:space:]')
-xcconfig_build=$(sed -n 's/^CURRENT_PROJECT_VERSION[[:space:]]*=[[:space:]]*//p' "$root/Apps/iOS/Configuration/App.xcconfig" | tr -d '[:space:]')
+xcconfig_version=$(sed -n 's/^MARKETING_VERSION[[:space:]]*=[[:space:]]*//p' "$root/Apps/Configuration/App.xcconfig" | tr -d '[:space:]')
+xcconfig_build=$(sed -n 's/^CURRENT_PROJECT_VERSION[[:space:]]*=[[:space:]]*//p' "$root/Apps/Configuration/App.xcconfig" | tr -d '[:space:]')
 if [[ "$xcconfig_version" != "$version" || "$xcconfig_build" != "$build" ]]; then
-    echo "Warning: Apps/iOS/Configuration/App.xcconfig has MARKETING_VERSION=${xcconfig_version:-unset} CURRENT_PROJECT_VERSION=${xcconfig_build:-unset}; update it to keep Settings and local builds in sync with $version ($build)." >&2
+    echo "Warning: Apps/Configuration/App.xcconfig has MARKETING_VERSION=${xcconfig_version:-unset} CURRENT_PROJECT_VERSION=${xcconfig_build:-unset}; update it to keep Settings and local builds in sync with $version ($build)." >&2
 fi
 {
     echo "Target: $target"
@@ -132,7 +132,7 @@ for product in "${products[@]}"; do
     fi
 
     xcodebuild archive \
-        -project Apps/iOS/Apps.xcodeproj -scheme "$product" \
+        -project Apps/Apps.xcodeproj -scheme "$product" \
         -configuration Release -destination 'generic/platform=iOS' \
         -archivePath "$archive" -derivedDataPath "$archive_derived_data" \
         -resultBundlePath "$archive_result" \

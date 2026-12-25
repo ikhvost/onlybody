@@ -1,22 +1,25 @@
 # OnlyBody & OnlyWeights
 
 Two iOS apps sharing SwiftUI and SwiftData code, with independent on-device stores and no third-party app dependencies.
-The repository folder is `onlybody`; `Apps/iOS` contains both iOS products. `Website`, `Scripts` and `Assets` are siblings of `Apps` at the repository root.
+The repository folder is `onlybody`; `Apps/` contains both iOS products, their companion Apple Watch apps, Live Activity extension, shared wire protocol, and test suites. `Website`, `Scripts` and `Assets` are siblings of `Apps` at the repository root.
 
 ## Development
 
-Open `Apps/iOS/Apps.xcodeproj` and select `onlybody` or `onlyweights`.
+Open `Apps/Apps.xcodeproj` and select `onlybody` or `onlyweights`.
 Use Xcode 27.2 / Swift 6.4, iOS 26.0+, and SwiftLint 0.65.1 (`brew install swiftlint`).
 Coding, architecture, navigation and testing rules live in [AGENTS.md](AGENTS.md).
 
 | Location | Purpose |
 | --- | --- |
-| `Apps/iOS/Sources/` | Shared app, domain, persistence, features and design system |
-| `Apps/iOS/Products/{OnlyBody,OnlyWeights}/` | Product catalogs, seed stores and branding |
-| `Apps/iOS/Configuration/` | Shared build settings and product identities |
-| `Apps/iOS/Tests/`, `Apps/iOS/ProductTests/` | Shared and product-specific Swift Testing suites |
-| `Apps/iOS/UITests/` | Shared functional UI tests and opt-in visual captures |
-| `Apps/iOS/Configuration/TestPlans/` | Functional (default) and Visual plans for each scheme |
+| `Apps/iOS/` | Shared iOS app, domain, persistence, features and design system |
+| `Apps/Watch/` | Shared watchOS companion app (`App/`, `Core/`, `Views/`) |
+| `Apps/WorkoutActivity/` | Shared Live Activity extension UI |
+| `Apps/Shared/` | Cross-platform iOS ↔ Watch protocol and state types |
+| `Apps/Products/{OnlyBody,OnlyWeights}/` | Product catalogs, seed stores and assets (`iOS/`, `Watch/`) |
+| `Apps/Configuration/` | Shared build settings, `Info.plist` files, entitlements and product identities |
+| `Apps/Tests/{Unit,Products}/` | Shared and product-specific Swift Testing suites |
+| `Apps/Tests/UI/` | Shared functional UI tests and opt-in visual captures |
+| `Apps/Configuration/TestPlans/` | Functional (default) and Visual plans for each scheme |
 | `Website/dist/` | Static website, Privacy Policy and Terms |
 
 Bundle IDs: `ikhvost.onlybody` and `ikhvost.onlyweights`. Both apps use `Documents/default.store` in separate sandboxes. Preserve existing model identities and user stores.
@@ -71,7 +74,7 @@ For a small visual adjustment, run these commands for each affected product (`on
 
 ```sh
 swiftlint lint --strict --no-cache
-xcodebuild build -project Apps/iOS/Apps.xcodeproj -scheme onlybody \
+xcodebuild build -project Apps/Apps.xcodeproj -scheme onlybody \
   -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -derivedDataPath "$PWD/DerivedData/Validation" CODE_SIGNING_ALLOWED=NO
 ```
@@ -85,7 +88,7 @@ Functional UI coverage includes the five workout journeys, language selection/se
 When a UI scenario fails, reproduce it in a small test before rerunning a long workout journey. For example, filter cancellation, equipment selection, application and clearing live in `LibraryFilterTests`; they do not require creating a workout first. Scroll options fully above fixed footers before tapping: element existence or `isHittable` alone does not prove that the intended control is unobscured.
 
 ```sh
-xcodebuild test -project Apps/iOS/Apps.xcodeproj -scheme onlybody \
+xcodebuild test -project Apps/Apps.xcodeproj -scheme onlybody \
   -testPlan Functional -only-testing:onlybodyUITests/LibraryFilterTests \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -parallel-testing-enabled NO -derivedDataPath "$PWD/DerivedData/Validation" \
@@ -107,7 +110,7 @@ To verify changes to the shared launch helpers, run `WorkoutJourneyTests` for bo
 Both schemes default to **Functional** in Xcode. Choose **Visual** only to create requested images. The existing store, release and design capture suites remain available; select just the suite you need. For example:
 
 ```sh
-xcodebuild test -project Apps/iOS/Apps.xcodeproj -scheme onlybody \
+xcodebuild test -project Apps/Apps.xcodeproj -scheme onlybody \
   -testPlan Visual -only-testing:onlybodyUITests/StoreScreenshotTests \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -parallel-testing-enabled NO -resultBundlePath /tmp/OnlyBody-StoreScreenshots.xcresult
@@ -130,9 +133,9 @@ DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro' \
   Scripts/Release/prepare.sh both 1.2.0 42
 ```
 
-Arguments are the target (`onlybody`, `onlyweights`, or `both`), three-component marketing version and positive integer build number (1–9999). Choose a new build number for each upload. The script requires the exact Xcode in `.xcode-version`, SwiftLint and an installed simulator. It runs `Scripts/validate.sh full` once for both products before archiving the selected app(s) for iPhone using a shared `DerivedData/ReleaseArchive` cache (override with `RELEASE_DERIVED_DATA`). Version overrides apply only to the archive; tracked configuration and bundled seed stores are not rewritten. Update `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `Apps/iOS/Configuration/App.xcconfig` when releasing (and bump to the next planned version afterward) so Settings and local device builds reflect the current version line.
+Arguments are the target (`onlybody`, `onlyweights`, or `both`), three-component marketing version and positive integer build number (1–9999). Choose a new build number for each upload. The script requires the exact Xcode in `.xcode-version`, SwiftLint and an installed simulator. It runs `Scripts/validate.sh full` once for both products before archiving the selected app(s) for iPhone using a shared `DerivedData/ReleaseArchive` cache (override with `RELEASE_DERIVED_DATA`). Version overrides apply only to the archive; tracked configuration and bundled seed stores are not rewritten. Update `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `Apps/Configuration/App.xcconfig` when releasing (and bump to the next planned version afterward) so Settings and local device builds reflect the current version line.
 
-If Xcode cannot resolve the simulator by name, use `DESTINATION='platform=iOS Simulator,id=<simulator UUID>'`. Find available destinations with `xcodebuild -showdestinations -project Apps/iOS/Apps.xcodeproj -scheme onlybody`; use the simulator ID, not a physical device ID.
+If Xcode cannot resolve the simulator by name, use `DESTINATION='platform=iOS Simulator,id=<simulator UUID>'`. Find available destinations with `xcodebuild -showdestinations -project Apps/Apps.xcodeproj -scheme onlybody`; use the simulator ID, not a physical device ID.
 
 Signing uses the project's automatic signing and configured team. Install the required signing identity and provisioning profile in advance, or set `ALLOW_PROVISIONING_UPDATES=1` to let Xcode manage provisioning using an authenticated Xcode account. An archive may use a development signing identity; App Store distribution signing happens during export/distribution in Organizer.
 

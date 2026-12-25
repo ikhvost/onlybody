@@ -4,7 +4,7 @@ Library movement details use one generated anatomical reference with front and b
 
 ## Reference and rendering
 
-- Image: `Apps/iOS/Sources/Resources/Assets.xcassets/MuscleAnatomy.imageset/muscle-anatomy.png`.
+- Image: `Apps/iOS/Resources/Assets.xcassets/MuscleAnatomy.imageset/muscle-anatomy.png`.
 - Generated with the built-in ImageGen tool on 2026-10-24. No third-party anatomy artwork is included.
 
 <details>

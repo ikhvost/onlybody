@@ -32,7 +32,7 @@ python3 Scripts/ExerciseMedia/generate.py --check
 python3 Scripts/ExerciseMedia/generate.py \
   --seed Scripts/StoreGenerator/OnlyWeights/SeedData.json \
   --catalog Scripts/ExerciseMedia/onlyweights.json \
-  --output Apps/iOS/Products/OnlyWeights/Catalog/ExerciseDemonstrationCatalog.swift \
+  --output Apps/Products/OnlyWeights/iOS/Catalog/ExerciseDemonstrationCatalog.swift \
   --allow-missing
 ```
 

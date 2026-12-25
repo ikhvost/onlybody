@@ -23,7 +23,7 @@
 		A0710000000000000000001F /* Locale+Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000004 /* Locale+Localization.swift */; };
 		A07100000000000000000020 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000003 /* Theme.swift */; };
 		A07100000000000000000021 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000004 /* Localizable.xcstrings */; };
-		A07100000000000000000022 /* WatchProducts/OnlyBody/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000006 /* WatchProducts/OnlyBody/Assets.xcassets */; };
+		A07100000000000000000022 /* Products/OnlyBody/Watch/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000006 /* Products/OnlyBody/Watch/Assets.xcassets */; };
 		A0710000000000000000001A /* onlybodyWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A07100000000000000000011 /* onlybodyWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A0710000000000000000003C /* WorkoutSetID.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000001 /* WorkoutSetID.swift */; };
 		A0710000000000000000003D /* WeightUnit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000002 /* WeightUnit.swift */; };
@@ -31,7 +31,7 @@
 		A0710000000000000000003F /* Locale+Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000004 /* Locale+Localization.swift */; };
 		A07100000000000000000040 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000003 /* Theme.swift */; };
 		A07100000000000000000041 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000004 /* Localizable.xcstrings */; };
-		A07100000000000000000042 /* WatchProducts/OnlyWeights/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000007 /* WatchProducts/OnlyWeights/Assets.xcassets */; };
+		A07100000000000000000042 /* Products/OnlyWeights/Watch/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000007 /* Products/OnlyWeights/Watch/Assets.xcassets */; };
 		A0710000000000000000003A /* onlyweightsWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A07100000000000000000031 /* onlyweightsWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -137,20 +137,20 @@
 		DFA38F9D2FA5365800489D14 /* onlybody.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = onlybody.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DFA38FAC2FA5365900489D14 /* onlybodyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = onlybodyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EFA38FAC2FA5365900489D14 /* onlybodyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = onlybodyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		AE7100000000000000000001 /* WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Core/LiveActivity/WorkoutActivityAttributes.swift; sourceTree = SOURCE_ROOT; };
-		AE7100000000000000000002 /* WorkoutActivityState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Domain/Models/WorkoutActivityState.swift; sourceTree = SOURCE_ROOT; };
-		AE7100000000000000000003 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Shared/Theme/Theme.swift; sourceTree = SOURCE_ROOT; };
-		AE7100000000000000000004 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Sources/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
+		AE7100000000000000000001 /* WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/Core/LiveActivity/WorkoutActivityAttributes.swift; sourceTree = SOURCE_ROOT; };
+		AE7100000000000000000002 /* WorkoutActivityState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/Domain/Models/WorkoutActivityState.swift; sourceTree = SOURCE_ROOT; };
+		AE7100000000000000000003 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/Shared/Theme/Theme.swift; sourceTree = SOURCE_ROOT; };
+		AE7100000000000000000004 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = iOS/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
 		AE7100000000000000000005 /* Configuration/WorkoutActivity.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration/WorkoutActivity.xcconfig; sourceTree = SOURCE_ROOT; };
 		AE7100000000000000000011 /* onlybodyWorkoutActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = onlybodyWorkoutActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE7100000000000000000031 /* onlyweightsWorkoutActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = onlyweightsWorkoutActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		A07100000000000000000001 /* WorkoutSetID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Domain/Models/WorkoutSetID.swift; sourceTree = SOURCE_ROOT; };
-		A07100000000000000000002 /* WeightUnit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Domain/Catalog/WeightUnit.swift; sourceTree = SOURCE_ROOT; };
-		A07100000000000000000003 /* HealthWorkoutActivityType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Domain/Models/HealthWorkoutActivityType.swift; sourceTree = SOURCE_ROOT; };
-		A07100000000000000000004 /* Locale+Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Domain/Catalog/Locale+Localization.swift"; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000001 /* WorkoutSetID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/Domain/Models/WorkoutSetID.swift; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000002 /* WeightUnit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/Domain/Catalog/WeightUnit.swift; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000003 /* HealthWorkoutActivityType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOS/Domain/Models/HealthWorkoutActivityType.swift; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000004 /* Locale+Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "iOS/Domain/Catalog/Locale+Localization.swift"; sourceTree = SOURCE_ROOT; };
 		A07100000000000000000005 /* Configuration/WatchApp.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration/WatchApp.xcconfig; sourceTree = SOURCE_ROOT; };
-		A07100000000000000000006 /* WatchProducts/OnlyBody/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = WatchProducts/OnlyBody/Assets.xcassets; sourceTree = SOURCE_ROOT; };
-		A07100000000000000000007 /* WatchProducts/OnlyWeights/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = WatchProducts/OnlyWeights/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000006 /* Products/OnlyBody/Watch/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Products/OnlyBody/Watch/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000007 /* Products/OnlyWeights/Watch/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Products/OnlyWeights/Watch/Assets.xcassets; sourceTree = SOURCE_ROOT; };
 		A07100000000000000000011 /* onlybodyWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = onlybodyWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A07100000000000000000031 /* onlyweightsWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = onlyweightsWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -162,39 +162,39 @@
 			path = Configuration/TestPlans;
 			sourceTree = "<group>";
 		};
-		841406B5E82690C3A16010E1 /* ProductTests/OnlyBody */ = {
+		841406B5E82690C3A16010E1 /* Tests/Products/OnlyBody */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ProductTests/OnlyBody;
+			path = Tests/Products/OnlyBody;
 			sourceTree = "<group>";
 		};
-		8B9999305EDC834EB7F3FA2D /* ProductTests/OnlyWeights */ = {
+		8B9999305EDC834EB7F3FA2D /* Tests/Products/OnlyWeights */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ProductTests/OnlyWeights;
+			path = Tests/Products/OnlyWeights;
 			sourceTree = "<group>";
 		};
-		A43AD269E009247E34702988 /* Products/OnlyWeights */ = {
+		A43AD269E009247E34702988 /* Products/OnlyWeights/iOS */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Products/OnlyWeights;
+			path = Products/OnlyWeights/iOS;
 			sourceTree = "<group>";
 		};
-		DFA38F9F2FA5365800489D14 /* Sources */ = {
+		DFA38F9F2FA5365800489D14 /* iOS */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Sources;
+			path = iOS;
 			sourceTree = "<group>";
 		};
-		DFA38FAF2FA5365900489D14 /* Tests */ = {
+		DFA38FAF2FA5365900489D14 /* Tests/Unit */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Tests;
+			path = Tests/Unit;
 			sourceTree = "<group>";
 		};
-		EFA38FAF2FA5365900489D14 /* UITests */ = {
+		EFA38FAF2FA5365900489D14 /* Tests/UI */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = UITests;
+			path = Tests/UI;
 			sourceTree = "<group>";
 		};
-		FF10898F8AAF68A8088E0EE5 /* Products/OnlyBody */ = {
+		FF10898F8AAF68A8088E0EE5 /* Products/OnlyBody/iOS */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Products/OnlyBody;
+			path = Products/OnlyBody/iOS;
 			sourceTree = "<group>";
 		};
 		AE7100000000000000000006 /* WorkoutActivity */ = {
@@ -202,14 +202,14 @@
 			path = WorkoutActivity;
 			sourceTree = "<group>";
 		};
-		A07100000000000000000008 /* WatchShared */ = {
+		A07100000000000000000008 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = WatchShared;
+			path = Shared;
 			sourceTree = "<group>";
 		};
-		A07100000000000000000009 /* WatchApp */ = {
+		A07100000000000000000009 /* Watch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = WatchApp;
+			path = Watch;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -291,22 +291,22 @@
 		DFA38F942FA5365800489D14 = {
 			isa = PBXGroup;
 			children = (
-				DFA38F9F2FA5365800489D14 /* Sources */,
+				DFA38F9F2FA5365800489D14 /* iOS */,
 				AE7100000000000000000006 /* WorkoutActivity */,
 				AE7100000000000000000007 /* Workout Activity Shared Files */,
 				AE7100000000000000000005 /* Configuration/WorkoutActivity.xcconfig */,
-				A07100000000000000000008 /* WatchShared */,
-				A07100000000000000000009 /* WatchApp */,
+				A07100000000000000000008 /* Shared */,
+				A07100000000000000000009 /* Watch */,
 				A0710000000000000000000A /* Watch Shared Files */,
 				A07100000000000000000005 /* Configuration/WatchApp.xcconfig */,
 				46F086E526154F47957EC70A /* Test Plans */,
-				DFA38FAF2FA5365900489D14 /* Tests */,
-				EFA38FAF2FA5365900489D14 /* UITests */,
+				DFA38FAF2FA5365900489D14 /* Tests/Unit */,
+				EFA38FAF2FA5365900489D14 /* Tests/UI */,
 				DFA38F9E2FA5365800489D14 /* Products */,
-				FF10898F8AAF68A8088E0EE5 /* Products/OnlyBody */,
-				A43AD269E009247E34702988 /* Products/OnlyWeights */,
-				841406B5E82690C3A16010E1 /* ProductTests/OnlyBody */,
-				8B9999305EDC834EB7F3FA2D /* ProductTests/OnlyWeights */,
+				FF10898F8AAF68A8088E0EE5 /* Products/OnlyBody/iOS */,
+				A43AD269E009247E34702988 /* Products/OnlyWeights/iOS */,
+				841406B5E82690C3A16010E1 /* Tests/Products/OnlyBody */,
+				8B9999305EDC834EB7F3FA2D /* Tests/Products/OnlyWeights */,
 				B076F60084CF99FEFB81F677 /* Configuration/OnlyBody.xcconfig */,
 				5C42D4DC13A438E09545D76A /* Configuration/OnlyWeights.xcconfig */,
 				0CFF6C2D6E4D0A0D8910D30F /* Configuration/App.xcconfig */,
@@ -337,8 +337,8 @@
 				A07100000000000000000002 /* WeightUnit.swift */,
 				A07100000000000000000003 /* HealthWorkoutActivityType.swift */,
 				A07100000000000000000004 /* Locale+Localization.swift */,
-				A07100000000000000000006 /* WatchProducts/OnlyBody/Assets.xcassets */,
-				A07100000000000000000007 /* WatchProducts/OnlyWeights/Assets.xcassets */,
+				A07100000000000000000006 /* Products/OnlyBody/Watch/Assets.xcassets */,
+				A07100000000000000000007 /* Products/OnlyWeights/Watch/Assets.xcassets */,
 			);
 			name = "Watch Shared Files";
 			sourceTree = "<group>";
@@ -376,7 +376,7 @@
 			fileSystemSynchronizedGroups = (
 				A43AD269E009247E34702988 /* Products/OnlyWeights */,
 				DFA38F9F2FA5365800489D14 /* Sources */,
-				A07100000000000000000008 /* WatchShared */,
+				A07100000000000000000008 /* Shared */,
 			);
 			name = onlyweights;
 			packageProductDependencies = (
@@ -399,7 +399,7 @@
 				295E34BC78CF4B9CF04DD6B4 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				8B9999305EDC834EB7F3FA2D /* ProductTests/OnlyWeights */,
+				8B9999305EDC834EB7F3FA2D /* Tests/Products/OnlyWeights */,
 				DFA38FAF2FA5365900489D14 /* Tests */,
 			);
 			name = onlyweightsTests;
@@ -428,7 +428,7 @@
 			fileSystemSynchronizedGroups = (
 				DFA38F9F2FA5365800489D14 /* Sources */,
 				FF10898F8AAF68A8088E0EE5 /* Products/OnlyBody */,
-				A07100000000000000000008 /* WatchShared */,
+				A07100000000000000000008 /* Shared */,
 			);
 			name = onlybody;
 			packageProductDependencies = (
@@ -451,7 +451,7 @@
 				DFA38FAE2FA5365900489D14 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				841406B5E82690C3A16010E1 /* ProductTests/OnlyBody */,
+				841406B5E82690C3A16010E1 /* Tests/Products/OnlyBody */,
 				DFA38FAF2FA5365900489D14 /* Tests */,
 			);
 			name = onlybodyTests;
@@ -564,7 +564,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A07100000000000000000008 /* WatchShared */,
+				A07100000000000000000008 /* Shared */,
 				A07100000000000000000009 /* WatchApp */,
 			);
 			name = onlybodyWatch;
@@ -587,7 +587,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A07100000000000000000008 /* WatchShared */,
+				A07100000000000000000008 /* Shared */,
 				A07100000000000000000009 /* WatchApp */,
 			);
 			name = onlyweightsWatch;
@@ -729,7 +729,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A07100000000000000000021 /* Localizable.xcstrings in Resources */,
-				A07100000000000000000022 /* WatchProducts/OnlyBody/Assets.xcassets in Resources */,
+				A07100000000000000000022 /* Products/OnlyBody/Watch/Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -738,7 +738,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A07100000000000000000041 /* Localizable.xcstrings in Resources */,
-				A07100000000000000000042 /* WatchProducts/OnlyWeights/Assets.xcassets in Resources */,
+				A07100000000000000000042 /* Products/OnlyWeights/Watch/Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

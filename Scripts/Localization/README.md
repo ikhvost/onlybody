@@ -5,10 +5,10 @@ Portuguese (Brazil), Traditional Chinese, Swedish, and Dutch (frozen at these 11
 App Store Connect demand justifies adding another).
 Strings are split into focused String Catalog tables:
 
-- `Apps/iOS/Sources/Localizable.xcstrings` — hand-authored UI, Smart Workout, and starter-program copy (shared across iOS, Watch, and Live Activity).
-- `Apps/iOS/Sources/Domain/Catalog/CatalogLabels.xcstrings` — shared muscle, equipment, region, and weekday labels referenced by `CatalogLocalization`.
-- `Apps/iOS/Products/<Product>/Resources/ExerciseCatalog.xcstrings` — per-product exercise names referenced by `ExerciseLocalizationCatalog`.
-- `Apps/iOS/Products/<Product>/Resources/ExerciseTechnique.xcstrings` — per-product offline technique cues generated from `Scripts/ExerciseTechnique/tips.json`.
+- `Apps/iOS/Localizable.xcstrings` — hand-authored UI, Smart Workout, and starter-program copy (shared across iOS, Watch, and Live Activity).
+- `Apps/iOS/Domain/Catalog/CatalogLabels.xcstrings` — shared muscle, equipment, region, and weekday labels referenced by `CatalogLocalization`.
+- `Apps/Products/<Product>/iOS/Resources/ExerciseCatalog.xcstrings` — per-product exercise names referenced by `ExerciseLocalizationCatalog`.
+- `Apps/Products/<Product>/iOS/Resources/ExerciseTechnique.xcstrings` — per-product offline technique cues generated from `Scripts/ExerciseTechnique/tips.json`.
 
 **Settings → General → Language** lets each app follow iOS (the default) or use one
 of the 11 translations immediately. Each app stores its choice locally.

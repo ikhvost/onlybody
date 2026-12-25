@@ -21,15 +21,15 @@ Individual commands when needed:
 ```sh
 python3 Scripts/StoreGenerator/generate-muscles.py
 python3 Scripts/ExerciseMedia/generate.py
-swift run --package-path Scripts/StoreGenerator --scratch-path DerivedData/Validation/StoreGenerator StoreGenerator Apps/iOS/Products/OnlyBody/Resources/SeedStore/default.store Scripts/StoreGenerator/SeedData.json
+swift run --package-path Scripts/StoreGenerator --scratch-path DerivedData/Validation/StoreGenerator StoreGenerator Apps/Products/OnlyBody/iOS/Resources/SeedStore/default.store Scripts/StoreGenerator/SeedData.json
 ```
 
 For OnlyWeights:
 
 ```sh
-python3 Scripts/StoreGenerator/generate-muscles.py --seed Scripts/StoreGenerator/OnlyWeights/SeedData.json --output Apps/iOS/Products/OnlyWeights/Catalog/ExerciseMuscleCatalog.swift
-python3 Scripts/ExerciseMedia/generate.py --seed Scripts/StoreGenerator/OnlyWeights/SeedData.json --catalog Scripts/ExerciseMedia/onlyweights.json --output Apps/iOS/Products/OnlyWeights/Catalog/ExerciseDemonstrationCatalog.swift --allow-missing
-swift run --package-path Scripts/StoreGenerator --scratch-path DerivedData/Validation/StoreGenerator StoreGenerator Apps/iOS/Products/OnlyWeights/Resources/SeedStore/default.store Scripts/StoreGenerator/OnlyWeights/SeedData.json
+python3 Scripts/StoreGenerator/generate-muscles.py --seed Scripts/StoreGenerator/OnlyWeights/SeedData.json --output Apps/Products/OnlyWeights/iOS/Catalog/ExerciseMuscleCatalog.swift
+python3 Scripts/ExerciseMedia/generate.py --seed Scripts/StoreGenerator/OnlyWeights/SeedData.json --catalog Scripts/ExerciseMedia/onlyweights.json --output Apps/Products/OnlyWeights/iOS/Catalog/ExerciseDemonstrationCatalog.swift --allow-missing
+swift run --package-path Scripts/StoreGenerator --scratch-path DerivedData/Validation/StoreGenerator StoreGenerator Apps/Products/OnlyWeights/iOS/Resources/SeedStore/default.store Scripts/StoreGenerator/OnlyWeights/SeedData.json
 python3 Scripts/Validation/check-catalogs.py
 ```
 

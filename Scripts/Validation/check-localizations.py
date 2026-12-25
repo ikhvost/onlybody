@@ -7,10 +7,10 @@ from pathlib import Path
 LANGUAGES = {'en', 'uk', 'pl', 'de', 'fr', 'es', 'ja', 'pt-BR', 'zh-Hant', 'sv', 'nl'}
 FORBIDDEN_LOCALIZABLE_PREFIXES = ('technique', 'exercise', 'catalog')
 UI_SOURCE_DIRS = (
-    'Apps/iOS/Sources',
-    'Apps/iOS/Products',
-    'Apps/iOS/WatchApp',
-    'Apps/iOS/WorkoutActivity',
+    'Apps/iOS',
+    'Apps/Products',
+    'Apps/Watch',
+    'Apps/WorkoutActivity',
 )
 
 
@@ -90,7 +90,7 @@ def find_unused_ui_keys(strings, swift_texts):
 
 
 def validate(root):
-    source = root / 'Apps/iOS/Sources'
+    source = root / 'Apps/iOS'
     localizable = json.loads((source / 'Localizable.xcstrings').read_text())['strings']
     info_strings = json.loads((source / 'InfoPlist.xcstrings').read_text())['strings']
     catalog_labels = json.loads((source / 'Domain/Catalog/CatalogLabels.xcstrings').read_text())['strings']
@@ -117,7 +117,7 @@ def validate(root):
         extra = sorted(catalog_labels.keys() - referenced_labels)
         raise ValueError(f'CatalogLabels.xcstrings mismatch: missing={missing}, extra={extra}')
 
-    watch_info_path = root / 'Apps/iOS/WatchApp/InfoPlist.xcstrings'
+    watch_info_path = root / 'Apps/Watch/InfoPlist.xcstrings'
     if watch_info_path.is_file():
         watch_info = json.loads(watch_info_path.read_text())['strings']
         validate_catalog_entries(watch_info, watch_info_path.name)
@@ -137,7 +137,7 @@ def validate(root):
         ('OnlyWeights', 'Scripts/StoreGenerator/OnlyWeights/SeedData.json'),
     ]:
         rows = json.loads((root / seed_rel).read_text())
-        product_root = root / f'Apps/iOS/Products/{product}'
+        product_root = root / f'Apps/Products/{product}/iOS'
 
         exercise_strings = json.loads((product_root / 'Resources/ExerciseCatalog.xcstrings').read_text())['strings']
         validate_catalog_entries(exercise_strings, f'{product}/ExerciseCatalog.xcstrings')

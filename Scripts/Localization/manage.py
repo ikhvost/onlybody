@@ -9,16 +9,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LANGUAGES = ('en', 'uk', 'pl', 'de', 'fr', 'es', 'ja', 'pt-BR', 'zh-Hant', 'sv', 'nl')
 CATALOG_PATHS = {
-    'localizable': ROOT / 'Apps/iOS/Sources/Localizable.xcstrings',
-    'catalog-labels': ROOT / 'Apps/iOS/Sources/Domain/Catalog/CatalogLabels.xcstrings',
-    'onlybody-exercises': ROOT / 'Apps/iOS/Products/OnlyBody/Resources/ExerciseCatalog.xcstrings',
-    'onlyweights-exercises': ROOT / 'Apps/iOS/Products/OnlyWeights/Resources/ExerciseCatalog.xcstrings',
+    'localizable': ROOT / 'Apps/iOS/Localizable.xcstrings',
+    'catalog-labels': ROOT / 'Apps/iOS/Domain/Catalog/CatalogLabels.xcstrings',
+    'onlybody-exercises': ROOT / 'Apps/Products/OnlyBody/iOS/Resources/ExerciseCatalog.xcstrings',
+    'onlyweights-exercises': ROOT / 'Apps/Products/OnlyWeights/iOS/Resources/ExerciseCatalog.xcstrings',
 }
 UI_SOURCE_DIRS = (
-    'Apps/iOS/Sources',
-    'Apps/iOS/Products',
-    'Apps/iOS/WatchApp',
-    'Apps/iOS/WorkoutActivity',
+    'Apps/iOS',
+    'Apps/Products',
+    'Apps/Watch',
+    'Apps/WorkoutActivity',
 )
 
 
@@ -101,7 +101,7 @@ def get_key(key: str, catalogs: dict[str, Path] = CATALOG_PATHS) -> dict[str, di
 
 
 def find_unused_keys(root: Path = ROOT) -> list[str]:
-    localizable_path = root / 'Apps/iOS/Sources/Localizable.xcstrings'
+    localizable_path = root / 'Apps/iOS/Localizable.xcstrings'
     strings = load_catalog(localizable_path)['strings']
     swift_texts = []
     for rel_dir in UI_SOURCE_DIRS:

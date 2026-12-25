@@ -90,12 +90,12 @@ for product in "${products[@]}"; do
         full)
             ;;
     esac
-    xcodebuild test -project Apps/iOS/Apps.xcodeproj -scheme "$product" \
+    xcodebuild test -project Apps/Apps.xcodeproj -scheme "$product" \
         -testPlan Functional ${selection[@]+"${selection[@]}"} \
         -destination "$DESTINATION" "${parallel_flags[@]}" \
         -derivedDataPath "$derived_data" -resultBundlePath "$output/$product-Tests.xcresult"
     if [[ "$mode" == full ]]; then
-        xcodebuild build -project Apps/iOS/Apps.xcodeproj -scheme "$product" \
+        xcodebuild build -project Apps/Apps.xcodeproj -scheme "$product" \
             -configuration Release -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$derived_data" CODE_SIGNING_ALLOWED=NO
     fi

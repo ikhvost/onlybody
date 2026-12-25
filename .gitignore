@@ -17,8 +17,8 @@ DerivedData/
 *.dSYM
 
 # SQLite transient files must never be bundled.
-Apps/iOS/Products/*/Resources/SeedStore/*.store-wal
-Apps/iOS/Products/*/Resources/SeedStore/*.store-shm
+Apps/Products/*/iOS/Resources/SeedStore/*.store-wal
+Apps/Products/*/iOS/Resources/SeedStore/*.store-shm
 
 # Local review records and evidence; keep on disk, outside version control.
 Scripts/ExerciseMedia/Reviews/

@@ -24,21 +24,21 @@ regenerate_onlybody() {
     python3 Scripts/StoreGenerator/generate-muscles.py
     python3 Scripts/ExerciseMedia/generate.py
     swift run --package-path Scripts/StoreGenerator --scratch-path "$scratch_path" \
-        StoreGenerator Apps/iOS/Products/OnlyBody/Resources/SeedStore/default.store \
+        StoreGenerator Apps/Products/OnlyBody/iOS/Resources/SeedStore/default.store \
         Scripts/StoreGenerator/SeedData.json
 }
 
 regenerate_onlyweights() {
     python3 Scripts/StoreGenerator/generate-muscles.py \
         --seed Scripts/StoreGenerator/OnlyWeights/SeedData.json \
-        --output Apps/iOS/Products/OnlyWeights/Catalog/ExerciseMuscleCatalog.swift
+        --output Apps/Products/OnlyWeights/iOS/Catalog/ExerciseMuscleCatalog.swift
     python3 Scripts/ExerciseMedia/generate.py \
         --seed Scripts/StoreGenerator/OnlyWeights/SeedData.json \
         --catalog Scripts/ExerciseMedia/onlyweights.json \
-        --output Apps/iOS/Products/OnlyWeights/Catalog/ExerciseDemonstrationCatalog.swift \
+        --output Apps/Products/OnlyWeights/iOS/Catalog/ExerciseDemonstrationCatalog.swift \
         --allow-missing
     swift run --package-path Scripts/StoreGenerator --scratch-path "$scratch_path" \
-        StoreGenerator Apps/iOS/Products/OnlyWeights/Resources/SeedStore/default.store \
+        StoreGenerator Apps/Products/OnlyWeights/iOS/Resources/SeedStore/default.store \
         Scripts/StoreGenerator/OnlyWeights/SeedData.json
 }
 

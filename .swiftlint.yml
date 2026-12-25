@@ -1,12 +1,10 @@
 included:
-  - Apps/iOS/Sources
-  - Apps/iOS/WorkoutActivity
-  - Apps/iOS/WatchShared
-  - Apps/iOS/WatchApp
-  - Apps/iOS/Products
-  - Apps/iOS/ProductTests
-  - Apps/iOS/Tests
-  - Apps/iOS/UITests
+  - Apps/iOS
+  - Apps/Watch
+  - Apps/WorkoutActivity
+  - Apps/Shared
+  - Apps/Products
+  - Apps/Tests
   - Scripts/StoreGenerator/Sources
 excluded:
   - Scripts/StoreGenerator/.build

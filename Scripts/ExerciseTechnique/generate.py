@@ -13,7 +13,7 @@ PRODUCTS = (
     ('OnlyBody', ROOT / 'Scripts/StoreGenerator/SeedData.json'),
     ('OnlyWeights', ROOT / 'Scripts/StoreGenerator/OnlyWeights/SeedData.json'),
 )
-XCSTRINGS_PATH = ROOT / 'Apps/iOS/Sources/Localizable.xcstrings'
+XCSTRINGS_PATH = ROOT / 'Apps/iOS/Localizable.xcstrings'
 TECHNIQUE_TABLE = 'ExerciseTechnique'
 TECHNIQUE_KEY_RE = re.compile(r'^technique\w+Tip\d$')
 LOOKUP_RE = re.compile(r'^\s*"([^"\n]+)":\s*LocalizedStringResource\("(\w+)",\s*table:\s*"ExerciseCatalog"\)\s*,?$', re.M | re.S)
@@ -56,7 +56,7 @@ def validate_and_build(tips_path: Path):
             if name not in seen_names:
                 seen_names.add(name)
                 ordered_names.append(name)
-        catalog_path = ROOT / f'Apps/iOS/Products/{product}/Catalog/ExerciseLocalizationCatalog.swift'
+        catalog_path = ROOT / f'Apps/Products/{product}/iOS/Catalog/ExerciseLocalizationCatalog.swift'
         lookups[product] = read_lookup(catalog_path, product)
         missing_lookup = set(names) - lookups[product].keys()
         if missing_lookup:
@@ -154,7 +154,7 @@ def validate_and_build(tips_path: Path):
     technique_outputs: dict[Path, str] = {}
     catalog_outputs: dict[Path, str] = {}
     for product, _ in PRODUCTS:
-        xc_path = ROOT / f'Apps/iOS/Products/{product}/Resources/{TECHNIQUE_TABLE}.xcstrings'
+        xc_path = ROOT / f'Apps/Products/{product}/iOS/Resources/{TECHNIQUE_TABLE}.xcstrings'
         xc_payload = {
             'sourceLanguage': 'en',
             'strings': generated_strings_by_product[product],
@@ -186,7 +186,7 @@ def validate_and_build(tips_path: Path):
         if len(lines) >= 780:
             lines.insert(1, '// swiftlint:disable file_length')
             lines.insert(-1, '// swiftlint:enable file_length')
-        out_path = ROOT / f'Apps/iOS/Products/{product}/Catalog/ExerciseTechniqueCatalog.swift'
+        out_path = ROOT / f'Apps/Products/{product}/iOS/Catalog/ExerciseTechniqueCatalog.swift'
         catalog_outputs[out_path] = '\n'.join(lines)
 
     return cleaned_localizable_text, technique_outputs, catalog_outputs, len(ordered_names), len(all_generated_keys)

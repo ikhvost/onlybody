@@ -23,7 +23,7 @@ def validate(ROOT):
     registry = json.loads((ROOT / 'Scripts/StoreGenerator/CatalogKeys.json').read_text())
     for product in ('OnlyBody', 'OnlyWeights'):
         seed = ROOT / 'Scripts/StoreGenerator' / ('SeedData.json' if product == 'OnlyBody' else 'OnlyWeights/SeedData.json')
-        catalog = ROOT / f'Apps/iOS/Products/{product}/Catalog'
+        catalog = ROOT / f'Apps/Products/{product}/iOS/Catalog'
         rows = json.loads(seed.read_text())
         validate_catalog_keys(rows, registry[product], product)
         subprocess.run([sys.executable, str(ROOT / 'Scripts/StoreGenerator/generate-muscles.py'),
@@ -33,7 +33,7 @@ def validate(ROOT):
                         '--seed', str(seed), '--catalog', str(media),
                         '--output', str(catalog / 'ExerciseDemonstrationCatalog.swift'), '--check']
                        + (['--allow-missing'] if product == 'OnlyWeights' else []), check=True)
-        store = ROOT / f'Apps/iOS/Products/{product}/Resources/SeedStore/default.store'
+        store = ROOT / f'Apps/Products/{product}/iOS/Resources/SeedStore/default.store'
         with sqlite3.connect(f'{store.as_uri()}?mode=ro&immutable=1', uri=True) as connection:
             actual = connection.execute('SELECT ZNAME, ZPRIMARYMUSCLE FROM ZEXERCISE').fetchall()
             assert sorted(actual) == sorted((row['name'], row['primaryMuscle']) for row in rows), product
