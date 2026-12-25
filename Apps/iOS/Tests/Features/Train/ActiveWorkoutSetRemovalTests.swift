@@ -19,7 +19,12 @@ struct ActiveWorkoutSetRemovalTests {
         workouts.stubbedWorkouts = [workout]
         sessions.stubbedSessions = [SessionSnapshot(items: [SessionItemSnapshot(
             exerciseName: "A", setReps: [5, 6, 7, 8], setWeightsKg: [10, 20, 30, 40])])]
-        let model = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: workout.id, activeWorkouts: recovery)
+        let model = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: workout.id,
+            integrations: ActiveWorkoutIntegrations(activeWorkouts: recovery)
+        )
         await model.load()
         model.beginSession()
         defer { model.cleanup() }
@@ -125,7 +130,9 @@ struct ActiveWorkoutSetRemovalTests {
             workoutId: reviewed.id,
             time: ManualWorkoutTimeSource(),
             reviewedWorkout: reviewed,
-            activeWorkouts: recovery
+            integrations: ActiveWorkoutIntegrations(
+                activeWorkouts: recovery
+            )
         )
         await model.load()
         defer { model.cleanup() }

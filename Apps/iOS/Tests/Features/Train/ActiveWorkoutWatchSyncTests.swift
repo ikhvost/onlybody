@@ -33,11 +33,13 @@ struct ActiveWorkoutWatchSyncTests {
             workoutId: workout.id,
             time: time,
             preferences: preferences,
-            alwaysShowsWeight: true,
-            restAlerts: alerts,
-            watchSync: watchSync,
-            healthWorkouts: health,
-            healthActivityType: .traditionalStrengthTraining
+            integrations: ActiveWorkoutIntegrations(
+                restAlerts: alerts,
+                watchSync: watchSync,
+                healthWorkouts: health,
+                healthActivityType: .traditionalStrengthTraining,
+                alwaysShowsWeight: true
+            )
         )
         await model.load()
         return (model, watchSync, health, notifications)

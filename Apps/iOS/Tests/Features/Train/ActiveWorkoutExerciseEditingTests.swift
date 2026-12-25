@@ -42,9 +42,11 @@ struct ActiveWorkoutExerciseEditingTests {
             workoutId: workout.id,
             time: time,
             reviewedWorkout: smart ? workout : nil,
-            restAlerts: alerts,
-            liveActivity: activity,
-            activeWorkouts: recovery
+            integrations: ActiveWorkoutIntegrations(
+                restAlerts: alerts,
+                liveActivity: activity,
+                activeWorkouts: recovery
+            )
         )
         await model.load()
         return (model, workouts, sessions)
@@ -244,8 +246,10 @@ struct ActiveWorkoutExerciseEditingTests {
             workouts: workouts,
             sessions: sessions,
             workoutId: original.id,
-            activeWorkouts: recovery,
-            recovery: snapshot
+            recovery: snapshot,
+            integrations: ActiveWorkoutIntegrations(
+                activeWorkouts: recovery
+            )
         )
         await restored.load()
         defer { restored.cleanup() }

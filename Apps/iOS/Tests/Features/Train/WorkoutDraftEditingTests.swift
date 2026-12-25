@@ -42,7 +42,12 @@ struct WorkoutDraftEditingTests {
         workouts.stubbedWorkouts = [workout]
         let catalog = MockExerciseRepository()
         catalog.shouldThrow = true
-        let vm = ActiveWorkoutViewModel(workouts: workouts, sessions: MockSessionRepository(), workoutId: workout.id, exercises: catalog)
+        let vm = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            integrations: ActiveWorkoutIntegrations(exercises: catalog)
+        )
         await vm.load()
         vm.beginSession()
         defer { vm.cleanup() }

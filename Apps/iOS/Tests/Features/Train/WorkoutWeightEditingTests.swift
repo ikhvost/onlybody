@@ -19,9 +19,16 @@ struct WorkoutWeightEditingTests {
                 SessionItemSnapshot(exerciseName: "Fixture", setReps: [12, 12], weightKg: historyWeightKg)
             ])]
         }
-        let model = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: workout.id,
-                                           time: ManualWorkoutTimeSource(), preferences: WorkoutPreferences(weightUnit: unit),
-                                           alwaysShowsWeight: true)
+        let model = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: workout.id,
+            time: ManualWorkoutTimeSource(),
+            preferences: WorkoutPreferences(weightUnit: unit),
+            integrations: ActiveWorkoutIntegrations(
+                alwaysShowsWeight: true
+            )
+        )
         await model.load()
         if started { model.beginSession() }
         return model

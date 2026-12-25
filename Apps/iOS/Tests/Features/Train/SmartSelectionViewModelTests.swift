@@ -158,8 +158,16 @@ struct SmartSelectionViewModelTests {
         utcCalendar.timeZone = try #require(TimeZone(secondsFromGMT: 0))
         time.now = utcCalendar.startOfDay(for: Date(timeIntervalSince1970: 1_780_000_000)).addingTimeInterval(86_390)
         let liveActivity = MockWorkoutLiveActivity()
-        let active = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: reviewed.id,
-                                            time: time, reviewedWorkout: reviewed, liveActivity: liveActivity)
+        let active = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: reviewed.id,
+            time: time,
+            reviewedWorkout: reviewed,
+            integrations: ActiveWorkoutIntegrations(
+                liveActivity: liveActivity
+            )
+        )
         await active.load()
         #expect(active.items == reviewed.items)
         #expect(active.row(WorkoutSetID(itemID: item.id, index: 0)).weightKg == 55)

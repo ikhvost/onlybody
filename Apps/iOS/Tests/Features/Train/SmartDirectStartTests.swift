@@ -54,10 +54,12 @@ struct SmartDirectStartTests {
             workouts: workouts,
             sessions: sessions,
             workoutId: workout.id,
-            exercises: catalog,
             time: time,
-            smartVariants: variants,
-            smartEquipmentMode: .standardGym
+            integrations: ActiveWorkoutIntegrations(
+                exercises: catalog,
+                smartVariants: variants,
+                smartEquipmentMode: .standardGym
+            )
         )
         await active.load()
 
@@ -118,10 +120,12 @@ struct SmartDirectStartTests {
             workouts: workouts,
             sessions: MockSessionRepository(),
             workoutId: workout.id,
-            exercises: catalog,
             time: time,
-            smartVariants: variants,
-            smartEquipmentMode: .standardGym
+            integrations: ActiveWorkoutIntegrations(
+                exercises: catalog,
+                smartVariants: variants,
+                smartEquipmentMode: .standardGym
+            )
         )
         await firstDayActive.load()
         #expect(firstDayActive.items == [customItem])
@@ -133,10 +137,12 @@ struct SmartDirectStartTests {
             workouts: workouts,
             sessions: MockSessionRepository(),
             workoutId: workout.id,
-            exercises: catalog,
             time: time,
-            smartVariants: variants,
-            smartEquipmentMode: .standardGym
+            integrations: ActiveWorkoutIntegrations(
+                exercises: catalog,
+                smartVariants: variants,
+                smartEquipmentMode: .standardGym
+            )
         )
         await secondDayActive.load()
         #expect(!secondDayActive.items.isEmpty)
@@ -168,11 +174,13 @@ struct SmartDirectStartTests {
             workouts: workouts,
             sessions: MockSessionRepository(),
             workoutId: workout.id,
-            exercises: catalog,
             time: time,
-            activeWorkouts: recoveryRepo,
-            smartVariants: variants,
-            smartEquipmentMode: .standardGym
+            integrations: ActiveWorkoutIntegrations(
+                exercises: catalog,
+                activeWorkouts: recoveryRepo,
+                smartVariants: variants,
+                smartEquipmentMode: .standardGym
+            )
         )
         await active.load()
         active.beginSession()
@@ -186,12 +194,14 @@ struct SmartDirectStartTests {
             workouts: workouts,
             sessions: MockSessionRepository(),
             workoutId: workout.id,
-            exercises: catalog,
             time: time,
-            activeWorkouts: recoveryRepo,
             recovery: saved,
-            smartVariants: variants,
-            smartEquipmentMode: .standardGym
+            integrations: ActiveWorkoutIntegrations(
+                exercises: catalog,
+                activeWorkouts: recoveryRepo,
+                smartVariants: variants,
+                smartEquipmentMode: .standardGym
+            )
         )
         await restored.load()
         #expect(restored.hasStarted)
@@ -226,10 +236,12 @@ struct SmartDirectStartTests {
             workouts: workouts,
             sessions: MockSessionRepository(),
             workoutId: emptyWorkout.id,
-            exercises: catalog,
             time: time,
-            smartVariants: MockSmartDailyVariantRepository(),
-            smartEquipmentMode: .standardGym
+            integrations: ActiveWorkoutIntegrations(
+                exercises: catalog,
+                smartVariants: MockSmartDailyVariantRepository(),
+                smartEquipmentMode: .standardGym
+            )
         )
         await emptyActive.load()
         #expect(emptyActive.errorMessage != nil)
@@ -254,10 +266,12 @@ struct SmartDirectStartTests {
             workouts: workouts,
             sessions: MockSessionRepository(),
             workoutId: normalWorkout.id,
-            exercises: catalog,
             time: time,
-            smartVariants: failingVariants,
-            smartEquipmentMode: .standardGym
+            integrations: ActiveWorkoutIntegrations(
+                exercises: catalog,
+                smartVariants: failingVariants,
+                smartEquipmentMode: .standardGym
+            )
         )
         await failingActive.load()
         #expect(failingActive.errorMessage != nil)

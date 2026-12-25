@@ -26,8 +26,15 @@ struct WorkoutLiveActivityTests {
         let notifications = MockWorkoutRestNotificationClient()
         let alerts = WorkoutRestAlerts(time: time, notifications: notifications, isEnabled: { true })
         let model = ActiveWorkoutViewModel(
-            workouts: workouts, sessions: MockSessionRepository(), workoutId: workout.id,
-            time: time, preferences: WorkoutPreferences(appLanguage: .ukrainian), restAlerts: alerts, liveActivity: liveActivity
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            time: time,
+            preferences: WorkoutPreferences(appLanguage: .ukrainian),
+            integrations: ActiveWorkoutIntegrations(
+                restAlerts: alerts,
+                liveActivity: liveActivity
+            )
         )
         await model.load()
         #expect(liveActivity.states.isEmpty)

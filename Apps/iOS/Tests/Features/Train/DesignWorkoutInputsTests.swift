@@ -43,8 +43,15 @@ struct DesignWorkoutInputsTests {
         let workout = WorkoutSnapshot(items: [WorkoutItemSnapshot()])
         repo.stubbedWorkouts = [workout]
         let sessions = MockSessionRepository()
-        let model = ActiveWorkoutViewModel(workouts: repo, sessions: sessions, workoutId: workout.id,
-                                           time: ManualWorkoutTimeSource(), alwaysShowsWeight: true)
+        let model = ActiveWorkoutViewModel(
+            workouts: repo,
+            sessions: sessions,
+            workoutId: workout.id,
+            time: ManualWorkoutTimeSource(),
+            integrations: ActiveWorkoutIntegrations(
+                alwaysShowsWeight: true
+            )
+        )
         await model.load()
         model.beginSession()
         #expect(model.showsWeight)

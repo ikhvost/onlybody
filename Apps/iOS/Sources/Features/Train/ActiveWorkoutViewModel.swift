@@ -4,24 +4,17 @@ import Observation
 @MainActor
 @Observable
 final class ActiveWorkoutViewModel {
-    private let workoutsRepository: any WorkoutRepository
-    private let sessionsRepository: any SessionRepository
-    let exercisesRepository: (any ExerciseRepository)?
+    let workoutsRepository: any WorkoutRepository
+    let sessionsRepository: any SessionRepository
     let preferences: WorkoutPreferences
-    let alwaysShowsWeight: Bool
     let time: any WorkoutTimeSource
-    let smartVariants: (any SmartDailyVariantRepository)?
-    let smartEquipmentMode: SmartEquipmentMode
+    let integrations: ActiveWorkoutIntegrations
     let restAlerts: WorkoutRestAlerts
-    let liveActivity: (any WorkoutLiveActivity)?
-    let watchSync: (any WatchWorkoutSyncClient)?
-    let healthWorkouts: (any HealthWorkoutClient)?
-    let healthActivityType: HealthWorkoutActivityType
     let workoutId: UUID
     let restTimer: RestTimer
     let holdTimer: HoldTimer
-    let productBrand: ProductBrand
-    let productDisplayName: String
+    var productBrand: ProductBrand { integrations.productBrand }
+    var productDisplayName: String { integrations.productDisplayName }
 
     private let reviewedWorkout: WorkoutSnapshot?
     private var loadedWorkout: WorkoutSnapshot?
@@ -159,50 +152,14 @@ final class ActiveWorkoutViewModel {
         self.recovery = recovery
         self.loadedWorkout = reviewedWorkout ?? recovery?.workout
         self.initialElapsedSeconds = max(0, initialElapsedSeconds)
-        self.exercisesRepository = integrations.exercises
-        self.alwaysShowsWeight = integrations.alwaysShowsWeight
-        self.smartVariants = integrations.smartVariants
-        self.smartEquipmentMode = integrations.smartEquipmentMode
+        self.integrations = integrations
         self.restAlerts = integrations.restAlerts ?? WorkoutRestAlerts(time: time, isEnabled: { preferences.isTimerSoundEnabled })
-        self.liveActivity = integrations.liveActivity
-        self.watchSync = integrations.watchSync
-        self.healthWorkouts = integrations.healthWorkouts
-        self.healthActivityType = integrations.healthActivityType
-        self.productBrand = integrations.productBrand
-        self.productDisplayName = integrations.productDisplayName
         self.persistence = ActiveWorkoutPersistence(sessionsRepository: sessions, activeWorkouts: integrations.activeWorkouts)
         self.restTimer = RestTimer(time: time)
         self.holdTimer = HoldTimer(time: time)
         restTimer.onFinished = { [weak self] in self?.restDidFinish() }
         holdTimer.onHoldStarted = { [weak self] in self?.holdStartCueCount += 1 }
         holdTimer.onTargetReached = { [weak self] in self?.holdDidReachTarget() }
-    }
-
-    convenience init(
-        workouts: any WorkoutRepository, sessions: any SessionRepository, workoutId: UUID,
-        exercises: (any ExerciseRepository)? = nil,
-        time: any WorkoutTimeSource = SystemWorkoutTimeSource(), preferences: WorkoutPreferences = WorkoutPreferences(),
-        alwaysShowsWeight: Bool = false, reviewedWorkout: WorkoutSnapshot? = nil,
-        restAlerts: WorkoutRestAlerts? = nil, liveActivity: (any WorkoutLiveActivity)? = nil,
-        watchSync: (any WatchWorkoutSyncClient)? = nil,
-        activeWorkouts: (any ActiveWorkoutRepository)? = nil, recovery: ActiveWorkoutSnapshot? = nil,
-        healthWorkouts: (any HealthWorkoutClient)? = nil,
-        healthActivityType: HealthWorkoutActivityType = .functionalStrengthTraining,
-        productBrand: ProductBrand = .onlyBody, productDisplayName: String = "OnlyBody",
-        initialElapsedSeconds: Int = 0,
-        smartVariants: (any SmartDailyVariantRepository)? = nil,
-        smartEquipmentMode: SmartEquipmentMode = .confirmed
-    ) {
-        self.init(
-            workouts: workouts, sessions: sessions, workoutId: workoutId, time: time, preferences: preferences,
-            reviewedWorkout: reviewedWorkout, recovery: recovery, initialElapsedSeconds: initialElapsedSeconds,
-            integrations: ActiveWorkoutIntegrations(
-                exercises: exercises, restAlerts: restAlerts, liveActivity: liveActivity, watchSync: watchSync,
-                activeWorkouts: activeWorkouts, healthWorkouts: healthWorkouts, healthActivityType: healthActivityType,
-                smartVariants: smartVariants, smartEquipmentMode: smartEquipmentMode,
-                productBrand: productBrand, productDisplayName: productDisplayName, alwaysShowsWeight: alwaysShowsWeight
-            )
-        )
     }
 
     // MARK: - Loading & Lifecycle
@@ -241,7 +198,7 @@ final class ActiveWorkoutViewModel {
         startedAt = time.now.addingTimeInterval(-TimeInterval(initialElapsedSeconds))
         elapsedSeconds = initialElapsedSeconds
         startElapsedTimer()
-        liveActivity?.start(sessionID: sessionID, workoutName: workoutName, state: activityState())
+        integrations.liveActivity?.start(sessionID: sessionID, workoutName: workoutName, state: activityState())
         restAlerts.prepare()
         beginWatchSync()
     }
@@ -277,7 +234,7 @@ final class ActiveWorkoutViewModel {
         isLoadingExercises = true
         replacementLoadFailed = false
         defer { isLoadingExercises = false }
-        do { allExercises = try await exercisesRepository?.allExercises() ?? [] } catch { replacementLoadFailed = true }
+        do { allExercises = try await integrations.exercises?.allExercises() ?? [] } catch { replacementLoadFailed = true }
     }
 
     // MARK: - Input & Editing
@@ -469,7 +426,7 @@ final class ActiveWorkoutViewModel {
         cancelHoldTimer()
         if hasStarted {
             cancelRest()
-            liveActivity?.end()
+            integrations.liveActivity?.end()
             endWatchSync(discarded: isDiscarded)
         }
     }
@@ -497,7 +454,7 @@ final class ActiveWorkoutViewModel {
         refreshCompletionSummary()
         cancelHoldTimer()
         cancelRest()
-        liveActivity?.end()
+        integrations.liveActivity?.end()
         endWatchSync(discarded: false)
         checkpoint()
         errorResource = nil
@@ -564,7 +521,7 @@ final class ActiveWorkoutViewModel {
             restAlerts.setDeadline(deadline)
         }
         startElapsedTimer()
-        liveActivity?.start(sessionID: sessionID, workoutName: workoutName, state: activityState())
+        integrations.liveActivity?.start(sessionID: sessionID, workoutName: workoutName, state: activityState())
         beginWatchSync()
     }
 

@@ -16,7 +16,7 @@ extension ActiveWorkoutViewModel {
 
     func publishActivity() {
         guard hasStarted, canEdit else { return }
-        liveActivity?.update(activityState())
+        integrations.liveActivity?.update(activityState())
         publishWatchState()
     }
 }

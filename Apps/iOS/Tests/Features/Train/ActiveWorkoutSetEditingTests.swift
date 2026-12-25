@@ -22,8 +22,17 @@ struct ActiveWorkoutSetEditingTests {
         let workout = WorkoutSnapshot(name: "Set editing", smartSettings: settings, items: items)
         workouts.stubbedWorkouts = [workout]
         let sessions = MockSessionRepository()
-        let model = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: workout.id,
-            time: time, reviewedWorkout: smart ? workout : nil, restAlerts: alerts, liveActivity: activity)
+        let model = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: workout.id,
+            time: time,
+            reviewedWorkout: smart ? workout : nil,
+            integrations: ActiveWorkoutIntegrations(
+                restAlerts: alerts,
+                liveActivity: activity
+            )
+        )
         await model.load()
         return (model, workouts, sessions)
     }

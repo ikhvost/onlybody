@@ -178,9 +178,15 @@ struct ActiveWorkoutViewModelTests {
         let sessions = MockSessionRepository()
         let prefs = WorkoutPreferences(weightUnit: .pounds)
         let vm = ActiveWorkoutViewModel(
-            workouts: workouts, sessions: sessions, workoutId: workouts.stubbedWorkouts[0].id,
-            time: ManualWorkoutTimeSource(), preferences: prefs,
-            productBrand: .onlyWeights, productDisplayName: "OnlyWeights"
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: workouts.stubbedWorkouts[0].id,
+            time: ManualWorkoutTimeSource(),
+            preferences: prefs,
+            integrations: ActiveWorkoutIntegrations(
+                productBrand: .onlyWeights,
+                productDisplayName: "OnlyWeights"
+            )
         )
         defer { vm.cleanup() }
         await vm.load()
@@ -291,8 +297,10 @@ struct ActiveWorkoutViewModelTests {
             workoutId: workout.id,
             time: time,
             preferences: enabledPreferences,
-            healthWorkouts: healthWorkouts,
-            healthActivityType: .traditionalStrengthTraining
+            integrations: ActiveWorkoutIntegrations(
+                healthWorkouts: healthWorkouts,
+                healthActivityType: .traditionalStrengthTraining
+            )
         )
         defer { enabledVM.cleanup() }
         await enabledVM.load()
@@ -318,7 +326,9 @@ struct ActiveWorkoutViewModelTests {
             workoutId: workout.id,
             time: ManualWorkoutTimeSource(),
             preferences: WorkoutPreferences(isAppleHealthEnabled: false),
-            healthWorkouts: disabledHealth
+            integrations: ActiveWorkoutIntegrations(
+                healthWorkouts: disabledHealth
+            )
         )
         defer { disabledVM.cleanup() }
         await disabledVM.load()
@@ -336,7 +346,9 @@ struct ActiveWorkoutViewModelTests {
             workoutId: workout.id,
             time: ManualWorkoutTimeSource(),
             preferences: WorkoutPreferences(isAppleHealthEnabled: true),
-            healthWorkouts: failingHealth
+            integrations: ActiveWorkoutIntegrations(
+                healthWorkouts: failingHealth
+            )
         )
         defer { failingVM.cleanup() }
         await failingVM.load()
@@ -353,7 +365,9 @@ struct ActiveWorkoutViewModelTests {
             workoutId: workout.id,
             time: ManualWorkoutTimeSource(),
             preferences: WorkoutPreferences(isAppleHealthEnabled: true),
-            healthWorkouts: emptyHealth
+            integrations: ActiveWorkoutIntegrations(
+                healthWorkouts: emptyHealth
+            )
         )
         defer { emptyVM.cleanup() }
         await emptyVM.load()

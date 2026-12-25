@@ -2,7 +2,9 @@ import Foundation
 
 extension ActiveWorkoutViewModel {
     func resolveSmartDailyWorkoutIfNeeded(_ workout: WorkoutSnapshot) async throws -> WorkoutSnapshot {
-        guard workout.mode == WorkoutMode.smart.rawValue, let smartVariants, let exercisesRepository else {
+        guard workout.mode == WorkoutMode.smart.rawValue,
+              let smartVariants = integrations.smartVariants,
+              let exercisesRepository = integrations.exercises else {
             return workout
         }
         if let settings = workout.smartSettings {
@@ -24,7 +26,7 @@ extension ActiveWorkoutViewModel {
             configuration: SmartWorkoutConfiguration(
                 targetMuscleGroups: workout.targetMuscleGroups,
                 durationMinutes: workout.durationMinutes ?? 30,
-                equipmentMode: smartEquipmentMode
+                equipmentMode: integrations.smartEquipmentMode
             )
         )
         let daily = try await SmartDailyPlanner(variants: smartVariants).resolve(

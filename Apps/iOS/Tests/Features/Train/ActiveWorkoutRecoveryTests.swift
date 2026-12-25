@@ -15,8 +15,15 @@ struct ActiveWorkoutRecoveryTests {
         let sessions = MockSessionRepository()
         let workout = WorkoutSnapshot(name: "Recovery", items: [WorkoutItemSnapshot(sets: 3, restSeconds: 90)])
         workouts.stubbedWorkouts = [workout]
-        let model = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: workout.id,
-                                          time: time, activeWorkouts: repository)
+        let model = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: workout.id,
+            time: time,
+            integrations: ActiveWorkoutIntegrations(
+                activeWorkouts: repository
+            )
+        )
         await model.load()
         model.beginSession()
         model.enterReps("8")
@@ -28,8 +35,16 @@ struct ActiveWorkoutRecoveryTests {
         model.cleanup()
         workouts.stubbedWorkouts = [] // Recovery must not depend on the original template.
         time.advance(seconds: 30)
-        let restored = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: workout.id,
-                                             time: time, activeWorkouts: repository, recovery: saved)
+        let restored = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: workout.id,
+            time: time,
+            recovery: saved,
+            integrations: ActiveWorkoutIntegrations(
+                activeWorkouts: repository
+            )
+        )
         await restored.load()
         #expect(restored.hasStarted)
         #expect(restored.completedSetCount == 1)
@@ -53,8 +68,14 @@ struct ActiveWorkoutRecoveryTests {
         let workouts = MockWorkoutRepository()
         let workout = WorkoutSnapshot(items: [WorkoutItemSnapshot(targetReps: 12)])
         workouts.stubbedWorkouts = [workout]
-        let model = ActiveWorkoutViewModel(workouts: workouts, sessions: MockSessionRepository(), workoutId: workout.id,
-                                          activeWorkouts: repository)
+        let model = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            integrations: ActiveWorkoutIntegrations(
+                activeWorkouts: repository
+            )
+        )
         await model.load()
         model.beginSession()
         let field = WorkoutSetField.reps(model.currentKey)
@@ -77,8 +98,15 @@ struct ActiveWorkoutRecoveryTests {
         let sessions = MockSessionRepository()
         let workout = WorkoutSnapshot(items: [WorkoutItemSnapshot()])
         workouts.stubbedWorkouts = [workout]
-        let model = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: workout.id,
-                                          time: time, activeWorkouts: repository)
+        let model = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: workout.id,
+            time: time,
+            integrations: ActiveWorkoutIntegrations(
+                activeWorkouts: repository
+            )
+        )
         await model.load()
         model.beginSession()
         model.toggleSet(model.currentKey)
@@ -89,8 +117,16 @@ struct ActiveWorkoutRecoveryTests {
         #expect(snapshot.finishedAt == time.now)
         sessions.shouldThrow = false
         time.advance(seconds: 300)
-        let restored = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: workout.id,
-                                             time: time, activeWorkouts: repository, recovery: snapshot)
+        let restored = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: workout.id,
+            time: time,
+            recovery: snapshot,
+            integrations: ActiveWorkoutIntegrations(
+                activeWorkouts: repository
+            )
+        )
         await restored.load()
         #expect(restored.canClose)
         #expect(sessions.savedSessions.first?.id == snapshot.sessionID)
@@ -104,8 +140,14 @@ struct ActiveWorkoutRecoveryTests {
         let workouts = MockWorkoutRepository()
         let workout = WorkoutSnapshot(items: [WorkoutItemSnapshot()])
         workouts.stubbedWorkouts = [workout]
-        let model = ActiveWorkoutViewModel(workouts: workouts, sessions: MockSessionRepository(), workoutId: workout.id,
-                                          activeWorkouts: repository)
+        let model = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            integrations: ActiveWorkoutIntegrations(
+                activeWorkouts: repository
+            )
+        )
         await model.load()
         repository.shouldThrow = true
         model.beginSession()
@@ -132,8 +174,15 @@ struct ActiveWorkoutRecoveryTests {
         let workouts = MockWorkoutRepository()
         let workout = WorkoutSnapshot(items: [WorkoutItemSnapshot(sets: 2, restSeconds: 10)])
         workouts.stubbedWorkouts = [workout]
-        let model = ActiveWorkoutViewModel(workouts: workouts, sessions: MockSessionRepository(), workoutId: workout.id,
-                                          time: time, activeWorkouts: repository)
+        let model = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            time: time,
+            integrations: ActiveWorkoutIntegrations(
+                activeWorkouts: repository
+            )
+        )
         await model.load()
         model.beginSession()
         model.toggleSet(model.currentKey)
@@ -141,8 +190,16 @@ struct ActiveWorkoutRecoveryTests {
         let snapshot = try #require(try await FileActiveWorkoutRepository(url: url).load())
         model.cleanup()
         time.advance(seconds: 30)
-        let restored = ActiveWorkoutViewModel(workouts: workouts, sessions: MockSessionRepository(), workoutId: workout.id,
-                                             time: time, activeWorkouts: repository, recovery: snapshot)
+        let restored = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            time: time,
+            recovery: snapshot,
+            integrations: ActiveWorkoutIntegrations(
+                activeWorkouts: repository
+            )
+        )
         await restored.load()
         #expect(!restored.isRestActive)
         #expect(restored.completedSetCount == 1)

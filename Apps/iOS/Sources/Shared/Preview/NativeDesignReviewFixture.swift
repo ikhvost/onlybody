@@ -41,8 +41,15 @@ struct NativeDesignReviewFixture {
         train = TrainViewModel(workouts: workouts, appName: AppConfiguration.current.displayName, now: { date })
         emptyTrain = TrainViewModel(workouts: PreviewWorkoutRepository(), appName: AppConfiguration.current.displayName, now: { date })
         builder = SessionBuilderViewModel(workouts: workouts, exercises: exercises, workout: workout)
-        active = ActiveWorkoutViewModel(workouts: workouts, sessions: sessions, workoutId: workout.id,
-                                        time: PreviewWorkoutTimeSource(now: date), alwaysShowsWeight: AppConfiguration.current.alwaysShowsWeight)
+        active = ActiveWorkoutViewModel(
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: workout.id,
+            time: PreviewWorkoutTimeSource(now: date),
+            integrations: ActiveWorkoutIntegrations(
+                alwaysShowsWeight: AppConfiguration.current.alwaysShowsWeight
+            )
+        )
         library = LibraryViewModel(exercises: exercises)
         log = LogViewModel(sessions: sessions, preferences: preferences, now: { date })
         overview = WorkoutOverviewViewModel(workoutID: workout.id, workouts: workouts)

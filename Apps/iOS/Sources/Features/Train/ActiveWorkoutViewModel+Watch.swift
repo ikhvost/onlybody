@@ -2,26 +2,26 @@ import Foundation
 
 extension ActiveWorkoutViewModel {
     func beginWatchSync() {
-        watchSync?.setCommandHandler { [weak self] command in
+        integrations.watchSync?.setCommandHandler { [weak self] command in
             self?.handleWatchCommand(command)
         }
         if hasStarted && !isComplete && !isDiscarded {
-            watchSync?.requestWatchWorkoutLaunch(activityType: healthActivityType)
+            integrations.watchSync?.requestWatchWorkoutLaunch(activityType: integrations.healthActivityType)
             publishWatchState()
         }
     }
 
     func endWatchSync(discarded: Bool) {
-        watchSync?.publish(.ended(sessionID: sessionID, discarded: discarded))
-        watchSync?.setCommandHandler(nil)
+        integrations.watchSync?.publish(.ended(sessionID: sessionID, discarded: discarded))
+        integrations.watchSync?.setCommandHandler(nil)
     }
 
     var showsWeight: Bool {
-        currentItem.map { showsWeight(for: $0) } ?? alwaysShowsWeight
+        currentItem.map { showsWeight(for: $0) } ?? integrations.alwaysShowsWeight
     }
 
     func showsWeight(for item: WorkoutItemSnapshot) -> Bool {
-        if alwaysShowsWeight || revealedWeightExercises.contains(item.id) {
+        if integrations.alwaysShowsWeight || revealedWeightExercises.contains(item.id) {
             return true
         }
         guard let previous = previousPerformance(for: item) else {
@@ -56,7 +56,7 @@ extension ActiveWorkoutViewModel {
             sessionID: sessionID,
             workoutName: workoutName,
             startedAt: startedAt ?? time.now,
-            activityType: healthActivityType,
+            activityType: integrations.healthActivityType,
             isComplete: isComplete,
             allSetsCompleted: allSetsCompleted,
             exerciseName: exerciseName,
@@ -66,7 +66,7 @@ extension ActiveWorkoutViewModel {
             isCurrentSetDone: draft.isDone,
             reps: draft.reps,
             weightKg: draft.weightKg,
-            showsWeight: item.map { showsWeight(for: $0) } ?? alwaysShowsWeight,
+            showsWeight: item.map { showsWeight(for: $0) } ?? integrations.alwaysShowsWeight,
             weightUnit: preferences.weightUnit,
             isTimed: item?.isTimed == true,
             hold: holdState,
@@ -77,7 +77,7 @@ extension ActiveWorkoutViewModel {
     }
 
     func publishWatchState() {
-        guard hasStarted, !isComplete, !isDiscarded, let watchSync else { return }
+        guard hasStarted, !isComplete, !isDiscarded, let watchSync = integrations.watchSync else { return }
         watchStateRevision &+= 1
         watchSync.publish(.active(watchWorkoutState()))
     }

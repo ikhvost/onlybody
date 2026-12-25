@@ -15,9 +15,14 @@ struct WorkoutCueTests {
         workouts.stubbedWorkouts = [workout]
         var cues = 0
         let model = ActiveWorkoutViewModel(
-            workouts: workouts, sessions: MockSessionRepository(), workoutId: workout.id, time: time,
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            time: time,
             preferences: preferences,
-            restAlerts: WorkoutRestAlerts(time: time, isEnabled: { preferences.isTimerSoundEnabled }, playCue: { cues += 1 })
+            integrations: ActiveWorkoutIntegrations(
+                restAlerts: WorkoutRestAlerts(time: time, isEnabled: { preferences.isTimerSoundEnabled }, playCue: { cues += 1 })
+            )
         )
         await model.load()
         model.beginSession()
@@ -52,8 +57,13 @@ struct WorkoutCueTests {
         workouts.stubbedWorkouts = [workout]
         var cues = 0
         let model = ActiveWorkoutViewModel(
-            workouts: workouts, sessions: MockSessionRepository(), workoutId: workout.id, time: time,
-            restAlerts: WorkoutRestAlerts(time: time, isEnabled: { true }, playCue: { cues += 1 })
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            time: time,
+            integrations: ActiveWorkoutIntegrations(
+                restAlerts: WorkoutRestAlerts(time: time, isEnabled: { true }, playCue: { cues += 1 })
+            )
         )
         await model.load()
         model.beginSession()
@@ -78,8 +88,13 @@ struct WorkoutCueTests {
         var cues = 0
         var stops = 0
         let model = ActiveWorkoutViewModel(
-            workouts: workouts, sessions: MockSessionRepository(), workoutId: workout.id, time: time,
-            restAlerts: WorkoutRestAlerts(time: time, isEnabled: { true }, playCue: { cues += 1 }, stopCue: { stops += 1 })
+            workouts: workouts,
+            sessions: MockSessionRepository(),
+            workoutId: workout.id,
+            time: time,
+            integrations: ActiveWorkoutIntegrations(
+                restAlerts: WorkoutRestAlerts(time: time, isEnabled: { true }, playCue: { cues += 1 }, stopCue: { stops += 1 })
+            )
         )
         await model.load()
         model.beginSession()

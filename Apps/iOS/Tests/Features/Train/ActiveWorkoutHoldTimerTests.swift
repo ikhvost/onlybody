@@ -62,7 +62,9 @@ struct ActiveWorkoutHoldTimerTests {
             workoutId: workout.id,
             time: time,
             preferences: preferences,
-            restAlerts: alerts
+            integrations: ActiveWorkoutIntegrations(
+                restAlerts: alerts
+            )
         )
 
         await model.load()
@@ -174,8 +176,10 @@ struct ActiveWorkoutHoldTimerTests {
             sessions: MockSessionRepository(),
             workoutId: workout.id,
             time: time,
-            restAlerts: alerts,
-            activeWorkouts: activeRepo
+            integrations: ActiveWorkoutIntegrations(
+                restAlerts: alerts,
+                activeWorkouts: activeRepo
+            )
         )
 
         await model.load()
@@ -196,9 +200,11 @@ struct ActiveWorkoutHoldTimerTests {
             sessions: MockSessionRepository(),
             workoutId: workout.id,
             time: time,
-            restAlerts: alerts,
-            activeWorkouts: activeRepo,
-            recovery: saved
+            recovery: saved,
+            integrations: ActiveWorkoutIntegrations(
+                restAlerts: alerts,
+                activeWorkouts: activeRepo
+            )
         )
         await restored.load()
         #expect(restored.holdTimerTargetSeconds == 15)
