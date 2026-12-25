@@ -164,6 +164,22 @@ if not (bundle / 'embedded.mobileprovision').is_file():
     raise SystemExit('Archive has no embedded provisioning profile')
 if list(bundle.rglob('*.store-wal')) or list(bundle.rglob('*.store-shm')):
     raise SystemExit('Archive contains SQLite sidecars')
+watch_bundle = bundle / 'Watch' / f'{product}Watch.app'
+if not watch_bundle.is_dir():
+    raise SystemExit(f'Archive missing embedded Watch app: {watch_bundle}')
+with (watch_bundle / 'Info.plist').open('rb') as watch_source:
+    watch_info = plistlib.load(watch_source)
+expected_watch = {
+    'CFBundleIdentifier': f'ikhvost.{product}.watchkitapp',
+    'WKCompanionAppBundleIdentifier': f'ikhvost.{product}',
+    'CFBundleShortVersionString': version,
+    'CFBundleVersion': build,
+}
+for key, value in expected_watch.items():
+    if watch_info.get(key) != value:
+        raise SystemExit(f'Watch archive mismatch for {key}: {watch_info.get(key)!r}; expected {value!r}')
+if not (watch_bundle / 'embedded.mobileprovision').is_file():
+    raise SystemExit('Watch archive has no embedded provisioning profile')
 PY
     codesign --verify --deep --strict "$app" 2>&1 | tee "$signature_log"
     prepared_archives+=("$archive")

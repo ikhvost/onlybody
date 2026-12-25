@@ -33,7 +33,7 @@ final class HoldTimer {
     private let time: any WorkoutTimeSource
     @ObservationIgnored var onHoldStarted: @MainActor () -> Void
     @ObservationIgnored var onTargetReached: @MainActor () -> Void
-    private var holdStartDate: Date?
+    private(set) var holdStartDate: Date?
     private var task: Task<Void, Never>?
 
     init(

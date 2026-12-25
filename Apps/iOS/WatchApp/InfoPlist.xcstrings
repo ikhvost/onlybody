@@ -1,0 +1,148 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read live heart rate and active calories during your workout on Apple Watch."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зчитує пульс і активні калорії в реальному часі під час тренування на Apple Watch."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytuje tętno i aktywne kalorie na żywo podczas treningu na Apple Watch."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liest Herzfrequenz und aktive Kalorien während deines Trainings auf der Apple Watch."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit votre fréquence cardiaque et vos calories actives en direct pendant l’entraînement sur Apple Watch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee la frecuencia cardíaca y las calorías activas en directo durante el entrenamiento en Apple Watch."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watchでのトレーニング中に心拍数とアクティブカロリーをリアルタイムで読み取ります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lê a frequência cardíaca e as calorias ativas em tempo real durante o treino no Apple Watch."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Apple Watch 訓練期間即時讀取心率與動態卡路里。"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läser puls och aktiva kalorier i realtid under träningspasset på Apple Watch."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leest live hartslag en actieve calorieën tijdens je workout op Apple Watch."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save your completed workout, heart rate, and active calories to Apple Health."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігає завершене тренування, пульс і активні калорії в Apple Health."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisuje ukończony trening, tętno i aktywne kalorie w Apple Health."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichert dein abgeschlossenes Training, deine Herzfrequenz und aktive Kalorien in Apple Health."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre votre entraînement terminé, votre fréquence cardiaque et vos calories actives dans Apple Health."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda el entrenamiento completado, la frecuencia cardíaca y las calorías activas en Apple Health."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了したトレーニング、心拍数、アクティブカロリーをヘルスケアに保存します。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva seu treino concluído, frequência cardíaca e calorias ativas no Apple Health."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將已完成的訓練、心率與動態卡路里儲存至 Apple 健康。"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparar ditt slutförda pass, puls och aktiva kalorier i Apple Health."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaart je voltooide workout, hartslag en actieve calorieën in Apple Health."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

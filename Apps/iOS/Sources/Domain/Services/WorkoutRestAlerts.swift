@@ -12,6 +12,7 @@ final class WorkoutRestAlerts {
     private let isForeground: @MainActor () -> Bool
     private let playCue: @MainActor () -> Void
     private let stopCue: @MainActor () -> Void
+    private let shouldSuppressBackgroundAlert: @MainActor () -> Bool
     private let logger = Logger(subsystem: "WorkoutNotifications", category: "Rest")
     private var foregroundSince = Date.distantPast
     private var deadline: Date?
@@ -24,7 +25,8 @@ final class WorkoutRestAlerts {
         isEnabled: @escaping @MainActor () -> Bool,
         isForeground: @escaping @MainActor () -> Bool = { true },
         playCue: @escaping @MainActor () -> Void = {},
-        stopCue: @escaping @MainActor () -> Void = {}
+        stopCue: @escaping @MainActor () -> Void = {},
+        shouldSuppressBackgroundAlert: @escaping @MainActor () -> Bool = { false }
     ) {
         self.time = time
         self.notifications = notifications
@@ -32,6 +34,7 @@ final class WorkoutRestAlerts {
         self.isForeground = isForeground
         self.playCue = playCue
         self.stopCue = stopCue
+        self.shouldSuppressBackgroundAlert = shouldSuppressBackgroundAlert
     }
 
     func prepare() {
@@ -54,7 +57,7 @@ final class WorkoutRestAlerts {
         hasDeliveredCue = false
         stopCue()
         self.deadline = deadline
-        guard let deadline, isEnabled(), let notifications else { return }
+        guard let deadline, isEnabled(), let notifications, !shouldSuppressBackgroundAlert() else { return }
 
         let id = Self.requestPrefix + UUID().uuidString
         notificationID = id

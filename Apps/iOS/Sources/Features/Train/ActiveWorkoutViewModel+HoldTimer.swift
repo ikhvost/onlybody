@@ -43,6 +43,7 @@ extension ActiveWorkoutViewModel {
         let next = max(0, min(Int(Int32.max), holdTimerTargetSeconds + delta))
         holdTargetOverrides[itemID] = next
         checkpoint()
+        publishWatchState()
     }
 
     func startHoldTimer() {
@@ -54,6 +55,7 @@ extension ActiveWorkoutViewModel {
             checkpoint()
         }
         holdTimer.start(setID: setID, targetSeconds: holdTimerTargetSeconds)
+        publishWatchState()
     }
 
     func stopHoldTimer() {

@@ -44,6 +44,14 @@ def validate(root):
             assert unit['state'] == 'translated' and unit['value'].strip(), (key, language)
             assert parameters(unit['value']) == parameters(original), (key, language)
             assert re.findall(r'https://[^)\s]+', original) == re.findall(r'https://[^)\s]+', unit['value']), (key, language)
+    watch_info_path = root / 'Apps/iOS/WatchApp/InfoPlist.xcstrings'
+    if watch_info_path.is_file():
+        watch_info = json.loads(watch_info_path.read_text())['strings']
+        for key, entry in watch_info.items():
+            assert set(entry['localizations']) == languages, (watch_info_path.name, key)
+            for language, translation in entry['localizations'].items():
+                unit = translation['stringUnit']
+                assert unit['state'] == 'translated' and unit['value'].strip(), (watch_info_path.name, key, language)
     labels = read_lookup((source / 'Domain/Catalog/CatalogLocalization.swift').read_text(), 'Shared labels')
     for symbol in labels.values():
         assert symbol in strings, symbol

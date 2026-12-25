@@ -1,6 +1,8 @@
 included:
   - Apps/iOS/Sources
   - Apps/iOS/WorkoutActivity
+  - Apps/iOS/WatchShared
+  - Apps/iOS/WatchApp
   - Apps/iOS/Products
   - Apps/iOS/ProductTests
   - Apps/iOS/Tests

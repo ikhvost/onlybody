@@ -17,6 +17,22 @@
 		AE710000000000000000003E /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000003 /* Theme.swift */; };
 		AE710000000000000000003F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000004 /* Localizable.xcstrings */; };
 		AE710000000000000000003A /* onlyweightsWorkoutActivity.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000031 /* onlyweightsWorkoutActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A0710000000000000000001C /* WorkoutSetID.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000001 /* WorkoutSetID.swift */; };
+		A0710000000000000000001D /* WeightUnit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000002 /* WeightUnit.swift */; };
+		A0710000000000000000001E /* HealthWorkoutActivityType.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000003 /* HealthWorkoutActivityType.swift */; };
+		A0710000000000000000001F /* Locale+Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000004 /* Locale+Localization.swift */; };
+		A07100000000000000000020 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000003 /* Theme.swift */; };
+		A07100000000000000000021 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000004 /* Localizable.xcstrings */; };
+		A07100000000000000000022 /* WatchProducts/OnlyBody/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000006 /* WatchProducts/OnlyBody/Assets.xcassets */; };
+		A0710000000000000000001A /* onlybodyWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A07100000000000000000011 /* onlybodyWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A0710000000000000000003C /* WorkoutSetID.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000001 /* WorkoutSetID.swift */; };
+		A0710000000000000000003D /* WeightUnit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000002 /* WeightUnit.swift */; };
+		A0710000000000000000003E /* HealthWorkoutActivityType.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000003 /* HealthWorkoutActivityType.swift */; };
+		A0710000000000000000003F /* Locale+Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000004 /* Locale+Localization.swift */; };
+		A07100000000000000000040 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000003 /* Theme.swift */; };
+		A07100000000000000000041 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AE7100000000000000000004 /* Localizable.xcstrings */; };
+		A07100000000000000000042 /* WatchProducts/OnlyWeights/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A07100000000000000000007 /* WatchProducts/OnlyWeights/Assets.xcassets */; };
+		A0710000000000000000003A /* onlyweightsWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A07100000000000000000031 /* onlyweightsWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -48,6 +64,20 @@
 			remoteGlobalIDString = AE7100000000000000000030;
 			remoteInfo = onlyweightsWorkoutActivity;
 		};
+		A07100000000000000000016 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DFA38F952FA5365800489D14 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A07100000000000000000010;
+			remoteInfo = onlybodyWatch;
+		};
+		A07100000000000000000036 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DFA38F952FA5365800489D14 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A07100000000000000000030;
+			remoteInfo = onlyweightsWatch;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -73,6 +103,28 @@
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A07100000000000000000014 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A0710000000000000000001A /* onlybodyWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A07100000000000000000034 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A0710000000000000000003A /* onlyweightsWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -92,6 +144,15 @@
 		AE7100000000000000000005 /* Configuration/WorkoutActivity.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration/WorkoutActivity.xcconfig; sourceTree = SOURCE_ROOT; };
 		AE7100000000000000000011 /* onlybodyWorkoutActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = onlybodyWorkoutActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE7100000000000000000031 /* onlyweightsWorkoutActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = onlyweightsWorkoutActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A07100000000000000000001 /* WorkoutSetID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Domain/Models/WorkoutSetID.swift; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000002 /* WeightUnit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Domain/Catalog/WeightUnit.swift; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000003 /* HealthWorkoutActivityType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Domain/Models/HealthWorkoutActivityType.swift; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000004 /* Locale+Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Domain/Catalog/Locale+Localization.swift"; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000005 /* Configuration/WatchApp.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration/WatchApp.xcconfig; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000006 /* WatchProducts/OnlyBody/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = WatchProducts/OnlyBody/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000007 /* WatchProducts/OnlyWeights/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = WatchProducts/OnlyWeights/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		A07100000000000000000011 /* onlybodyWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = onlybodyWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A07100000000000000000031 /* onlyweightsWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = onlyweightsWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -139,6 +200,16 @@
 		AE7100000000000000000006 /* WorkoutActivity */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = WorkoutActivity;
+			sourceTree = "<group>";
+		};
+		A07100000000000000000008 /* WatchShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WatchShared;
+			sourceTree = "<group>";
+		};
+		A07100000000000000000009 /* WatchApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WatchApp;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -200,6 +271,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A0710000000000000000001B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0710000000000000000003B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -210,6 +295,10 @@
 				AE7100000000000000000006 /* WorkoutActivity */,
 				AE7100000000000000000007 /* Workout Activity Shared Files */,
 				AE7100000000000000000005 /* Configuration/WorkoutActivity.xcconfig */,
+				A07100000000000000000008 /* WatchShared */,
+				A07100000000000000000009 /* WatchApp */,
+				A0710000000000000000000A /* Watch Shared Files */,
+				A07100000000000000000005 /* Configuration/WatchApp.xcconfig */,
 				46F086E526154F47957EC70A /* Test Plans */,
 				DFA38FAF2FA5365900489D14 /* Tests */,
 				EFA38FAF2FA5365900489D14 /* UITests */,
@@ -229,14 +318,29 @@
 			children = (
 				DFA38F9D2FA5365800489D14 /* onlybody.app */,
 				AE7100000000000000000011 /* onlybodyWorkoutActivity.appex */,
+				A07100000000000000000011 /* onlybodyWatch.app */,
 				DFA38FAC2FA5365900489D14 /* onlybodyTests.xctest */,
 				EFA38FAC2FA5365900489D14 /* onlybodyUITests.xctest */,
 				701285F8BE344726E8A0F585 /* onlyweights.app */,
 				AE7100000000000000000031 /* onlyweightsWorkoutActivity.appex */,
+				A07100000000000000000031 /* onlyweightsWatch.app */,
 				7D3302DBAAFF1CC101A5044A /* onlyweightsTests.xctest */,
 				B5C080E90ACA443F44987935 /* onlyweightsUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A0710000000000000000000A /* Watch Shared Files */ = {
+			isa = PBXGroup;
+			children = (
+				A07100000000000000000001 /* WorkoutSetID.swift */,
+				A07100000000000000000002 /* WeightUnit.swift */,
+				A07100000000000000000003 /* HealthWorkoutActivityType.swift */,
+				A07100000000000000000004 /* Locale+Localization.swift */,
+				A07100000000000000000006 /* WatchProducts/OnlyBody/Assets.xcassets */,
+				A07100000000000000000007 /* WatchProducts/OnlyWeights/Assets.xcassets */,
+			);
+			name = "Watch Shared Files";
 			sourceTree = "<group>";
 		};
 		AE7100000000000000000007 /* Workout Activity Shared Files */ = {
@@ -261,15 +365,18 @@
 				D0D6D32AC2608A808260319B /* Frameworks */,
 				D2E974798E9B5163D38463F2 /* Resources */,
 				AE7100000000000000000034 /* Embed App Extensions */,
+				A07100000000000000000034 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				AE7100000000000000000035 /* PBXTargetDependency */,
+				A07100000000000000000035 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A43AD269E009247E34702988 /* Products/OnlyWeights */,
 				DFA38F9F2FA5365800489D14 /* Sources */,
+				A07100000000000000000008 /* WatchShared */,
 			);
 			name = onlyweights;
 			packageProductDependencies = (
@@ -310,15 +417,18 @@
 				DFA38F9A2FA5365800489D14 /* Frameworks */,
 				DFA38F9B2FA5365800489D14 /* Resources */,
 				AE7100000000000000000014 /* Embed App Extensions */,
+				A07100000000000000000014 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				AE7100000000000000000015 /* PBXTargetDependency */,
+				A07100000000000000000015 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				DFA38F9F2FA5365800489D14 /* Sources */,
 				FF10898F8AAF68A8088E0EE5 /* Products/OnlyBody */,
+				A07100000000000000000008 /* WatchShared */,
 			);
 			name = onlybody;
 			packageProductDependencies = (
@@ -441,6 +551,52 @@
 			productReference = AE7100000000000000000031 /* onlyweightsWorkoutActivity.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		A07100000000000000000010 /* onlybodyWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A07100000000000000000017 /* Build configuration list for PBXNativeTarget "onlybodyWatch" */;
+			buildPhases = (
+				A07100000000000000000012 /* Sources */,
+				A0710000000000000000001B /* Frameworks */,
+				A07100000000000000000013 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A07100000000000000000008 /* WatchShared */,
+				A07100000000000000000009 /* WatchApp */,
+			);
+			name = onlybodyWatch;
+			packageProductDependencies = (
+			);
+			productName = onlybodyWatch;
+			productReference = A07100000000000000000011 /* onlybodyWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A07100000000000000000030 /* onlyweightsWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A07100000000000000000037 /* Build configuration list for PBXNativeTarget "onlyweightsWatch" */;
+			buildPhases = (
+				A07100000000000000000032 /* Sources */,
+				A0710000000000000000003B /* Frameworks */,
+				A07100000000000000000033 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A07100000000000000000008 /* WatchShared */,
+				A07100000000000000000009 /* WatchApp */,
+			);
+			name = onlyweightsWatch;
+			packageProductDependencies = (
+			);
+			productName = onlyweightsWatch;
+			productReference = A07100000000000000000031 /* onlyweightsWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -497,10 +653,12 @@
 			targets = (
 				DFA38F9C2FA5365800489D14 /* onlybody */,
 				AE7100000000000000000010 /* onlybodyWorkoutActivity */,
+				A07100000000000000000010 /* onlybodyWatch */,
 				DFA38FAB2FA5365900489D14 /* onlybodyTests */,
 				EFA38FAB2FA5365900489D14 /* onlybodyUITests */,
 				7C7A14EF195721CF74823827 /* onlyweights */,
 				AE7100000000000000000030 /* onlyweightsWorkoutActivity */,
+				A07100000000000000000030 /* onlyweightsWatch */,
 				CA5E2F864252512C5CC5F1FE /* onlyweightsTests */,
 				F90F9696F0AA53FBAD3A0A73 /* onlyweightsUITests */,
 			);
@@ -563,6 +721,24 @@
 			buildActionMask = 2147483647;
 			files = (
 				AE710000000000000000003F /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A07100000000000000000013 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A07100000000000000000021 /* Localizable.xcstrings in Resources */,
+				A07100000000000000000022 /* WatchProducts/OnlyBody/Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A07100000000000000000033 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A07100000000000000000041 /* Localizable.xcstrings in Resources */,
+				A07100000000000000000042 /* WatchProducts/OnlyWeights/Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -631,6 +807,30 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A07100000000000000000012 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0710000000000000000001C /* WorkoutSetID.swift in Sources */,
+				A0710000000000000000001D /* WeightUnit.swift in Sources */,
+				A0710000000000000000001E /* HealthWorkoutActivityType.swift in Sources */,
+				A0710000000000000000001F /* Locale+Localization.swift in Sources */,
+				A07100000000000000000020 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A07100000000000000000032 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0710000000000000000003C /* WorkoutSetID.swift in Sources */,
+				A0710000000000000000003D /* WeightUnit.swift in Sources */,
+				A0710000000000000000003E /* HealthWorkoutActivityType.swift in Sources */,
+				A0710000000000000000003F /* Locale+Localization.swift in Sources */,
+				A07100000000000000000040 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -663,6 +863,16 @@
 			isa = PBXTargetDependency;
 			target = AE7100000000000000000030 /* onlyweightsWorkoutActivity */;
 			targetProxy = AE7100000000000000000036 /* PBXContainerItemProxy */;
+		};
+		A07100000000000000000015 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A07100000000000000000010 /* onlybodyWatch */;
+			targetProxy = A07100000000000000000016 /* PBXContainerItemProxy */;
+		};
+		A07100000000000000000035 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A07100000000000000000030 /* onlyweightsWatch */;
+			targetProxy = A07100000000000000000036 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1038,6 +1248,48 @@
 			};
 			name = Release;
 		};
+		A07100000000000000000018 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A07100000000000000000005 /* Configuration/WatchApp.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = OnlyBody;
+				COMPANION_BUNDLE_IDENTIFIER = ikhvost.onlybody;
+				WATCH_PRODUCT = onlybody;
+			};
+			name = Debug;
+		};
+		A07100000000000000000019 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A07100000000000000000005 /* Configuration/WatchApp.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = OnlyBody;
+				COMPANION_BUNDLE_IDENTIFIER = ikhvost.onlybody;
+				WATCH_PRODUCT = onlybody;
+			};
+			name = Release;
+		};
+		A07100000000000000000038 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A07100000000000000000005 /* Configuration/WatchApp.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = OnlyWeights;
+				COMPANION_BUNDLE_IDENTIFIER = ikhvost.onlyweights;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ONLYWEIGHTS";
+				WATCH_PRODUCT = onlyweights;
+			};
+			name = Debug;
+		};
+		A07100000000000000000039 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A07100000000000000000005 /* Configuration/WatchApp.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = OnlyWeights;
+				COMPANION_BUNDLE_IDENTIFIER = ikhvost.onlyweights;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ONLYWEIGHTS";
+				WATCH_PRODUCT = onlyweights;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1118,6 +1370,24 @@
 			buildConfigurations = (
 				AE7100000000000000000038 /* Debug */,
 				AE7100000000000000000039 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A07100000000000000000017 /* Build configuration list for PBXNativeTarget "onlybodyWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A07100000000000000000018 /* Debug */,
+				A07100000000000000000019 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A07100000000000000000037 /* Build configuration list for PBXNativeTarget "onlyweightsWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A07100000000000000000038 /* Debug */,
+				A07100000000000000000039 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
