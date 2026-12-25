@@ -18,7 +18,7 @@ struct WatchControlsView: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: Theme.space44)
                     .background(Theme.accent)
-                    .clipShape(.rect(cornerRadius: Theme.buttonRadius))
+                    .clipShape(.capsule)
             }
             .buttonStyle(.plain)
 

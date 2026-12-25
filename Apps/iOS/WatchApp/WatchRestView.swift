@@ -11,7 +11,9 @@ struct WatchRestView: View {
     let onSkipRest: () -> Void
 
     var body: some View {
-        VStack(spacing: Theme.space8) {
+        VStack(spacing: Theme.space6) {
+            Spacer(minLength: Theme.space2)
+
             Text(locale.string(.uiRest))
                 .font(Theme.fontSans(Theme.type12, .semibold))
                 .foregroundStyle(Theme.accent)
@@ -42,24 +44,30 @@ struct WatchRestView: View {
             HStack(spacing: Theme.space6) {
                 Button(action: onExtendRest) {
                     Text(locale.string(.uiWatchPlusFifteenSeconds))
-                        .font(Theme.fontMono(Theme.type14, .semibold))
+                        .font(Theme.fontMono(Theme.type13, .semibold))
                         .foregroundStyle(Theme.text)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .padding(.horizontal, Theme.space6)
                         .frame(maxWidth: .infinity)
                         .frame(height: Theme.space36)
                         .background(Theme.surface)
-                        .clipShape(.rect(cornerRadius: Theme.buttonRadius))
+                        .clipShape(.capsule)
                 }
                 .buttonStyle(.plain)
                 .disabled(isLuminanceReduced)
 
                 Button(action: onSkipRest) {
                     Text(locale.string(.uiWatchSkip))
-                        .font(Theme.fontSans(Theme.type14, .semibold))
+                        .font(Theme.fontSans(Theme.type13, .semibold))
                         .foregroundStyle(Theme.accentDark)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                        .padding(.horizontal, Theme.space6)
                         .frame(maxWidth: .infinity)
                         .frame(height: Theme.space36)
                         .background(Theme.accent)
-                        .clipShape(.rect(cornerRadius: Theme.buttonRadius))
+                        .clipShape(.capsule)
                 }
                 .buttonStyle(.plain)
                 .disabled(isLuminanceReduced)

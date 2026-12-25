@@ -22,6 +22,8 @@ struct WatchHoldView: View {
                 }
             }
 
+            Spacer(minLength: Theme.space2)
+
             if state.hold.phase != .idle, let startDate = state.hold.holdStartDate {
                 TimelineView(.periodic(from: .now, by: isLuminanceReduced ? 1 : 0.25)) { context in
                     let delta = context.date.timeIntervalSince(startDate)
@@ -47,7 +49,7 @@ struct WatchHoldView: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: Theme.space36)
                         .background(Theme.accent)
-                        .clipShape(.rect(cornerRadius: Theme.buttonRadius))
+                        .clipShape(.capsule)
                 }
                 .buttonStyle(.plain)
                 .disabled(isLuminanceReduced)
@@ -65,7 +67,7 @@ struct WatchHoldView: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: Theme.space36)
                         .background(Theme.accent)
-                        .clipShape(.rect(cornerRadius: Theme.buttonRadius))
+                        .clipShape(.capsule)
                 }
                 .buttonStyle(.plain)
                 .disabled(isLuminanceReduced)

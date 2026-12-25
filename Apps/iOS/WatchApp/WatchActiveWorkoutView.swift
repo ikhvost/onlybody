@@ -68,9 +68,9 @@ struct WatchActiveWorkoutView: View {
                 )
             }
         }
-        .padding(.horizontal, Theme.space6)
+        .padding(.horizontal, Theme.space10)
         .padding(.top, Theme.space2)
-        .padding(.bottom, Theme.space4)
+        .padding(.bottom, Theme.space14)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black)
     }

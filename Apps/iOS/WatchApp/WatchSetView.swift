@@ -27,6 +27,8 @@ struct WatchSetView: View {
                 }
             }
 
+            Spacer(minLength: Theme.space2)
+
             HStack(spacing: Theme.space6) {
                 Button {
                     crownField = .reps
@@ -136,7 +138,7 @@ struct WatchSetView: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: Theme.space36)
                     .background(Theme.accent)
-                    .clipShape(.rect(cornerRadius: Theme.buttonRadius))
+                    .clipShape(.capsule)
             }
             .buttonStyle(.plain)
             .disabled(isLuminanceReduced)
