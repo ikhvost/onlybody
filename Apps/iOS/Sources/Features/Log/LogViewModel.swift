@@ -125,9 +125,7 @@ final class LogViewModel {
                 selectedMuscle = nil
             }
         case .freshness:
-            if muscleFreshness.status(for: selected) == .untrained {
-                selectedMuscle = nil
-            }
+            selectedMuscle = nil
         }
     }
 

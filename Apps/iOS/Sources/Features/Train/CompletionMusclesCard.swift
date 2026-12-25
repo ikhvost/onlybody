@@ -14,12 +14,7 @@ struct CompletionMusclesCard: View {
                     .font(Theme.fontSans(Theme.typeCard, .bold))
                     .foregroundStyle(Theme.text)
 
-                HStack(spacing: Theme.space0) {
-                    Text(.uiFront).frame(maxWidth: .infinity)
-                    Text(.uiRearView).frame(maxWidth: .infinity)
-                }
-                .font(Theme.fontSans(Theme.typeMeta))
-                .foregroundStyle(Theme.text2)
+                MuscleOrientationLabels()
 
                 MuscleAnatomyView(diagram: diagram, image: Image(.muscleAnatomy))
                     .accessibilityElement(children: .ignore)

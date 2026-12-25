@@ -37,40 +37,33 @@ struct LogMuscleVolumeCard: View {
             VStack(alignment: .leading, spacing: Theme.space14) {
                 LogMuscleModePicker(selectedMode: selectedMode, onSelect: onSelectMode)
 
-                HStack(spacing: Theme.space0) {
-                    Text(.uiFront).frame(maxWidth: .infinity)
-                    Text(.uiRearView).frame(maxWidth: .infinity)
-                }
-                .font(Theme.fontSans(Theme.typeMeta))
-                .foregroundStyle(Theme.text2)
+                VStack(spacing: Theme.space6) {
+                    MuscleOrientationLabels()
 
-                Group {
-                    if selectedMode == .freshness {
-                        MuscleAnatomyView(
-                            freshnessSummary: freshnessSummary,
-                            highlightedMuscle: selectedMuscle,
-                            image: Image(.muscleAnatomy)
-                        )
-                    } else {
-                        MuscleAnatomyView(
-                            volumeSummary: volumeSummary,
-                            highlightedMuscle: selectedMuscle,
-                            image: Image(.muscleAnatomy)
-                        )
+                    Group {
+                        if selectedMode == .freshness {
+                            MuscleAnatomyView(
+                                freshnessSummary: freshnessSummary,
+                                image: Image(.muscleAnatomy)
+                            )
+                        } else {
+                            MuscleAnatomyView(
+                                volumeSummary: volumeSummary,
+                                highlightedMuscle: selectedMuscle,
+                                image: Image(.muscleAnatomy)
+                            )
+                        }
                     }
+                    .frame(maxHeight: Theme.muscleVolumeAnatomyMaxHeight)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(selectedMode == .freshness ? freshnessDiagramDescription : volumeDiagramDescription)
+                    .accessibilityIdentifier("log.muscleVolume.diagram")
                 }
-                .frame(maxHeight: Theme.muscleVolumeAnatomyMaxHeight)
+                .frame(maxWidth: Theme.muscleVolumeAnatomyMaxHeight)
                 .frame(maxWidth: .infinity)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(selectedMode == .freshness ? freshnessDiagramDescription : volumeDiagramDescription)
-                .accessibilityIdentifier("log.muscleVolume.diagram")
 
                 if selectedMode == .freshness {
-                    LogMuscleFreshnessCardContent(
-                        summary: freshnessSummary,
-                        selectedMuscle: selectedMuscle,
-                        onSelectMuscle: onSelectMuscle
-                    )
+                    LogMuscleFreshnessCardContent(summary: freshnessSummary)
                 } else {
                     LogMuscleVolumeCardContent(
                         summary: volumeSummary,

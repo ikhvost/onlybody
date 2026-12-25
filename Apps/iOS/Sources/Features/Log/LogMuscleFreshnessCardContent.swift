@@ -2,17 +2,11 @@ import SwiftUI
 
 struct LogMuscleFreshnessCardContent: View {
     let summary: MuscleFreshnessSummary
-    let selectedMuscle: MuscleGroup?
-    let onSelectMuscle: (MuscleGroup) -> Void
 
     var body: some View {
         if summary.hasTrainedMuscles {
             LogMuscleFreshnessLegend()
-            LogMuscleFreshnessChips(
-                entries: summary.trainedEntries,
-                selectedMuscle: selectedMuscle,
-                onSelectMuscle: onSelectMuscle
-            )
+            LogMuscleFreshnessChips(entries: summary.trainedEntries)
         } else {
             Text(.uiMuscleFreshnessEmpty)
                 .font(Theme.fontSans(Theme.typeMeta))

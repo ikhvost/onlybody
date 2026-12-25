@@ -3,47 +3,33 @@ import SwiftUI
 struct LogMuscleFreshnessChips: View {
     @Environment(\.locale) private var locale
     let entries: [MuscleFreshnessEntry]
-    let selectedMuscle: MuscleGroup?
-    let onSelectMuscle: (MuscleGroup) -> Void
 
     var body: some View {
         FlowLayout(spacing: Theme.space6) {
             ForEach(entries) { entry in
-                let isSelected = selectedMuscle == entry.muscle
                 let name = CatalogLocalization.label(entry.muscle.rawValue, locale: locale)
                 let elapsed = entry.hoursSincePrimary.map { Self.elapsedText(hours: $0, locale: locale) } ?? ""
-                Button {
-                    onSelectMuscle(entry.muscle)
-                } label: {
-                    HStack(spacing: Theme.space6) {
-                        LogMuscleFreshnessMarker(status: entry.status)
+                HStack(spacing: Theme.space6) {
+                    LogMuscleFreshnessMarker(status: entry.status)
 
-                        Text(elapsed.isEmpty ? name : "\(name) · \(elapsed)")
-                            .font(Theme.fontMono(Theme.type12, isSelected ? .semibold : .regular))
-                            .foregroundStyle(isSelected ? Theme.accent : Theme.text2)
-                            .lineLimit(1)
-                    }
-                    .padding(.horizontal, Theme.space10)
-                    .frame(minHeight: Theme.touchSize)
-                    .background(
-                        isSelected ? Theme.accentDim : Theme.surface2,
-                        in: .rect(cornerRadius: Theme.chipCornerRadius)
-                    )
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Theme.chipCornerRadius)
-                            .strokeBorder(
-                                isSelected ? Theme.accent : Theme.border,
-                                lineWidth: Theme.dividerThickness
-                            )
-                    }
+                    Text(elapsed.isEmpty ? name : "\(name) · \(elapsed)")
+                        .font(Theme.fontMono(Theme.type12, .regular))
+                        .foregroundStyle(Theme.text2)
+                        .lineLimit(1)
                 }
-                .buttonStyle(PressableButtonStyle(animates: false))
+                .padding(.horizontal, Theme.space10)
+                .padding(.vertical, Theme.space8)
+                .background(Theme.surface2, in: .rect(cornerRadius: Theme.chipCornerRadius))
+                .overlay {
+                    RoundedRectangle(cornerRadius: Theme.chipCornerRadius)
+                        .strokeBorder(Theme.border, lineWidth: Theme.dividerThickness)
+                }
+                .accessibilityElement(children: .combine)
                 .accessibilityLabel(
                     [name, Self.statusText(for: entry.status, locale: locale), elapsed]
                         .filter { !$0.isEmpty }
                         .joined(separator: ", ")
                 )
-                .accessibilityAddTraits(isSelected ? .isSelected : [])
                 .accessibilityIdentifier("log.muscleFreshness.chip.\(entry.muscle.rawValue)")
             }
         }

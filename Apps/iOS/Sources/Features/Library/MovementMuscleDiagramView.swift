@@ -6,12 +6,7 @@ struct MovementMuscleDiagramView: View {
 
     var body: some View {
         VStack(spacing: Theme.space12) {
-            HStack(spacing: Theme.space0) {
-                MonoLabel(text: locale.string(.uiFront), size: Theme.typeMeta, tracking: 0.8)
-                    .frame(maxWidth: .infinity)
-                MonoLabel(text: locale.string(.uiRearView), size: Theme.typeMeta, tracking: 0.8)
-                    .frame(maxWidth: .infinity)
-            }
+            MuscleOrientationLabels(useMonoStyle: true)
 
             MuscleAnatomyView(diagram: viewModel.muscleDiagram, image: Image(.muscleAnatomy))
 

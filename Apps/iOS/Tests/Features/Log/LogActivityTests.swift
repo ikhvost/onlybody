@@ -195,7 +195,7 @@ struct LogActivityTests {
     }
 
     @Test
-    func modeSwitchingClearsSelectionAndReloadClearsStaleFreshnessSelection() async throws {
+    func modeSwitchingClearsSelection() async throws {
         let repo = MockSessionRepository()
         repo.stubbedSessions = [
             try makeSession(daysAgo: 3, items: [SessionItemSnapshot(exerciseName: "Fixture Squat", setReps: [10, 10])]),
@@ -222,20 +222,8 @@ struct LogActivityTests {
         #expect(viewModel.selectedMuscleMode == .freshness)
         #expect(viewModel.selectedMuscle == nil)
 
-        viewModel.toggleSelectedMuscle(.quads)
-        #expect(viewModel.selectedMuscle == .quads)
-
-        repo.stubbedSessions = [
-            SessionSnapshot(
-                date: fixedNow.addingTimeInterval(-6 * 3600),
-                workoutName: "Push Day",
-                items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [12, 10, 8])]
-            ),
-        ]
-        await viewModel.load()
-        #expect(viewModel.selectedMuscle == nil)
-
         viewModel.selectMuscleMode(.volume)
         #expect(viewModel.selectedMuscleMode == .volume)
+        #expect(viewModel.selectedMuscle == nil)
     }
 }

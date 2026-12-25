@@ -33,7 +33,6 @@ struct MuscleAnatomyView: View {
 
     init(
         freshnessSummary: MuscleFreshnessSummary,
-        highlightedMuscle: MuscleGroup? = nil,
         image: Image
     ) {
         self.image = image
@@ -44,9 +43,7 @@ struct MuscleAnatomyView: View {
             return lhs.muscle.rawValue < rhs.muscle.rawValue
         }
         self.layers = sorted.compactMap { entry in
-            guard let baseColor = Self.anatomyColor(for: entry.status) else { return nil }
-            let isDimmed = highlightedMuscle != nil && highlightedMuscle != entry.muscle
-            let color = isDimmed ? baseColor.opacity(Theme.muscleHeatmapDimmedOpacity) : baseColor
+            guard let color = Self.anatomyColor(for: entry.status) else { return nil }
             return (entry.muscle, color)
         }
     }
