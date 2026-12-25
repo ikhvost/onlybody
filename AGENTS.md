@@ -16,11 +16,16 @@ Keep completed (`[x]`) tasks at the beginning of `BACKLOG.md` and unfinished (`[
 
 ## Git Worktrees
 
-Every new conversation that implements an idea or modifies files must run in its own isolated Git worktree inside `.worktrees/` (gitignored):
+Use isolated Git worktrees inside `.worktrees/` (gitignored) for feature work and bugfixes that could interfere with parallel development of other features:
 
-- **When to create:** Before making the first file edit for a new task or idea, create a worktree branched from `main` (or the explicitly requested base branch):
-  `git worktree add -b <type>/<slug> .worktrees/<slug> main` (e.g. `feat/timer-haptics`, `fix/streak-reset`, `chore/docs-update`).
-- **When to skip:** Do not create a worktree for read-only conversations (questions, research, code reviews) or when already working inside an existing worktree (never nest `.worktrees/` inside another worktree). Keep branches per-task only — never create product-specific (`onlybody` / `onlyweights`) branches.
+- **When to create:** Before making the first file edit for a new feature, bugfix, refactor, or experiment that touches app code, assets, or shared configuration in a way that could conflict with parallel feature work, create a worktree branched from `main` (or the explicitly requested base branch):
+  `git worktree add -b <type>/<slug> .worktrees/<slug> main` (e.g. `feat/timer-haptics`, `fix/streak-reset`, `refactor/workout-store`).
+- **When to skip (work directly on `main`):**
+  - Read-only conversations (questions, research, code reviews).
+  - Releases (`App.xcconfig` version/build bumps, `CHANGELOG.md`, `Scripts/Release/prepare.sh`, archiving, tagging) — run directly on `main` so archives land in the main `Release/` folder, `DerivedData/ReleaseArchive` is reused, and tags point to `main`.
+  - Small standalone housekeeping edits that do not affect parallel feature development (e.g. docs, `BACKLOG.md`, or `AGENTS.md` tweaks), unless the user asks for a worktree.
+  - Sessions already inside an existing worktree (never nest `.worktrees/` inside another worktree).
+  - Keep branches per-task only — never create product-specific (`onlybody` / `onlyweights`) branches.
 - **During implementation:** Perform all edits, builds, lints, tests, and commits inside `.worktrees/<slug>` rather than modifying the main working tree directly.
 - **Finishing & cleanup:** Once implementation and verification pass, commit all intended changes on the worktree branch and summarize the result. **Ask the user for confirmation before merging and removing the worktree** (unless the user already asked to finish and clean up automatically). After confirmation:
   1. From the main repository root (never from inside the worktree directory), ensure `main` is clean and checked out (`git checkout main`), then merge the branch into `main` (`git merge --ff-only <branch>` when possible, otherwise `git merge <branch>`). If conflicts occur, resolve and re-verify before removing the worktree.
