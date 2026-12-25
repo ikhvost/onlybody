@@ -122,13 +122,27 @@ struct AppComposition {
         }
         #endif
         return ActiveWorkoutViewModel(
-            workouts: workouts, sessions: sessions, workoutId: workoutID, exercises: exercises,
-            preferences: preferences, alwaysShowsWeight: configuration.alwaysShowsWeight, reviewedWorkout: reviewedWorkout,
-            restAlerts: restAlerts, liveActivity: liveActivity, watchSync: watchSync, activeWorkouts: activeWorkouts, recovery: recovery,
-            healthWorkouts: healthWorkouts, healthActivityType: configuration.healthActivityType,
-            productBrand: configuration.brand, productDisplayName: configuration.displayName,
+            workouts: workouts,
+            sessions: sessions,
+            workoutId: workoutID,
+            preferences: preferences,
+            reviewedWorkout: reviewedWorkout,
+            recovery: recovery,
             initialElapsedSeconds: initialElapsedSeconds,
-            smartVariants: smartVariants, smartEquipmentMode: configuration.smartEquipmentMode
+            integrations: ActiveWorkoutIntegrations(
+                exercises: exercises,
+                restAlerts: restAlerts,
+                liveActivity: liveActivity,
+                watchSync: watchSync,
+                activeWorkouts: activeWorkouts,
+                healthWorkouts: healthWorkouts,
+                healthActivityType: configuration.healthActivityType,
+                smartVariants: smartVariants,
+                smartEquipmentMode: configuration.smartEquipmentMode,
+                productBrand: configuration.brand,
+                productDisplayName: configuration.displayName,
+                alwaysShowsWeight: configuration.alwaysShowsWeight
+            )
         )
     }
     func exerciseHistory(exerciseName: String) -> ExerciseHistoryViewModel {

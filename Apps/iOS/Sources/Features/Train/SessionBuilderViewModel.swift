@@ -33,10 +33,16 @@ final class SessionBuilderViewModel {
     private let requestedWorkoutID: UUID?
     private(set) var editingWorkout: WorkoutSnapshot?
 
-    var numberInputs: [String: String] = [:]
-    var numberErrors: Set<String> = []
-    private var originalEditingReps: [UUID: Int] = [:]
-    var hasInvalidNumbers: Bool { !numberErrors.isEmpty }
+    var numberDrafts = MovementNumberDraftStore()
+    var numberInputs: [String: String] {
+        get { numberDrafts.inputs }
+        set { numberDrafts.inputs = newValue }
+    }
+    var numberErrors: Set<String> {
+        get { numberDrafts.errors }
+        set { numberDrafts.errors = newValue }
+    }
+    var hasInvalidNumbers: Bool { numberDrafts.hasErrors }
     var name: String = ""
     private(set) var mode: WorkoutMode = .manual
     var targetMuscleGroups: [String] = [] { didSet { refreshSmartMovements() } }
@@ -160,9 +166,7 @@ final class SessionBuilderViewModel {
         movements = result.movements.map {
             MovementConfig(exercise: $0.exercise, sets: $0.sets, reps: $0.reps, restSeconds: $0.restSeconds)
         }
-        numberInputs = [:]
-        numberErrors = []
-        originalEditingReps = [:]
+        numberDrafts.reset()
     }
 
     func setDurationMinutes(_ value: Int) {
@@ -175,25 +179,20 @@ final class SessionBuilderViewModel {
         guard WorkoutTimingOptions.rests.contains(value) else { return }
         restSeconds = value
         for index in movements.indices { movements[index].restSeconds = value }
-        numberInputs = numberInputs.filter { !$0.key.hasSuffix(".Rest") }
-        numberErrors = numberErrors.filter { !$0.hasSuffix(".Rest") }
+        numberDrafts.clearSuffix(".Rest")
         refreshSmartMovements()
     }
 
     func removeMovement(_ id: UUID) {
-        originalEditingReps.removeValue(forKey: id)
         movements.removeAll { $0.id == id }
-        numberInputs = numberInputs.filter { !$0.key.hasPrefix(id.uuidString) }
-        numberErrors = numberErrors.filter { !$0.hasPrefix(id.uuidString) }
+        numberDrafts.removeAll(for: id)
     }
 
     /// Cancelling a movement sheet discards its numeric edits, including invalid input.
     func restoreMovement(_ original: MovementConfig) {
-        originalEditingReps.removeValue(forKey: original.id)
+        numberDrafts.removeAll(for: original.id)
         guard let index = movements.firstIndex(where: { $0.id == original.id }) else { return }
         movements[index] = original
-        numberInputs = numberInputs.filter { !$0.key.hasPrefix(original.id.uuidString) }
-        numberErrors = numberErrors.filter { !$0.hasPrefix(original.id.uuidString) }
     }
 
     func moveMovement(_ id: UUID, to targetID: UUID) {
@@ -207,8 +206,7 @@ final class SessionBuilderViewModel {
         guard !isSaving, !hasInvalidNumbers, let index = movements.firstIndex(where: { $0.id == id }) else { return }
         if movements[index].exercise.measurement != exercise.measurement {
             movements[index].reps = exercise.measurement.defaultTarget
-            numberInputs.removeValue(forKey: "\(id).Reps")
-            numberErrors.remove("\(id).Reps")
+            numberDrafts.clearField(.reps, for: id)
         }
         movements[index].exercise = exercise
     }
@@ -229,53 +227,37 @@ final class SessionBuilderViewModel {
     }
 
     func numberText(_ field: String, movement: MovementConfig) -> String {
-        let value = field == "Sets" ? movement.sets : field == "Reps" ? movement.reps : movement.restSeconds
-        return numberInputs["\(movement.id).\(field)"] ?? String(value)
+        numberDrafts.text(field, movement: movement)
     }
 
-    func numberHasError(_ field: String, id: UUID) -> Bool { numberErrors.contains("\(id).\(field)") }
+    func numberHasError(_ field: String, id: UUID) -> Bool {
+        numberDrafts.hasError(field, id: id)
+    }
 
     /// Clears valid repetitions on focus without changing the workout prescription.
     func beginRepsEditing(_ id: UUID) {
-        guard originalEditingReps[id] == nil, let movement = movements.first(where: { $0.id == id }) else { return }
-        originalEditingReps[id] = movement.reps
-        if !numberHasError("Reps", id: id) { numberInputs["\(id).Reps"] = "" }
+        guard let movement = movements.first(where: { $0.id == id }) else { return }
+        numberDrafts.beginRepsEditing(id: id, currentReps: movement.reps)
     }
 
     /// Restores the value from focus entry if repetitions are empty. Repeated calls are harmless.
     func endRepsEditing(_ id: UUID) {
-        guard let original = originalEditingReps.removeValue(forKey: id),
+        guard let original = numberDrafts.endRepsEditing(id: id),
               movements.contains(where: { $0.id == id }) else { return }
-        let key = "\(id).Reps"
-        if numberInputs[key] == "" {
-            setReps(original, forMovement: id)
-            numberInputs.removeValue(forKey: key)
-            numberErrors.remove(key)
-        }
+        setReps(original, forMovement: id)
     }
 
     /// Finalizes numeric input before committing a movement or leaving its editor.
     func endNumberEditing() {
-        for id in Array(originalEditingReps.keys) { endRepsEditing(id) }
+        for id in numberDrafts.takeAllEditingRepsIDs() { endRepsEditing(id) }
     }
 
     func enterNumber(_ text: String, field: String, id: UUID) {
         guard movements.contains(where: { $0.id == id }) else { return }
-        let key = "\(id).\(field)"
-        numberInputs[key] = text
-        if field == "Reps", text.isEmpty, let original = originalEditingReps[id] {
-            setReps(original, forMovement: id)
-            numberErrors.remove(key)
-            return
-        }
-        guard let value = WorkoutNumberParser().integer(text, minimum: field == "Rest" ? minimumRest : 1) else {
-            numberErrors.insert(key)
-            return
-        }
-        numberErrors.remove(key)
+        guard let value = numberDrafts.enter(text, field: field, id: id, minimumRest: minimumRest) else { return }
         switch field {
-        case "Sets": setSets(value, forMovement: id)
-        case "Reps": setReps(value, forMovement: id)
+        case MovementNumberField.sets.rawValue: setSets(value, forMovement: id)
+        case MovementNumberField.reps.rawValue: setReps(value, forMovement: id)
         default: setRest(value, forMovement: id)
         }
     }
@@ -383,9 +365,7 @@ final class SessionBuilderViewModel {
             MovementConfig(exercise: $0.exercise, sets: $0.sets, reps: $0.reps, restSeconds: $0.restSeconds)
         }
         generatedConfiguration = config
-        numberInputs = [:]
-        numberErrors = []
-        originalEditingReps = [:]
+        numberDrafts.reset()
     }
 
     /// Keeps complete exercises, preserving their IDs and edited parameters within the budget.
@@ -405,10 +385,7 @@ final class SessionBuilderViewModel {
             total += seconds
             return true
         }
-        let remaining = Set(movements.map { $0.id.uuidString })
-        originalEditingReps = originalEditingReps.filter { remaining.contains($0.key.uuidString) }
-        numberInputs = numberInputs.filter { remaining.contains(String($0.key.prefix(36))) }
-        numberErrors = numberErrors.filter { remaining.contains(String($0.prefix(36))) }
+        numberDrafts.retain(ids: Set(movements.map(\.id)))
     }
 
     private var workoutItems: [WorkoutItemSnapshot] {
