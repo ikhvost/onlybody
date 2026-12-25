@@ -31,6 +31,26 @@ struct MuscleAnatomyView: View {
         }
     }
 
+    init(
+        freshnessSummary: MuscleFreshnessSummary,
+        highlightedMuscle: MuscleGroup? = nil,
+        image: Image
+    ) {
+        self.image = image
+        let sorted = freshnessSummary.entries.sorted { lhs, rhs in
+            if lhs.status != rhs.status {
+                return lhs.status < rhs.status
+            }
+            return lhs.muscle.rawValue < rhs.muscle.rawValue
+        }
+        self.layers = sorted.compactMap { entry in
+            guard let baseColor = Self.anatomyColor(for: entry.status) else { return nil }
+            let isDimmed = highlightedMuscle != nil && highlightedMuscle != entry.muscle
+            let color = isDimmed ? baseColor.opacity(Theme.muscleHeatmapDimmedOpacity) : baseColor
+            return (entry.muscle, color)
+        }
+    }
+
     var body: some View {
         image
             .resizable()
@@ -62,6 +82,24 @@ struct MuscleAnatomyView: View {
         case .low: Theme.muscleHeatmapLow
         case .medium: Theme.muscleHeatmapMedium
         case .high: Theme.accent
+        }
+    }
+
+    static func color(for status: MuscleFreshnessStatus) -> Color? {
+        switch status {
+        case .untrained: nil
+        case .ready: Theme.muscleFreshnessReady
+        case .recovering: Theme.muscleFreshnessRecovering
+        case .fatigued: Theme.muscleFreshnessFatigued
+        }
+    }
+
+    static func anatomyColor(for status: MuscleFreshnessStatus) -> Color? {
+        switch status {
+        case .untrained: nil
+        case .ready: Theme.muscleFreshnessReadyAnatomy
+        case .recovering: Theme.muscleFreshnessRecovering
+        case .fatigued: Theme.muscleFreshnessFatigued
         }
     }
 }

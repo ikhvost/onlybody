@@ -200,4 +200,54 @@ struct LogActivityTests {
         await viewModel.load()
         #expect(viewModel.selectedMuscle == nil)
     }
+
+    // MARK: - Muscle freshness
+
+    @Test
+    func loadPopulatesFreshnessAndModeSwitchingClearsSelection() async throws {
+        let repo = MockSessionRepository()
+        repo.stubbedSessions = [
+            try makeSession(daysAgo: 3, items: [SessionItemSnapshot(exerciseName: "Fixture Squat", setReps: [10, 10])]),
+            SessionSnapshot(
+                date: fixedNow.addingTimeInterval(-6 * 3600),
+                workoutName: "Push Day",
+                items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [12, 10, 8])]
+            ),
+        ]
+
+        let viewModel = LogViewModel(sessions: repo, now: { fixedNow }, calendar: fixedCalendar, muscleProfiles: profiles)
+        await viewModel.load()
+
+        #expect(viewModel.selectedMuscleMode == .volumeWeek)
+        #expect(viewModel.muscleFreshness.entry(for: .chest)?.status == .fatigued)
+        #expect(viewModel.muscleFreshness.entry(for: .chest)?.lastPrimaryWorkoutName == "Push Day")
+        #expect(viewModel.muscleFreshness.entry(for: .chest)?.lastPrimarySets == 3)
+        #expect(viewModel.muscleFreshness.entry(for: .quads)?.status == .ready)
+        #expect(viewModel.muscleFreshness.entry(for: .quads)?.hoursSincePrimary == 72)
+        #expect(viewModel.muscleFreshness.trainedEntries.map(\.muscle) == [.glutes, .quads, .chest, .triceps])
+
+        viewModel.toggleSelectedMuscle(.chest)
+        #expect(viewModel.selectedMuscle == .chest)
+
+        viewModel.selectMuscleMode(.freshness)
+        #expect(viewModel.selectedMuscleMode == .freshness)
+        #expect(viewModel.selectedMuscle == nil)
+
+        viewModel.toggleSelectedMuscle(.quads)
+        #expect(viewModel.selectedMuscle == .quads)
+
+        repo.stubbedSessions = [
+            SessionSnapshot(
+                date: fixedNow.addingTimeInterval(-6 * 3600),
+                workoutName: "Push Day",
+                items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [12, 10, 8])]
+            ),
+        ]
+        await viewModel.load()
+        #expect(viewModel.selectedMuscle == nil)
+
+        viewModel.selectMusclePeriod(.month)
+        #expect(viewModel.selectedMuscleMode == .volumeMonth)
+        #expect(viewModel.selectedMusclePeriod == .month)
+    }
 }

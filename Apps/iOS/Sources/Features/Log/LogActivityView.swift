@@ -76,10 +76,11 @@ struct LogActivityView: View {
 
             if !viewModel.sessions.isEmpty {
                 LogMuscleVolumeCard(
-                    summary: viewModel.muscleVolume,
-                    selectedPeriod: viewModel.selectedMusclePeriod,
+                    volumeSummary: viewModel.muscleVolume,
+                    freshnessSummary: viewModel.muscleFreshness,
+                    selectedMode: viewModel.selectedMuscleMode,
                     selectedMuscle: viewModel.selectedMuscle,
-                    onSelectPeriod: viewModel.selectMusclePeriod,
+                    onSelectMode: viewModel.selectMuscleMode,
                     onSelectMuscle: viewModel.toggleSelectedMuscle
                 )
             }

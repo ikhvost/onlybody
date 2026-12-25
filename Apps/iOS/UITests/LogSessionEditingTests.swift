@@ -50,6 +50,8 @@ final class LogSessionEditingTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["log.muscleVolume"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.descendants(matching: .any)["log.muscleVolume.diagram"].waitForExistence(timeout: 10))
         tapButton("log.muscleVolume.period.30")
+        tapButton("log.muscleVolume.mode.freshness")
+        XCTAssertTrue(app.descendants(matching: .any)["log.muscleVolume.diagram"].waitForExistence(timeout: 10))
         tapButton("log.muscleVolume.period.7")
 
         tapButton("session.row")

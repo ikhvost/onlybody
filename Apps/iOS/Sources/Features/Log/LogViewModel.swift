@@ -26,9 +26,11 @@ final class LogViewModel {
     }
 
     var heatmap: [[Bool]] = Array(repeating: Array(repeating: false, count: 20), count: 7)
+    var selectedMuscleMode: LogMuscleDisplayMode = .volumeWeek
     var selectedMusclePeriod: MuscleVolumePeriod = .week
     var selectedMuscle: MuscleGroup?
     var muscleVolume = MuscleVolumeSummary.empty(period: .week)
+    var muscleFreshness: MuscleFreshnessSummary = .empty
 
     var activeDaysInHeatmap: Int { heatmap.flatMap { $0 }.filter { $0 }.count }
 
@@ -75,16 +77,26 @@ final class LogViewModel {
             sessions = try await sessionsRepository.allSessions()
                 .sorted { $0.date > $1.date }
             heatmap = buildHeatmap(sessions: sessions)
-            refreshMuscleVolume()
+            refreshMuscleSummaries()
         } catch {
             loadFailed = true
         }
     }
 
-    func selectMusclePeriod(_ period: MuscleVolumePeriod) {
-        selectedMusclePeriod = period
+    func selectMuscleMode(_ mode: LogMuscleDisplayMode) {
+        selectedMuscleMode = mode
         selectedMuscle = nil
-        refreshMuscleVolume()
+        if let period = mode.volumePeriod {
+            selectedMusclePeriod = period
+        }
+        refreshMuscleSummaries()
+    }
+
+    func selectMusclePeriod(_ period: MuscleVolumePeriod) {
+        switch period {
+        case .week: selectMuscleMode(.volumeWeek)
+        case .month: selectMuscleMode(.volumeMonth)
+        }
     }
 
     func toggleSelectedMuscle(_ muscle: MuscleGroup) {
@@ -107,15 +119,27 @@ final class LogViewModel {
     private let calendar: Calendar
     private let now: () -> Date
 
-    private func refreshMuscleVolume() {
+    private func refreshMuscleSummaries() {
         muscleVolume = MuscleVolumeCalculator(profiles: muscleProfiles).calculate(
             sessions: sessions,
             period: selectedMusclePeriod,
             today: now(),
             calendar: calendar
         )
-        if let selected = selectedMuscle, muscleVolume.entry(for: selected) == nil {
-            selectedMuscle = nil
+        muscleFreshness = MuscleFreshnessCalculator(profiles: muscleProfiles).calculate(
+            sessions: sessions,
+            now: now()
+        )
+        guard let selected = selectedMuscle else { return }
+        switch selectedMuscleMode {
+        case .volumeWeek, .volumeMonth:
+            if muscleVolume.entry(for: selected) == nil {
+                selectedMuscle = nil
+            }
+        case .freshness:
+            if muscleFreshness.status(for: selected) == .untrained {
+                selectedMuscle = nil
+            }
         }
     }
 
