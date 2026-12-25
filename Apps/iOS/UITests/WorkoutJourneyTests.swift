@@ -558,9 +558,9 @@ final class WorkoutJourneyTests: XCTestCase {
         app.terminate()
         app.launch()
         tap("workout.start.Smart Budget")
-        XCTAssertTrue(app.buttons["smart.start"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["smart.start"].isEnabled)
-        tap("smart.start")
+        XCTAssertTrue(app.buttons["active.start"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["active.start"].isEnabled)
+        tap("active.start")
         XCTAssertTrue(app.buttons["active.set.0.done"].waitForExistence(timeout: 10))
     }
 

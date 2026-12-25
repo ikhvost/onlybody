@@ -126,7 +126,8 @@ struct AppComposition {
             restAlerts: restAlerts, liveActivity: liveActivity, activeWorkouts: activeWorkouts, recovery: recovery,
             healthWorkouts: healthWorkouts, healthActivityType: configuration.healthActivityType,
             productBrand: configuration.brand, productDisplayName: configuration.displayName,
-            initialElapsedSeconds: initialElapsedSeconds
+            initialElapsedSeconds: initialElapsedSeconds,
+            smartVariants: smartVariants, smartEquipmentMode: configuration.smartEquipmentMode
         )
     }
     func exerciseHistory(exerciseName: String) -> ExerciseHistoryViewModel {

@@ -56,7 +56,7 @@ extension WorkoutJourneyTests {
         tap("builder.save")
         app.terminate()
         app.launch()
-        tap("workout.start.Smart Selection")
+        tap("workout.overview.Smart Selection")
         XCTAssertTrue(reroll.waitForExistence(timeout: 10))
         XCTAssertEqual(movements.allElementsBoundByIndex.map(\.label), after)
         for _ in 0..<8 where !diagram.isHittable { app.swipeUp() }

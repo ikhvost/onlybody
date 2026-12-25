@@ -6,16 +6,18 @@ import Observation
 final class ActiveWorkoutViewModel {
     private let workoutsRepository: any WorkoutRepository
     private let sessionsRepository: any SessionRepository
-    private let exercisesRepository: (any ExerciseRepository)?
+    let exercisesRepository: (any ExerciseRepository)?
     let preferences: WorkoutPreferences
     private let alwaysShowsWeight: Bool
-    private let time: any WorkoutTimeSource
+    let time: any WorkoutTimeSource
+    let smartVariants: (any SmartDailyVariantRepository)?
+    let smartEquipmentMode: SmartEquipmentMode
     let restAlerts: WorkoutRestAlerts
-    private let liveActivity: (any WorkoutLiveActivity)?
+    let liveActivity: (any WorkoutLiveActivity)?
     let healthWorkouts: (any HealthWorkoutClient)?
     let healthActivityType: HealthWorkoutActivityType
     private var restOrigin: WorkoutSetID?
-    private var restStartedAt: Date?
+    var restStartedAt: Date?
     private let initialElapsedSeconds: Int
     private(set) var startedAt: Date?
     private var finishedAt: Date?
@@ -152,12 +154,17 @@ final class ActiveWorkoutViewModel {
         healthWorkouts: (any HealthWorkoutClient)? = nil,
         healthActivityType: HealthWorkoutActivityType = .functionalStrengthTraining,
         productBrand: ProductBrand = .onlyBody, productDisplayName: String = "OnlyBody",
-        initialElapsedSeconds: Int = 0
+        initialElapsedSeconds: Int = 0,
+        smartVariants: (any SmartDailyVariantRepository)? = nil,
+        smartEquipmentMode: SmartEquipmentMode = .confirmed
     ) {
         self.initialElapsedSeconds = max(0, initialElapsedSeconds)
+        self.smartVariants = smartVariants
+        self.smartEquipmentMode = smartEquipmentMode
         self.activeWorkouts = activeWorkouts
         self.recovery = recovery
-        self.reviewedWorkout = reviewedWorkout ?? recovery?.workout
+        self.reviewedWorkout = reviewedWorkout
+        self.loadedWorkout = reviewedWorkout ?? recovery?.workout
         self.workoutsRepository = workouts
         self.sessionsRepository = sessions
         self.exercisesRepository = exercises
@@ -179,7 +186,8 @@ final class ActiveWorkoutViewModel {
     }
 
     private let reviewedWorkout: WorkoutSnapshot?
-    var smartConfiguration: SmartWorkoutConfiguration? { reviewedWorkout?.smartSettings?.configuration }
+    private var loadedWorkout: WorkoutSnapshot?
+    var smartConfiguration: SmartWorkoutConfiguration? { loadedWorkout?.smartSettings?.configuration }
 
     func load() async {
         guard !isLoading, !hasLoaded else { return }
@@ -193,10 +201,12 @@ final class ActiveWorkoutViewModel {
         }
         do {
             let storedWorkout = reviewedWorkout == nil ? try await workoutsRepository.workout(by: workoutId) : nil
-            guard let workout = reviewedWorkout ?? storedWorkout else {
+            guard let baseWorkout = reviewedWorkout ?? storedWorkout else {
                 errorResource = .uiWorkoutNotFound
                 return
             }
+            let workout = reviewedWorkout == nil ? try await resolveSmartDailyWorkoutIfNeeded(baseWorkout) : baseWorkout
+            loadedWorkout = workout
             workoutName = workout.name
             items = workout.items.sorted { $0.order < $1.order }
             let savedRests = Set(workout.items.map(\.restSeconds))
@@ -545,24 +555,6 @@ final class ActiveWorkoutViewModel {
         return (0..<item.sets).first { rows[WorkoutSetID(itemID: item.id, index: $0)]?.isDone != true }
     }
 
-    private func activityState() -> WorkoutActivityState {
-        let item = items.first { $0.id == currentItemID }
-        let setNumber = item.flatMap { firstIncompleteSet(for: $0) }.map { $0 + 1 }
-        let name = item?.exercise.map { exercise in
-            String(exercise.displayName(locale: preferences.appLanguage.resolvedLocale).prefix(100))
-        }
-        return WorkoutActivityState(
-            exerciseName: name, setNumber: setNumber, totalSets: item?.sets, allSetsCompleted: allSetsCompleted,
-            restStartedAt: restStartedAt, restDeadline: restTimer.deadline, startedAt: startedAt,
-            languageIdentifier: preferences.appLanguage.locale?.identifier
-        )
-    }
-
-    func publishActivity() {
-        guard hasStarted, canEdit, let liveActivity else { return }
-        liveActivity.update(activityState())
-    }
-
     private func advance(after id: UUID, keepingViewedExercise: Bool = false) {
         guard let index = items.firstIndex(where: { $0.id == id }) else { return }
         let order = Array(items.dropFirst(index + 1)) + Array(items.prefix(index))
@@ -697,7 +689,7 @@ final class ActiveWorkoutViewModel {
     /// Queues immutable checkpoints in order, so an older write cannot replace newer progress.
     func checkpoint() {
         guard let activeWorkouts, let startedAt, !isDiscarded, saveState == .idle || saveState == .failed else { return }
-        var workout = reviewedWorkout ?? WorkoutSnapshot(id: workoutId)
+        var workout = loadedWorkout ?? WorkoutSnapshot(id: workoutId)
         workout.name = workoutName
         workout.restSeconds = defaultRestSeconds
         workout.items = items

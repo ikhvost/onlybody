@@ -13,7 +13,7 @@ struct SmartSelectionView: View {
     var body: some View {
         Group {
             if viewModel.stage == .preview, let context = viewModel.editorContext {
-                let editorBack: (() -> Void)? = context.isExisting ? nil : { viewModel.backFromEditor() }
+                let editorBack: (() -> Void)? = viewModel.opensPreview ? nil : { viewModel.backFromEditor() }
                 SessionBuilderView(viewModel: makeBuilder(context), makeMovement: makeMovement,
                                    onSaved: onSaved, onDeleted: onSaved, onStart: onStart,
                                    onBack: editorBack, onSettings: { viewModel.edit() })

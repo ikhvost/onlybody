@@ -14,7 +14,7 @@ final class SmartSelectionViewModel {
     private var template = WorkoutSnapshot(mode: WorkoutMode.smart.rawValue)
     private var loaded = false
     private var initialConfiguration: SmartWorkoutConfiguration?
-    private let opensPreview: Bool
+    let opensPreview: Bool
     let offersStandardGym: Bool
     var configuration: SmartWorkoutConfiguration
     private(set) var stage: SmartSelectionStage = .setup

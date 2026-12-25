@@ -36,9 +36,9 @@ struct TrainRootView: View {
                 viewModel: viewModel,
                 showSettings: { path.append(.settings) },
                 showMusclePicker: { path.append(.creation) },
-                showSessionBuilder: { openWorkout($0, editing: true) },
-                onStartWorkout: { openWorkout($0, editing: false) },
-                onOverview: { openWorkout($0, editing: false) }
+                showSessionBuilder: { editWorkout($0) },
+                onStartWorkout: { startWorkout($0) },
+                onOverview: { openWorkoutOverview($0) }
             )
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: TrainRoute.self) { route in
@@ -54,8 +54,8 @@ struct TrainRootView: View {
                                         onSmart: { path.append(.smart(workoutID: nil)) })
                 case .overview(let id):
                     WorkoutOverviewView(viewModel: composition.overview(workoutID: id),
-                                        onEdit: { openWorkout(id, editing: true) },
-                                        onStart: { openWorkout(id, editing: false) },
+                                        onEdit: { editWorkout(id) },
+                                        onStart: { startWorkout(id) },
                                         onExercise: { selectedExercise = $0; path.append(.guide(exerciseID: $0.id)) })
                 case .guide(let id):
                     if let selectedExercise, selectedExercise.id == id {
@@ -141,11 +141,29 @@ struct TrainRootView: View {
         } catch { recoveryError = true }
     }
 
-    private func openWorkout(_ id: UUID?, editing: Bool) {
+    private func isSmartWorkout(_ id: UUID) -> Bool {
+        viewModel.workouts.first(where: { $0.id == id })?.mode == WorkoutMode.smart.rawValue
+    }
+
+    private func editWorkout(_ id: UUID?) {
         guard let id else { path.append(.sessionBuilder(workoutID: nil)); return }
-        if viewModel.workouts.first(where: { $0.id == id })?.mode == WorkoutMode.smart.rawValue {
+        if isSmartWorkout(id) {
+            path.append(.smart(workoutID: id, opensPreview: false))
+        } else {
+            path.append(.sessionBuilder(workoutID: id))
+        }
+    }
+
+    private func startWorkout(_ id: UUID) {
+        activeWorkout = composition.active(workoutID: id)
+    }
+
+    private func openWorkoutOverview(_ id: UUID) {
+        if isSmartWorkout(id) {
             path.append(.smart(workoutID: id, opensPreview: true))
-        } else if editing { path.append(.sessionBuilder(workoutID: id)) } else { activeWorkout = composition.active(workoutID: id) }
+        } else {
+            activeWorkout = composition.active(workoutID: id)
+        }
     }
 
     private func dismissWorkout() {
