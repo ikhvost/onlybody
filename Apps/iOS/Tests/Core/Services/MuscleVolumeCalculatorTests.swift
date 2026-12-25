@@ -33,38 +33,15 @@ struct MuscleVolumeCalculatorTests {
 
         let summary = MuscleVolumeCalculator(profiles: profiles).calculate(
             sessions: sessions,
-            period: .week,
             today: today,
             calendar: calendar
         )
 
-        #expect(summary.period == .week)
         #expect(summary.sessionCount == 2)
         #expect(summary.totalSets == 5)
         #expect(summary.entry(for: .chest)?.primarySets == 3)
         #expect(summary.entry(for: .back)?.primarySets == 2)
         #expect(summary.entry(for: .quads) == nil)
-    }
-
-    @Test
-    func thirtyDayWindowIncludesTwentyNineDaysAgoAndExcludesThirtyDaysAgo() {
-        let sessions = [
-            makeSession(daysAgo: 29, items: [SessionItemSnapshot(exerciseName: "Squat", setReps: [10, 10, 10])]),
-            makeSession(daysAgo: 30, items: [SessionItemSnapshot(exerciseName: "Curl", setReps: [12, 12])]),
-        ]
-
-        let summary = MuscleVolumeCalculator(profiles: profiles).calculate(
-            sessions: sessions,
-            period: .month,
-            today: today,
-            calendar: calendar
-        )
-
-        #expect(summary.period == .month)
-        #expect(summary.sessionCount == 1)
-        #expect(summary.totalSets == 3)
-        #expect(summary.entry(for: .quads)?.primarySets == 3)
-        #expect(summary.entry(for: .biceps) == nil)
     }
 
     @Test
@@ -83,7 +60,6 @@ struct MuscleVolumeCalculatorTests {
 
         let summary = MuscleVolumeCalculator(profiles: profiles).calculate(
             sessions: sessions,
-            period: .week,
             today: today,
             calendar: calendar
         )
@@ -110,11 +86,8 @@ struct MuscleVolumeCalculatorTests {
             ]),
         ]
 
-        // Primary: Chest 9, Triceps 9, Back 4, Biceps 3; Secondary: Shoulders 13 (9 + 4), Biceps 4 -> Biceps (3 primary, 4 secondary).
-        // Let's also verify supporting-only via Shoulders (0 primary, 13 secondary).
         let summary = MuscleVolumeCalculator(profiles: profiles).calculate(
             sessions: sessions,
-            period: .week,
             today: today,
             calendar: calendar
         )

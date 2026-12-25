@@ -150,10 +150,10 @@ struct LogActivityTests {
         #expect(viewModel.errorMessage == nil)
     }
 
-    // MARK: - Muscle volume
+    // MARK: - Muscle volume & freshness
 
     @Test
-    func loadPopulatesSevenDayMuscleVolumeAndPeriodSwitchExpandsToThirtyDays() async throws {
+    func loadPopulatesSevenDayMuscleVolumeAndFreshnessAcrossHistory() async throws {
         let repo = MockSessionRepository()
         repo.stubbedSessions = [
             try makeSession(daysAgo: 1, items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [12, 10, 10])]),
@@ -163,19 +163,12 @@ struct LogActivityTests {
         let viewModel = LogViewModel(sessions: repo, now: { fixedNow }, calendar: fixedCalendar, muscleProfiles: profiles)
         await viewModel.load()
 
-        #expect(viewModel.selectedMusclePeriod == .week)
+        #expect(viewModel.selectedMuscleMode == .volume)
         #expect(viewModel.muscleVolume.totalSets == 3)
         #expect(viewModel.muscleVolume.entry(for: .chest)?.primarySets == 3)
         #expect(viewModel.muscleVolume.entry(for: .quads) == nil)
-
-        viewModel.toggleSelectedMuscle(.chest)
-        #expect(viewModel.selectedMuscle == .chest)
-
-        viewModel.selectMusclePeriod(.month)
-        #expect(viewModel.selectedMusclePeriod == .month)
-        #expect(viewModel.selectedMuscle == nil)
-        #expect(viewModel.muscleVolume.totalSets == 7)
-        #expect(viewModel.muscleVolume.entry(for: .quads)?.primarySets == 4)
+        #expect(viewModel.muscleFreshness.entry(for: .chest)?.status == .recovering)
+        #expect(viewModel.muscleFreshness.entry(for: .quads)?.status == .ready)
     }
 
     @Test
@@ -201,10 +194,8 @@ struct LogActivityTests {
         #expect(viewModel.selectedMuscle == nil)
     }
 
-    // MARK: - Muscle freshness
-
     @Test
-    func loadPopulatesFreshnessAndModeSwitchingClearsSelection() async throws {
+    func modeSwitchingClearsSelection() async throws {
         let repo = MockSessionRepository()
         repo.stubbedSessions = [
             try makeSession(daysAgo: 3, items: [SessionItemSnapshot(exerciseName: "Fixture Squat", setReps: [10, 10])]),
@@ -218,10 +209,8 @@ struct LogActivityTests {
         let viewModel = LogViewModel(sessions: repo, now: { fixedNow }, calendar: fixedCalendar, muscleProfiles: profiles)
         await viewModel.load()
 
-        #expect(viewModel.selectedMuscleMode == .volumeWeek)
+        #expect(viewModel.selectedMuscleMode == .volume)
         #expect(viewModel.muscleFreshness.entry(for: .chest)?.status == .fatigued)
-        #expect(viewModel.muscleFreshness.entry(for: .chest)?.lastPrimaryWorkoutName == "Push Day")
-        #expect(viewModel.muscleFreshness.entry(for: .chest)?.lastPrimarySets == 3)
         #expect(viewModel.muscleFreshness.entry(for: .quads)?.status == .ready)
         #expect(viewModel.muscleFreshness.entry(for: .quads)?.hoursSincePrimary == 72)
         #expect(viewModel.muscleFreshness.trainedEntries.map(\.muscle) == [.glutes, .quads, .chest, .triceps])
@@ -233,21 +222,8 @@ struct LogActivityTests {
         #expect(viewModel.selectedMuscleMode == .freshness)
         #expect(viewModel.selectedMuscle == nil)
 
-        viewModel.toggleSelectedMuscle(.quads)
-        #expect(viewModel.selectedMuscle == .quads)
-
-        repo.stubbedSessions = [
-            SessionSnapshot(
-                date: fixedNow.addingTimeInterval(-6 * 3600),
-                workoutName: "Push Day",
-                items: [SessionItemSnapshot(exerciseName: "Fixture Push", setReps: [12, 10, 8])]
-            ),
-        ]
-        await viewModel.load()
+        viewModel.selectMuscleMode(.volume)
+        #expect(viewModel.selectedMuscleMode == .volume)
         #expect(viewModel.selectedMuscle == nil)
-
-        viewModel.selectMusclePeriod(.month)
-        #expect(viewModel.selectedMuscleMode == .volumeMonth)
-        #expect(viewModel.selectedMusclePeriod == .month)
     }
 }

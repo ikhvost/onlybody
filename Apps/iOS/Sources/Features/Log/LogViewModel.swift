@@ -26,10 +26,9 @@ final class LogViewModel {
     }
 
     var heatmap: [[Bool]] = Array(repeating: Array(repeating: false, count: 20), count: 7)
-    var selectedMuscleMode: LogMuscleDisplayMode = .volumeWeek
-    var selectedMusclePeriod: MuscleVolumePeriod = .week
+    var selectedMuscleMode: LogMuscleDisplayMode = .volume
     var selectedMuscle: MuscleGroup?
-    var muscleVolume = MuscleVolumeSummary.empty(period: .week)
+    var muscleVolume: MuscleVolumeSummary = .empty
     var muscleFreshness: MuscleFreshnessSummary = .empty
 
     var activeDaysInHeatmap: Int { heatmap.flatMap { $0 }.filter { $0 }.count }
@@ -86,17 +85,7 @@ final class LogViewModel {
     func selectMuscleMode(_ mode: LogMuscleDisplayMode) {
         selectedMuscleMode = mode
         selectedMuscle = nil
-        if let period = mode.volumePeriod {
-            selectedMusclePeriod = period
-        }
         refreshMuscleSummaries()
-    }
-
-    func selectMusclePeriod(_ period: MuscleVolumePeriod) {
-        switch period {
-        case .week: selectMuscleMode(.volumeWeek)
-        case .month: selectMuscleMode(.volumeMonth)
-        }
     }
 
     func toggleSelectedMuscle(_ muscle: MuscleGroup) {
@@ -122,7 +111,6 @@ final class LogViewModel {
     private func refreshMuscleSummaries() {
         muscleVolume = MuscleVolumeCalculator(profiles: muscleProfiles).calculate(
             sessions: sessions,
-            period: selectedMusclePeriod,
             today: now(),
             calendar: calendar
         )
@@ -132,14 +120,12 @@ final class LogViewModel {
         )
         guard let selected = selectedMuscle else { return }
         switch selectedMuscleMode {
-        case .volumeWeek, .volumeMonth:
+        case .volume:
             if muscleVolume.entry(for: selected) == nil {
                 selectedMuscle = nil
             }
         case .freshness:
-            if muscleFreshness.status(for: selected) == .untrained {
-                selectedMuscle = nil
-            }
+            selectedMuscle = nil
         }
     }
 

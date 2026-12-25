@@ -1,17 +1,18 @@
 import Foundation
 
-/// Aggregates completed working sets per muscle group over a rolling calendar-day window.
+/// Aggregates completed working sets per muscle group over a rolling 7-day calendar window.
 nonisolated struct MuscleVolumeCalculator: Sendable {
+    static let windowDays = 7
+
     var profiles: [String: ExerciseMuscleProfile] = ExerciseMuscleCatalog.profiles
 
     func calculate(
         sessions: [SessionSnapshot],
-        period: MuscleVolumePeriod,
         today: Date = .now,
         calendar: Calendar = .current
     ) -> MuscleVolumeSummary {
         let todayStart = calendar.startOfDay(for: today)
-        let windowStart = calendar.date(byAdding: .day, value: -(period.days - 1), to: todayStart) ?? todayStart
+        let windowStart = calendar.date(byAdding: .day, value: -(Self.windowDays - 1), to: todayStart) ?? todayStart
 
         var primaryCounts: [MuscleGroup: Int] = [:]
         var secondaryCounts: [MuscleGroup: Int] = [:]
@@ -68,7 +69,6 @@ nonisolated struct MuscleVolumeCalculator: Sendable {
         }
 
         return MuscleVolumeSummary(
-            period: period,
             sessionCount: sessionCount,
             totalSets: totalSets,
             maxPrimarySets: maxPrimary,

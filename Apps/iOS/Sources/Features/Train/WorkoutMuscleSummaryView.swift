@@ -10,10 +10,7 @@ struct WorkoutMuscleSummaryView: View {
         VStack(alignment: .leading, spacing: Theme.space16) {
             Text(.uiWorkoutMuscles).font(Theme.fontSans(Theme.typeCard, .bold))
                 .accessibilityIdentifier(identifier)
-            HStack(spacing: Theme.space0) {
-                Text(.uiFront).frame(maxWidth: .infinity)
-                Text(.uiRearView).frame(maxWidth: .infinity)
-            }.font(Theme.fontSans(Theme.typeMeta)).foregroundStyle(Theme.text2)
+            MuscleOrientationLabels()
             ZStack {
                 MuscleAnatomyView(diagram: summary.diagram, image: Image(.muscleAnatomy))
             }

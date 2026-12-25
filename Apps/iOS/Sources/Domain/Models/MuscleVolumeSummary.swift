@@ -1,6 +1,5 @@
-/// Derived muscle volume distribution across a rolling day window; never persisted.
+/// Derived muscle volume distribution across a rolling 7-day window; never persisted.
 nonisolated struct MuscleVolumeSummary: Equatable, Sendable {
-    let period: MuscleVolumePeriod
     let sessionCount: Int
     let totalSets: Int
     let maxPrimarySets: Int
@@ -26,7 +25,5 @@ nonisolated struct MuscleVolumeSummary: Equatable, Sendable {
         entries.first { $0.muscle == muscle }
     }
 
-    static func empty(period: MuscleVolumePeriod) -> MuscleVolumeSummary {
-        MuscleVolumeSummary(period: period, sessionCount: 0, totalSets: 0, maxPrimarySets: 0, entries: [])
-    }
+    static let empty = MuscleVolumeSummary(sessionCount: 0, totalSets: 0, maxPrimarySets: 0, entries: [])
 }

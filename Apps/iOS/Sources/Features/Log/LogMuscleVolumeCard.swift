@@ -37,45 +37,36 @@ struct LogMuscleVolumeCard: View {
             VStack(alignment: .leading, spacing: Theme.space14) {
                 LogMuscleModePicker(selectedMode: selectedMode, onSelect: onSelectMode)
 
-                HStack(spacing: Theme.space0) {
-                    Text(.uiFront).frame(maxWidth: .infinity)
-                    Text(.uiRearView).frame(maxWidth: .infinity)
-                }
-                .font(Theme.fontSans(Theme.typeMeta))
-                .foregroundStyle(Theme.text2)
+                VStack(spacing: Theme.space6) {
+                    MuscleOrientationLabels()
 
-                Group {
-                    if selectedMode == .freshness {
-                        MuscleAnatomyView(
-                            freshnessSummary: freshnessSummary,
-                            highlightedMuscle: selectedMuscle,
-                            image: Image(.muscleAnatomy)
-                        )
-                    } else {
-                        MuscleAnatomyView(
-                            volumeSummary: volumeSummary,
-                            highlightedMuscle: selectedMuscle,
-                            image: Image(.muscleAnatomy)
-                        )
+                    Group {
+                        if selectedMode == .freshness {
+                            MuscleAnatomyView(
+                                freshnessSummary: freshnessSummary,
+                                image: Image(.muscleAnatomy)
+                            )
+                        } else {
+                            MuscleAnatomyView(
+                                volumeSummary: volumeSummary,
+                                highlightedMuscle: selectedMuscle,
+                                image: Image(.muscleAnatomy)
+                            )
+                        }
                     }
+                    .frame(maxHeight: Theme.muscleVolumeAnatomyMaxHeight)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(selectedMode == .freshness ? freshnessDiagramDescription : volumeDiagramDescription)
+                    .accessibilityIdentifier("log.muscleVolume.diagram")
                 }
-                .frame(maxHeight: Theme.muscleVolumeAnatomyMaxHeight)
+                .frame(maxWidth: Theme.muscleVolumeAnatomyMaxHeight)
                 .frame(maxWidth: .infinity)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(selectedMode == .freshness ? freshnessDiagramDescription : volumeDiagramDescription)
-                .accessibilityIdentifier("log.muscleVolume.diagram")
 
                 if selectedMode == .freshness {
-                    LogMuscleFreshnessCardContent(
-                        summary: freshnessSummary,
-                        selectedMuscle: selectedMuscle,
-                        showsAll: $showsAllMuscles,
-                        onSelectMuscle: onSelectMuscle
-                    )
+                    LogMuscleFreshnessCardContent(summary: freshnessSummary)
                 } else {
                     LogMuscleVolumeCardContent(
                         summary: volumeSummary,
-                        selectedPeriod: selectedMode.volumePeriod ?? .week,
                         selectedMuscle: selectedMuscle,
                         showsAll: $showsAllMuscles,
                         onSelectMuscle: onSelectMuscle
@@ -99,10 +90,7 @@ struct LogMuscleVolumeCard: View {
     private var volumeDiagramDescription: String {
         var parts = [locale.string(.uiMuscleGroupsFrontAndBackViews)]
         if !volumeSummary.hasActivity {
-            let emptyText = selectedMode == .volumeWeek
-                ? locale.string(.uiMuscleVolumeEmptyWeek)
-                : locale.string(.uiMuscleVolumeEmptyMonth)
-            parts.append(emptyText)
+            parts.append(locale.string(.uiMuscleVolumeEmptyWeek))
             return parts.joined(separator: ". ")
         }
         if !volumeSummary.primaryEntries.isEmpty {
@@ -139,11 +127,11 @@ struct LogMuscleVolumeCard: View {
             let details = entries.map { entry in
                 let name = CatalogLocalization.label(entry.muscle.rawValue, locale: locale)
                 if let hours = entry.hoursSincePrimary {
-                    return "\(name) \(LogMuscleFreshnessRow.elapsedText(hours: hours, locale: locale))"
+                    return "\(name) \(LogMuscleFreshnessChips.elapsedText(hours: hours, locale: locale))"
                 }
                 return name
             }.joined(separator: ", ")
-            parts.append("\(LogMuscleFreshnessRow.statusText(for: status, locale: locale)): \(details)")
+            parts.append("\(LogMuscleFreshnessChips.statusText(for: status, locale: locale)): \(details)")
         }
         return parts.joined(separator: ". ")
     }
