@@ -22,10 +22,10 @@ struct LogMuscleModePicker: View {
                             .font(Theme.fontMono(Theme.type12, isSelected ? .bold : .regular))
                             .foregroundStyle(isSelected ? Theme.accentDark : Theme.text2)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.8)
+                            .minimumScaleFactor(0.85)
                     }
                     .frame(maxWidth: .infinity, minHeight: Theme.touchSize)
-                    .padding(.horizontal, Theme.space8)
+                    .padding(.horizontal, Theme.space10)
                     .background(
                         isSelected ? Theme.accent : Theme.surface2,
                         in: .rect(cornerRadius: Theme.chipCornerRadius)
@@ -40,16 +40,14 @@ struct LogMuscleModePicker: View {
 
     private func modeTitle(_ mode: LogMuscleDisplayMode) -> String {
         switch mode {
-        case .volumeWeek: locale.string(.uiMuscleVolumePeriod7Days)
-        case .volumeMonth: locale.string(.uiMuscleVolumePeriod30Days)
+        case .volume: locale.string(.uiMuscleVolumeModeWeek)
         case .freshness: locale.string(.uiMuscleFreshnessMode)
         }
     }
 
     private func accessibilityID(_ mode: LogMuscleDisplayMode) -> String {
         switch mode {
-        case .volumeWeek: "log.muscleVolume.period.7"
-        case .volumeMonth: "log.muscleVolume.period.30"
+        case .volume: "log.muscleVolume.mode.volume"
         case .freshness: "log.muscleVolume.mode.freshness"
         }
     }

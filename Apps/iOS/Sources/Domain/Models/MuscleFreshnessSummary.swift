@@ -18,10 +18,6 @@ nonisolated struct MuscleFreshnessSummary: Equatable, Sendable {
         entries.filter { $0.status == .fatigued }
     }
 
-    var untrainedEntries: [MuscleFreshnessEntry] {
-        entries.filter { $0.status == .untrained }
-    }
-
     var hasTrainedMuscles: Bool {
         entries.contains { $0.status != .untrained }
     }
@@ -42,11 +38,7 @@ nonisolated struct MuscleFreshnessSummary: Equatable, Sendable {
                     muscle: muscle,
                     status: .untrained,
                     lastPrimaryDate: nil,
-                    lastPrimarySets: 0,
-                    lastPrimaryWorkoutName: nil,
-                    lastSecondaryDate: nil,
-                    hoursSincePrimary: nil,
-                    hoursSinceSecondary: nil
+                    hoursSincePrimary: nil
                 )
             }
     )

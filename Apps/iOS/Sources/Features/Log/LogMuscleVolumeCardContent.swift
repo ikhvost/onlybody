@@ -2,7 +2,6 @@ import SwiftUI
 
 struct LogMuscleVolumeCardContent: View {
     let summary: MuscleVolumeSummary
-    let selectedPeriod: MuscleVolumePeriod
     let selectedMuscle: MuscleGroup?
     @Binding var showsAll: Bool
     let onSelectMuscle: (MuscleGroup) -> Void
@@ -29,7 +28,7 @@ struct LogMuscleVolumeCardContent: View {
                 )
             }
         } else {
-            Text(selectedPeriod == .week ? .uiMuscleVolumeEmptyWeek : .uiMuscleVolumeEmptyMonth)
+            Text(.uiMuscleVolumeEmptyWeek)
                 .font(Theme.fontSans(Theme.typeMeta))
                 .foregroundStyle(Theme.text2)
                 .multilineTextAlignment(.center)

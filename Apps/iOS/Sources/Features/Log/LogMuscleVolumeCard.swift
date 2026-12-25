@@ -69,13 +69,11 @@ struct LogMuscleVolumeCard: View {
                     LogMuscleFreshnessCardContent(
                         summary: freshnessSummary,
                         selectedMuscle: selectedMuscle,
-                        showsAll: $showsAllMuscles,
                         onSelectMuscle: onSelectMuscle
                     )
                 } else {
                     LogMuscleVolumeCardContent(
                         summary: volumeSummary,
-                        selectedPeriod: selectedMode.volumePeriod ?? .week,
                         selectedMuscle: selectedMuscle,
                         showsAll: $showsAllMuscles,
                         onSelectMuscle: onSelectMuscle
@@ -99,10 +97,7 @@ struct LogMuscleVolumeCard: View {
     private var volumeDiagramDescription: String {
         var parts = [locale.string(.uiMuscleGroupsFrontAndBackViews)]
         if !volumeSummary.hasActivity {
-            let emptyText = selectedMode == .volumeWeek
-                ? locale.string(.uiMuscleVolumeEmptyWeek)
-                : locale.string(.uiMuscleVolumeEmptyMonth)
-            parts.append(emptyText)
+            parts.append(locale.string(.uiMuscleVolumeEmptyWeek))
             return parts.joined(separator: ". ")
         }
         if !volumeSummary.primaryEntries.isEmpty {
@@ -139,11 +134,11 @@ struct LogMuscleVolumeCard: View {
             let details = entries.map { entry in
                 let name = CatalogLocalization.label(entry.muscle.rawValue, locale: locale)
                 if let hours = entry.hoursSincePrimary {
-                    return "\(name) \(LogMuscleFreshnessRow.elapsedText(hours: hours, locale: locale))"
+                    return "\(name) \(LogMuscleFreshnessChips.elapsedText(hours: hours, locale: locale))"
                 }
                 return name
             }.joined(separator: ", ")
-            parts.append("\(LogMuscleFreshnessRow.statusText(for: status, locale: locale)): \(details)")
+            parts.append("\(LogMuscleFreshnessChips.statusText(for: status, locale: locale)): \(details)")
         }
         return parts.joined(separator: ". ")
     }
