@@ -119,7 +119,7 @@ Use a new result path for each run. For OnlyWeights, change the scheme to `onlyw
 
 Canonical exercise names are persisted lookup keys. `Scripts/StoreGenerator/CatalogKeys.json` is an append-only registry for each product: explicitly register new names, and never remove or rename an existing key during routine catalog editing. Generators do not update this registry. Renaming or retiring a canonical key requires a separate compatibility plan; change display wording through translations instead.
 
-Each product supplies its own `ExerciseLocalizationCatalog` table. The shared `CatalogLocalization.exercise(_:locale:)` API and `Localizable.xcstrings` remain shared, as do muscle/equipment labels. Product names and compile-time flags belong at the composition boundary, not inside feature or domain logic.
+Each product supplies its own `ExerciseLocalizationCatalog`, `ExerciseCatalog.xcstrings`, and generated `ExerciseTechnique.xcstrings` tables. Shared UI copy lives in `Localizable.xcstrings`, while muscle/equipment/weekday labels live in `CatalogLabels.xcstrings`. Product names and compile-time flags belong at the composition boundary, not inside feature or domain logic.
 
 ## Release archives
 

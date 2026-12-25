@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 BOUNDARIES = runpy.run_path(str(HERE / 'check-boundaries.py'))
 CATALOGS = runpy.run_path(str(HERE / 'check-catalogs.py'))
 LOCALIZATIONS = runpy.run_path(str(HERE / 'check-localizations.py'))
+MANAGE = runpy.run_path(str(HERE.parent / 'Localization/manage.py'))
 
 
 class ValidatorTests(unittest.TestCase):
@@ -60,8 +61,43 @@ class ValidatorTests(unittest.TestCase):
         for lookup in [{}, {'Original': 'missingSymbol'}, {'Original': 'exerciseOriginal', 'Foreign': 'exerciseOriginal'}]:
             with self.subTest(lookup=lookup), self.assertRaises(ValueError):
                 validate(rows, lookup, strings, 'Fixture')
+        with self.subTest(extra_key='unusedExercise'), self.assertRaises(ValueError):
+            validate(rows, {'Original': 'exerciseOriginal'}, {'exerciseOriginal': {}, 'exerciseUnused': {}}, 'Fixture')
         with self.assertRaisesRegex(ValueError, 'duplicate'):
-            LOCALIZATIONS['read_lookup']('"Original": .one,\n"Original": .two,\n', 'Fixture')
+            LOCALIZATIONS['read_lookup'](
+                '"Original": LocalizedStringResource("one", table: "ExerciseCatalog"),\n'
+                '"Original": LocalizedStringResource("two", table: "ExerciseCatalog"),\n',
+                'Fixture',
+                table='ExerciseCatalog',
+            )
+
+    def test_unused_ui_key_detection_and_manage_cli_helpers(self):
+        unused = LOCALIZATIONS['find_unused_ui_keys'](
+            {'uiUsed': {}, 'uiParam': {}, 'uiAcronym4DBB': {}, 'uiDead': {}},
+            ['Text(.uiUsed)', 'locale.string(.uiParam(3))', 'locale.string(.uiAcronym4Dbb)'],
+        )
+        self.assertEqual(unused, ['uiDead'])
+
+        with tempfile.TemporaryDirectory() as directory:
+            catalog_path = Path(directory) / 'Localizable.xcstrings'
+            catalog_path.write_text('{"sourceLanguage": "en", "strings": {}, "version": "1.0"}\n')
+            valid = {lang: f'Value %lld {lang}' for lang in MANAGE['LANGUAGES']}
+            MANAGE['upsert_key'](catalog_path, 'uiSample', valid)
+            catalogs = {'localizable': catalog_path}
+            self.assertEqual(MANAGE['get_key']('uiSample', catalogs)['localizable']['en'], 'Value %lld en')
+
+            missing_lang = dict(valid)
+            missing_lang.pop('nl')
+            with self.assertRaises(ValueError):
+                MANAGE['upsert_key'](catalog_path, 'uiBadLang', missing_lang)
+
+            bad_param = dict(valid)
+            bad_param['uk'] = 'Missing placeholder'
+            with self.assertRaises(ValueError):
+                MANAGE['upsert_key'](catalog_path, 'uiBadParam', bad_param)
+
+            self.assertEqual(MANAGE['remove_key']('uiSample', catalogs), ['localizable'])
+            self.assertEqual(MANAGE['get_key']('uiSample', catalogs), {})
 
 
 if __name__ == '__main__':

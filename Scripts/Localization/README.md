@@ -1,8 +1,15 @@
 # Localization
 
 Languages: English (source/fallback), Ukrainian, Polish, German, French, Spanish, Japanese,
-Portuguese (Brazil), Traditional Chinese, Swedish, and Dutch.
-Both targets compile the shared `Apps/iOS/Sources/Localizable.xcstrings` catalog.
+Portuguese (Brazil), Traditional Chinese, Swedish, and Dutch (frozen at these 11 languages until
+App Store Connect demand justifies adding another).
+Strings are split into focused String Catalog tables:
+
+- `Apps/iOS/Sources/Localizable.xcstrings` — hand-authored UI, Smart Workout, and starter-program copy (shared across iOS, Watch, and Live Activity).
+- `Apps/iOS/Sources/Domain/Catalog/CatalogLabels.xcstrings` — shared muscle, equipment, region, and weekday labels referenced by `CatalogLocalization`.
+- `Apps/iOS/Products/<Product>/Resources/ExerciseCatalog.xcstrings` — per-product exercise names referenced by `ExerciseLocalizationCatalog`.
+- `Apps/iOS/Products/<Product>/Resources/ExerciseTechnique.xcstrings` — per-product offline technique cues generated from `Scripts/ExerciseTechnique/tips.json`.
+
 **Settings → General → Language** lets each app follow iOS (the default) or use one
 of the 11 translations immediately. Each app stores its choice locally.
 
@@ -30,15 +37,26 @@ Search accepts translated and canonical exercise names. User-entered workout
 names are preserved. Video audio, author/channel names, and externally hosted
 policy pages are not translated by this app localization.
 
-## Adding keys and validating
+## Adding keys, CLI helper, and validating
 
 When adding a catalog exercise or equipment label, add a stable resource key,
-all 11 translations, and its entry in the product `ExerciseLocalizationCatalog`
-(for exercises) or shared `CatalogLocalization` (for equipment labels). New catalog
+all 11 translations, and its entry in the product `ExerciseLocalizationCatalog` +
+`ExerciseCatalog.xcstrings` (for exercises) or shared `CatalogLocalization` +
+`CatalogLabels.xcstrings` (for equipment/muscle labels). New catalog
 exercises also require 2–3 technique cues in `Scripts/ExerciseTechnique/tips.json`
-followed by `python3 Scripts/ExerciseTechnique/generate.py`.
+followed by `python3 Scripts/ExerciseTechnique/generate.py` (which writes each
+product's `ExerciseTechnique.xcstrings` and `ExerciseTechniqueCatalog.swift`).
 
-- Static validation: `python3 Scripts/Validation/check-localizations.py`
+Use `Scripts/Localization/manage.py` for targeted key edits without manually editing large JSON files:
+
+```bash
+python3 Scripts/Localization/manage.py get uiDone
+python3 Scripts/Localization/manage.py upsert uiExample --catalog localizable --json translations.json
+python3 Scripts/Localization/manage.py remove uiObsolete
+python3 Scripts/Localization/manage.py unused
+```
+
+- Static validation: `python3 Scripts/Validation/check-localizations.py` (includes unused UI key check)
 - Focused tests: `LocalizationTests`, `LibraryViewModelTests`, `ExerciseHistoryViewModelTests`
 - UI smoke checks: `LocalizationSmokeTests` and `LanguageSettingsTests`
 - Store screenshots: use the opt-in `Visual` test plan (`StoreScreenshotTests`). QA

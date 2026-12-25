@@ -63,6 +63,15 @@ for product in ('OnlyBody', 'OnlyWeights'):
     assert stores[0].read_bytes() == expected.read_bytes(), product
     assert not list(bundle.rglob('*.store-wal')) and not list(bundle.rglob('*.store-shm')), product
     assert not list(bundle.rglob('SeedData.json')), product
+    languages = ('de', 'en', 'es', 'fr', 'ja', 'nl', 'pl', 'pt-BR', 'sv', 'uk', 'zh-Hant')
+    for table in ('Localizable.strings', 'CatalogLabels.strings', 'ExerciseCatalog.strings', 'ExerciseTechnique.strings'):
+        for language in languages:
+            assert (bundle / f'{language}.lproj' / table).is_file(), f'{product}: missing {language}.lproj/{table}'
+    for isolated_bundle in (watch_app, extensions[0]):
+        for forbidden_table in ('CatalogLabels.strings', 'ExerciseCatalog.strings', 'ExerciseTechnique.strings'):
+            assert not list(isolated_bundle.rglob(forbidden_table)), (
+                f'{product}: {isolated_bundle.name} must not bundle {forbidden_table}'
+            )
     product_icons = sorted(bundle.glob('AppIcon*.png'))
     assert product_icons, product
     icons.append({icon.name: hashlib.sha256(icon.read_bytes()).hexdigest() for icon in product_icons})

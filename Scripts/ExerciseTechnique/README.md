@@ -1,6 +1,6 @@
 # Exercise Technique Cues
 
-Offline technique cues shown in `MovementDetailView` for every bundled catalog exercise in OnlyBody and OnlyWeights. No runtime JSON or database storage is used; cues compile into `Localizable.xcstrings` and each product's `ExerciseTechniqueCatalog.swift`.
+Offline technique cues shown in `MovementDetailView` for every bundled catalog exercise in OnlyBody and OnlyWeights. No runtime JSON or database storage is used; cues compile into each product's `Apps/iOS/Products/<Product>/Resources/ExerciseTechnique.xcstrings` and `ExerciseTechniqueCatalog.swift`.
 
 ## Authoring Schema (`tips.json`)
 
