@@ -16,6 +16,11 @@ def product_conditions(text):
     return re.findall(r'^[ \t]*#(?:if|elseif)\b[^\n]*\bONLY(?:BODY|WEIGHTS)\b[^\n]*', code, re.M)
 
 
+WATCH_PRODUCT_CONDITION_FILES = {
+    Path('WatchAppConfiguration.swift'),
+}
+
+
 def validate(root):
     violations = []
     for path in root.rglob('*.swift'):
@@ -30,6 +35,26 @@ def validate(root):
                     violations.append(f'{relative}: forbidden dependency {pattern}')
             if folder == 'Domain' and 'import SwiftUI' in text:
                 violations.append(f'{relative}: domain imports SwiftUI')
+    watch_shared = root.parent / 'WatchShared'
+    if watch_shared.is_dir():
+        for path in watch_shared.rglob('*.swift'):
+            relative = path.relative_to(watch_shared)
+            text = path.read_text()
+            if product_conditions(text):
+                violations.append(f'WatchShared/{relative}: product compilation conditions belong at the app boundary')
+            for pattern in (r'import SwiftUI', r'import SwiftData', r'import UIKit', r'import WatchKit',
+                            r'import HealthKit', r'import WatchConnectivity'):
+                if re.search(pattern, text):
+                    violations.append(f'WatchShared/{relative}: forbidden dependency {pattern}')
+    watch_app = root.parent / 'WatchApp'
+    if watch_app.is_dir():
+        for path in watch_app.rglob('*.swift'):
+            relative = path.relative_to(watch_app)
+            text = path.read_text()
+            if relative not in WATCH_PRODUCT_CONDITION_FILES and product_conditions(text):
+                violations.append(f'WatchApp/{relative}: product compilation conditions belong at the app boundary')
+            if re.search(r'import SwiftData', text):
+                violations.append(f'WatchApp/{relative}: forbidden dependency import SwiftData')
     for product in ('OnlyBody', 'OnlyWeights'):
         for path in (root.parent / 'Products' / product / 'Catalog').glob('*.swift'):
             if re.search(r'import (SwiftData|SwiftUI)|\bModelContext\b', path.read_text()):

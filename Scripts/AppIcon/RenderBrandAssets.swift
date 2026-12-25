@@ -16,22 +16,27 @@ struct RenderBrandAssets {
         let product = CommandLine.arguments.dropFirst().first ?? "OnlyBody"
         guard ["OnlyBody", "OnlyWeights"].contains(product) else { fatalError("Unknown product: \(product)") }
         let assets = root.appending(path: "Apps/iOS/Products/\(product)/Resources/Assets.xcassets")
+        let watchIcon = root.appending(path: "Apps/iOS/WatchProducts/\(product)/Assets.xcassets/AppIcon.appiconset/1024.png")
         if product == "OnlyWeights" {
             try renderBrand(OWMarkView(size: Theme.brandIconMarkSize),
-                            launchMark: OWMarkView(size: Theme.brandLaunchMarkSize), assets: assets)
+                            launchMark: OWMarkView(size: Theme.brandLaunchMarkSize),
+                            assets: assets, watchIcon: watchIcon)
         } else {
             try renderBrand(OBMarkView(size: Theme.brandIconMarkSize),
-                            launchMark: OBMarkView(size: Theme.brandLaunchMarkSize), assets: assets)
+                            launchMark: OBMarkView(size: Theme.brandLaunchMarkSize),
+                            assets: assets, watchIcon: watchIcon)
         }
     }
 
     @MainActor
-    private static func renderBrand<I: View, L: View>(_ iconMark: I, launchMark: L, assets: URL) throws {
+    private static func renderBrand<I: View, L: View>(_ iconMark: I, launchMark: L, assets: URL, watchIcon: URL) throws {
         let icon = ZStack {
             Theme.brandBackground
             iconMark
         }.frame(width: 1024, height: 1024)
         try render(icon, scale: 1, opaque: true, to: assets.appending(path: "AppIcon.appiconset/1024.png"))
+        try FileManager.default.createDirectory(at: watchIcon.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try render(icon, scale: 1, opaque: true, to: watchIcon)
         let launch = assets.appending(path: "LaunchMark.imageset")
         try FileManager.default.createDirectory(at: launch, withIntermediateDirectories: true)
         for scale in 1...3 {

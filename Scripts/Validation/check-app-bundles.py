@@ -26,6 +26,21 @@ for product in ('OnlyBody', 'OnlyWeights'):
     assert extension_info['NSExtension']['NSExtensionPointIdentifier'] == 'com.apple.widgetkit-extension', product
     for key in ('CFBundleShortVersionString', 'CFBundleVersion'):
         assert extension_info[key] == info[key], (product, key)
+    watch_apps = list((bundle / 'Watch').glob('*.app'))
+    assert [app.name for app in watch_apps] == [f'{product.lower()}Watch.app'], watch_apps
+    watch_app = watch_apps[0]
+    watch_info = plistlib.loads((watch_app / 'Info.plist').read_bytes())
+    assert watch_info['CFBundleIdentifier'] == f'{info["CFBundleIdentifier"]}.watchkitapp', product
+    assert watch_info.get('WKCompanionAppBundleIdentifier') == info['CFBundleIdentifier'], product
+    assert watch_info.get('CFBundleDisplayName') == product, f'{product}: invalid Watch display name'
+    assert watch_info.get('WKApplication') is True, f'{product}: Watch app missing WKApplication'
+    for key in ('CFBundleShortVersionString', 'CFBundleVersion'):
+        assert watch_info[key] == info[key], (product, 'Watch', key)
+    assert (watch_app / 'PrivacyInfo.xcprivacy').is_file(), f'{product}: Watch missing PrivacyInfo.xcprivacy'
+    assert watch_info.get('CFBundleIcons', {}).get('CFBundlePrimaryIcon', {}).get('CFBundleIconName') == 'AppIcon', (
+        f'{product}: Watch missing primary AppIcon'
+    )
+    assert (watch_app / 'Assets.car').is_file(), f'{product}: Watch missing compiled Assets.car'
     assert (bundle / 'rest-complete.wav').is_file(), product
     privacy_path = bundle / 'PrivacyInfo.xcprivacy'
     assert privacy_path.is_file(), f'{product}: missing PrivacyInfo.xcprivacy'

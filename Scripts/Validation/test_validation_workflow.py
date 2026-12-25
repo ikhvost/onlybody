@@ -61,6 +61,16 @@ data = {
     "CFBundleSupportedPlatforms": ["iPhoneOS"],
 }
 (app / "Info.plist").write_bytes(plistlib.dumps(data))
+watch = app / "Watch" / f"{scheme}Watch.app"
+watch.mkdir(parents=True, exist_ok=True)
+(watch / "embedded.mobileprovision").touch()
+watch_data = {
+    "CFBundleIdentifier": f"ikhvost.{scheme}.watchkitapp",
+    "WKCompanionAppBundleIdentifier": f"ikhvost.{scheme}",
+    "CFBundleShortVersionString": os.environ["WORKFLOW_ARCHIVE_VERSION"],
+    "CFBundleVersion": os.environ["WORKFLOW_ARCHIVE_BUILD"],
+}
+(watch / "Info.plist").write_bytes(plistlib.dumps(watch_data))
 '
     fi
 fi

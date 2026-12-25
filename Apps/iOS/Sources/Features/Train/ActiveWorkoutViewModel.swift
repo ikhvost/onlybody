@@ -8,21 +8,25 @@ final class ActiveWorkoutViewModel {
     private let sessionsRepository: any SessionRepository
     let exercisesRepository: (any ExerciseRepository)?
     let preferences: WorkoutPreferences
-    private let alwaysShowsWeight: Bool
+    let alwaysShowsWeight: Bool
     let time: any WorkoutTimeSource
     let smartVariants: (any SmartDailyVariantRepository)?
     let smartEquipmentMode: SmartEquipmentMode
     let restAlerts: WorkoutRestAlerts
     let liveActivity: (any WorkoutLiveActivity)?
+    let watchSync: (any WatchWorkoutSyncClient)?
     let healthWorkouts: (any HealthWorkoutClient)?
     let healthActivityType: HealthWorkoutActivityType
+    var watchStateRevision: UInt64 = 0
+    var watchRecordedHealthWorkout = false
+    var watchCommandDeduplicator = WatchCommandDeduplicator()
     private var restOrigin: WorkoutSetID?
     var restStartedAt: Date?
     private let initialElapsedSeconds: Int
     private(set) var startedAt: Date?
     private var finishedAt: Date?
     private var hasLoaded = false
-    private var isDiscarded = false
+    var isDiscarded = false
     private(set) var sessionID = UUID()
     private let activeWorkouts: (any ActiveWorkoutRepository)?
     private let recovery: ActiveWorkoutSnapshot?
@@ -34,12 +38,12 @@ final class ActiveWorkoutViewModel {
     // Sparse presentation tombstones preserve row identity without allocating every planned set.
     private var removedSetOrdinals: [UUID: [UInt64]] = [:]
     private var numberEditingOriginals: [WorkoutSetField: WorkoutSetDraft] = [:]
-    private var previousPerformances: [String: [SessionItemSnapshot]] = [:]
+    var previousPerformances: [String: [SessionItemSnapshot]] = [:]
     private var allPriorSessions: [SessionSnapshot] = []
-    private var previousOccurrence: [UUID: Int] = [:]
+    var previousOccurrence: [UUID: Int] = [:]
     private var historyLoadFailed = false
     var historyErrorMessage: String? { historyLoadFailed ? preferences.appLanguage.resolvedLocale.string(.uiCouldNotLoadExerciseHistory) : nil }
-    private var revealedWeightExercises: Set<UUID> = []
+    var revealedWeightExercises: Set<UUID> = []
     private var defaultRestSeconds = 45
 
     let workoutId: UUID
@@ -111,11 +115,6 @@ final class ActiveWorkoutViewModel {
     func setPresentation(_ id: WorkoutSetID) -> ActiveWorkoutSetPresentation {
         ActiveWorkoutSetPresentation(setID: id, removedOrdinals: removedSetOrdinals[id.itemID] ?? [])
     }
-    var showsWeight: Bool {
-        if alwaysShowsWeight || viewedItemID.map({ revealedWeightExercises.contains($0) }) == true { return true }
-        guard let previous = currentItem.flatMap({ previousPerformance(for: $0) }) else { return false }
-        return previous.setWeightsKg?.contains(where: { $0 > 0 }) == true || (previous.weightKg ?? 0) > 0
-    }
     var isRestActive: Bool { restTimer.isActive }
     var remainingRestSeconds: Int { restTimer.remainingSeconds }
     func extendRest() {
@@ -150,6 +149,7 @@ final class ActiveWorkoutViewModel {
         time: any WorkoutTimeSource = SystemWorkoutTimeSource(), preferences: WorkoutPreferences = WorkoutPreferences(),
         alwaysShowsWeight: Bool = false, reviewedWorkout: WorkoutSnapshot? = nil,
         restAlerts: WorkoutRestAlerts? = nil, liveActivity: (any WorkoutLiveActivity)? = nil,
+        watchSync: (any WatchWorkoutSyncClient)? = nil,
         activeWorkouts: (any ActiveWorkoutRepository)? = nil, recovery: ActiveWorkoutSnapshot? = nil,
         healthWorkouts: (any HealthWorkoutClient)? = nil,
         healthActivityType: HealthWorkoutActivityType = .functionalStrengthTraining,
@@ -174,6 +174,7 @@ final class ActiveWorkoutViewModel {
         self.alwaysShowsWeight = alwaysShowsWeight
         self.restAlerts = restAlerts ?? WorkoutRestAlerts(time: time, isEnabled: { preferences.isTimerSoundEnabled })
         self.liveActivity = liveActivity
+        self.watchSync = watchSync
         self.healthWorkouts = healthWorkouts
         self.healthActivityType = healthActivityType
         self.productBrand = productBrand
@@ -237,6 +238,7 @@ final class ActiveWorkoutViewModel {
         startElapsedTimer()
         liveActivity?.start(sessionID: sessionID, workoutName: workoutName, state: activityState())
         restAlerts.prepare()
+        beginWatchSync()
     }
 
     func showExercise(_ id: UUID) {
@@ -246,6 +248,7 @@ final class ActiveWorkoutViewModel {
         if viewedItemID != id { cancelHoldTimer() }
         viewedItemID = id
         showsExerciseList = false
+        publishWatchState()
     }
 
     func showList() {
@@ -280,12 +283,6 @@ final class ActiveWorkoutViewModel {
         } catch {
             historyLoadFailed = true
         }
-    }
-
-    private func previousPerformance(for item: WorkoutItemSnapshot) -> SessionItemSnapshot? {
-        guard let name = item.exercise?.name, let previous = previousPerformances[name], !previous.isEmpty else { return nil }
-        let occurrence = previousOccurrence[item.id] ?? 0
-        return previous[min(occurrence, previous.count - 1)]
     }
 
     func repsText(for id: WorkoutSetID) -> String { row(id).repsInput ?? String(row(id).reps) }
@@ -349,6 +346,7 @@ final class ActiveWorkoutViewModel {
             draft.invalidReps = false
         } else { draft.invalidReps = true }
         rows[key] = draft
+        publishWatchState()
     }
 
     func enterWeight(_ text: String, for id: WorkoutSetID? = nil, locale: Locale = .current) {
@@ -366,11 +364,13 @@ final class ActiveWorkoutViewModel {
         } else { draft.invalidWeight = true }
         rows[key] = draft
         revealedWeightExercises.insert(key.itemID)
+        publishWatchState()
     }
 
     func revealWeight() {
         if let viewedItemID { revealedWeightExercises.insert(viewedItemID) }
         checkpoint()
+        publishWatchState()
     }
 
     /// Extends only this session, copying committed numbers without completion or input state.
@@ -479,6 +479,7 @@ final class ActiveWorkoutViewModel {
               let to = items.firstIndex(where: { $0.id == targetID }), from != to else { return }
         items.insert(items.remove(at: from), at: to)
         for index in items.indices { items[index].order = index }
+        publishWatchState()
     }
 
     func replaceExercise(_ id: UUID, with exercise: ExerciseSnapshot) {
@@ -583,6 +584,7 @@ final class ActiveWorkoutViewModel {
         if hasStarted {
             cancelRest()
             liveActivity?.end()
+            endWatchSync(discarded: isDiscarded)
         }
         // saveTask intentionally not cancelled — in-flight save must complete.
     }
@@ -613,6 +615,7 @@ final class ActiveWorkoutViewModel {
         cancelHoldTimer()
         cancelRest()
         liveActivity?.end()
+        endWatchSync(discarded: false)
         checkpoint()
         beginSave()
         await saveTask?.value
@@ -747,6 +750,7 @@ final class ActiveWorkoutViewModel {
         }
         startElapsedTimer()
         liveActivity?.start(sessionID: sessionID, workoutName: workoutName, state: activityState())
+        beginWatchSync()
     }
 
     private func refreshCompletionSummary() {

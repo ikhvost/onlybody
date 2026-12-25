@@ -17,6 +17,7 @@ struct BodyweightApp: App {
     let systemNotifications: SystemWorkoutNotificationClient?
     let restAlerts: WorkoutRestAlerts?
     let liveActivity: SystemWorkoutLiveActivity?
+    let watchSync: (any WatchWorkoutSyncClient)?
     let healthWorkouts: any HealthWorkoutClient
     let reviewPrompts: AppReviewCoordinator
 
@@ -34,6 +35,7 @@ struct BodyweightApp: App {
             systemNotifications = nil
             restAlerts = nil
             liveActivity = nil
+            watchSync = PreviewWatchWorkoutSyncClient()
             healthWorkouts = PreviewHealthWorkoutClient()
             reminders = WorkoutReminderCoordinator(
                 preferences: preferences, workouts: workouts, notifications: PreviewWorkoutNotificationClient()
@@ -81,26 +83,25 @@ struct BodyweightApp: App {
             smartVariants = SwiftDataSmartDailyVariantRepository(context: ModelContext(storeContainer))
             backups = SwiftDataBackupRepository(container: storeContainer, catalog: catalog)
             let preferences = preferences
-            let system = SystemWorkoutNotificationClient(locale: { preferences.appLanguage.resolvedLocale })
             #if DEBUG
             let isolatedUITest = preferenceNamespace != nil
-            let useReminderFixture = isolatedUITest && ProcessInfo.processInfo.environment["ONLYBODY_NOTIFICATION_FIXTURE"] == "authorized"
-            let notificationClient: any WorkoutNotificationClient = useReminderFixture ? PreviewWorkoutNotificationClient() : system
             #else
             let isolatedUITest = false
-            let notificationClient: any WorkoutNotificationClient = system
             #endif
-            systemNotifications = isolatedUITest ? nil : system
-            reminders = WorkoutReminderCoordinator(preferences: preferences, workouts: workouts, notifications: notificationClient)
-            let cue = WorkoutCuePlayer()
-            let alerts = WorkoutRestAlerts(
-                notifications: systemNotifications,
-                isEnabled: { preferences.isTimerSoundEnabled },
-                isForeground: { UIApplication.shared.applicationState == .active },
-                playCue: { cue.play() }, stopCue: { cue.stop() }
+            let watchClient = Self.makeWatchSyncClient(isolatedUITest: isolatedUITest)
+            watchSync = watchClient
+            let (alerts, notifications) = Self.makeRestAlerts(
+                preferences: preferences,
+                isolatedUITest: isolatedUITest,
+                watchSync: watchClient
             )
+            systemNotifications = notifications
             restAlerts = alerts
-            system.restAlerts = alerts
+            reminders = WorkoutReminderCoordinator(
+                preferences: preferences,
+                workouts: workouts,
+                notifications: Self.makeReminderClient(system: notifications, isolatedUITest: isolatedUITest)
+            )
             liveActivity = isolatedUITest ? nil : SystemWorkoutLiveActivity()
             healthWorkouts = Self.makeHealthWorkoutClient(isolatedUITest: isolatedUITest)
             reviewPrompts = Self.makeReviewCoordinator(
@@ -108,13 +109,51 @@ struct BodyweightApp: App {
                 namespace: preferenceNamespace,
                 isolatedUITest: isolatedUITest
             )
-            if let systemNotifications {
-                Task { await systemNotifications.removeAbandonedRestAlerts() }
+            if let notifications {
+                Task { await notifications.removeAbandonedRestAlerts() }
             }
 
         } catch {
             fatalError("ModelContainer failed: \(error)")
         }
+    }
+
+    private static func makeRestAlerts(
+        preferences: WorkoutPreferences,
+        isolatedUITest: Bool,
+        watchSync: (any WatchWorkoutSyncClient)?
+    ) -> (WorkoutRestAlerts, SystemWorkoutNotificationClient?) {
+        let system = isolatedUITest ? nil : SystemWorkoutNotificationClient(locale: { preferences.appLanguage.resolvedLocale })
+        let cue = WorkoutCuePlayer()
+        let alerts = WorkoutRestAlerts(
+            notifications: system,
+            isEnabled: { preferences.isTimerSoundEnabled },
+            isForeground: { UIApplication.shared.applicationState == .active },
+            playCue: { cue.play() }, stopCue: { cue.stop() },
+            shouldSuppressBackgroundAlert: { watchSync?.isWatchSessionActive == true }
+        )
+        system?.restAlerts = alerts
+        return (alerts, system)
+    }
+
+    private static func makeReminderClient(
+        system: SystemWorkoutNotificationClient?,
+        isolatedUITest: Bool
+    ) -> any WorkoutNotificationClient {
+        #if DEBUG
+        if isolatedUITest && ProcessInfo.processInfo.environment["ONLYBODY_NOTIFICATION_FIXTURE"] == "authorized" {
+            return PreviewWorkoutNotificationClient()
+        }
+        #endif
+        if let system { return system }
+        return SystemWorkoutNotificationClient(locale: { .autoupdatingCurrent })
+    }
+
+    private static func makeWatchSyncClient(isolatedUITest: Bool) -> (any WatchWorkoutSyncClient)? {
+        #if DEBUG
+        if isolatedUITest { return nil }
+        #endif
+        return SystemWatchWorkoutSyncClient()
     }
 
     private static func makeHealthWorkoutClient(isolatedUITest: Bool) -> any HealthWorkoutClient {
@@ -147,6 +186,7 @@ struct BodyweightApp: App {
                 configuration: configuration, exercises: exercises, workouts: workouts,
                 sessions: sessions, preferences: preferences, reminders: reminders, smartVariants: smartVariants,
                 restAlerts: restAlerts, restNotifications: systemNotifications, liveActivity: liveActivity,
+                watchSync: watchSync,
                 activeWorkouts: activeWorkouts, backups: backups, healthWorkouts: healthWorkouts,
                 reviewPrompts: reviewPrompts,
                 setIdleTimerDisabled: { if isLiveApp { UIApplication.shared.isIdleTimerDisabled = $0 } }

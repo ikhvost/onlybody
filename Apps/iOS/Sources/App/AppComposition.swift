@@ -14,6 +14,7 @@ struct AppComposition {
     var restAlerts: WorkoutRestAlerts?
     var restNotifications: (any WorkoutRestNotificationClient)?
     var liveActivity: (any WorkoutLiveActivity)?
+    var watchSync: (any WatchWorkoutSyncClient)?
     var activeWorkouts: (any ActiveWorkoutRepository)?
     var backups: (any BackupRepository)?
     var healthWorkouts: (any HealthWorkoutClient)?
@@ -123,7 +124,7 @@ struct AppComposition {
         return ActiveWorkoutViewModel(
             workouts: workouts, sessions: sessions, workoutId: workoutID, exercises: exercises,
             preferences: preferences, alwaysShowsWeight: configuration.alwaysShowsWeight, reviewedWorkout: reviewedWorkout,
-            restAlerts: restAlerts, liveActivity: liveActivity, activeWorkouts: activeWorkouts, recovery: recovery,
+            restAlerts: restAlerts, liveActivity: liveActivity, watchSync: watchSync, activeWorkouts: activeWorkouts, recovery: recovery,
             healthWorkouts: healthWorkouts, healthActivityType: configuration.healthActivityType,
             productBrand: configuration.brand, productDisplayName: configuration.displayName,
             initialElapsedSeconds: initialElapsedSeconds,
