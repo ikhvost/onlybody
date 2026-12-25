@@ -3,7 +3,17 @@ import Foundation
 /// Computes elapsed recovery time and freshness tiers for each muscle group from session history.
 nonisolated struct MuscleFreshnessCalculator: Sendable {
     static let fatiguedThresholdHours = 24
-    static let recoveringThresholdHours = 48
+    static let standardRecoveryHours = 48
+    static let largeMuscleRecoveryHours = 72
+
+    static func recoveryHours(for muscle: MuscleGroup) -> Int {
+        switch muscle {
+        case .chest, .back, .quads, .glutes, .hamstrings:
+            largeMuscleRecoveryHours
+        case .shoulders, .biceps, .triceps, .forearms, .serratus, .hipFlexors, .adductors, .core, .calves:
+            standardRecoveryHours
+        }
+    }
 
     var profiles: [String: ExerciseMuscleProfile] = ExerciseMuscleCatalog.profiles
 
@@ -25,7 +35,7 @@ nonisolated struct MuscleFreshnessCalculator: Sendable {
             let hours = lastDate.map { Self.elapsedHours(since: $0, now: now) }
             return MuscleFreshnessEntry(
                 muscle: muscle,
-                status: Self.status(for: hours),
+                status: Self.status(for: muscle, hoursSincePrimary: hours),
                 lastPrimaryDate: lastDate,
                 hoursSincePrimary: hours
             )
@@ -46,13 +56,16 @@ nonisolated struct MuscleFreshnessCalculator: Sendable {
     private static func isOrderedBefore(_ lhs: MuscleFreshnessEntry, _ rhs: MuscleFreshnessEntry) -> Bool {
         switch (lhs.lastPrimaryDate, rhs.lastPrimaryDate) {
         case let (lhsDate?, rhsDate?):
-            lhsDate != rhsDate ? lhsDate < rhsDate : lhs.muscle.rawValue < rhs.muscle.rawValue
+            if lhs.status != rhs.status {
+                return lhs.status < rhs.status
+            }
+            return lhsDate != rhsDate ? lhsDate < rhsDate : lhs.muscle.rawValue < rhs.muscle.rawValue
         case (_?, nil):
-            true
+            return true
         case (nil, _?):
-            false
+            return false
         case (nil, nil):
-            lhs.muscle.rawValue < rhs.muscle.rawValue
+            return lhs.muscle.rawValue < rhs.muscle.rawValue
         }
     }
 
@@ -60,12 +73,12 @@ nonisolated struct MuscleFreshnessCalculator: Sendable {
         max(0, Int(floor(now.timeIntervalSince(date) / 3600)))
     }
 
-    private static func status(for hoursSincePrimary: Int?) -> MuscleFreshnessStatus {
+    private static func status(for muscle: MuscleGroup, hoursSincePrimary: Int?) -> MuscleFreshnessStatus {
         guard let hoursSincePrimary else { return .untrained }
         if hoursSincePrimary < fatiguedThresholdHours {
             return .fatigued
         }
-        if hoursSincePrimary < recoveringThresholdHours {
+        if hoursSincePrimary < recoveryHours(for: muscle) {
             return .recovering
         }
         return .ready

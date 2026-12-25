@@ -7,15 +7,15 @@ struct LogMuscleFreshnessLegend: View {
         FlowLayout(spacing: Theme.space12) {
             ForEach(
                 [
-                    (MuscleFreshnessStatus.fatigued, locale.string(.uiMuscleFreshnessStatusFatigued), locale.string(.uiMuscleFreshnessLegendFatigued)),
-                    (MuscleFreshnessStatus.recovering, locale.string(.uiMuscleFreshnessStatusRecovering), locale.string(.uiMuscleFreshnessLegendRecovering)),
-                    (MuscleFreshnessStatus.ready, locale.string(.uiMuscleFreshnessStatusReady), locale.string(.uiMuscleFreshnessLegendReady)),
+                    (MuscleFreshnessStatus.fatigued, locale.string(.uiMuscleFreshnessStatusFatigued)),
+                    (MuscleFreshnessStatus.recovering, locale.string(.uiMuscleFreshnessStatusRecovering)),
+                    (MuscleFreshnessStatus.ready, locale.string(.uiMuscleFreshnessStatusReady)),
                 ],
                 id: \.0
-            ) { status, title, range in
+            ) { status, title in
                 HStack(spacing: Theme.space6) {
                     LogMuscleFreshnessMarker(status: status)
-                    Text("\(title) · \(range)")
+                    Text(title)
                         .font(Theme.fontSans(Theme.type12))
                         .foregroundStyle(Theme.text3)
                 }

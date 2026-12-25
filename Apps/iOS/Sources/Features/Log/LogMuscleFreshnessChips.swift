@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct LogMuscleFreshnessChips: View {
+    private static let daysThresholdHours = 48
+
     @Environment(\.locale) private var locale
     let entries: [MuscleFreshnessEntry]
 
@@ -39,7 +41,7 @@ struct LogMuscleFreshnessChips: View {
         if hours < 1 {
             return locale.string(.uiMuscleFreshnessJustNow)
         }
-        if hours < MuscleFreshnessCalculator.recoveringThresholdHours {
+        if hours < daysThresholdHours {
             return locale.string(.uiMuscleFreshnessHoursShort(hours))
         }
         return locale.string(.uiMuscleFreshnessDaysShort(hours / 24))
